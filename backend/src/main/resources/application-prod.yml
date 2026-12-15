@@ -1,9 +1,11 @@
 # 운영(Render + Neon PostgreSQL). 모든 접속 정보는 환경변수로.
 spring:
   datasource:
+    # DB_URL 은 Neon 의 'postgresql://아이디:비밀번호@호스트/DB' 를 그대로 넣어도 된다.
+    # DatabaseUrlEnvironmentPostProcessor 가 JDBC URL·아이디·비밀번호로 나눠 준다. 이때 DB_USERNAME/DB_PASSWORD 는 비워 둬도 된다.
     url: ${DB_URL}
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
     hikari:
       maximum-pool-size: 5      # 무료 DB 커넥션 한도에 맞춘 작은 풀
 
