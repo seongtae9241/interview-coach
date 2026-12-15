@@ -65,7 +65,7 @@ export function InterviewSetupPage() {
       <section className="card">
         <h3>질문 수</h3>
         <div className="chip-row">
-          {[3, 5, 10, 15, 20].map((count) => (
+          {[5, 10, 20, 30, 50, 100].map((count) => (
             <button key={count} type="button" className={`chip ${questionCount === count ? 'chip-on' : ''}`} onClick={() => setQuestionCount(count)}>
               {count}문항
             </button>
