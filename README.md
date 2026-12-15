@@ -104,7 +104,7 @@ AI 첨삭까지 써 보려면 백엔드 실행 전에 `export ANTHROPIC_API_KEY=
 | `AI_DAILY_LIMIT` | 회원별 하루 AI 호출 수 | `30` |
 
 ## 질문 은행 관리
-질문은 `backend/src/main/resources/seed/questions/*.json` 에 있고, 서버가 뜰 때 내용 해시를 비교해 **추가·변경된 질문만** DB 에 반영합니다. 형식은 [docs/question-schema.md](docs/question-schema.md).
+질문은 `backend/src/main/resources/seed/questions/*.json` 에 있고, 서버가 뜰 때 내용 해시를 비교해 **추가·변경된 질문만** DB 에 반영합니다. 형식은 [docs/question-schema.md](docs/question-schema.md). 사실 검증 기록은 [docs/question-factcheck.md](docs/question-factcheck.md).
 
 ## 면접 영상 분석
 [tools/video-analysis](tools/video-analysis/README.md) — 수집 방법, 실패 원인 진단, 검증 원칙, 영상별 분석.

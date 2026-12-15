@@ -23,8 +23,8 @@
         "correct": false
       }
     ],
-    "choiceExplanation": "TypeScript는 타입 검사 후 타입 표기를 지운 순수 JS를 만들어서, 런타임에는 interface나 type이 존재하지 않습니다. 또 esbuild·Babel 같은 도구는 타입을 지우기만 하고 검사는 하지 않으므로 tsc --noEmit 같은 타입 검사를 따로 돌려야 합니다.",
-    "modelAnswer": "TypeScript는 컴파일할 때 타입을 검사한 다음 타입 표기를 전부 지운 순수 JavaScript를 만들어서, 실행 시점에는 타입 정보가 하나도 남지 않습니다. 그래서 interface는 값이 아니라 instanceof로 검사할 수 없고, 런타임 분기가 필요하면 판별 필드나 클래스를 써야 합니다. 또 API 응답에 타입을 붙여도 서버가 다른 모양을 보내면 컴파일러는 알 수 없어서, 외부 데이터는 런타임 검증이 따로 필요합니다. 그리고 Vite 개발 서버가 쓰는 esbuild는 타입을 지우기만 하고 검사는 하지 않아서, 타입 에러가 있어도 화면은 뜹니다. 그래서 저희는 CI에서 tsc --noEmit을 따로 돌려 타입 에러가 있으면 머지가 안 되게 막았습니다.",
+    "choiceExplanation": "TypeScript는 타입 검사 후 타입 표기를 지운 순수 JS를 만들어서, 런타임에는 interface나 type이 존재하지 않습니다. 또 esbuild·Babel·Oxc 같은 트랜스파일러는 타입을 지우기만 하고 검사는 하지 않으므로 tsc --noEmit 같은 타입 검사를 따로 돌려야 합니다.",
+    "modelAnswer": "TypeScript는 컴파일할 때 타입을 검사한 다음 타입 표기를 전부 지운 순수 JavaScript를 만들어서, 실행 시점에는 타입 정보가 하나도 남지 않습니다. 그래서 interface는 값이 아니라 instanceof로 검사할 수 없고, 런타임 분기가 필요하면 판별 필드나 클래스를 써야 합니다. 또 API 응답에 타입을 붙여도 서버가 다른 모양을 보내면 컴파일러는 알 수 없어서, 외부 데이터는 런타임 검증이 따로 필요합니다. 그리고 Vite가 TS 변환에 쓰는 esbuild(Vite 8부터는 Oxc)는 타입을 지우기만 하고 검사는 하지 않아서, 타입 에러가 있어도 화면은 뜹니다. 그래서 저희는 CI에서 tsc --noEmit을 따로 돌려 타입 에러가 있으면 머지가 안 되게 막았습니다.",
     "keywordGroups": [
       [
         "런타임"
@@ -46,7 +46,7 @@
       "isolatedModules 옵션은 왜 필요하고 무엇을 제한하나요?",
       "런타임에도 타입 정보를 써야 한다면 어떤 방법이 있을까요?"
     ],
-    "source": "웹 조사: velog [번역] 타입스크립트 면접/인터뷰 질문 시리즈 (https://velog.io/@minbr0ther/번역-타입스크립트-면접인터뷰-질문-시리즈-2) / 웹 조사: TSConfig Reference (https://www.typescriptlang.org/ko/tsconfig/)"
+    "source": "웹 조사: velog [번역] 타입스크립트 면접/인터뷰 질문 시리즈 (https://velog.io/@minbr0ther/번역-타입스크립트-면접인터뷰-질문-시리즈-2) / 웹 조사: TSConfig Reference (https://www.typescriptlang.org/ko/tsconfig/) / 검증: Vite 8 발표 (https://vite.dev/blog/announcing-vite8)"
   },
   {
     "code": "TYPESCRIPT-002",
@@ -710,7 +710,7 @@
       }
     ],
     "choiceExplanation": ".d.ts는 런타임 코드 없이 타입 정보만 제공하는 선언 파일입니다. 타입이 내장되지 않은 JS 라이브러리는 커뮤니티가 관리하는 DefinitelyTyped의 @types 패키지를 쓰고, 그것도 없으면 declare module로 직접 선언하면 됩니다.",
-    "modelAnswer": ".d.ts는 실제 구현 코드 없이 함수나 모듈의 타입 선언만 담은 파일로, TypeScript가 JS 라이브러리를 쓸 때 타입 정보를 얻는 통로입니다. 요즘 라이브러리는 package.json의 types 필드로 자체 선언 파일을 같이 배포하는 경우가 많고, 그렇지 않으면 DefinitelyTyped 커뮤니티가 관리하는 @types/패키지명을 devDependencies로 설치하면 됩니다. 둘 다 없으면 프로젝트에 선언 파일을 만들고 declare module 'lib-name'으로 필요한 부분만 직접 타입을 적어 줍니다. 비슷하게 SVG나 이미지 import, window에 붙는 전역 변수도 declare module이나 declare global로 선언하는데, Vite의 vite-env.d.ts가 그런 역할을 합니다. 실제로 사내 레거시 JS 유틸을 쓰면서 자주 쓰는 함수만 선언 파일로 타입을 붙여 썼습니다.",
+    "modelAnswer": ".d.ts는 실제 구현 코드 없이 함수나 모듈의 타입 선언만 담은 파일로, TypeScript가 JS 라이브러리를 쓸 때 타입 정보를 얻는 통로입니다. 요즘 라이브러리는 package.json의 types 필드로 자체 선언 파일을 같이 배포하는 경우가 많고, 그렇지 않으면 DefinitelyTyped 커뮤니티가 관리하는 @types/패키지명을 devDependencies로 설치하면 됩니다. 둘 다 없으면 프로젝트에 선언 파일을 만들고 declare module 'lib-name'으로 필요한 부분만 직접 타입을 적어 줍니다. 비슷하게 SVG나 이미지 import, window에 붙는 전역 변수도 declare module이나 declare global로 선언하는데, Vite 프로젝트의 vite-env.d.ts나 tsconfig에 넣는 vite/client 타입 참조가 그런 역할을 합니다. 실제로 사내 레거시 JS 유틸을 쓰면서 자주 쓰는 함수만 선언 파일로 타입을 붙여 썼습니다.",
     "keywordGroups": [
       [
         ".d.ts"
@@ -844,7 +844,7 @@
         "correct": true
       },
       {
-        "text": "target을 ES5로 낮추면 TypeScript가 Promise나 fetch 같은 최신 런타임 API의 폴리필 코드까지 자동으로 넣어 준다",
+        "text": "target을 낮은 버전으로 설정하면 TypeScript가 Promise나 fetch 같은 최신 런타임 API의 폴리필 코드까지 자동으로 넣어 준다",
         "correct": false
       },
       {
@@ -856,8 +856,8 @@
         "correct": false
       }
     ],
-    "choiceExplanation": "target은 문법 변환 수준만 정할 뿐 런타임 API 폴리필은 넣지 않습니다. lib는 DOM, ES2022 같은 내장 API 타입 선언을 고르는 옵션이고, paths는 타입 검사용 경로 해석만 바꾸므로 번들러에도 같은 별칭을 설정해야 합니다.",
-    "modelAnswer": "target은 컴파일된 JavaScript를 어느 문법 수준으로 낼지 정하는 옵션이고, lib는 DOM이나 ES2022처럼 코드에서 쓸 수 있는 내장 API의 타입 선언을 고르는 옵션입니다. target을 낮춰도 문법만 변환되지 Promise 같은 API 폴리필이 들어가지는 않아서 그건 따로 챙겨야 합니다. module과 moduleResolution은 import를 어떤 모듈 형식으로 다루고 경로를 어떻게 찾을지 정하는데, Vite 프로젝트는 bundler 해석 방식을 많이 씁니다. paths는 @/components 같은 import 별칭인데, TypeScript는 타입 검사할 때만 경로를 해석하기 때문에 Vite 설정에도 같은 alias를 넣어야 실제로 동작합니다. 그 밖에 strict는 무조건 켜고, 빌드는 번들러가 하니 noEmit을 두고 타입 검사 전용으로 쓰는 구성을 많이 했습니다.",
+    "choiceExplanation": "target은 문법 변환 수준만 정할 뿐 런타임 API 폴리필은 넣지 않습니다. lib는 DOM, ES2022 같은 내장 API 타입 선언을 고르는 옵션이고, paths는 타입 검사용 경로 해석만 바꾸고 출력 import 경로를 고쳐 주지 않으므로, 번들러에도 같은 별칭을 설정하거나 tsconfig paths를 읽도록 설정해야 합니다.",
+    "modelAnswer": "target은 컴파일된 JavaScript를 어느 문법 수준으로 낼지 정하는 옵션이고, lib는 DOM이나 ES2022처럼 코드에서 쓸 수 있는 내장 API의 타입 선언을 고르는 옵션입니다. target을 낮춰도 문법만 변환되지 Promise 같은 API 폴리필이 들어가지는 않아서 그건 따로 챙겨야 합니다. module과 moduleResolution은 import를 어떤 모듈 형식으로 다루고 경로를 어떻게 찾을지 정하는데, Vite 프로젝트는 bundler 해석 방식을 많이 씁니다. paths는 @/components 같은 import 별칭인데, TypeScript는 타입 검사할 때만 경로를 해석하기 때문에 Vite 설정에도 같은 alias를 넣거나 tsconfig paths를 읽도록 설정해야 실제로 동작합니다. 그 밖에 strict는 무조건 켜고, 빌드는 번들러가 하니 noEmit을 두고 타입 검사 전용으로 쓰는 구성을 많이 했습니다.",
     "keywordGroups": [
       [
         "target"
@@ -1003,8 +1003,8 @@
         "correct": false
       }
     ],
-    "choiceExplanation": "React 이벤트는 합성 이벤트라 React.ChangeEvent, React.MouseEvent처럼 React가 제공하는 타입에 요소 타입을 제네릭으로 넘깁니다. currentTarget은 핸들러가 달린 요소라 타입이 정확하고, target은 이벤트 버블링 때문에 자식 요소일 수 있어 일반적으로 덜 구체적인 타입입니다.",
-    "modelAnswer": "인라인으로 쓰면 타입이 자동 추론되지만, 함수로 따로 빼면 직접 지정해야 해서 React.ChangeEvent<HTMLInputElement>처럼 React의 이벤트 타입에 요소 타입을 제네릭으로 넘깁니다. 클릭은 React.MouseEvent<HTMLButtonElement>, 폼 제출은 React.FormEvent<HTMLFormElement>처럼 이벤트 종류에 맞춰 씁니다. React 이벤트는 브라우저 이벤트를 감싼 합성 이벤트라서 DOM의 기본 Event 타입과는 다릅니다. target은 실제로 이벤트가 처음 발생한 요소라 버블링 때문에 자식일 수 있고, currentTarget은 핸들러가 달린 요소라서 타입이 정확합니다. 그래서 클릭 핸들러에서 요소 속성을 읽을 때는 currentTarget을 쓰는 편이고, 이벤트 타입이 헷갈리면 JSX에 인라인으로 써 놓고 에디터에서 추론된 타입을 확인해 옮겼습니다.",
+    "choiceExplanation": "React 이벤트는 합성 이벤트라 React.ChangeEvent, React.MouseEvent처럼 React가 제공하는 타입에 요소 타입을 제네릭으로 넘깁니다. currentTarget은 핸들러가 달린 요소라 항상 그 요소 타입이고, target은 버블링 때문에 자식 요소일 수 있어 MouseEvent 등에서는 EventTarget으로만 잡힙니다. 다만 ChangeEvent는 target도 해당 요소 타입으로 정의돼 있어 e.target.value를 바로 쓸 수 있습니다.",
+    "modelAnswer": "인라인으로 쓰면 타입이 자동 추론되지만, 함수로 따로 빼면 직접 지정해야 해서 React.ChangeEvent<HTMLInputElement>처럼 React의 이벤트 타입에 요소 타입을 제네릭으로 넘깁니다. 클릭은 React.MouseEvent<HTMLButtonElement>, 폼 제출은 React.FormEvent<HTMLFormElement>처럼 이벤트 종류에 맞춰 씁니다. React 이벤트는 브라우저 이벤트를 감싼 합성 이벤트라서 DOM의 기본 Event 타입과는 다릅니다. target은 실제로 이벤트가 처음 발생한 요소라 버블링 때문에 자식일 수 있고, currentTarget은 핸들러가 달린 요소라서 타입이 정확합니다. 그래서 MouseEvent의 target은 EventTarget으로만 잡히고, ChangeEvent는 예외적으로 target도 input 타입으로 정의돼 있어 e.target.value를 바로 쓸 수 있습니다. 그래서 클릭 핸들러에서 요소 속성을 읽을 때는 currentTarget을 쓰는 편이고, 이벤트 타입이 헷갈리면 JSX에 인라인으로 써 놓고 에디터에서 추론된 타입을 확인해 옮겼습니다.",
     "keywordGroups": [
       [
         "changeevent"

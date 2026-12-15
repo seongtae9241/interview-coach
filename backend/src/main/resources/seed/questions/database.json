@@ -6,15 +6,62 @@
     "difficulty": 1,
     "interviewerQuestion": "인덱스를 걸면 조회가 빨라진다고들 하잖아요. 인덱스가 내부적으로 어떤 구조로 되어 있고, 왜 조회가 빨라지는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "대부분의 RDB는 정렬된 B-Tree(B+Tree) 구조로 인덱스를 저장해서, 풀 스캔 대신 트리를 따라 내려가 O(log N)에 원하는 위치를 찾는다", "correct": true },
-      { "text": "인덱스는 테이블 데이터 전체를 메모리에 복사해 두는 것이라서 디스크를 읽지 않아 빨라진다", "correct": false },
-      { "text": "RDB 인덱스는 기본적으로 해시 테이블이라 범위 검색(BETWEEN, >)과 정렬에서도 항상 O(1)이다", "correct": false },
-      { "text": "인덱스는 조회와 쓰기 성능을 모두 높여 주므로 가능한 모든 컬럼에 거는 것이 좋다", "correct": false }
+      {
+        "text": "대부분의 RDB는 정렬된 B+Tree로 인덱스를 저장해, 풀 스캔 대신 루트부터 리프까지 내려가 O(log N)에 원하는 위치를 찾는다",
+        "correct": true
+      },
+      {
+        "text": "인덱스는 테이블 데이터 전체를 메모리에 그대로 복사해 두는 것이라서, 조회할 때 디스크를 전혀 읽지 않기 때문에 빨라진다",
+        "correct": false
+      },
+      {
+        "text": "RDB 인덱스는 기본적으로 해시 테이블이라 등호 검색뿐 아니라 BETWEEN 같은 범위 검색과 정렬에서도 항상 O(1)로 찾기 때문에 빨라진다",
+        "correct": false
+      },
+      {
+        "text": "인덱스는 조회와 쓰기 성능을 모두 높여 주므로, 테이블의 가능한 모든 컬럼에 각각 인덱스를 거는 것이 가장 좋은 설계다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "MySQL InnoDB, PostgreSQL, Oracle의 기본 인덱스는 정렬된 B+Tree라서 등호 검색뿐 아니라 범위 검색과 정렬에도 유리합니다. 해시 인덱스는 등호 비교만 빠르고 범위 검색엔 쓸 수 없습니다. 인덱스는 INSERT/UPDATE/DELETE 때 함께 갱신돼야 하므로 쓰기 성능과 저장 공간 비용이 있어 무분별하게 거는 건 좋지 않습니다.",
     "modelAnswer": "인덱스는 컬럼 값을 정렬된 B+Tree 구조로 따로 저장해 두는 자료구조입니다. 루트에서 브랜치를 거쳐 리프 노드까지 내려가면 원하는 값의 위치를 O(log N)에 찾을 수 있어서, 전체 테이블을 훑는 풀 스캔보다 훨씬 빠릅니다. 리프 노드끼리는 연결돼 있어서 범위 검색이나 ORDER BY에도 유리합니다. 대신 데이터가 바뀔 때마다 인덱스도 갱신해야 해서 쓰기 비용이 늘기 때문에, 프로젝트에서는 실제로 WHERE나 JOIN에 자주 쓰이는 컬럼 위주로만 인덱스를 걸었습니다.",
-    "keywordGroups": [["b-tree", "b+tree", "비트리", "b트리", "균형 트리"], ["정렬", "sorted", "sort"], ["log n", "logn", "로그 시간", "탐색 범위"], ["풀 스캔", "full scan", "full table scan", "전체 스캔"], ["쓰기", "insert", "갱신 비용", "write"]],
-    "followUps": ["B-Tree 대신 해시 인덱스를 쓰면 어떤 장단점이 있나요?", "인덱스를 걸었는데도 느린 경우는 어떤 경우가 있을까요?", "카디널리티가 낮은 컬럼에 인덱스를 거는 건 어떻게 생각하세요?"],
+    "keywordGroups": [
+      [
+        "b-tree",
+        "b+tree",
+        "비트리",
+        "b트리",
+        "균형 트리"
+      ],
+      [
+        "정렬",
+        "sorted",
+        "sort"
+      ],
+      [
+        "log n",
+        "logn",
+        "로그 시간",
+        "탐색 범위"
+      ],
+      [
+        "풀 스캔",
+        "full scan",
+        "full table scan",
+        "전체 스캔"
+      ],
+      [
+        "쓰기",
+        "insert",
+        "갱신 비용",
+        "write"
+      ]
+    ],
+    "followUps": [
+      "B-Tree 대신 해시 인덱스를 쓰면 어떤 장단점이 있나요?",
+      "인덱스를 걸었는데도 느린 경우는 어떤 경우가 있을까요?",
+      "카디널리티가 낮은 컬럼에 인덱스를 거는 건 어떻게 생각하세요?"
+    ],
     "source": "자주 나오는 질문 (Real MySQL, 신입/주니어 백엔드 면접 단골) / YouTube: [백엔드 기술 면접 전체 영상] 백엔드 개발자 기술면접 CS 질문 리스트 전체 합본 (개발자 인큐티비) https://www.youtube.com/watch?v=8ezFtSphH2w / YouTube: [뚜퀴즈] #6 내가 뽑은 신입 개발자들에게 ‘합격 노하우’를 묻다 (개발자 면접 팁) (판교 뚜벅쵸) https://www.youtube.com/watch?v=DB_4Oq6rZH4 / YouTube: 신입 개발자 필수 시청! AI 대체 불가 여부를 가르는 면접관의 결정적 단골 질문 | 개발자 면접 총정리 (원투코딩 OneTwoCoding) https://www.youtube.com/watch?v=Kal934dDwdw"
   },
   {
@@ -24,15 +71,60 @@
     "difficulty": 2,
     "interviewerQuestion": "분명히 인덱스를 걸어 뒀는데 실행계획을 보니 풀 스캔을 하고 있더라, 이런 경험 있으실 수도 있는데요. 인덱스가 있어도 안 타는 대표적인 경우들을 말씀해 주시겠어요?",
     "choices": [
-      { "text": "인덱스 컬럼을 함수나 연산으로 가공하거나, 묵시적 형변환이 일어나거나, LIKE '%abc'처럼 앞부분이 와일드카드이거나, 옵티마이저가 풀 스캔이 더 싸다고 판단하면 인덱스를 안 탄다", "correct": true },
-      { "text": "인덱스가 걸린 컬럼이 WHERE 절에 있으면 옵티마이저는 어떤 경우에도 반드시 인덱스를 사용한다", "correct": false },
-      { "text": "LIKE 'abc%'처럼 뒤에 와일드카드가 붙으면 인덱스를 전혀 사용할 수 없다", "correct": false },
-      { "text": "ORDER BY가 붙은 쿼리는 정렬을 따로 해야 하므로 항상 인덱스를 사용하지 않는다", "correct": false }
+      {
+        "text": "인덱스 컬럼을 함수·연산으로 가공하거나, 묵시적 형변환이 일어나거나, LIKE '%abc' 같은 앞쪽 와일드카드가 있거나, 풀 스캔이 더 싸다고 판단되면 안 탄다",
+        "correct": true
+      },
+      {
+        "text": "인덱스가 걸린 컬럼이 WHERE 절에 있기만 하면 옵티마이저는 조건 형태나 조회 비율과 관계없이 어떤 경우에도 반드시 인덱스를 사용한다",
+        "correct": false
+      },
+      {
+        "text": "LIKE 'abc%'처럼 뒤에 와일드카드가 붙으면 인덱스를 전혀 사용할 수 없고, 앞에 와일드카드가 붙은 LIKE '%abc'만 인덱스 범위 스캔이 가능하다는 것이 대표적이다",
+        "correct": false
+      },
+      {
+        "text": "ORDER BY가 붙은 쿼리는 결과를 따로 정렬해야 하므로, WHERE 조건에 인덱스 컬럼이 있어도 옵티마이저가 항상 인덱스를 사용하지 않는다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "WHERE DATE(created_at) = ...처럼 컬럼을 가공하면 인덱스의 정렬 순서를 쓸 수 없고, 문자열 컬럼을 숫자와 비교하는 묵시적 형변환도 같은 문제를 만듭니다. LIKE 'abc%'는 접두 일치라 범위 스캔이 가능하지만 '%abc'는 불가능합니다. 또 조회 대상이 테이블의 상당 부분이면 옵티마이저는 랜덤 I/O보다 풀 스캔이 싸다고 보고 인덱스를 무시할 수 있고, ORDER BY는 오히려 인덱스 순서를 이용해 정렬을 생략하기도 합니다.",
     "modelAnswer": "인덱스 컬럼을 가공하는 경우가 가장 흔합니다. 예를 들어 WHERE DATE(created_at) = '2024-01-01'처럼 함수를 씌우면 인덱스를 못 타서, created_at >= ? AND created_at < ? 같은 범위 조건으로 바꿔야 합니다. 그리고 문자열 컬럼에 숫자를 넣어 비교하는 묵시적 형변환, LIKE '%키워드' 같은 앞쪽 와일드카드, 복합 인덱스의 선두 컬럼을 빼고 조건을 거는 경우도 인덱스를 제대로 못 씁니다. 또 조회 결과가 전체의 상당 비율이면 옵티마이저가 풀 스캔이 더 싸다고 판단하기도 합니다. 그래서 저는 느린 쿼리가 있으면 먼저 EXPLAIN으로 실제 인덱스 사용 여부를 확인합니다.",
-    "keywordGroups": [["함수", "가공", "연산", "function"], ["형변환", "타입 변환", "type conversion", "implicit"], ["like", "와일드카드", "wildcard"], ["옵티마이저", "optimizer", "비용", "cost"], ["explain", "실행계획", "실행 계획"]],
-    "followUps": ["WHERE DATE(created_at) = ? 조건은 어떻게 바꾸면 인덱스를 탈까요?", "OR 조건이나 != 조건은 인덱스를 잘 타나요?", "옵티마이저가 잘못된 인덱스를 고를 때 어떻게 대응하시겠어요?"],
+    "keywordGroups": [
+      [
+        "함수",
+        "가공",
+        "연산",
+        "function"
+      ],
+      [
+        "형변환",
+        "타입 변환",
+        "type conversion",
+        "implicit"
+      ],
+      [
+        "like",
+        "와일드카드",
+        "wildcard"
+      ],
+      [
+        "옵티마이저",
+        "optimizer",
+        "비용",
+        "cost"
+      ],
+      [
+        "explain",
+        "실행계획",
+        "실행 계획"
+      ]
+    ],
+    "followUps": [
+      "WHERE DATE(created_at) = ? 조건은 어떻게 바꾸면 인덱스를 탈까요?",
+      "OR 조건이나 != 조건은 인덱스를 잘 타나요?",
+      "옵티마이저가 잘못된 인덱스를 고를 때 어떻게 대응하시겠어요?"
+    ],
     "source": "자주 나오는 질문 (Real MySQL, 실무 쿼리 튜닝 사례)"
   },
   {
@@ -42,15 +134,61 @@
     "difficulty": 2,
     "interviewerQuestion": "복합 인덱스를 (a, b, c) 순서로 만들었다고 해 볼게요. 컬럼 순서가 왜 중요한지, 그리고 WHERE b = ? 만 걸면 어떻게 되는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "복합 인덱스는 a로 먼저 정렬되고 같은 a 안에서 b, c 순으로 정렬되므로, 선두 컬럼 a 조건 없이 b만 쓰면 일반적으로 인덱스 범위 탐색을 할 수 없다", "correct": true },
-      { "text": "복합 인덱스는 각 컬럼별로 독립된 인덱스를 묶어 둔 것이라 b만 조건으로 줘도 똑같이 효율적으로 탄다", "correct": false },
-      { "text": "옵티마이저가 WHERE 절의 컬럼 순서를 인덱스 순서와 맞춰 써야만 인덱스를 탄다. 즉 WHERE b = ? AND a = ?는 인덱스를 못 탄다", "correct": false },
-      { "text": "복합 인덱스는 항상 카디널리티가 낮은 컬럼을 앞에 두는 것이 정답이다", "correct": false }
+      {
+        "text": "a로 먼저 정렬되고 같은 a 안에서 b, c 순으로 정렬된 하나의 B-Tree라, 선두 컬럼 a 조건 없이 b만 쓰면 일반적으로 범위를 좁힐 수 없다",
+        "correct": true
+      },
+      {
+        "text": "복합 인덱스는 a, b, c 각각의 독립된 인덱스를 묶어 둔 것이라, WHERE b = ?만 조건으로 줘도 b 인덱스를 바로 써서 똑같이 효율적으로 탄다",
+        "correct": false
+      },
+      {
+        "text": "WHERE 절에 적는 컬럼 순서가 인덱스 순서와 같아야만 인덱스를 탄다. 즉 WHERE b = ? AND a = ?처럼 순서를 바꿔 쓰면 인덱스를 못 탄다",
+        "correct": false
+      },
+      {
+        "text": "복합 인덱스는 항상 카디널리티가 가장 낮은 컬럼을 앞에 두는 것이 정답이며, 그래야 b만 조건으로 줘도 인덱스를 효율적으로 탈 수 있다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "복합 인덱스는 왼쪽 컬럼부터 차례로 정렬된 하나의 B-Tree라 선두 컬럼 조건이 있어야 범위를 좁힐 수 있습니다(leftmost prefix). WHERE 절에 적는 순서는 옵티마이저가 알아서 맞추므로 상관없습니다. 컬럼 순서는 보통 등호 조건으로 자주 쓰이고 선택도가 좋은 컬럼을 앞에, 범위 조건 컬럼을 뒤에 두는 것이 일반적인 기준입니다. MySQL 8.0의 skip scan처럼 예외적 최적화는 있지만 기본 원칙은 선두 컬럼입니다.",
-    "modelAnswer": "복합 인덱스는 첫 번째 컬럼으로 정렬하고, 그 안에서 두 번째, 세 번째 컬럼 순으로 정렬된 하나의 B-Tree입니다. 그래서 (a, b, c) 인덱스는 a, a+b, a+b+c 조건에는 효율적으로 쓰이지만 b만 조건으로 주면 b 값이 인덱스 전체에 흩어져 있어서 범위를 좁힐 수 없습니다. 순서를 정할 때는 등호 조건으로 자주 쓰이는 컬럼을 앞에, 범위 조건 컬럼은 뒤에 두는 걸 기준으로 삼습니다. 범위 조건 뒤의 컬럼은 탐색 범위를 줄이는 데 못 쓰기 때문입니다. 실제로 user_id와 created_at으로 조회하는 화면에서 (user_id, created_at) 순서로 인덱스를 만들어 정렬까지 인덱스로 처리한 적이 있습니다.",
-    "keywordGroups": [["선두 컬럼", "첫 번째 컬럼", "leftmost", "왼쪽", "선행 컬럼"], ["정렬", "sorted", "순서"], ["등호", "equal", "동등 조건", "동등 비교"], ["범위 조건", "range", "범위"], ["카디널리티", "선택도", "cardinality", "selectivity"]],
-    "followUps": ["(a, b) 인덱스에서 WHERE a > ? AND b = ?는 b까지 인덱스를 활용할 수 있을까요?", "ORDER BY까지 인덱스로 처리하려면 어떻게 설계해야 하나요?", "MySQL 8.0의 Index Skip Scan은 들어보셨나요?"],
+    "modelAnswer": "복합 인덱스는 첫 번째 컬럼으로 정렬하고, 그 안에서 두 번째, 세 번째 컬럼 순으로 정렬된 하나의 B-Tree입니다. 그래서 (a, b, c) 인덱스는 a, a+b, a+b+c 조건에는 효율적으로 쓰이지만 b만 조건으로 주면 b 값이 인덱스 전체에 흩어져 있어서 범위를 좁힐 수 없습니다. 순서를 정할 때는 등호 조건으로 자주 쓰이고 선택도가 좋은 컬럼을 앞에, 범위 조건 컬럼은 뒤에 두는 걸 기준으로 삼습니다. 범위 조건 뒤의 컬럼은 탐색 범위를 줄이는 데 못 쓰기 때문입니다. 실제로 user_id와 created_at으로 조회하는 화면에서 (user_id, created_at) 순서로 인덱스를 만들어 정렬까지 인덱스로 처리한 적이 있습니다.",
+    "keywordGroups": [
+      [
+        "선두 컬럼",
+        "첫 번째 컬럼",
+        "leftmost",
+        "왼쪽",
+        "선행 컬럼"
+      ],
+      [
+        "정렬",
+        "sorted",
+        "순서"
+      ],
+      [
+        "등호",
+        "equal",
+        "동등 조건",
+        "동등 비교"
+      ],
+      [
+        "범위 조건",
+        "range",
+        "범위"
+      ],
+      [
+        "카디널리티",
+        "선택도",
+        "cardinality",
+        "selectivity"
+      ]
+    ],
+    "followUps": [
+      "(a, b) 인덱스에서 WHERE a > ? AND b = ?는 b까지 인덱스를 활용할 수 있을까요?",
+      "ORDER BY까지 인덱스로 처리하려면 어떻게 설계해야 하나요?",
+      "MySQL 8.0의 Index Skip Scan은 들어보셨나요?"
+    ],
     "source": "자주 나오는 질문 (Real MySQL 8.0, 인덱스 설계 실무)"
   },
   {
@@ -60,15 +198,59 @@
     "difficulty": 3,
     "interviewerQuestion": "커버링 인덱스라는 말 들어 보셨어요? 어떤 개념이고, 왜 성능에 도움이 되는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "쿼리에 필요한 컬럼이 모두 인덱스에 들어 있어서 테이블(데이터 블록)에 접근하지 않고 인덱스만 읽고 결과를 반환하는 것으로, 랜덤 I/O를 줄여 준다", "correct": true },
-      { "text": "테이블의 모든 컬럼에 각각 인덱스를 걸어 어떤 쿼리든 인덱스를 타도록 하는 전략이다", "correct": false },
-      { "text": "인덱스가 테이블 전체 행을 커버하도록 NULL 값까지 포함시키는 설정이다", "correct": false },
-      { "text": "PK 인덱스를 의미하며, PK로 조회할 때만 사용할 수 있다", "correct": false }
+      {
+        "text": "쿼리에 필요한 컬럼이 모두 인덱스에 있어서 테이블(데이터 블록)에 접근하지 않고 인덱스만 읽어 결과를 만드는 것으로, 랜덤 I/O를 줄인다",
+        "correct": true
+      },
+      {
+        "text": "테이블의 모든 컬럼에 각각 단일 인덱스를 걸어 두어서, 어떤 WHERE 조건이 오더라도 반드시 인덱스를 타도록 만드는 인덱스 설계 전략이다",
+        "correct": false
+      },
+      {
+        "text": "인덱스가 테이블의 전체 행을 빠짐없이 커버하도록 NULL 값까지 인덱스에 포함시키는 설정으로, 이렇게 해야 IS NULL 조건도 빨라진다",
+        "correct": false
+      },
+      {
+        "text": "PK 인덱스를 부르는 다른 이름으로, PK 값으로 단건 조회할 때만 사용할 수 있고 세컨더리 인덱스에는 적용되지 않는 개념이다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "커버링 인덱스는 SELECT, WHERE, ORDER BY 등에 쓰인 컬럼이 전부 인덱스에 포함된 경우로, MySQL EXPLAIN의 Extra에 Using index로 표시됩니다. 인덱스로 찾은 뒤 실제 행을 다시 읽는 랜덤 I/O가 사라져 빠릅니다. 모든 컬럼에 개별 인덱스를 거는 것과는 다르며, PK에 한정된 개념도 아닙니다.",
-    "modelAnswer": "커버링 인덱스는 쿼리에서 필요한 컬럼이 전부 인덱스 안에 있어서 테이블 본문을 읽지 않고 인덱스만으로 결과를 만드는 경우를 말합니다. 일반적으로는 인덱스에서 위치를 찾은 뒤 실제 레코드를 다시 읽는 랜덤 I/O가 발생하는데, 이 단계를 생략할 수 있어서 빠릅니다. MySQL에서는 EXPLAIN의 Extra에 Using index로 확인할 수 있고, InnoDB 세컨더리 인덱스는 리프에 PK를 갖고 있어서 PK 컬럼도 자동으로 커버됩니다. 실무에서는 offset 페이징이 느릴 때 커버링 인덱스로 id만 먼저 뽑고 그 id로 조인하는 방식으로 개선할 수 있습니다.",
-    "keywordGroups": [["인덱스만", "index only", "인덱스로만"], ["테이블 접근", "데이터 블록", "레코드 조회", "테이블 엑세스", "테이블 액세스"], ["랜덤 i/o", "랜덤 io", "random i/o", "디스크 i/o"], ["using index", "extra"], ["select 컬럼", "필요한 컬럼", "조회 컬럼"]],
-    "followUps": ["InnoDB 세컨더리 인덱스의 리프 노드에는 무엇이 저장되어 있나요?", "커버링 인덱스를 이용해 offset 페이징을 개선하는 방법을 설명해 주시겠어요?", "SELECT *를 지양하라는 말과 커버링 인덱스는 어떤 관계가 있나요?"],
+    "modelAnswer": "커버링 인덱스는 쿼리에서 필요한 컬럼이 전부 인덱스 안에 있어서 테이블 접근 없이 인덱스만으로 결과를 만드는 경우를 말합니다. 일반적으로는 인덱스에서 위치를 찾은 뒤 실제 레코드를 다시 읽는 랜덤 I/O가 발생하는데, 이 단계를 생략할 수 있어서 빠릅니다. MySQL에서는 EXPLAIN의 Extra에 Using index로 확인할 수 있고, InnoDB 세컨더리 인덱스는 리프에 PK를 갖고 있어서 PK 컬럼도 자동으로 커버됩니다. 실무에서는 offset 페이징이 느릴 때 커버링 인덱스로 id만 먼저 뽑고 그 id로 조인하는 방식으로 개선할 수 있습니다.",
+    "keywordGroups": [
+      [
+        "인덱스만",
+        "index only",
+        "인덱스로만"
+      ],
+      [
+        "테이블 접근",
+        "데이터 블록",
+        "레코드 조회",
+        "테이블 엑세스",
+        "테이블 액세스"
+      ],
+      [
+        "랜덤 i/o",
+        "랜덤 io",
+        "random i/o",
+        "디스크 i/o"
+      ],
+      [
+        "using index",
+        "extra"
+      ],
+      [
+        "select 컬럼",
+        "필요한 컬럼",
+        "조회 컬럼"
+      ]
+    ],
+    "followUps": [
+      "InnoDB 세컨더리 인덱스의 리프 노드에는 무엇이 저장되어 있나요?",
+      "커버링 인덱스를 이용해 offset 페이징을 개선하는 방법을 설명해 주시겠어요?",
+      "SELECT *를 지양하라는 말과 커버링 인덱스는 어떤 관계가 있나요?"
+    ],
     "source": "자주 나오는 질문 (Real MySQL, 우아한형제들 기술블로그 페이징 성능 개선 글)"
   },
   {
@@ -78,15 +260,58 @@
     "difficulty": 1,
     "interviewerQuestion": "트랜잭션이 뭔지, 그리고 ACID가 각각 무엇을 의미하는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "트랜잭션은 하나의 논리적 작업 단위이며, 원자성(전부 반영 또는 전부 취소), 일관성(제약조건 유지), 격리성(동시 트랜잭션 간 간섭 제어), 지속성(커밋 후 영구 반영)을 보장한다", "correct": true },
-      { "text": "Isolation은 트랜잭션이 하나씩 순서대로만 실행되도록 DB가 항상 직렬로 처리한다는 뜻이다", "correct": false },
-      { "text": "Durability는 트랜잭션이 실행되는 동안 데이터가 메모리에만 머물러 빠르게 처리된다는 뜻이다", "correct": false },
-      { "text": "Atomicity는 하나의 트랜잭션 안에서는 하나의 SQL만 실행할 수 있다는 뜻이다", "correct": false }
+      {
+        "text": "하나의 논리적 작업 단위로, 원자성(전부 반영 또는 취소), 일관성(제약 유지), 격리성(동시 트랜잭션 간섭 제어), 지속성(커밋 후 영구 반영)을 보장한다",
+        "correct": true
+      },
+      {
+        "text": "Isolation은 DB가 트랜잭션을 항상 하나씩 순서대로만 실행한다는 뜻이라, 어떤 격리 수준을 쓰든 동시에 실행되는 트랜잭션은 존재하지 않는다",
+        "correct": false
+      },
+      {
+        "text": "Durability는 트랜잭션이 실행되는 동안 데이터를 디스크가 아닌 메모리에만 두어 빠르게 처리하고, 커밋하면 그 메모리를 비운다는 뜻이다",
+        "correct": false
+      },
+      {
+        "text": "Atomicity는 하나의 트랜잭션 안에서는 SQL을 하나만 실행할 수 있다는 뜻이라, 여러 SQL을 쓰려면 트랜잭션을 SQL마다 나눠야 하고 롤백 단위도 SQL 하나라는 원칙이다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "ACID는 Atomicity, Consistency, Isolation, Durability입니다. 격리성은 격리 수준에 따라 정도가 달라지며 항상 직렬 실행을 의미하지 않습니다. 지속성은 커밋된 결과가 장애가 나도 유지되는 것(WAL/redo log 등)이고, 원자성은 여러 SQL을 묶어 all-or-nothing으로 처리하는 것을 말합니다.",
     "modelAnswer": "트랜잭션은 더 이상 쪼갤 수 없는 하나의 논리적 작업 단위입니다. 원자성은 작업이 전부 반영되거나 전부 롤백되는 것, 일관성은 트랜잭션 전후로 제약조건 같은 데이터 규칙이 지켜지는 것, 격리성은 동시에 실행되는 트랜잭션끼리 서로 영향을 덜 주도록 하는 것, 지속성은 커밋된 결과가 장애가 나도 남아 있는 것을 말합니다. 예를 들어 주문 생성과 재고 차감은 둘 중 하나만 성공하면 안 되기 때문에 Spring에서 @Transactional로 묶어서 하나라도 예외가 나면 롤백되도록 처리했습니다.",
-    "keywordGroups": [["원자성", "atomicity", "all or nothing", "전부 아니면"], ["일관성", "consistency"], ["격리성", "isolation", "고립성"], ["지속성", "durability", "영속성"], ["롤백", "rollback", "커밋", "commit"]],
-    "followUps": ["DB는 지속성을 어떻게 보장하나요? redo log나 WAL을 들어보셨나요?", "@Transactional에서 체크 예외가 발생하면 롤백되나요?", "트랜잭션 범위를 너무 크게 잡으면 어떤 문제가 생기나요?"],
+    "keywordGroups": [
+      [
+        "원자성",
+        "atomicity",
+        "all or nothing",
+        "전부 아니면"
+      ],
+      [
+        "일관성",
+        "consistency"
+      ],
+      [
+        "격리성",
+        "isolation",
+        "고립성"
+      ],
+      [
+        "지속성",
+        "durability",
+        "영속성"
+      ],
+      [
+        "롤백",
+        "rollback",
+        "커밋",
+        "commit"
+      ]
+    ],
+    "followUps": [
+      "DB는 지속성을 어떻게 보장하나요? redo log나 WAL을 들어보셨나요?",
+      "@Transactional에서 체크 예외가 발생하면 롤백되나요?",
+      "트랜잭션 범위를 너무 크게 잡으면 어떤 문제가 생기나요?"
+    ],
     "source": "자주 나오는 질문 (신입/주니어 백엔드 면접 단골) / YouTube: 개발자로 취업하려면 꼭 알아야 할 기술 면접 CS 지식 총 정리 특강 (조코딩 JoCoding) https://www.youtube.com/watch?v=Jldtn3XRGic / YouTube: 네이버 출신 개발자가 알려주는 면접 꿀팁 5가지 (큰돌의터전) https://www.youtube.com/watch?v=mN9WvL9-hi8 / YouTube: 개발자 전공 면접 - 3. 데이터베이스 (개발자 장고) https://www.youtube.com/watch?v=xkCeakMCKHc"
   },
   {
@@ -96,15 +321,56 @@
     "difficulty": 2,
     "interviewerQuestion": "트랜잭션 격리 수준 네 가지와, 각 수준에서 생길 수 있는 이상 현상을 짝지어서 설명해 주시겠어요?",
     "choices": [
-      { "text": "READ UNCOMMITTED는 Dirty Read, READ COMMITTED는 Non-repeatable Read, REPEATABLE READ는 Phantom Read가 표준상 발생할 수 있고, SERIALIZABLE은 셋 다 막는다", "correct": true },
-      { "text": "READ COMMITTED에서도 다른 트랜잭션이 커밋하지 않은 데이터를 읽는 Dirty Read가 발생한다", "correct": false },
-      { "text": "REPEATABLE READ는 같은 행을 다시 읽으면 값이 바뀔 수 있는 Non-repeatable Read를 허용한다", "correct": false },
-      { "text": "격리 수준이 높을수록 이상 현상도 줄고 동시 처리 성능도 함께 좋아진다", "correct": false }
+      {
+        "text": "READ UNCOMMITTED는 Dirty Read, READ COMMITTED는 Non-repeatable Read, REPEATABLE READ는 Phantom Read가 표준상 가능하고 SERIALIZABLE은 모두 막는다",
+        "correct": true
+      },
+      {
+        "text": "READ COMMITTED에서도 다른 트랜잭션이 아직 커밋하지 않은 데이터를 읽는 Dirty Read가 발생하고, 이를 막으려면 최소 REPEATABLE READ가 필요하다",
+        "correct": false
+      },
+      {
+        "text": "REPEATABLE READ는 같은 행을 다시 읽으면 값이 바뀔 수 있는 Non-repeatable Read를 허용하고, 대신 범위에 새 행이 끼어드는 Phantom Read만 막아 주기 때문에 READ COMMITTED보다 한 단계 약하다",
+        "correct": false
+      },
+      {
+        "text": "격리 수준이 높을수록 이상 현상이 줄어들 뿐 아니라 락 대기도 함께 줄어들기 때문에 동시 처리 성능까지 좋아져서, SERIALIZABLE이 기본값으로 권장된다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "ANSI 표준 기준으로 READ UNCOMMITTED는 Dirty Read, READ COMMITTED는 Non-repeatable Read, REPEATABLE READ는 Phantom Read가 발생할 수 있습니다. READ COMMITTED는 커밋된 데이터만 읽으므로 Dirty Read는 막습니다. 격리 수준이 높을수록 락이나 충돌 감지가 늘어 동시성은 떨어집니다.",
     "modelAnswer": "격리 수준은 READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ, SERIALIZABLE 네 단계입니다. READ UNCOMMITTED는 커밋 안 된 데이터를 읽는 Dirty Read가 생기고, READ COMMITTED는 이걸 막지만 같은 행을 두 번 읽을 때 값이 달라지는 Non-repeatable Read가 생깁니다. REPEATABLE READ는 같은 행은 같은 값을 보장하지만 표준상으로는 범위 조회 시 없던 행이 생기는 Phantom Read가 가능하고, SERIALIZABLE은 이 모두를 막는 대신 동시성이 가장 떨어집니다. 실무에서는 대부분 DB 기본값을 쓰고, 꼭 필요한 부분만 락이나 낙관적 락으로 보완하는 편입니다.",
-    "keywordGroups": [["read uncommitted", "dirty read", "더티 리드"], ["read committed", "non-repeatable", "반복 불가능"], ["repeatable read", "phantom", "팬텀"], ["serializable", "직렬화"], ["동시성", "concurrency", "성능"]],
-    "followUps": ["MySQL InnoDB의 REPEATABLE READ에서는 Phantom Read가 실제로 발생하나요?", "PostgreSQL의 기본 격리 수준은 무엇인가요?", "Spring에서 격리 수준은 어떻게 지정하나요?"],
+    "keywordGroups": [
+      [
+        "read uncommitted",
+        "dirty read",
+        "더티 리드"
+      ],
+      [
+        "read committed",
+        "non-repeatable",
+        "반복 불가능"
+      ],
+      [
+        "repeatable read",
+        "phantom",
+        "팬텀"
+      ],
+      [
+        "serializable",
+        "직렬화"
+      ],
+      [
+        "동시성",
+        "concurrency",
+        "성능"
+      ]
+    ],
+    "followUps": [
+      "MySQL InnoDB의 REPEATABLE READ에서는 Phantom Read가 실제로 발생하나요?",
+      "PostgreSQL의 기본 격리 수준은 무엇인가요?",
+      "Spring에서 격리 수준은 어떻게 지정하나요?"
+    ],
     "source": "자주 나오는 질문 (Real MySQL 5장, ANSI SQL-92)"
   },
   {
@@ -114,15 +380,58 @@
     "difficulty": 3,
     "interviewerQuestion": "MySQL InnoDB와 PostgreSQL은 기본 격리 수준이 다른데요, 각각 무엇이고 MVCC가 어떻게 동작해서 락 없이 일관된 읽기를 하는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "InnoDB 기본은 REPEATABLE READ, PostgreSQL 기본은 READ COMMITTED이며, MVCC는 데이터의 여러 버전을 유지해 읽기 트랜잭션이 자신이 볼 수 있는 스냅샷 버전을 읽게 해서 읽기와 쓰기가 서로 막지 않게 한다", "correct": true },
-      { "text": "두 DB 모두 기본이 SERIALIZABLE이며, MVCC는 모든 SELECT에 공유 락을 거는 방식이다", "correct": false },
-      { "text": "InnoDB 기본은 READ COMMITTED, PostgreSQL 기본은 REPEATABLE READ이며, MVCC는 쓰기 시 테이블 전체를 잠그는 방식이다", "correct": false },
-      { "text": "MVCC를 쓰면 쓰기끼리도 충돌하지 않으므로 같은 행을 동시에 UPDATE해도 락 대기가 생기지 않는다", "correct": false }
+      {
+        "text": "InnoDB는 REPEATABLE READ, PostgreSQL은 READ COMMITTED가 기본이고, MVCC는 이전 버전을 남겨 읽는 쪽이 자기 스냅샷 버전을 읽게 해 읽기와 쓰기가 서로 막지 않게 한다",
+        "correct": true
+      },
+      {
+        "text": "두 DB 모두 기본 격리 수준이 SERIALIZABLE이고, MVCC는 모든 SELECT에 공유 락을 걸어 읽는 동안 다른 트랜잭션의 쓰기를 막는 방식으로 일관된 읽기를 보장한다",
+        "correct": false
+      },
+      {
+        "text": "InnoDB 기본은 READ COMMITTED, PostgreSQL 기본은 REPEATABLE READ이며, MVCC는 쓰기가 시작되면 테이블 전체를 잠가서 변경 중인 행을 다른 트랜잭션이 아예 보지 못하게 하는 방식이다",
+        "correct": false
+      },
+      {
+        "text": "두 DB의 기본값은 서로 다르지만 MVCC를 쓰면 쓰기끼리도 충돌하지 않으므로, 같은 행을 동시에 UPDATE해도 락 대기 없이 각자 다른 버전으로 커밋된다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "MySQL InnoDB 기본은 REPEATABLE READ, PostgreSQL과 Oracle 기본은 READ COMMITTED입니다. MVCC는 InnoDB에서는 undo log, PostgreSQL에서는 튜플 버전으로 이전 버전을 유지해 일반 SELECT가 락 없이 스냅샷을 읽습니다. 다만 같은 행에 대한 쓰기끼리는 여전히 행 락으로 직렬화됩니다.",
     "modelAnswer": "MySQL InnoDB는 기본이 REPEATABLE READ이고, PostgreSQL은 READ COMMITTED가 기본입니다. 둘 다 MVCC를 쓰는데, 데이터를 변경해도 이전 버전을 InnoDB는 undo log에, PostgreSQL은 테이블 안의 이전 튜플로 남겨 둬서 읽는 쪽은 자기 스냅샷 기준의 버전을 읽습니다. 그래서 일반 SELECT는 락 없이 읽고, 읽기와 쓰기가 서로 막지 않습니다. InnoDB REPEATABLE READ는 트랜잭션 첫 읽기 시점 스냅샷을 계속 쓰고, 잠금 읽기에서는 넥스트 키 락으로 팬텀도 상당 부분 막습니다. 다만 같은 행을 동시에 수정하는 쓰기끼리는 여전히 행 락으로 대기하기 때문에, 재고 차감 같은 곳은 SELECT ... FOR UPDATE나 원자적 UPDATE로 처리해야 합니다.",
-    "keywordGroups": [["repeatable read", "리피터블 리드"], ["read committed", "리드 커밋티드"], ["mvcc", "다중 버전", "multi version", "multi-version"], ["스냅샷", "snapshot", "undo", "언두"], ["넥스트 키 락", "next-key", "갭 락", "gap lock"]],
-    "followUps": ["PostgreSQL에서 VACUUM이 필요한 이유가 MVCC와 어떤 관계가 있나요?", "InnoDB REPEATABLE READ에서도 Lost Update는 발생할 수 있나요?", "일반 SELECT와 SELECT ... FOR UPDATE는 읽는 데이터가 어떻게 다른가요?"],
+    "keywordGroups": [
+      [
+        "repeatable read",
+        "리피터블 리드"
+      ],
+      [
+        "read committed",
+        "리드 커밋티드"
+      ],
+      [
+        "mvcc",
+        "다중 버전",
+        "multi version",
+        "multi-version"
+      ],
+      [
+        "스냅샷",
+        "snapshot",
+        "undo",
+        "언두"
+      ],
+      [
+        "넥스트 키 락",
+        "next-key",
+        "갭 락",
+        "gap lock"
+      ]
+    ],
+    "followUps": [
+      "PostgreSQL에서 VACUUM이 필요한 이유가 MVCC와 어떤 관계가 있나요?",
+      "InnoDB REPEATABLE READ에서도 Lost Update는 발생할 수 있나요?",
+      "일반 SELECT와 SELECT ... FOR UPDATE는 읽는 데이터가 어떻게 다른가요?"
+    ],
     "source": "MySQL 8.0 Reference Manual (InnoDB Transaction Isolation Levels), PostgreSQL Docs (Transaction Isolation)"
   },
   {
@@ -132,15 +441,63 @@
     "difficulty": 2,
     "interviewerQuestion": "DB 락 중에 공유 락과 배타 락이 있는데요, 차이가 뭔지, 그리고 실무에서 언제 직접 락을 걸어 보셨는지 말씀해 주시겠어요?",
     "choices": [
-      { "text": "공유 락(S)은 읽기용으로 다른 공유 락과는 공존하지만 배타 락과는 충돌하고, 배타 락(X)은 쓰기용으로 다른 어떤 락과도 공존하지 않는다", "correct": true },
-      { "text": "공유 락끼리도 충돌하기 때문에 공유 락이 걸린 행은 다른 트랜잭션이 읽기 락을 걸 수 없다", "correct": false },
-      { "text": "배타 락이 걸려 있으면 MVCC를 쓰는 DB에서도 일반 SELECT조차 반드시 대기한다", "correct": false },
-      { "text": "배타 락은 트랜잭션이 아니라 커넥션이 끊길 때만 해제된다", "correct": false }
+      {
+        "text": "공유 락(S)은 읽기용으로 다른 S 락과는 공존하지만 X 락과는 충돌하고, 배타 락(X)은 쓰기용으로 어떤 락과도 공존하지 않는다",
+        "correct": true
+      },
+      {
+        "text": "공유 락끼리도 서로 충돌하기 때문에, 한 트랜잭션이 공유 락을 건 행에는 다른 트랜잭션이 읽기 락조차 걸 수 없고 커밋까지 기다린다",
+        "correct": false
+      },
+      {
+        "text": "배타 락이 걸린 행은 MVCC를 쓰는 DB의 기본 격리 수준에서도 일반 SELECT조차 반드시 대기해야 하므로, 조회 API까지 함께 느려진다",
+        "correct": false
+      },
+      {
+        "text": "배타 락은 트랜잭션이 커밋되거나 롤백돼도 풀리지 않고, 그 트랜잭션을 실행한 커넥션이 풀에 반납되거나 끊길 때만 해제된다",
+        "correct": false
+      }
     ],
-    "choiceExplanation": "S 락은 S 락과 호환되고 X 락과 호환되지 않으며, X 락은 어떤 락과도 호환되지 않습니다. 다만 InnoDB나 PostgreSQL에서 일반 SELECT는 락 없이 MVCC 스냅샷을 읽으므로 X 락이 있어도 대기하지 않습니다. 행 락은 보통 트랜잭션이 커밋되거나 롤백될 때 해제됩니다.",
-    "modelAnswer": "공유 락은 읽기 락이라 여러 트랜잭션이 동시에 걸 수 있지만 배타 락과는 충돌하고, 배타 락은 쓰기 락이라 다른 어떤 락과도 같이 걸릴 수 없습니다. MySQL에서는 SELECT ... FOR SHARE가 공유 락, SELECT ... FOR UPDATE나 UPDATE, DELETE가 배타 락을 겁니다. 다만 MVCC 덕분에 일반 SELECT는 락 없이 스냅샷을 읽어서 배타 락이 걸려 있어도 기다리지 않습니다. 저는 포인트 차감처럼 동시 요청이 오면 값이 꼬일 수 있는 로직에서 JPA의 @Lock(PESSIMISTIC_WRITE)로 FOR UPDATE를 걸어 처리한 적이 있습니다.",
-    "keywordGroups": [["공유 락", "shared lock", "s lock", "읽기 락", "for share"], ["배타 락", "exclusive lock", "x lock", "쓰기 락", "for update"], ["호환", "충돌", "compatible", "공존"], ["비관적 락", "pessimistic", "낙관적 락", "optimistic"], ["커밋", "commit", "트랜잭션 종료"]],
-    "followUps": ["낙관적 락과 비관적 락은 어떻게 다르고 어떤 상황에 각각 쓰시겠어요?", "JPA @Version은 어떤 원리로 동시 수정을 감지하나요?", "FOR UPDATE를 걸 때 인덱스가 없으면 어떤 일이 생길 수 있나요?"],
+    "choiceExplanation": "S 락은 S 락과 호환되고 X 락과 호환되지 않으며, X 락은 어떤 락과도 호환되지 않습니다. 다만 InnoDB나 PostgreSQL의 기본 격리 수준에서 일반 SELECT는 락 없이 MVCC 스냅샷을 읽으므로 X 락이 있어도 대기하지 않습니다(InnoDB SERIALIZABLE처럼 일반 SELECT를 잠금 읽기로 바꾸는 설정은 예외). 행 락은 보통 트랜잭션이 커밋되거나 롤백될 때 해제됩니다.",
+    "modelAnswer": "공유 락은 읽기 락이라 여러 트랜잭션이 동시에 걸 수 있지만 배타 락과는 충돌하고, 배타 락은 쓰기 락이라 다른 어떤 락과도 같이 걸릴 수 없고, 이런 행 락은 보통 트랜잭션이 커밋되거나 롤백될 때 풀립니다. MySQL에서는 SELECT ... FOR SHARE가 공유 락, SELECT ... FOR UPDATE나 UPDATE, DELETE가 배타 락을 겁니다. 다만 MVCC 덕분에 일반 SELECT는 락 없이 스냅샷을 읽어서 배타 락이 걸려 있어도 기다리지 않습니다. 저는 포인트 차감처럼 동시 요청이 오면 값이 꼬일 수 있는 로직에서 JPA의 @Lock(PESSIMISTIC_WRITE)로 FOR UPDATE를 걸어 처리한 적이 있습니다.",
+    "keywordGroups": [
+      [
+        "공유 락",
+        "shared lock",
+        "s lock",
+        "읽기 락",
+        "for share"
+      ],
+      [
+        "배타 락",
+        "exclusive lock",
+        "x lock",
+        "쓰기 락",
+        "for update"
+      ],
+      [
+        "호환",
+        "충돌",
+        "compatible",
+        "공존"
+      ],
+      [
+        "비관적 락",
+        "pessimistic",
+        "낙관적 락",
+        "optimistic"
+      ],
+      [
+        "커밋",
+        "commit",
+        "트랜잭션 종료"
+      ]
+    ],
+    "followUps": [
+      "낙관적 락과 비관적 락은 어떻게 다르고 어떤 상황에 각각 쓰시겠어요?",
+      "JPA @Version은 어떤 원리로 동시 수정을 감지하나요?",
+      "FOR UPDATE를 걸 때 인덱스가 없으면 어떤 일이 생길 수 있나요?"
+    ],
     "source": "자주 나오는 질문 (Real MySQL 5장, JPA 프로그래밍 16장) / YouTube: 네이버 출신 개발자가 알려주는 면접 꿀팁 5가지 (큰돌의터전) https://www.youtube.com/watch?v=mN9WvL9-hi8"
   },
   {
@@ -150,15 +507,59 @@
     "difficulty": 2,
     "interviewerQuestion": "DB에서 데드락이 어떤 상황에서 생기는지, 그리고 DB는 이걸 어떻게 처리하고 개발자는 어떻게 예방할 수 있는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "두 트랜잭션이 서로 상대가 가진 락을 기다리며 순환 대기할 때 생기고, DB는 이를 감지해 한쪽 트랜잭션을 롤백시키며, 개발자는 락 획득 순서 통일·트랜잭션 짧게 유지·적절한 인덱스로 예방한다", "correct": true },
-      { "text": "데드락은 DB가 자동으로 막아 주기 때문에 애플리케이션에서는 절대 발생하지 않는다", "correct": false },
-      { "text": "데드락이 생기면 두 트랜잭션 모두 타임아웃 없이 영원히 대기하므로 DB를 재시작해야 한다", "correct": false },
-      { "text": "데드락은 SELECT만 실행하는 트랜잭션끼리 가장 자주 발생한다", "correct": false }
+      {
+        "text": "서로 상대가 가진 락을 기다리는 순환 대기로 생기고, DB는 이를 감지해 한쪽을 롤백시키며, 개발자는 락 순서 통일·짧은 트랜잭션·적절한 인덱스로 예방한다",
+        "correct": true
+      },
+      {
+        "text": "데드락은 DB가 락을 걸기 전에 미리 계산해 원천적으로 막아 주기 때문에 애플리케이션에서는 절대 발생하지 않고, 그래서 데드락 예외에 대한 재시도 로직도 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "데드락이 생기면 DB는 이를 감지하지 못하고 두 트랜잭션 모두 타임아웃 없이 영원히 대기하므로, 결국 DB 서버를 재시작해서 풀어야 한다",
+        "correct": false
+      },
+      {
+        "text": "데드락은 락을 거의 잡지 않는 일반 SELECT만 실행하는 트랜잭션끼리 가장 자주 발생하므로, 조회 쿼리 수를 줄이는 것이 가장 좋은 예방법이다",
+        "correct": false
+      }
     ],
-    "choiceExplanation": "InnoDB와 PostgreSQL은 대기 그래프로 데드락을 감지하고 비용이 작은 쪽을 희생 트랜잭션으로 골라 롤백합니다. 따라서 애플리케이션은 데드락 예외를 받을 수 있으며 재시도 로직을 고려해야 합니다. 일반 SELECT는 MVCC로 락을 잡지 않아 데드락의 주원인이 되지 않습니다.",
+    "choiceExplanation": "InnoDB는 대기 그래프로 데드락을 바로 감지해 보통 변경한 행이 적은 작은 트랜잭션을 희생으로 골라 롤백하고, PostgreSQL은 deadlock_timeout(기본 1초)만큼 기다린 뒤 검사해 관련 트랜잭션 중 하나를 중단시킵니다. 따라서 애플리케이션은 데드락 예외를 받을 수 있으며 재시도 로직을 고려해야 합니다. 일반 SELECT는 MVCC로 락을 잡지 않아 데드락의 주원인이 되지 않습니다.",
     "modelAnswer": "데드락은 트랜잭션 A가 1번 행 락을 잡고 2번을 기다리고, B는 2번을 잡고 1번을 기다리는 것처럼 서로가 가진 락을 순환 대기할 때 생깁니다. InnoDB나 PostgreSQL은 이를 감지해서 한쪽 트랜잭션을 강제로 롤백하고 에러를 돌려줍니다. 예방하려면 여러 행을 수정할 때 항상 같은 순서, 예를 들면 id 오름차순으로 락을 잡고, 트랜잭션을 짧게 유지하고, 인덱스가 없어 넓은 범위가 잠기지 않게 해야 합니다. 그리고 그래도 발생할 수 있으니 데드락 예외에 대해서는 재시도하도록 처리하는 게 좋다고 생각합니다.",
-    "keywordGroups": [["순환 대기", "서로 기다", "circular wait", "상호 대기"], ["감지", "detection", "탐지"], ["롤백", "rollback", "희생"], ["순서", "order", "락 순서"], ["트랜잭션 짧게", "짧은 트랜잭션", "트랜잭션 범위"]],
-    "followUps": ["MySQL에서 최근 데드락 정보는 어떻게 확인하나요?", "인덱스가 없을 때 UPDATE가 더 많은 행을 잠그는 이유는 무엇인가요?", "데드락 재시도는 어느 계층에서 구현하는 게 좋을까요?"],
+    "keywordGroups": [
+      [
+        "순환 대기",
+        "서로 기다",
+        "circular wait",
+        "상호 대기"
+      ],
+      [
+        "감지",
+        "detection",
+        "탐지"
+      ],
+      [
+        "롤백",
+        "rollback",
+        "희생"
+      ],
+      [
+        "순서",
+        "order",
+        "락 순서"
+      ],
+      [
+        "트랜잭션 짧게",
+        "짧은 트랜잭션",
+        "트랜잭션 범위",
+        "짧게"
+      ]
+    ],
+    "followUps": [
+      "MySQL에서 최근 데드락 정보는 어떻게 확인하나요?",
+      "인덱스가 없을 때 UPDATE가 더 많은 행을 잠그는 이유는 무엇인가요?",
+      "데드락 재시도는 어느 계층에서 구현하는 게 좋을까요?"
+    ],
     "source": "MySQL 8.0 Reference Manual (Deadlocks in InnoDB), 실무 장애 사례"
   },
   {
@@ -168,15 +569,64 @@
     "difficulty": 2,
     "interviewerQuestion": "정규화를 왜 하는지, 그리고 1정규형부터 3정규형, BCNF까지 각각 어떤 조건인지 간단히 설명해 주시겠어요?",
     "choices": [
-      { "text": "이상 현상과 중복을 줄이기 위해 하며, 1NF는 원자값, 2NF는 부분 함수 종속 제거, 3NF는 이행 함수 종속 제거, BCNF는 모든 결정자가 후보키여야 한다는 조건이다", "correct": true },
-      { "text": "정규화는 조회 성능을 높이기 위해 테이블을 합치는 과정이다", "correct": false },
-      { "text": "2NF는 이행 함수 종속을 제거하고, 3NF는 부분 함수 종속을 제거하는 단계다", "correct": false },
-      { "text": "1NF는 테이블마다 반드시 auto increment PK를 두는 것을 의미한다", "correct": false }
+      {
+        "text": "이상 현상과 중복을 줄이려고 하며, 1NF는 원자값, 2NF는 부분 함수 종속 제거, 3NF는 이행 함수 종속 제거, BCNF는 모든 결정자가 후보키인 조건이다",
+        "correct": true
+      },
+      {
+        "text": "정규화는 조인을 줄여 조회 성능을 높이려고 여러 테이블을 하나로 합치는 과정이며, 정규형 단계가 올라갈수록 테이블 수가 점점 줄어든다",
+        "correct": false
+      },
+      {
+        "text": "2NF는 A→B→C 같은 이행 함수 종속을 제거하고, 3NF는 복합키 일부에만 종속되는 부분 함수 종속을 제거하며, BCNF는 다치 종속을 제거하는 단계다",
+        "correct": false
+      },
+      {
+        "text": "1NF는 테이블마다 반드시 auto increment PK를 두는 것이고, 2NF와 3NF는 각각 모든 참조 컬럼에 외래키와 인덱스를 빠짐없이 거는 것을 의미한다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "정규화는 중복을 제거해 삽입·수정·삭제 이상을 막는 과정이며, 테이블은 오히려 쪼개집니다. 2NF는 복합키의 일부에만 종속되는 부분 종속 제거, 3NF는 A→B→C 같은 이행 종속 제거입니다. 1NF는 컬럼 값이 더 쪼갤 수 없는 원자값이어야 한다는 조건입니다.",
     "modelAnswer": "정규화는 데이터 중복을 줄여서 삽입, 수정, 삭제 이상을 막기 위해 테이블을 분해하는 과정입니다. 1정규형은 한 컬럼에 여러 값을 넣지 않고 원자값만 갖는 것이고, 2정규형은 복합키 일부에만 종속되는 부분 함수 종속을 없애는 것입니다. 3정규형은 키가 아닌 컬럼이 다른 일반 컬럼을 거쳐 키에 종속되는 이행 종속을 없애는 것이고, BCNF는 모든 결정자가 후보키가 되도록 하는 더 엄격한 조건입니다. 예를 들어 주문 테이블에 회원 이름과 주소를 같이 넣으면 회원 주소 변경 시 여러 행을 고쳐야 해서, 회원을 분리하고 member_id만 참조하도록 설계했습니다.",
-    "keywordGroups": [["이상 현상", "anomaly", "갱신 이상", "삽입 이상", "삭제 이상"], ["중복", "redundancy"], ["원자값", "atomic", "원자성"], ["부분 함수 종속", "부분 종속", "partial"], ["이행 함수 종속", "이행 종속", "transitive"], ["후보키", "결정자", "candidate key", "bcnf"]],
-    "followUps": ["반정규화는 언제 고려하시겠어요?", "정규화를 너무 많이 하면 어떤 단점이 있나요?", "3NF는 만족하지만 BCNF는 만족하지 않는 예를 들어 주실 수 있나요?"],
+    "keywordGroups": [
+      [
+        "이상 현상",
+        "anomaly",
+        "갱신 이상",
+        "삽입 이상",
+        "삭제 이상"
+      ],
+      [
+        "중복",
+        "redundancy"
+      ],
+      [
+        "원자값",
+        "atomic",
+        "원자성"
+      ],
+      [
+        "부분 함수 종속",
+        "부분 종속",
+        "partial"
+      ],
+      [
+        "이행 함수 종속",
+        "이행 종속",
+        "transitive"
+      ],
+      [
+        "후보키",
+        "결정자",
+        "candidate key",
+        "bcnf"
+      ]
+    ],
+    "followUps": [
+      "반정규화는 언제 고려하시겠어요?",
+      "정규화를 너무 많이 하면 어떤 단점이 있나요?",
+      "3NF는 만족하지만 BCNF는 만족하지 않는 예를 들어 주실 수 있나요?"
+    ],
     "source": "자주 나오는 질문 (데이터베이스 개론, 정보처리기사 데이터베이스 파트) / YouTube: 데이터 정규화가 뭔지 설명해보세요 (개발면접타임) (코딩애플) https://www.youtube.com/watch?v=Y1FbowQRcmI"
   },
   {
@@ -186,15 +636,57 @@
     "difficulty": 2,
     "interviewerQuestion": "정규화가 좋은 거라면 반정규화는 왜 하는 걸까요? 반정규화를 할 때 어떤 점을 감수해야 하는지 같이 말씀해 주시겠어요?",
     "choices": [
-      { "text": "조인이 너무 많거나 집계 비용이 큰 조회 성능 문제를 해결하려고 의도적으로 중복을 허용하는 것이며, 데이터 정합성 유지 비용(동기화 로직, 쓰기 비용)을 감수해야 한다", "correct": true },
-      { "text": "반정규화는 정규화 과정에서 실수한 부분을 되돌리는 것으로, 성능과는 관계가 없다", "correct": false },
-      { "text": "반정규화를 하면 중복이 생기지만 DB가 자동으로 모든 중복 컬럼을 동기화해 주므로 신경 쓸 필요가 없다", "correct": false },
-      { "text": "반정규화는 쓰기 성능을 높이기 위한 기법이다", "correct": false }
+      {
+        "text": "조인·집계 비용이 큰 조회 성능 문제를 풀려고 의도적으로 중복을 허용하는 것이며, 동기화 로직과 쓰기 비용 같은 정합성 유지 비용을 감수한다",
+        "correct": true
+      },
+      {
+        "text": "반정규화는 정규화 과정에서 잘못 쪼갠 테이블을 원래대로 되돌리는 오류 수정 작업으로, 조회 성능과는 관계없이 설계 실수를 바로잡는 것이다",
+        "correct": false
+      },
+      {
+        "text": "반정규화로 생긴 중복 컬럼은 DB가 원본 변경을 감지해 자동으로 모두 동기화해 주므로, 정합성이나 쓰기 로직은 따로 신경 쓸 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "반정규화는 인덱스와 중복 갱신을 줄여 INSERT·UPDATE 같은 쓰기 성능을 높이기 위한 기법이라, 읽기가 많은 테이블에는 쓰지 않는다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "반정규화는 읽기 성능을 위해 중복 컬럼, 집계 컬럼, 테이블 통합 등을 의도적으로 도입하는 것입니다. 중복된 값은 DB가 자동 동기화하지 않으므로 애플리케이션 로직이나 트리거, 배치로 맞춰야 하고, 쓰기는 오히려 비용이 늘어납니다.",
     "modelAnswer": "반정규화는 조회 성능을 위해 의도적으로 중복을 허용하는 설계입니다. 정규화를 하면 테이블이 잘게 쪼개져서 자주 쓰는 조회에 조인이 많아지거나 COUNT 같은 집계가 매번 돌아 느려질 수 있는데, 이때 집계 컬럼을 두거나 자주 쓰는 컬럼을 복제합니다. 대신 원본이 바뀔 때 중복 데이터도 같이 맞춰 줘야 해서 쓰기 로직이 복잡해지고 정합성이 깨질 위험이 생깁니다. 예를 들어 게시글 목록에서 댓글 수를 매번 COUNT하지 않고 post 테이블에 comment_count 컬럼을 두고, 댓글 생성/삭제 시 같은 트랜잭션에서 증감시키는 식으로 적용해 볼 수 있습니다.",
-    "keywordGroups": [["조회 성능", "읽기 성능", "read 성능", "성능"], ["중복", "redundancy", "복제"], ["조인", "join"], ["정합성", "일관성", "consistency", "동기화"], ["집계", "count", "통계 컬럼"]],
-    "followUps": ["댓글 수 같은 카운트 컬럼을 동시에 업데이트할 때 생길 수 있는 문제는 무엇인가요?", "반정규화 대신 캐시나 조회용 테이블을 쓰는 방법은 어떻게 보시나요?"],
+    "keywordGroups": [
+      [
+        "조회 성능",
+        "읽기 성능",
+        "read 성능",
+        "성능"
+      ],
+      [
+        "중복",
+        "redundancy",
+        "복제"
+      ],
+      [
+        "조인",
+        "join"
+      ],
+      [
+        "정합성",
+        "일관성",
+        "consistency",
+        "동기화"
+      ],
+      [
+        "집계",
+        "count",
+        "통계 컬럼"
+      ]
+    ],
+    "followUps": [
+      "댓글 수 같은 카운트 컬럼을 동시에 업데이트할 때 생길 수 있는 문제는 무엇인가요?",
+      "반정규화 대신 캐시나 조회용 테이블을 쓰는 방법은 어떻게 보시나요?"
+    ],
     "source": "자주 나오는 질문 (데이터베이스 설계 실무, SQLP 반정규화 파트)"
   },
   {
@@ -204,15 +696,57 @@
     "difficulty": 1,
     "interviewerQuestion": "INNER JOIN과 LEFT OUTER JOIN의 차이를 설명해 주시고, 실무에서 LEFT JOIN을 써야 했던 상황이 있으면 같이 말씀해 주시겠어요?",
     "choices": [
-      { "text": "INNER JOIN은 양쪽 모두 조인 조건을 만족하는 행만 반환하고, LEFT JOIN은 왼쪽 테이블의 모든 행을 반환하되 오른쪽에 매칭이 없으면 NULL로 채운다", "correct": true },
-      { "text": "LEFT JOIN은 왼쪽 테이블에만 있고 오른쪽에 없는 행만 반환한다", "correct": false },
-      { "text": "INNER JOIN은 두 테이블의 모든 행 조합을 반환하는 카테시안 곱이다", "correct": false },
-      { "text": "LEFT JOIN과 INNER JOIN은 결과는 항상 같고 성능만 다르다", "correct": false }
+      {
+        "text": "INNER JOIN은 양쪽 모두 조인 조건이 맞는 행만, LEFT JOIN은 왼쪽 테이블의 모든 행을 반환하되 오른쪽에 짝이 없으면 NULL로 채운다",
+        "correct": true
+      },
+      {
+        "text": "LEFT JOIN은 왼쪽 테이블에만 있고 오른쪽에는 매칭되는 행이 없는 행만 골라서 반환하므로, 별도 IS NULL 조건 없이도 차집합을 구할 수 있다",
+        "correct": false
+      },
+      {
+        "text": "INNER JOIN은 조인 조건과 관계없이 두 테이블의 모든 행 조합을 반환하는 카테시안 곱이고, LEFT JOIN은 그중 왼쪽 기준으로 중복을 뺀 것이다",
+        "correct": false
+      },
+      {
+        "text": "LEFT JOIN과 INNER JOIN은 결과 행은 항상 같고 내부 실행 방식만 달라서, 두 쿼리 중 실행계획상 더 빠른 쪽을 골라 쓰면 된다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "LEFT JOIN은 왼쪽 테이블 전체를 유지하고 매칭되지 않는 오른쪽 컬럼은 NULL로 채웁니다. 왼쪽에만 있는 행만 원하면 LEFT JOIN 후 WHERE 오른쪽.key IS NULL을 붙여야 합니다. 모든 조합을 만드는 것은 CROSS JOIN입니다.",
     "modelAnswer": "INNER JOIN은 조인 조건이 양쪽에서 모두 맞는 행만 결과에 나오고, LEFT OUTER JOIN은 왼쪽 테이블의 행은 전부 나오면서 오른쪽에 짝이 없으면 오른쪽 컬럼이 NULL로 채워집니다. 그래서 연관 데이터가 없을 수도 있는 경우에는 LEFT JOIN을 써야 데이터가 빠지지 않습니다. 예를 들어 회원 목록에 주문 건수를 보여 줄 때 INNER JOIN을 쓰면 주문이 없는 회원이 목록에서 사라져서, LEFT JOIN 후 COUNT(o.id)로 0건까지 나오게 처리했습니다. JPA에서도 fetch join을 쓸 때 연관이 없을 수 있으면 left join fetch를 사용합니다.",
-    "keywordGroups": [["inner join", "내부 조인", "이너 조인"], ["left join", "left outer", "외부 조인", "레프트 조인"], ["null"], ["양쪽", "매칭", "일치", "조인 조건"], ["왼쪽 테이블", "기준 테이블", "모든 행"]],
-    "followUps": ["LEFT JOIN 후 WHERE 절에 오른쪽 테이블 조건을 걸면 어떤 일이 생기나요?", "JPA에서 1:N fetch join을 하면 결과 행이 어떻게 되나요?", "CROSS JOIN과 SELF JOIN은 각각 언제 쓰나요?"],
+    "keywordGroups": [
+      [
+        "inner join",
+        "내부 조인",
+        "이너 조인"
+      ],
+      [
+        "left join",
+        "left outer",
+        "외부 조인",
+        "레프트 조인"
+      ],
+      [
+        "null"
+      ],
+      [
+        "양쪽",
+        "매칭",
+        "일치",
+        "조인 조건"
+      ],
+      [
+        "왼쪽 테이블",
+        "기준 테이블",
+        "모든 행"
+      ]
+    ],
+    "followUps": [
+      "LEFT JOIN 후 WHERE 절에 오른쪽 테이블 조건을 걸면 어떤 일이 생기나요?",
+      "JPA에서 1:N fetch join을 하면 결과 행이 어떻게 되나요?",
+      "CROSS JOIN과 SELF JOIN은 각각 언제 쓰나요?"
+    ],
     "source": "자주 나오는 질문 (SQL 기본)"
   },
   {
@@ -222,15 +756,64 @@
     "difficulty": 2,
     "interviewerQuestion": "운영 중에 특정 API가 느려졌고 원인이 쿼리로 보인다고 해 볼게요. 쿼리를 어떻게 분석하시겠어요? EXPLAIN 결과에서 주로 어떤 걸 보시는지도 말씀해 주세요.",
     "choices": [
-      { "text": "EXPLAIN으로 접근 방식(type: ALL이면 풀 스캔), 사용된 인덱스(key), 예상 처리 행 수(rows), Extra의 Using filesort/Using temporary 등을 보고 인덱스나 쿼리를 개선한다", "correct": true },
-      { "text": "EXPLAIN은 쿼리를 실제로 실행해서 결과 데이터를 보여 주는 명령어이므로 운영 DB에서 UPDATE에 쓰면 데이터가 바뀐다", "correct": false },
-      { "text": "EXPLAIN 결과에서 type이 ALL이면 모든 인덱스를 활용했다는 뜻이라 가장 좋은 상태다", "correct": false },
-      { "text": "실행계획은 DB가 매번 무작위로 정하기 때문에 분석해도 의미가 없다", "correct": false }
+      {
+        "text": "EXPLAIN으로 type(ALL이면 풀 스캔), 사용된 인덱스(key), 예상 행 수(rows), Extra의 Using filesort·Using temporary를 보고 인덱스나 쿼리를 고친다",
+        "correct": true
+      },
+      {
+        "text": "EXPLAIN은 쿼리를 실제로 실행해서 결과 데이터와 소요 시간을 함께 보여 주는 명령이라, 운영 DB에서 UPDATE 문 앞에 붙이면 데이터가 실제로 바뀌므로 개발 DB에서만 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "EXPLAIN 결과에서 type이 ALL이면 사용 가능한 모든 인덱스를 활용했다는 뜻이라 가장 좋은 상태이므로, ALL이 나오도록 인덱스를 추가해 나간다",
+        "correct": false
+      },
+      {
+        "text": "실행계획은 DB가 실행할 때마다 무작위로 정하기 때문에 EXPLAIN 결과는 참고용일 뿐이고, 같은 쿼리를 여러 번 돌려 평균 실행 시간만 보면 된다",
+        "correct": false
+      }
     ],
-    "choiceExplanation": "MySQL EXPLAIN은 쿼리를 실행하지 않고 옵티마이저의 계획을 보여 줍니다(EXPLAIN ANALYZE는 실제 실행). type이 ALL이면 풀 테이블 스캔으로 보통 나쁜 신호입니다. 실행계획은 통계 정보 기반 비용으로 결정되며 무작위가 아닙니다.",
-    "modelAnswer": "먼저 슬로우 쿼리 로그나 APM, 혹은 Hibernate SQL 로그로 문제 쿼리를 특정하고, EXPLAIN으로 실행계획을 봅니다. MySQL 기준으로 type이 ALL이면 풀 스캔이라 인덱스를 못 탄 거고, key로 어떤 인덱스를 썼는지, rows로 몇 건을 훑을 것으로 예상하는지 확인합니다. Extra에 Using filesort나 Using temporary가 있으면 정렬이나 그룹핑을 별도로 처리하고 있다는 뜻이라 인덱스로 해결할 수 있는지 봅니다. PostgreSQL이라면 EXPLAIN ANALYZE로 Seq Scan인지 Index Scan인지와 실제 실행 시간을 같이 봅니다. 그 후 인덱스를 추가하거나 조건을 인덱스 친화적으로 바꾸고 다시 실행계획을 비교합니다.",
-    "keywordGroups": [["explain", "실행계획", "실행 계획", "explain analyze"], ["풀 스캔", "full scan", "type all", "seq scan"], ["key 컬럼", "사용된 인덱스", "인덱스 사용", "인덱스를 타"], ["rows", "예상 행", "처리 건수"], ["filesort", "using temporary", "정렬"], ["슬로우 쿼리", "slow query"]],
-    "followUps": ["EXPLAIN과 EXPLAIN ANALYZE의 차이는 무엇인가요?", "type 컬럼의 const, ref, range, index는 각각 어떤 의미인가요?", "통계 정보가 오래되면 실행계획에 어떤 영향이 있나요?"],
+    "choiceExplanation": "EXPLAIN은 쿼리를 실행하지 않고 옵티마이저의 계획만 보여 줍니다. 반면 EXPLAIN ANALYZE는 실제로 실행하므로, PostgreSQL에서 UPDATE·DELETE에 쓰면 데이터가 바뀌어 트랜잭션 안에서 롤백해야 합니다. type이 ALL이면 풀 테이블 스캔으로 보통 나쁜 신호입니다. 실행계획은 통계 정보 기반 비용으로 결정되며 무작위가 아닙니다.",
+    "modelAnswer": "먼저 슬로우 쿼리 로그나 APM, 혹은 Hibernate SQL 로그로 문제 쿼리를 특정하고, EXPLAIN으로 실행계획을 봅니다. MySQL 기준으로 type이 ALL이면 풀 스캔이라 인덱스를 못 탄 거고, key로 사용된 인덱스가 무엇인지, rows로 몇 건을 훑을 것으로 예상하는지 확인합니다. Extra에 Using filesort나 Using temporary가 있으면 정렬이나 그룹핑을 별도로 처리하고 있다는 뜻이라 인덱스로 해결할 수 있는지 봅니다. PostgreSQL이라면 EXPLAIN ANALYZE로 Seq Scan인지 Index Scan인지와 실제 실행 시간을 같이 봅니다. 그 후 인덱스를 추가하거나 조건을 인덱스 친화적으로 바꾸고 다시 실행계획을 비교합니다.",
+    "keywordGroups": [
+      [
+        "explain",
+        "실행계획",
+        "실행 계획",
+        "explain analyze"
+      ],
+      [
+        "풀 스캔",
+        "full scan",
+        "type all",
+        "seq scan"
+      ],
+      [
+        "key 컬럼",
+        "사용된 인덱스",
+        "인덱스 사용",
+        "인덱스를 타"
+      ],
+      [
+        "rows",
+        "예상 행",
+        "처리 건수"
+      ],
+      [
+        "filesort",
+        "using temporary",
+        "정렬"
+      ],
+      [
+        "슬로우 쿼리",
+        "slow query"
+      ]
+    ],
+    "followUps": [
+      "EXPLAIN과 EXPLAIN ANALYZE의 차이는 무엇인가요?",
+      "type 컬럼의 const, ref, range, index는 각각 어떤 의미인가요?",
+      "통계 정보가 오래되면 실행계획에 어떤 영향이 있나요?"
+    ],
     "source": "MySQL 8.0 Reference Manual (EXPLAIN Output Format), PostgreSQL Docs (Using EXPLAIN)"
   },
   {
@@ -240,15 +823,66 @@
     "difficulty": 2,
     "interviewerQuestion": "엔티티 PK를 auto increment로 할지 UUID로 할지 고민해 보신 적 있으세요? 각각의 장단점을 설명해 주시겠어요?",
     "choices": [
-      { "text": "auto increment는 작고 순차적이라 클러스터드 인덱스 삽입과 조인에 유리하지만 값 추측과 분산 환경 생성에 약하고, 랜덤 UUID(v4)는 전역 유일·추측 어려움이 장점이지만 크기가 크고 무작위라 InnoDB에서 페이지 분할과 인덱스 단편화를 유발한다", "correct": true },
-      { "text": "UUID는 순차적으로 증가하기 때문에 auto increment보다 B-Tree 삽입 성능이 항상 좋다", "correct": false },
-      { "text": "auto increment는 여러 DB 서버에서 동시에 생성해도 절대 충돌하지 않으므로 샤딩 환경에 가장 적합하다", "correct": false },
-      { "text": "PK 타입은 인덱스 크기나 성능에 전혀 영향을 주지 않는다", "correct": false }
+      {
+        "text": "auto increment는 작고 순차적이라 클러스터드 인덱스 삽입·조인에 유리하지만 추측·분산 생성에 약하고, UUID v4는 전역 유일하지만 크고 무작위라 페이지 분할을 유발한다",
+        "correct": true
+      },
+      {
+        "text": "UUID는 생성할 때마다 순차적으로 증가하므로 auto increment보다 B-Tree 끝에 더 잘 붙어 삽입 성능이 항상 좋고, 저장 크기도 4바이트로 더 작아서 세컨더리 인덱스도 작아진다",
+        "correct": false
+      },
+      {
+        "text": "auto increment는 여러 DB 서버에서 동시에 독립적으로 생성해도 값이 절대 충돌하지 않으므로, 별도 ID 생성기 없이 샤딩 환경에 가장 적합하다",
+        "correct": false
+      },
+      {
+        "text": "PK 타입은 인덱스 크기나 성능에 전혀 영향을 주지 않으므로, 클러스터드 인덱스든 세컨더리 인덱스든 어떤 PK를 골라도 차이가 없다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "InnoDB는 PK 순서로 데이터를 저장하는 클러스터드 인덱스라 랜덤 UUID v4를 PK로 쓰면 중간 삽입으로 페이지 분할이 잦고, 모든 세컨더리 인덱스에 PK가 포함돼 크기도 커집니다. auto increment는 단일 DB 기준이라 여러 서버에서 독립 생성하면 충돌합니다. 이를 보완하려고 UUID v7, ULID, Snowflake 같은 시간 순 ID를 쓰기도 합니다.",
-    "modelAnswer": "auto increment는 8바이트 정도로 작고 순차적으로 증가해서 인덱스 끝에 계속 붙기 때문에 삽입과 조인 성능이 좋습니다. 대신 URL에 노출되면 다른 데이터 id를 추측하기 쉽고, DB가 값을 만들어 주니 저장 전에 id를 알 수 없고 여러 DB에서 독립적으로 만들기 어렵습니다. UUID는 어디서든 충돌 걱정 없이 생성할 수 있고 추측이 어렵지만, 16바이트로 크고 v4는 무작위라 InnoDB 클러스터드 인덱스에서 페이지 분할이 잦아집니다. 그래서 내부 PK는 auto increment로 두고 외부 노출용으로 별도 UUID 컬럼을 두거나, 시간순 정렬되는 UUID v7이나 ULID를 쓰는 절충안을 고려합니다. 참고로 JPA에서 IDENTITY 전략을 쓰면 persist 시점에 바로 INSERT가 나가서 배치 INSERT가 안 된다는 점도 고려했습니다.",
-    "keywordGroups": [["auto increment", "auto_increment", "자동 증가", "identity", "시퀀스"], ["uuid", "ulid"], ["순차", "sequential", "순서대로"], ["클러스터드", "clustered", "페이지 분할", "page split", "단편화"], ["추측", "노출", "보안", "예측"], ["분산", "충돌", "샤딩"]],
-    "followUps": ["JPA의 IDENTITY 전략과 SEQUENCE 전략의 차이는 무엇인가요?", "UUID를 PK로 쓸 때 MySQL에서 저장 타입은 어떻게 하시겠어요?", "Snowflake ID는 어떤 구조로 되어 있나요?"],
+    "modelAnswer": "auto increment는 INT나 BIGINT라 4~8바이트로 작고 순차적으로 증가해서 인덱스 끝에 계속 붙기 때문에 삽입과 조인 성능이 좋습니다. 대신 URL에 노출되면 다른 데이터 id를 추측하기 쉽고, DB가 값을 만들어 주니 저장 전에 id를 알 수 없고 여러 DB에서 독립적으로 만들기 어렵습니다. UUID는 어디서든 충돌 걱정 없이 생성할 수 있고 추측이 어렵지만, 16바이트로 크고 v4는 무작위라 InnoDB 클러스터드 인덱스에서 페이지 분할이 잦아집니다. 그래서 내부 PK는 auto increment로 두고 외부 노출용으로 별도 UUID 컬럼을 두거나, 시간순 정렬되는 UUID v7이나 ULID를 쓰는 절충안을 고려합니다. 참고로 JPA에서 IDENTITY 전략을 쓰면 persist 시점에 바로 INSERT가 나가서 배치 INSERT가 안 된다는 점도 고려했습니다.",
+    "keywordGroups": [
+      [
+        "auto increment",
+        "auto_increment",
+        "자동 증가",
+        "identity",
+        "시퀀스"
+      ],
+      [
+        "uuid",
+        "ulid"
+      ],
+      [
+        "순차",
+        "sequential",
+        "순서대로"
+      ],
+      [
+        "클러스터드",
+        "clustered",
+        "페이지 분할",
+        "page split",
+        "단편화"
+      ],
+      [
+        "추측",
+        "노출",
+        "보안",
+        "예측"
+      ],
+      [
+        "분산",
+        "충돌",
+        "샤딩"
+      ]
+    ],
+    "followUps": [
+      "JPA의 IDENTITY 전략과 SEQUENCE 전략의 차이는 무엇인가요?",
+      "UUID를 PK로 쓸 때 MySQL에서 저장 타입은 어떻게 하시겠어요?",
+      "Snowflake ID는 어떤 구조로 되어 있나요?"
+    ],
     "source": "자주 나오는 질문 (Real MySQL 클러스터링 인덱스, Hibernate User Guide)"
   },
   {
@@ -258,15 +892,61 @@
     "difficulty": 1,
     "interviewerQuestion": "RDB와 NoSQL의 차이가 뭔지, 그리고 어떤 상황에서 NoSQL을 고려하시겠는지 말씀해 주시겠어요?",
     "choices": [
-      { "text": "RDB는 고정 스키마·관계·조인·강한 트랜잭션에 강하고 주로 수직 확장, NoSQL은 유연한 스키마와 수평 확장에 강한 대신 조인·복잡한 트랜잭션 지원이 제한적인 경우가 많다", "correct": true },
-      { "text": "NoSQL은 SQL을 전혀 쓸 수 없고 트랜잭션도 어떤 제품에서도 지원하지 않는다", "correct": false },
-      { "text": "NoSQL은 RDB의 상위 호환이라 성능과 정합성 모두 항상 RDB보다 우수하다", "correct": false },
-      { "text": "RDB는 데이터를 키-값 형태로만 저장하고, NoSQL은 테이블과 외래키로 저장한다", "correct": false }
+      {
+        "text": "RDB는 고정 스키마·관계·조인·강한 트랜잭션에 강하고, NoSQL은 유연한 스키마와 수평 확장에 강한 대신 조인·복잡한 트랜잭션 지원이 제한적인 경우가 많다",
+        "correct": true
+      },
+      {
+        "text": "NoSQL은 SQL을 전혀 쓸 수 없고 트랜잭션도 어떤 제품에서도 지원하지 않으므로, 데이터 유실을 감수할 수 있는 로그 저장 용도로만 쓴다",
+        "correct": false
+      },
+      {
+        "text": "NoSQL은 RDB의 상위 호환이라 성능과 정합성 모두 항상 RDB보다 우수하므로, 새 서비스라면 데이터 특성과 상관없이 NoSQL을 고르고 RDB는 레거시 호환용으로만 둔다",
+        "correct": false
+      },
+      {
+        "text": "RDB는 데이터를 키-값 형태로만 저장하고 조인을 지원하지 않으며, NoSQL은 테이블과 외래키로 관계를 표현해 조인에 최적화되어 있다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "NoSQL은 Not Only SQL로, 키-값(Redis), 문서(MongoDB), 컬럼 패밀리(Cassandra), 그래프 등 다양한 모델이 있습니다. MongoDB처럼 다중 문서 트랜잭션을 지원하는 제품도 있어 트랜잭션이 전혀 없다는 건 틀립니다. 어느 쪽이 항상 우수한 게 아니라 데이터 특성과 접근 패턴에 따라 선택합니다.",
     "modelAnswer": "RDB는 정해진 스키마와 테이블 간 관계, 조인, ACID 트랜잭션을 기반으로 정합성이 중요한 데이터에 강합니다. NoSQL은 키-값, 문서, 컬럼, 그래프 같은 다양한 모델이 있고, 스키마가 유연하고 수평 확장이 쉬운 대신 조인이나 복잡한 트랜잭션은 제한적인 경우가 많습니다. 그래서 결제나 주문처럼 정합성이 중요한 데이터는 RDB에 두고, 세션이나 캐시, 랭킹처럼 빠른 읽기·쓰기가 중요한 데이터는 Redis 같은 키-값 저장소를, 구조가 자주 바뀌는 로그성 데이터는 문서형 DB를 고려합니다. 제 프로젝트들은 관계가 명확한 도메인이라 PostgreSQL이나 MySQL을 주 저장소로 사용했습니다.",
-    "keywordGroups": [["스키마", "schema"], ["관계", "조인", "join", "relation"], ["트랜잭션", "acid", "정합성"], ["수평 확장", "scale out", "스케일 아웃", "horizontal"], ["키-값", "key-value", "문서", "document", "redis", "mongodb"]],
-    "followUps": ["CAP 이론에 대해 들어보셨나요?", "Redis를 캐시로 쓸 때 DB와 데이터 정합성은 어떻게 맞추시겠어요?", "비관계형 DB에서도 정규화를 하나요? 하지 않는다면 데이터 중복은 어떻게 다루나요?"],
+    "keywordGroups": [
+      [
+        "스키마",
+        "schema"
+      ],
+      [
+        "관계",
+        "조인",
+        "join",
+        "relation"
+      ],
+      [
+        "트랜잭션",
+        "acid",
+        "정합성"
+      ],
+      [
+        "수평 확장",
+        "scale out",
+        "스케일 아웃",
+        "horizontal"
+      ],
+      [
+        "키-값",
+        "key-value",
+        "문서",
+        "document",
+        "redis",
+        "mongodb"
+      ]
+    ],
+    "followUps": [
+      "CAP 이론에 대해 들어보셨나요?",
+      "Redis를 캐시로 쓸 때 DB와 데이터 정합성은 어떻게 맞추시겠어요?",
+      "비관계형 DB에서도 정규화를 하나요? 하지 않는다면 데이터 중복은 어떻게 다루나요?"
+    ],
     "source": "자주 나오는 질문 (신입/주니어 백엔드 면접 단골) / YouTube: 데이터 정규화가 뭔지 설명해보세요 (개발면접타임) (코딩애플) https://www.youtube.com/watch?v=Y1FbowQRcmI / YouTube: 개발자 전공 면접 - 3. 데이터베이스 (개발자 장고) https://www.youtube.com/watch?v=xkCeakMCKHc / YouTube: 신입 백엔드 개발자 업무역량에 대한 최소 기준과 대비책 (원투코딩 OneTwoCoding) https://www.youtube.com/watch?v=vixYMoSJZfE"
   },
   {
@@ -276,15 +956,65 @@
     "difficulty": 3,
     "interviewerQuestion": "서비스 트래픽이 늘어서 DB 한 대로 버티기 어려워졌다고 해 볼게요. 레플리케이션과 샤딩이 각각 무엇이고 어떤 문제를 해결하는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "레플리케이션은 같은 데이터를 여러 서버에 복제해 주로 읽기 부하 분산과 가용성을 높이고, 샤딩은 데이터를 키 기준으로 여러 DB에 나눠 저장해 쓰기와 저장 용량을 수평 확장한다", "correct": true },
-      { "text": "레플리케이션은 데이터를 쪼개서 저장하는 것이고, 샤딩은 같은 데이터를 복제하는 것이다", "correct": false },
-      { "text": "레플리케이션을 하면 쓰기 요청도 모든 레플리카에 분산되므로 쓰기 성능이 서버 수만큼 늘어난다", "correct": false },
-      { "text": "비동기 레플리케이션에서는 레플리카가 항상 소스와 동일한 데이터를 즉시 갖는다", "correct": false }
+      {
+        "text": "레플리케이션은 같은 데이터를 여러 서버에 복제해 읽기 분산과 가용성을 높이고, 샤딩은 키 기준으로 데이터를 여러 DB에 나눠 쓰기와 용량을 수평 확장한다",
+        "correct": true
+      },
+      {
+        "text": "레플리케이션은 데이터를 키 범위로 쪼개 여러 서버에 나눠 저장하는 것이고, 샤딩은 같은 데이터를 여러 서버에 똑같이 복제해 두는 것이다",
+        "correct": false
+      },
+      {
+        "text": "레플리케이션을 하면 쓰기 요청도 모든 레플리카에 고르게 분산되므로, 레플리카를 추가할수록 쓰기 성능이 서버 수만큼 선형으로 늘어난다",
+        "correct": false
+      },
+      {
+        "text": "비동기 레플리케이션에서도 레플리카는 항상 소스와 동일한 데이터를 즉시 갖기 때문에, 방금 쓴 데이터를 레플리카에서 바로 읽어도 문제가 없고 복제 지연이라는 개념도 없다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "일반적인 소스-레플리카 구조에서 쓰기는 소스 한 곳에서만 일어나므로 쓰기 성능은 늘지 않습니다. 비동기 복제에서는 복제 지연(replication lag)이 있어 방금 쓴 데이터를 레플리카에서 못 읽을 수 있습니다. 샤딩은 데이터를 분할하는 것으로, 샤드 키 선택과 크로스 샤드 조인이 어렵다는 단점이 있습니다.",
     "modelAnswer": "레플리케이션은 소스 DB의 변경 내용을 레플리카에 복제해서 같은 데이터를 여러 대가 갖게 하는 방식입니다. 쓰기는 소스에서만 하고 읽기를 레플리카로 분산해 읽기 부하를 줄이고, 장애 시 레플리카를 승격해 가용성도 높일 수 있습니다. 다만 비동기 복제라 지연이 있어서, 방금 저장한 데이터를 바로 조회하는 로직은 소스에서 읽게 해야 합니다. 샤딩은 user_id 같은 샤드 키로 데이터를 여러 DB에 나눠서 쓰기와 저장 용량을 수평 확장하는 방식인데, 샤드를 넘나드는 조인과 트랜잭션이 어렵고 재분배가 번거로워서 보통 마지막 수단으로 고려합니다. Spring에서는 @Transactional(readOnly = true)와 라우팅 DataSource로 읽기 요청을 레플리카로 보내는 방식을 쓸 수 있습니다.",
-    "keywordGroups": [["레플리케이션", "replication", "복제"], ["샤딩", "sharding", "샤드", "파티셔닝"], ["읽기 분산", "읽기 부하", "레플리카", "replica"], ["복제 지연", "replication lag", "지연", "lag"], ["샤드 키", "shard key", "분할 키"], ["수평 확장", "scale out", "스케일 아웃"]],
-    "followUps": ["복제 지연 때문에 방금 쓴 글이 목록에 안 보이는 문제는 어떻게 해결하시겠어요?", "샤드 키를 잘못 고르면 어떤 문제가 생기나요?", "샤딩 전에 먼저 시도해 볼 수 있는 방법은 무엇이 있을까요?"],
+    "keywordGroups": [
+      [
+        "레플리케이션",
+        "replication",
+        "복제"
+      ],
+      [
+        "샤딩",
+        "sharding",
+        "샤드",
+        "파티셔닝"
+      ],
+      [
+        "읽기 분산",
+        "읽기 부하",
+        "레플리카",
+        "replica"
+      ],
+      [
+        "복제 지연",
+        "replication lag",
+        "지연",
+        "lag"
+      ],
+      [
+        "샤드 키",
+        "shard key",
+        "분할 키"
+      ],
+      [
+        "수평 확장",
+        "scale out",
+        "스케일 아웃"
+      ]
+    ],
+    "followUps": [
+      "복제 지연 때문에 방금 쓴 글이 목록에 안 보이는 문제는 어떻게 해결하시겠어요?",
+      "샤드 키를 잘못 고르면 어떤 문제가 생기나요?",
+      "샤딩 전에 먼저 시도해 볼 수 있는 방법은 무엇이 있을까요?"
+    ],
     "source": "자주 나오는 질문 (MySQL Replication 문서, 대규모 서비스 아키텍처 사례) / YouTube: 개발자 전공 면접 - 3. 데이터베이스 (개발자 장고) https://www.youtube.com/watch?v=xkCeakMCKHc"
   },
   {
@@ -294,15 +1024,61 @@
     "difficulty": 2,
     "interviewerQuestion": "Spring Boot에서는 기본으로 HikariCP를 쓰잖아요. 커넥션 풀이 왜 필요한지, 그리고 풀 사이즈를 잘못 잡으면 어떤 문제가 생기는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "DB 커넥션 생성은 TCP 연결·인증 등으로 비용이 크기 때문에 미리 만들어 재사용하며, 풀이 너무 작으면 커넥션 대기 타임아웃이, 너무 크면 DB 자원 경합과 메모리 낭비가 생긴다", "correct": true },
-      { "text": "커넥션 풀 크기는 클수록 무조건 처리량이 늘어나므로 최대한 크게 잡는 것이 좋다", "correct": false },
-      { "text": "커넥션 풀은 SQL 결과를 캐싱해서 같은 쿼리를 DB에 보내지 않게 해 주는 기능이다", "correct": false },
-      { "text": "HikariCP는 요청이 올 때마다 새 커넥션을 만들고 응답 후 바로 닫는 방식이다", "correct": false }
+      {
+        "text": "커넥션 생성은 TCP 연결·인증 비용이 커서 미리 만들어 재사용하며, 풀이 너무 작으면 커넥션 대기 타임아웃이, 너무 크면 DB 자원 경합이 생긴다",
+        "correct": true
+      },
+      {
+        "text": "커넥션 풀 크기는 클수록 동시에 처리할 수 있는 쿼리가 늘어 처리량이 무조건 증가하므로, DB의 max_connections까지 최대한 크게 잡는 것이 좋다",
+        "correct": false
+      },
+      {
+        "text": "커넥션 풀은 실행한 SQL과 결과를 캐싱해 두었다가 같은 쿼리가 오면 DB에 보내지 않고 바로 돌려주는 기능이라, 풀이 작으면 캐시 적중률이 떨어진다",
+        "correct": false
+      },
+      {
+        "text": "HikariCP는 요청이 올 때마다 새 커넥션을 만들고 응답 후 바로 닫는 방식이라, 풀 크기 설정은 동시에 열 수 있는 커넥션 수의 상한일 뿐이다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "커넥션 풀은 커넥션 생성 비용을 아끼기 위한 것이며 쿼리 결과 캐시가 아닙니다. 풀을 무작정 키우면 DB 측 CPU/디스크 경합과 컨텍스트 스위칭이 늘어 오히려 느려질 수 있습니다. HikariCP 기본 maximumPoolSize는 10이고, 커넥션을 못 얻으면 connectionTimeout(기본 30초) 후 예외가 발생합니다.",
     "modelAnswer": "DB 커넥션을 새로 맺으려면 TCP 연결, 인증, 세션 설정 같은 비용이 들어서, 요청마다 만들면 느리고 DB에도 부담이 갑니다. 그래서 커넥션 풀은 미리 일정 개수를 만들어 두고 빌려 쓰고 반납하는 방식으로 재사용합니다. HikariCP 기본 최대 풀 크기는 10인데, 너무 작으면 트래픽이 몰릴 때 커넥션을 기다리다 connectionTimeout 예외가 나고, 너무 크면 DB 쪽에서 경합이 생기고 여러 서버 인스턴스를 합치면 DB의 max_connections를 넘을 수 있습니다. 또 트랜잭션 안에서 외부 API를 호출하면 커넥션을 오래 쥐고 있어서 풀이 고갈될 수 있어서, 트랜잭션 범위를 DB 작업으로 좁히는 게 중요하다고 생각합니다.",
-    "keywordGroups": [["커넥션 생성 비용", "생성 비용", "연결 비용", "tcp 연결", "비용"], ["재사용", "reuse", "미리 만들"], ["풀 크기", "pool size", "maximumpoolsize", "maximum-pool-size"], ["타임아웃", "timeout", "대기", "고갈"], ["max_connections", "db 부하", "경합"]],
-    "followUps": ["Render 같은 무료 호스팅에서 DB 커넥션 수 제한이 있으면 풀 설정을 어떻게 하시겠어요?", "OSIV가 켜져 있으면 커넥션 풀에 어떤 영향을 주나요?", "커넥션 누수가 의심되면 어떻게 확인하시겠어요?"],
+    "keywordGroups": [
+      [
+        "커넥션 생성 비용",
+        "생성 비용",
+        "연결 비용",
+        "tcp 연결",
+        "비용"
+      ],
+      [
+        "재사용",
+        "reuse",
+        "미리 만들"
+      ],
+      [
+        "풀 크기",
+        "pool size",
+        "maximumpoolsize",
+        "maximum-pool-size"
+      ],
+      [
+        "타임아웃",
+        "timeout",
+        "대기",
+        "고갈"
+      ],
+      [
+        "max_connections",
+        "db 부하",
+        "경합"
+      ]
+    ],
+    "followUps": [
+      "Render 같은 무료 호스팅에서 DB 커넥션 수 제한이 있으면 풀 설정을 어떻게 하시겠어요?",
+      "OSIV가 켜져 있으면 커넥션 풀에 어떤 영향을 주나요?",
+      "커넥션 누수가 의심되면 어떻게 확인하시겠어요?"
+    ],
     "source": "HikariCP Wiki (About Pool Sizing), Spring Boot Reference"
   },
   {
@@ -312,15 +1088,61 @@
     "difficulty": 1,
     "interviewerQuestion": "SQL Injection이 무엇인지, 그리고 PreparedStatement를 쓰면 왜 막을 수 있는지 설명해 주시겠어요? MyBatis를 써 보셨다면 관련해서 주의할 점도 말씀해 주세요.",
     "choices": [
-      { "text": "사용자 입력이 SQL 문자열에 그대로 이어 붙여져 쿼리 구조가 바뀌는 공격이며, PreparedStatement는 SQL 구조를 먼저 확정하고 입력을 파라미터 값으로만 바인딩해서 막는다. MyBatis에서는 #{}가 바인딩, ${}는 문자열 치환이라 위험하다", "correct": true },
-      { "text": "PreparedStatement는 입력값에서 작은따옴표만 제거해 주기 때문에 안전하다", "correct": false },
-      { "text": "MyBatis에서 ${}가 파라미터 바인딩이고 #{}가 문자열 치환이다", "correct": false },
-      { "text": "JPA를 사용하면 JPQL을 문자열로 이어 붙여도 SQL Injection은 절대 발생하지 않는다", "correct": false }
+      {
+        "text": "입력이 SQL 문자열에 이어 붙어 쿼리 구조가 바뀌는 공격이고, PreparedStatement는 구조를 먼저 확정한 뒤 입력을 값으로만 바인딩해 막는다. MyBatis는 ${}가 위험하다",
+        "correct": true
+      },
+      {
+        "text": "PreparedStatement는 입력값에서 작은따옴표와 세미콜론만 찾아 제거해 주기 때문에 안전하며, 그래서 따옴표가 필요 없는 숫자 컬럼 조건이나 주석 기호를 이용한 공격은 따로 막아야 한다",
+        "correct": false
+      },
+      {
+        "text": "MyBatis에서는 ${}가 PreparedStatement의 ? 파라미터 바인딩이고 #{}가 문자열 그대로 치환이라, 사용자 입력에는 항상 ${}를 써야 안전하다",
+        "correct": false
+      },
+      {
+        "text": "JPA를 쓰면 JPQL을 사용자 입력과 문자열로 이어 붙여도 Hibernate가 자동으로 이스케이프해 주므로 Injection 공격은 절대 발생하지 않는다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "PreparedStatement는 이스케이프가 아니라 쿼리 구조와 데이터를 분리해 바인딩하므로 입력이 SQL 구문으로 해석되지 않습니다. MyBatis의 #{}는 ? 바인딩, ${}는 그대로 치환이므로 ORDER BY 컬럼처럼 ${}가 필요한 곳은 화이트리스트로 검증해야 합니다. JPQL도 문자열 연결로 만들면 JPQL Injection이 가능합니다.",
     "modelAnswer": "SQL Injection은 사용자 입력이 SQL 문자열에 그대로 붙어서, 예를 들어 ' OR '1'='1 같은 값으로 쿼리의 조건 자체가 바뀌는 공격입니다. PreparedStatement는 ? 자리표시자로 SQL 구조를 먼저 만들고 입력값은 나중에 값으로만 바인딩하기 때문에 입력이 SQL 문법으로 해석되지 않습니다. MyBatis를 쓸 때 #{}는 PreparedStatement 바인딩이라 안전하지만 ${}는 문자열을 그대로 치환하기 때문에 위험합니다. 그래서 정렬 컬럼처럼 ${}를 써야 하는 경우에는 허용된 컬럼명 목록으로 검증한 값만 넘기도록 처리했습니다. JPA도 JPQL을 문자열로 이어 붙이지 않고 파라미터 바인딩을 쓰는 게 원칙입니다.",
-    "keywordGroups": [["sql injection", "sql 인젝션", "인젝션"], ["preparedstatement", "prepared statement", "프리페어드"], ["바인딩", "binding", "파라미터", "placeholder", "자리표시자"], ["#{}", "${}", "mybatis", "마이바티스"], ["화이트리스트", "whitelist", "검증", "validation"]],
-    "followUps": ["ORDER BY에 사용자 입력 정렬 기준을 받아야 할 때는 어떻게 처리하시겠어요?", "PreparedStatement를 쓰면 성능상 이점도 있나요?", "LIKE 검색에서 파라미터 바인딩은 어떻게 하나요?"],
+    "keywordGroups": [
+      [
+        "sql injection",
+        "sql 인젝션",
+        "인젝션"
+      ],
+      [
+        "preparedstatement",
+        "prepared statement",
+        "프리페어드"
+      ],
+      [
+        "바인딩",
+        "binding",
+        "파라미터",
+        "placeholder",
+        "자리표시자"
+      ],
+      [
+        "#{}",
+        "${}",
+        "mybatis",
+        "마이바티스"
+      ],
+      [
+        "화이트리스트",
+        "whitelist",
+        "검증",
+        "validation"
+      ]
+    ],
+    "followUps": [
+      "ORDER BY에 사용자 입력 정렬 기준을 받아야 할 때는 어떻게 처리하시겠어요?",
+      "PreparedStatement를 쓰면 성능상 이점도 있나요?",
+      "LIKE 검색에서 파라미터 바인딩은 어떻게 하나요?"
+    ],
     "source": "OWASP SQL Injection Prevention Cheat Sheet, MyBatis 공식 문서"
   },
   {
@@ -330,15 +1152,66 @@
     "difficulty": 2,
     "interviewerQuestion": "게시판 목록 페이징을 구현할 때 LIMIT/OFFSET 방식과 커서 기반(no-offset) 방식이 있는데요, 차이와 각각 언제 쓰시는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "offset 방식은 앞의 offset만큼 행을 읽고 버리므로 뒤 페이지로 갈수록 느려지고 데이터 추가/삭제 시 중복·누락이 생길 수 있으며, 커서 방식은 마지막 조회 키 이후를 인덱스로 바로 찾아 일정하게 빠르지만 임의 페이지 이동이 어렵다", "correct": true },
-      { "text": "offset 방식은 DB가 offset 위치로 바로 점프하기 때문에 페이지 번호와 상관없이 항상 성능이 같다", "correct": false },
-      { "text": "커서 방식은 DB 커서(CURSOR) 객체를 서버에 계속 열어 두고 다음 페이지를 가져오는 방식이다", "correct": false },
-      { "text": "커서 방식은 정렬 기준 컬럼이 중복돼도 별도 처리 없이 항상 정확하다", "correct": false }
+      {
+        "text": "offset은 앞의 행을 읽고 버려 뒤 페이지일수록 느리고 중간 추가·삭제 시 중복·누락이 생기며, 커서 방식은 마지막 키 이후를 인덱스로 바로 찾아 빠르지만 페이지 점프가 어렵다",
+        "correct": true
+      },
+      {
+        "text": "offset 방식은 DB가 인덱스로 offset 위치까지 바로 점프하기 때문에 1페이지든 1만 페이지든 항상 성능이 같고, 커서 방식은 오히려 뒤로 갈수록 느려지므로 대량 데이터에는 offset이 유리하다",
+        "correct": false
+      },
+      {
+        "text": "커서 방식은 DB의 CURSOR 객체를 서버에 계속 열어 두고 다음 페이지를 FETCH해 오는 방식이라, 사용자마다 DB 커넥션을 하나씩 계속 점유해야 한다",
+        "correct": false
+      },
+      {
+        "text": "커서 방식은 created_at처럼 정렬 기준 컬럼 값이 중복돼도 별도 처리 없이 항상 정확하게 이어서 조회되므로, 보조 정렬 키를 둘 필요가 없다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "OFFSET 100000은 DB가 10만 건을 읽고 버려야 하므로 뒤로 갈수록 느립니다. 커서(키셋) 페이징은 WHERE id < :lastId ORDER BY id DESC LIMIT 20처럼 마지막 키를 조건으로 쓰는 방식으로 DB 커서 객체와는 무관합니다. 정렬 컬럼이 유일하지 않으면 (created_at, id)처럼 유일한 키를 함께 써야 누락·중복이 없습니다.",
     "modelAnswer": "offset 방식은 LIMIT 20 OFFSET 10000처럼 쓰는데, DB가 앞의 만 건을 실제로 읽고 버려야 해서 뒤 페이지일수록 느려집니다. 또 조회 중간에 글이 추가되면 다음 페이지에서 같은 글이 또 나오는 중복 문제도 생깁니다. 커서 방식은 WHERE id < 마지막id ORDER BY id DESC LIMIT 20처럼 마지막으로 본 키 다음부터 인덱스로 바로 찾기 때문에 페이지 깊이와 상관없이 빠릅니다. 대신 특정 페이지 번호로 바로 이동하기 어려워서, 관리자 화면처럼 페이지 번호가 필요하고 데이터가 많지 않으면 offset을, 무한 스크롤이나 채팅 메시지 목록처럼 데이터가 계속 쌓이는 곳은 커서 방식을 씁니다. 정렬 기준이 중복될 수 있으면 id를 함께 넣어 유일하게 만듭니다.",
-    "keywordGroups": [["offset", "오프셋", "limit"], ["커서", "cursor", "no-offset", "키셋", "keyset", "no offset"], ["읽고 버", "스캔", "느려", "깊은 페이지"], ["중복", "누락"], ["무한 스크롤", "infinite scroll", "더보기"], ["마지막 id", "last id", "lastid", "마지막으로 조회"]],
-    "followUps": ["Spring Data JPA의 Page와 Slice는 어떻게 다른가요?", "전체 개수 COUNT 쿼리가 느릴 때는 어떻게 하시겠어요?", "created_at 기준으로 커서 페이징을 하면 어떤 문제가 생길 수 있나요?"],
+    "keywordGroups": [
+      [
+        "offset",
+        "오프셋",
+        "limit"
+      ],
+      [
+        "커서",
+        "cursor",
+        "no-offset",
+        "키셋",
+        "keyset",
+        "no offset"
+      ],
+      [
+        "읽고 버",
+        "스캔",
+        "느려",
+        "깊은 페이지"
+      ],
+      [
+        "중복",
+        "누락"
+      ],
+      [
+        "무한 스크롤",
+        "infinite scroll",
+        "더보기"
+      ],
+      [
+        "마지막 id",
+        "last id",
+        "lastid",
+        "마지막으로 조회"
+      ]
+    ],
+    "followUps": [
+      "Spring Data JPA의 Page와 Slice는 어떻게 다른가요?",
+      "전체 개수 COUNT 쿼리가 느릴 때는 어떻게 하시겠어요?",
+      "created_at 기준으로 커서 페이징을 하면 어떤 문제가 생길 수 있나요?"
+    ],
     "source": "자주 나오는 질문 (향로 기술블로그 페이징 성능 개선 시리즈, use-the-index-luke.com)"
   },
   {
@@ -348,15 +1221,59 @@
     "difficulty": 1,
     "interviewerQuestion": "DELETE, TRUNCATE, DROP 세 가지 모두 데이터를 지우는 명령인데요, 각각 어떻게 다른지 설명해 주시겠어요?",
     "choices": [
-      { "text": "DELETE는 DML로 조건에 맞는 행을 하나씩 지우며 롤백 가능, TRUNCATE는 DDL로 테이블 구조는 남기고 데이터를 한 번에 비우며 일반적으로 롤백이 어렵고, DROP은 테이블 구조까지 삭제한다", "correct": true },
-      { "text": "TRUNCATE는 WHERE 조건을 줄 수 있어서 특정 행만 빠르게 지울 수 있다", "correct": false },
-      { "text": "DROP은 데이터만 지우고 테이블 구조와 인덱스는 남긴다", "correct": false },
-      { "text": "DELETE는 DDL이라 실행 즉시 자동 커밋되어 롤백할 수 없다", "correct": false }
+      {
+        "text": "DELETE는 조건으로 행을 지우는 DML이라 롤백 가능, TRUNCATE는 구조는 남기고 데이터를 한 번에 비우는 DDL이라 보통 롤백이 어렵고, DROP은 구조까지 없앤다",
+        "correct": true
+      },
+      {
+        "text": "TRUNCATE는 WHERE 조건을 줄 수 있어서 특정 행만 DELETE보다 빠르게 지울 수 있고, 행마다 로그를 남기므로 실수해도 트랜잭션 안에서 언제든 롤백할 수 있는 DML이다",
+        "correct": false
+      },
+      {
+        "text": "DROP은 데이터만 지우고 테이블 구조와 인덱스는 남기므로, 테이블을 비운 뒤 같은 구조로 바로 다시 INSERT할 때 쓰는 명령이다",
+        "correct": false
+      },
+      {
+        "text": "DELETE는 DDL이라 실행 즉시 자동 커밋되어 롤백할 수 없고, TRUNCATE는 DML이라 트랜잭션 안에서 언제든 롤백할 수 있다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "DELETE는 DML이라 WHERE를 쓸 수 있고 트랜잭션 안에서 롤백할 수 있습니다. TRUNCATE는 DDL로 조건 없이 전체를 비우며 MySQL·Oracle에서는 암묵적 커밋이 일어나 롤백할 수 없습니다(PostgreSQL은 트랜잭션 안의 TRUNCATE도 롤백 가능). DROP은 테이블 정의, 인덱스까지 제거합니다.",
     "modelAnswer": "DELETE는 DML이라 WHERE로 원하는 행만 지울 수 있고, 트랜잭션 안에서 롤백도 가능합니다. 다만 행 단위로 지우면서 로그를 남겨서 대량 삭제는 느립니다. TRUNCATE는 DDL이라 조건 없이 테이블 데이터를 통째로 비우고 구조는 남기는데, 훨씬 빠르고 MySQL에서는 auto increment 값도 초기화되며 MySQL이나 Oracle에서는 암묵적 커밋이 돼서 롤백이 안 됩니다. DROP은 테이블 자체를 구조와 인덱스까지 없애는 명령입니다. 그래서 테스트 데이터 초기화에는 TRUNCATE를 쓰고, 운영에서 일부 데이터를 지울 때는 반드시 DELETE에 조건을 걸어 먼저 SELECT로 대상을 확인합니다.",
-    "keywordGroups": [["dml", "delete"], ["ddl", "truncate"], ["drop", "테이블 구조", "스키마"], ["롤백", "rollback", "자동 커밋", "암묵적 커밋"], ["where", "조건"], ["auto increment", "초기화", "속도"]],
-    "followUps": ["대량 데이터를 DELETE할 때 주의할 점은 무엇인가요?", "soft delete를 써 보셨나요? 장단점은 무엇인가요?"],
+    "keywordGroups": [
+      [
+        "dml",
+        "delete"
+      ],
+      [
+        "ddl",
+        "truncate"
+      ],
+      [
+        "drop",
+        "테이블 구조",
+        "스키마"
+      ],
+      [
+        "롤백",
+        "rollback",
+        "자동 커밋",
+        "암묵적 커밋"
+      ],
+      [
+        "where",
+        "조건"
+      ],
+      [
+        "auto increment",
+        "초기화",
+        "속도"
+      ]
+    ],
+    "followUps": [
+      "대량 데이터를 DELETE할 때 주의할 점은 무엇인가요?",
+      "soft delete를 써 보셨나요? 장단점은 무엇인가요?"
+    ],
     "source": "자주 나오는 질문 (SQL 기본, 정보처리기사)"
   },
   {
@@ -366,15 +1283,57 @@
     "difficulty": 2,
     "interviewerQuestion": "뷰와 저장 프로시저를 써 보신 적 있으세요? 각각 어떤 것이고, 요즘 백엔드에서 저장 프로시저를 잘 안 쓰는 이유는 뭐라고 생각하시는지 말씀해 주세요.",
     "choices": [
-      { "text": "뷰는 SELECT 쿼리에 이름을 붙인 가상 테이블이고, 저장 프로시저는 DB에 저장해 두고 호출하는 절차적 SQL 로직이며, 비즈니스 로직이 DB에 묶이면 버전 관리·테스트·DB 이식성이 나빠져 애플리케이션 쪽에 로직을 두는 경향이 있다", "correct": true },
-      { "text": "뷰는 SELECT 결과를 물리적으로 복사해 저장하는 테이블이라 원본이 바뀌어도 뷰 데이터는 그대로 유지된다", "correct": false },
-      { "text": "저장 프로시저는 모든 DBMS에서 같은 문법을 쓰므로 DB를 바꿔도 그대로 이식할 수 있다", "correct": false },
-      { "text": "뷰를 사용하면 내부 쿼리의 인덱스를 쓸 수 없어서 항상 풀 스캔이 된다", "correct": false }
+      {
+        "text": "뷰는 SELECT에 이름을 붙인 가상 테이블, 저장 프로시저는 DB에 저장한 절차적 SQL 로직이며, 로직이 DB에 묶이면 버전 관리·테스트·이식성이 나빠져 덜 쓴다",
+        "correct": true
+      },
+      {
+        "text": "뷰는 SELECT 결과를 물리적으로 복사해 저장하는 테이블이라 원본이 바뀌어도 뷰 데이터는 그대로이고, 저장 프로시저는 이 복사본을 주기적으로 갱신해 주는 DB 스케줄러 기능이다",
+        "correct": false
+      },
+      {
+        "text": "저장 프로시저는 모든 DBMS에서 같은 표준 문법을 쓰므로 DB를 바꿔도 그대로 옮길 수 있지만, 실행 속도가 애플리케이션 코드보다 느려서 잘 쓰지 않는다",
+        "correct": false
+      },
+      {
+        "text": "뷰를 사용하면 내부 쿼리가 원본 테이블의 인덱스를 쓸 수 없어 항상 풀 스캔이 되므로, 뷰는 데이터가 적은 테이블에만 만들어야 한다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "일반 뷰는 데이터를 저장하지 않고 조회 시마다 원본 쿼리를 실행하며, 결과를 저장하는 것은 머티리얼라이즈드 뷰(PostgreSQL, Oracle 지원)입니다. 저장 프로시저 문법은 PL/SQL, PL/pgSQL 등 DBMS마다 다릅니다. 뷰도 원본 테이블의 인덱스를 활용할 수 있습니다.",
     "modelAnswer": "뷰는 자주 쓰는 SELECT 쿼리에 이름을 붙인 가상 테이블이라, 복잡한 조인을 감추거나 특정 컬럼만 노출해서 권한을 제한할 때 씁니다. 데이터를 따로 저장하지 않고 조회할 때마다 원본 쿼리를 실행하고, 결과를 저장하는 건 머티리얼라이즈드 뷰라고 따로 있습니다. 저장 프로시저는 여러 SQL과 조건문, 반복문을 DB 안에 저장해 두고 호출하는 방식이라 네트워크 왕복을 줄일 수 있습니다. 다만 로직이 DB에 들어가면 Git으로 관리하거나 단위 테스트하기 어렵고, PL/SQL처럼 DB 종속적이라 이식성이 떨어져서 요즘은 로직을 Spring 서비스 계층에 두는 편입니다. Oracle과 MyBatis를 쓰는 프로젝트에서 기존 프로시저를 호출해 본 경험은 있습니다.",
-    "keywordGroups": [["view", "가상 테이블", "뷰는"], ["저장 프로시저", "stored procedure", "프로시저", "pl/sql"], ["머티리얼라이즈드", "materialized", "물리적 저장"], ["이식성", "종속", "벤더"], ["테스트", "버전 관리", "유지보수"]],
-    "followUps": ["뷰를 통해 UPDATE도 할 수 있나요?", "트리거는 어떤 상황에서 쓰고, 왜 조심해야 하나요?"],
+    "keywordGroups": [
+      [
+        "view",
+        "가상 테이블",
+        "뷰는"
+      ],
+      [
+        "저장 프로시저",
+        "stored procedure",
+        "프로시저",
+        "pl/sql"
+      ],
+      [
+        "머티리얼라이즈드",
+        "materialized",
+        "물리적 저장"
+      ],
+      [
+        "이식성",
+        "종속",
+        "벤더"
+      ],
+      [
+        "테스트",
+        "버전 관리",
+        "유지보수"
+      ]
+    ],
+    "followUps": [
+      "뷰를 통해 UPDATE도 할 수 있나요?",
+      "트리거는 어떤 상황에서 쓰고, 왜 조심해야 하나요?"
+    ],
     "source": "자주 나오는 질문 (SQL 기본, PostgreSQL Docs Materialized Views)"
   },
   {
@@ -384,15 +1343,61 @@
     "difficulty": 2,
     "interviewerQuestion": "프로젝트에서 Redis를 쓰셨다고 하셨는데요, Redis가 제공하는 자료구조에는 어떤 것들이 있고, 각각 어디에 써 보셨는지, 그리고 Redis가 싱글 스레드로 명령을 처리한다는 게 어떤 의미인지 설명해 주시겠어요?",
     "choices": [
-      { "text": "String, List, Hash, Set, Sorted Set 같은 자료구조를 제공하고, 명령 실행은 하나의 메인 스레드가 순서대로 처리하므로 개별 명령은 원자적이지만 KEYS처럼 오래 걸리는 명령 하나가 전체를 막을 수 있다", "correct": true },
-      { "text": "Redis는 키-값만 지원하는 저장소라서 리스트나 랭킹 같은 구조는 애플리케이션에서 직렬화해 String으로만 저장해야 한다", "correct": false },
-      { "text": "Redis는 명령을 여러 스레드가 병렬로 실행하기 때문에 INCR 같은 단일 명령도 동시에 호출하면 값이 꼬일 수 있다", "correct": false },
-      { "text": "싱글 스레드라서 CPU 코어를 하나만 쓰므로 초당 수백 건 정도만 처리할 수 있어 캐시 용도로는 부적합하다", "correct": false }
+      {
+        "text": "String, List, Hash, Set, Sorted Set 등을 제공하고, 명령은 메인 스레드 하나가 순서대로 실행해 개별 명령은 원자적이지만 KEYS 같은 느린 명령이 전체를 막을 수 있다",
+        "correct": true
+      },
+      {
+        "text": "Redis는 단순 키-값만 지원하는 저장소라 리스트나 랭킹 같은 구조는 애플리케이션에서 JSON으로 직렬화해 String으로만 저장해야 하고, 명령은 병렬로 실행된다",
+        "correct": false
+      },
+      {
+        "text": "Redis는 명령을 여러 워커 스레드가 병렬로 실행하기 때문에 INCR 같은 단일 명령도 동시에 호출하면 값이 꼬일 수 있어서, 증가 연산에는 항상 분산 락을 함께 걸어 줘야 안전하다",
+        "correct": false
+      },
+      {
+        "text": "싱글 스레드라 CPU 코어를 하나만 쓰므로 초당 수백 건 정도만 처리할 수 있어 캐시 용도로는 부적합하고, 제공하는 자료구조도 String과 List 두 가지뿐이다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "Redis는 String 외에도 List, Hash, Set, Sorted Set, 그리고 Bitmap, HyperLogLog, Stream 같은 자료구조를 서버 측에서 직접 제공합니다. 명령 실행은 메인 스레드 하나가 이벤트 루프로 순차 처리하므로 INCR 같은 단일 명령은 원자적이고, 메모리 연산이라 싱글 스레드로도 매우 높은 처리량을 냅니다. 대신 KEYS *나 큰 컬렉션 전체 조회처럼 O(N) 명령 하나가 다른 모든 요청을 지연시킬 수 있습니다. Redis 6부터 네트워크 I/O용 스레드가 추가됐지만 명령 실행 자체는 여전히 단일 스레드입니다.",
-    "modelAnswer": "Redis는 String, List, Hash, Set, Sorted Set 같은 자료구조를 서버에서 직접 제공해서, 용도에 맞게 골라 쓰면 애플리케이션 코드가 단순해집니다. 예를 들어 저는 인증 코드나 캐시는 TTL을 건 String으로, 사용자별 여러 필드는 Hash로, 실시간 랭킹은 점수 기준으로 정렬되는 Sorted Set으로 구현했습니다. Redis는 명령 실행을 메인 스레드 하나가 순서대로 처리하기 때문에 INCR 같은 단일 명령은 락 없이도 원자적으로 동작합니다. 대신 KEYS *처럼 O(N) 명령 하나가 전체 요청을 막을 수 있어서, 운영에서는 KEYS 대신 SCAN을 쓰고 큰 컬렉션은 쪼개서 관리했습니다.",
-    "keywordGroups": [["string", "문자열"], ["hash", "해시"], ["sorted set", "zset", "정렬된 집합"], ["싱글 스레드", "single thread", "단일 스레드", "싱글스레드"], ["원자적", "atomic", "원자성"], ["keys", "scan", "o(n) 명령"]],
-    "followUps": ["Redis Sentinel과 Redis Cluster는 어떻게 다른가요?", "Redis에 저장한 데이터는 서버가 재시작되면 어떻게 되나요? RDB와 AOF 차이를 말씀해 주세요.", "여러 명령을 원자적으로 묶어 실행해야 한다면 어떻게 하시겠어요?"],
+    "modelAnswer": "Redis는 String, List, Hash, Set, Sorted Set 같은 자료구조를 서버에서 직접 제공해서, 용도에 맞게 골라 쓰면 애플리케이션 코드가 단순해집니다. 예를 들어 저는 인증 코드나 캐시는 TTL을 건 String으로, 사용자별 여러 필드는 Hash로, 실시간 랭킹은 점수 기준으로 정렬되는 Sorted Set으로 구현했습니다. Redis는 명령 실행을 메인 스레드 하나가 순서대로 처리하는 싱글 스레드 구조라서 INCR 같은 단일 명령은 락 없이도 원자적으로 동작합니다. 대신 KEYS *처럼 O(N) 명령 하나가 전체 요청을 막을 수 있어서, 운영에서는 KEYS 대신 SCAN을 쓰고 큰 컬렉션은 쪼개서 관리했습니다.",
+    "keywordGroups": [
+      [
+        "string",
+        "문자열"
+      ],
+      [
+        "hash",
+        "해시"
+      ],
+      [
+        "sorted set",
+        "zset",
+        "정렬된 집합"
+      ],
+      [
+        "싱글 스레드",
+        "single thread",
+        "단일 스레드",
+        "싱글스레드"
+      ],
+      [
+        "원자적",
+        "atomic",
+        "원자성"
+      ],
+      [
+        "keys",
+        "scan",
+        "o(n) 명령"
+      ]
+    ],
+    "followUps": [
+      "Redis Sentinel과 Redis Cluster는 어떻게 다른가요?",
+      "Redis에 저장한 데이터는 서버가 재시작되면 어떻게 되나요? RDB와 AOF 차이를 말씀해 주세요.",
+      "여러 명령을 원자적으로 묶어 실행해야 한다면 어떻게 하시겠어요?"
+    ],
     "source": "YouTube: 개발자 면접, 왜 준비한 건 안 나올까? 하는 분들 보세요 (취업길잡이 Coy_개발자 취업 멘토) https://www.youtube.com/watch?v=9ZpH6hH0TXU"
   },
   {
@@ -402,15 +1407,53 @@
     "difficulty": 1,
     "interviewerQuestion": "간단한 SQL을 하나 여쭤볼게요. 주문 테이블에서 회원별 주문 금액 합계를 구하고, 그 합계가 10만 원 이상인 회원만 뽑으려면 어떻게 작성하시겠어요? WHERE와 HAVING의 차이도 같이 말씀해 주세요.",
     "choices": [
-      { "text": "GROUP BY member_id로 묶고 SUM(amount)를 구한 뒤 HAVING SUM(amount) >= 100000으로 거른다. WHERE는 그룹핑 전에 개별 행을 거르고, HAVING은 집계가 끝난 그룹을 거른다", "correct": true },
-      { "text": "WHERE SUM(amount) >= 100000처럼 WHERE 절에 집계 함수를 써서 거르는 것이 표준적인 방법이다", "correct": false },
-      { "text": "HAVING은 WHERE의 별칭이라 둘 중 어느 것을 써도 결과와 성능이 항상 같다", "correct": false },
-      { "text": "SQL은 SELECT 절이 가장 먼저 실행되므로 SELECT에서 지정한 별칭을 WHERE 절에서 언제나 사용할 수 있다", "correct": false }
+      {
+        "text": "GROUP BY member_id로 묶어 SUM(amount)를 구하고 HAVING SUM(amount) >= 100000으로 거른다. WHERE는 그룹핑 전 행을, HAVING은 집계 후 그룹을 거른다",
+        "correct": true
+      },
+      {
+        "text": "WHERE SUM(amount) >= 100000처럼 WHERE 절에 집계 함수를 직접 써서 거르는 것이 표준이고, HAVING은 GROUP BY 없이 테이블 전체를 집계할 때만 쓰는 보조 절이라 여기서는 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "HAVING은 WHERE의 별칭이라 어느 쪽에 조건을 써도 결과와 성능이 항상 같으므로, 집계 조건이든 행 조건이든 편한 쪽에 두면 된다",
+        "correct": false
+      },
+      {
+        "text": "SQL은 SELECT 절이 가장 먼저 실행되므로, SELECT에서 SUM(amount) AS total로 지정한 별칭을 WHERE total >= 100000처럼 바로 쓰면 된다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "논리적 실행 순서는 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT입니다. WHERE는 그룹핑 전에 실행되므로 집계 함수를 쓸 수 없고, 집계 결과에 대한 조건은 HAVING에 써야 합니다. SELECT가 WHERE보다 나중에 평가되므로 SELECT 별칭을 WHERE에서 쓰는 것은 표준 SQL에서 허용되지 않습니다.",
-    "modelAnswer": "회원별로 묶어야 하니까 SELECT member_id, SUM(amount) FROM orders GROUP BY member_id HAVING SUM(amount) >= 100000으로 작성하겠습니다. WHERE는 그룹으로 묶기 전에 개별 행을 거르는 조건이라 집계 함수를 쓸 수 없고, HAVING은 집계가 끝난 그룹에 조건을 거는 절입니다. SQL은 논리적으로 FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY 순으로 처리되기 때문에 이런 차이가 생깁니다. 그래서 취소된 주문 제외처럼 행 단위로 걸러낼 수 있는 조건은 HAVING이 아니라 WHERE에 둬야 집계할 데이터 자체가 줄어 성능에도 유리합니다.",
-    "keywordGroups": [["group by", "그룹핑", "그룹화"], ["having"], ["where"], ["집계", "sum", "aggregate"], ["실행 순서", "처리 순서", "논리적 순서"]],
-    "followUps": ["같은 조건을 WHERE와 HAVING 중 어디에 두는 게 성능상 유리할까요?", "COUNT(*)와 COUNT(컬럼)은 결과가 어떻게 다를 수 있나요?", "회원별로 가장 최근 주문 한 건씩만 뽑으려면 어떻게 작성하시겠어요?"],
+    "modelAnswer": "회원별로 묶어야 하니까 SELECT member_id, SUM(amount) FROM orders GROUP BY member_id HAVING SUM(amount) >= 100000으로 작성하겠습니다. WHERE는 그룹으로 묶기 전에 개별 행을 거르는 조건이라 집계 함수를 쓸 수 없고, HAVING은 집계가 끝난 그룹에 조건을 거는 절입니다. SQL의 논리적 실행 순서가 FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY이기 때문에 이런 차이가 생깁니다. 그래서 취소된 주문 제외처럼 행 단위로 걸러낼 수 있는 조건은 HAVING이 아니라 WHERE에 둬야 집계할 데이터 자체가 줄어 성능에도 유리합니다.",
+    "keywordGroups": [
+      [
+        "group by",
+        "그룹핑",
+        "그룹화"
+      ],
+      [
+        "having"
+      ],
+      [
+        "where"
+      ],
+      [
+        "집계",
+        "sum",
+        "aggregate"
+      ],
+      [
+        "실행 순서",
+        "처리 순서",
+        "논리적 순서"
+      ]
+    ],
+    "followUps": [
+      "같은 조건을 WHERE와 HAVING 중 어디에 두는 게 성능상 유리할까요?",
+      "COUNT(*)와 COUNT(컬럼)은 결과가 어떻게 다를 수 있나요?",
+      "회원별로 가장 최근 주문 한 건씩만 뽑으려면 어떻게 작성하시겠어요?"
+    ],
     "source": "YouTube: 개발자로 취업하려면 꼭 알아야 할 기술 면접 CS 지식 총 정리 특강 (조코딩 JoCoding) https://www.youtube.com/watch?v=Jldtn3XRGic"
   },
   {
@@ -420,15 +1463,60 @@
     "difficulty": 1,
     "interviewerQuestion": "데이터를 그냥 파일에 저장해도 되는데, 굳이 DBMS를 쓰는 이유가 뭘까요? DBMS가 무엇이고 파일 시스템과 비교해서 어떤 점이 좋은지 설명해 주시겠어요?",
     "choices": [
-      { "text": "DBMS는 데이터를 정의·저장·조회·관리하는 소프트웨어로, 파일과 달리 동시 접근 제어, 트랜잭션과 장애 복구, 무결성 제약, 인덱스 기반 질의, 권한 관리를 공통으로 제공해 중복과 불일치를 줄인다", "correct": true },
-      { "text": "DBMS를 쓰는 주된 이유는 파일보다 디스크 공간을 적게 쓰기 때문이며, 기능상 차이는 거의 없다", "correct": false },
-      { "text": "파일 시스템도 여러 프로세스가 동시에 같은 파일을 수정할 때 행 단위 락과 롤백을 자동으로 제공하므로 DBMS와 같다", "correct": false },
-      { "text": "DBMS는 모든 데이터를 메모리에만 두기 때문에 빠른 것이고, 전원이 꺼지면 데이터가 사라지는 대신 성능을 얻는다", "correct": false }
+      {
+        "text": "DBMS는 데이터를 정의·저장·조회·관리하는 소프트웨어로, 파일과 달리 동시성 제어, 트랜잭션과 장애 복구, 무결성 제약, 인덱스 질의, 권한 관리를 제공한다",
+        "correct": true
+      },
+      {
+        "text": "DBMS를 쓰는 주된 이유는 같은 데이터를 파일보다 훨씬 적은 디스크 공간에 압축해서 저장하기 때문이며, 그 외 기능상 차이는 거의 없다",
+        "correct": false
+      },
+      {
+        "text": "파일 시스템도 여러 프로세스가 동시에 같은 파일을 수정할 때 행 단위 락과 롤백을 자동으로 제공하므로, 기능 면에서는 DBMS와 같고 질의 문법과 편의성만 다를 뿐이다",
+        "correct": false
+      },
+      {
+        "text": "DBMS는 모든 데이터를 메모리에만 두기 때문에 빠른 것이며, 전원이 꺼지면 데이터가 사라지는 대신 파일보다 훨씬 높은 성능을 얻는 구조다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "파일에 직접 저장하면 프로그램마다 파일 형식과 접근 로직을 따로 만들어야 해서 데이터 중복과 불일치, 동시 수정 충돌, 장애 시 반쯤 쓰인 데이터 같은 문제가 생깁니다. DBMS는 질의 처리기와 저장 관리자를 통해 SQL 같은 표준 언어로 접근하게 하고 트랜잭션, 동시성 제어, 로그 기반 복구, 무결성 제약을 제공합니다. DBMS도 버퍼 풀로 메모리를 쓰지만 로그와 데이터 파일로 디스크에 영속화합니다.",
     "modelAnswer": "DBMS는 데이터를 저장하고 조회, 수정하는 일을 전담하는 소프트웨어로, SQL을 해석해 실행 계획을 짜는 질의 처리기와 실제 데이터를 디스크에 저장하고 관리하는 저장 엔진으로 구성됩니다. 파일에 직접 저장하면 여러 사용자가 동시에 수정할 때 충돌을 막기 어렵고, 쓰다가 서버가 죽으면 반만 반영된 데이터가 남을 수 있으며, 애플리케이션마다 같은 데이터를 중복 관리하게 됩니다. DBMS는 트랜잭션과 락으로 동시성을 제어하고, 로그로 장애 복구를 하고, 제약 조건으로 무결성을 지키고, 인덱스로 빠른 조회를 제공합니다. 그래서 주문이나 회원처럼 정합성이 중요한 데이터는 DB에 두고, 이미지 같은 큰 파일은 오브젝트 스토리지에 두고 경로만 DB에 저장하는 식으로 나눠 씁니다.",
-    "keywordGroups": [["dbms", "데이터베이스 관리 시스템"], ["동시성", "동시 접근", "concurrency"], ["트랜잭션", "transaction", "acid"], ["무결성", "integrity", "제약 조건"], ["복구", "recovery", "장애"], ["중복", "불일치", "redundancy"]],
-    "followUps": ["DBMS의 질의 처리기는 SQL을 받아서 어떤 과정을 거쳐 실행하나요?", "이미지나 동영상 같은 큰 파일은 DB에 직접 저장하는 게 좋을까요?"],
+    "keywordGroups": [
+      [
+        "dbms",
+        "데이터베이스 관리 시스템"
+      ],
+      [
+        "동시성",
+        "동시 접근",
+        "concurrency"
+      ],
+      [
+        "트랜잭션",
+        "transaction",
+        "acid"
+      ],
+      [
+        "무결성",
+        "integrity",
+        "제약 조건"
+      ],
+      [
+        "복구",
+        "recovery",
+        "장애"
+      ],
+      [
+        "중복",
+        "불일치",
+        "redundancy"
+      ]
+    ],
+    "followUps": [
+      "DBMS의 질의 처리기는 SQL을 받아서 어떤 과정을 거쳐 실행하나요?",
+      "이미지나 동영상 같은 큰 파일은 DB에 직접 저장하는 게 좋을까요?"
+    ],
     "source": "YouTube: 개발자로 취업하려면 꼭 알아야 할 기술 면접 CS 지식 총 정리 특강 (조코딩 JoCoding) https://www.youtube.com/watch?v=Jldtn3XRGic / YouTube: 개발자 전공 면접 - 3. 데이터베이스 (개발자 장고) https://www.youtube.com/watch?v=xkCeakMCKHc"
   },
   {
@@ -438,15 +1526,56 @@
     "difficulty": 2,
     "interviewerQuestion": "프로젝트에서 MySQL을 쓰셨는데요, PostgreSQL과 비교하면 어떤 차이가 있는지, 그리고 왜 MySQL을 골랐는지 말씀해 주시겠어요?",
     "choices": [
-      { "text": "MySQL InnoDB는 PK 기준 클러스터드 인덱스와 undo 로그 기반 MVCC, 기본 REPEATABLE READ를 쓰고, PostgreSQL은 힙 테이블에 행 버전을 남기는 MVCC와 VACUUM, 기본 READ COMMITTED, 풍부한 타입(JSONB 등)과 확장 기능이 특징이다", "correct": true },
-      { "text": "PostgreSQL은 트랜잭션을 지원하지 않는 대신 빠르고, MySQL은 트랜잭션을 지원하는 대신 느리다", "correct": false },
-      { "text": "두 DB는 SQL 표준을 그대로 구현하므로 내부 저장 구조와 기본 격리 수준까지 완전히 같아 차이가 없다", "correct": false },
-      { "text": "MySQL은 MVCC가 없어서 읽기와 쓰기가 항상 서로를 막고, PostgreSQL만 MVCC를 지원한다", "correct": false }
+      {
+        "text": "InnoDB는 PK 클러스터드 인덱스와 undo 로그 MVCC, 기본 REPEATABLE READ이고, PostgreSQL은 힙 행 버전 MVCC와 VACUUM, 기본 READ COMMITTED, JSONB 등이 특징이다",
+        "correct": true
+      },
+      {
+        "text": "PostgreSQL은 트랜잭션과 롤백을 지원하지 않는 대신 단순 조회가 빠르고, MySQL은 InnoDB로 트랜잭션을 지원하는 대신 느리므로, 정합성이 중요하면 MySQL만 쓸 수 있고 PostgreSQL은 분석용으로만 쓴다",
+        "correct": false
+      },
+      {
+        "text": "두 DB는 SQL 표준을 그대로 구현하므로 내부 저장 구조와 MVCC 방식, 기본 격리 수준까지 완전히 같고, 실질적인 차이는 설치 방법과 라이선스 정도뿐이다",
+        "correct": false
+      },
+      {
+        "text": "MySQL InnoDB는 MVCC가 없어서 읽기와 쓰기가 항상 서로를 막고 PostgreSQL만 MVCC를 지원하므로, 읽기가 많은 서비스라면 반드시 PostgreSQL을 써야 한다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "두 DB 모두 트랜잭션과 MVCC를 지원하지만 구현이 다릅니다. InnoDB는 테이블 자체가 PK 순서로 정렬된 클러스터드 인덱스이고 이전 버전을 undo 로그에 두며, PostgreSQL은 테이블이 힙이고 갱신 시 새 튜플을 만들어 죽은 튜플을 VACUUM으로 정리합니다. 기본 격리 수준도 InnoDB는 REPEATABLE READ, PostgreSQL은 READ COMMITTED로 다릅니다.",
     "modelAnswer": "둘 다 트랜잭션과 MVCC를 지원하는 오픈소스 RDB이지만 내부 구조와 강점이 다릅니다. MySQL InnoDB는 테이블이 PK 순서로 저장되는 클러스터드 인덱스 구조라 PK 범위 조회가 빠르고, 이전 버전은 undo 로그에 두며 기본 격리 수준이 REPEATABLE READ입니다. PostgreSQL은 테이블이 힙 구조이고 UPDATE 때 새 행 버전을 만들어 VACUUM으로 정리하며, 기본은 READ COMMITTED이고 JSONB, 배열, 부분 인덱스, 확장 기능 같은 표현력이 강합니다. 저는 단순 CRUD 위주 서비스였고 팀이 MySQL 운영 경험이 많아서 MySQL을 골랐지만, 복잡한 분석 쿼리나 JSON 검색이 많다면 PostgreSQL을 고려하겠습니다.",
-    "keywordGroups": [["클러스터드", "clustered", "클러스터링"], ["mvcc", "다중 버전"], ["vacuum", "배큠"], ["repeatable read", "read committed", "격리 수준"], ["jsonb", "확장", "extension", "타입"]],
-    "followUps": ["PostgreSQL에서 UPDATE가 많은 테이블은 왜 VACUUM 관리가 중요한가요?", "MySQL에서 PK를 랜덤 UUID로 잡으면 어떤 문제가 생길까요?", "RDB 대신 NoSQL을 고려해야 하는 상황은 언제일까요?"],
+    "keywordGroups": [
+      [
+        "클러스터드",
+        "clustered",
+        "클러스터링"
+      ],
+      [
+        "mvcc",
+        "다중 버전"
+      ],
+      [
+        "vacuum",
+        "배큠"
+      ],
+      [
+        "repeatable read",
+        "read committed",
+        "격리 수준"
+      ],
+      [
+        "jsonb",
+        "확장",
+        "extension",
+        "타입"
+      ]
+    ],
+    "followUps": [
+      "PostgreSQL에서 UPDATE가 많은 테이블은 왜 VACUUM 관리가 중요한가요?",
+      "MySQL에서 PK를 랜덤 UUID로 잡으면 어떤 문제가 생길까요?",
+      "RDB 대신 NoSQL을 고려해야 하는 상황은 언제일까요?"
+    ],
     "source": "YouTube: 개발자 면접 준비 방법 (개발자 장고) https://www.youtube.com/watch?v=SiObpQCTyFQ / YouTube: 신입 백엔드 개발자 업무역량에 대한 최소 기준과 대비책 (원투코딩 OneTwoCoding) https://www.youtube.com/watch?v=vixYMoSJZfE"
   },
   {
@@ -456,15 +1585,57 @@
     "difficulty": 2,
     "interviewerQuestion": "인덱스를 활용해 보신 경험이 있으시면 같이 말씀해 주시고요, 실제로 인덱스를 어떤 컬럼에 걸어야 하는지, 반대로 걸지 말아야 하는 경우는 언제인지 기준을 설명해 주시겠어요?",
     "choices": [
-      { "text": "자주 실행되는 쿼리의 WHERE, JOIN, ORDER BY에 쓰이고 선택도가 높은(카디널리티가 높은) 컬럼에 걸고, 수정이 매우 잦거나 값 종류가 적거나 테이블이 작으면 이득보다 쓰기 비용이 커서 피한다", "correct": true },
-      { "text": "SELECT 절에 나오는 컬럼에는 모두 인덱스를 걸어야 조회가 빨라진다", "correct": false },
-      { "text": "성별처럼 값이 두세 가지뿐인 컬럼이 인덱스 효율이 가장 좋다", "correct": false },
-      { "text": "인덱스는 조회만 빠르게 하고 INSERT/UPDATE에는 아무 비용이 없으므로 수정이 잦은 컬럼일수록 인덱스를 거는 것이 좋다", "correct": false }
+      {
+        "text": "자주 실행되는 쿼리의 WHERE·JOIN·ORDER BY에 쓰이는 선택도 높은 컬럼에 걸고, 수정이 잦거나 값 종류가 적거나 테이블이 작으면 쓰기 비용이 더 커서 피한다",
+        "correct": true
+      },
+      {
+        "text": "SELECT 절에 나오는 컬럼에는 모두 인덱스를 걸어야 조회가 빨라지고, WHERE 절 컬럼은 옵티마이저가 알아서 처리하므로 인덱스가 따로 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "성별처럼 값이 두세 가지뿐인 컬럼이 인덱스 효율이 가장 좋으며, 회원 ID처럼 값이 모두 다른 컬럼은 인덱스 트리가 커져서 오히려 효과가 떨어진다",
+        "correct": false
+      },
+      {
+        "text": "인덱스는 조회만 빠르게 하고 INSERT·UPDATE에는 아무 비용이 없으므로, 수정이 잦은 컬럼일수록 인덱스를 걸어 갱신 위치를 빨리 찾게 하는 것이 쓰기 성능에도 좋다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "인덱스는 검색 범위를 줄이는 것이 목적이므로 실제 쿼리의 조건절, 조인 키, 정렬 컬럼 중 선택도가 높은 컬럼이 효과가 큽니다. 값 종류가 적으면 인덱스로 걸러도 많은 행이 남아 옵티마이저가 풀 스캔을 고르기 쉽습니다. 또 데이터가 바뀔 때마다 인덱스도 갱신되므로 수정이 잦은 컬럼이나 인덱스가 너무 많은 테이블은 쓰기 성능이 떨어집니다.",
-    "modelAnswer": "인덱스는 아무 데나 거는 게 아니라 실제로 자주 실행되는 쿼리의 WHERE 조건, JOIN 키, ORDER BY 컬럼을 보고 겁니다. 그중에서도 회원 ID나 이메일처럼 값이 다양해서 선택도가 높은 컬럼이 효과가 크고, 성별이나 상태 값처럼 종류가 적은 컬럼은 단독 인덱스로는 거의 도움이 안 됩니다. 반대로 수정이 매우 잦은 컬럼은 변경될 때마다 인덱스 트리도 갱신해야 해서 쓰기 성능이 떨어지고, 데이터가 적은 테이블은 풀 스캔이 더 쌀 수 있습니다. 저는 게시글 목록 조회가 느려졌을 때 EXPLAIN으로 풀 스캔을 확인하고 (board_id, created_at) 복합 인덱스를 추가해 정렬까지 인덱스로 해결한 경험이 있습니다.",
-    "keywordGroups": [["where", "조건절"], ["join", "조인"], ["카디널리티", "cardinality", "선택도", "selectivity"], ["쓰기 비용", "갱신 비용", "insert", "update"], ["explain", "실행계획", "실행 계획"]],
-    "followUps": ["카디널리티가 낮은 컬럼이라도 복합 인덱스에서는 쓸모가 있을 수 있을까요?", "인덱스를 추가한 뒤 쓰기 성능 저하는 어떻게 측정하시겠어요?", "사용하지 않는 인덱스는 어떻게 찾아서 정리하시겠어요?"],
+    "modelAnswer": "인덱스는 아무 데나 거는 게 아니라 실제로 자주 실행되는 쿼리의 WHERE 조건, JOIN 키, ORDER BY 컬럼을 보고 겁니다. 그중에서도 회원 ID나 이메일처럼 값이 다양해서 선택도가 높은 컬럼이 효과가 크고, 성별이나 상태 값처럼 종류가 적은 컬럼은 단독 인덱스로는 거의 도움이 안 됩니다. 반대로 수정이 매우 잦은 컬럼은 변경될 때마다 인덱스 트리도 갱신해야 해서 쓰기 비용이 커지고, 데이터가 적은 테이블은 풀 스캔이 더 쌀 수 있습니다. 저는 게시글 목록 조회가 느려졌을 때 EXPLAIN으로 풀 스캔을 확인하고 (board_id, created_at) 복합 인덱스를 추가해 정렬까지 인덱스로 해결한 경험이 있습니다.",
+    "keywordGroups": [
+      [
+        "where",
+        "조건절"
+      ],
+      [
+        "join",
+        "조인"
+      ],
+      [
+        "카디널리티",
+        "cardinality",
+        "선택도",
+        "selectivity"
+      ],
+      [
+        "쓰기 비용",
+        "갱신 비용",
+        "insert",
+        "update"
+      ],
+      [
+        "explain",
+        "실행계획",
+        "실행 계획"
+      ]
+    ],
+    "followUps": [
+      "카디널리티가 낮은 컬럼이라도 복합 인덱스에서는 쓸모가 있을 수 있을까요?",
+      "인덱스를 추가한 뒤 쓰기 성능 저하는 어떻게 측정하시겠어요?",
+      "사용하지 않는 인덱스는 어떻게 찾아서 정리하시겠어요?"
+    ],
     "source": "YouTube: 네이버 출신 개발자가 알려주는 면접 꿀팁 5가지 (큰돌의터전) https://www.youtube.com/watch?v=mN9WvL9-hi8 / YouTube: 신입 백엔드 개발자 업무역량에 대한 최소 기준과 대비책 (원투코딩 OneTwoCoding) https://www.youtube.com/watch?v=vixYMoSJZfE"
   },
   {
@@ -474,15 +1645,57 @@
     "difficulty": 1,
     "interviewerQuestion": "ERD를 직접 설계해 보셨다면, 작성자와 게시글처럼 1:N 관계, 계정과 유저 프로필처럼 1:1 관계를 테이블로 어떻게 표현하시는지 설명해 주시겠어요? N:M 관계는 어떻게 하시는지도 궁금합니다.",
     "choices": [
-      { "text": "1:N은 N쪽 테이블(게시글)에 1쪽의 PK를 외래키로 두고, 1:1은 한쪽에 외래키를 두되 UNIQUE 제약을 걸며, N:M은 두 테이블의 PK를 외래키로 갖는 중간(연결) 테이블로 풀어낸다", "correct": true },
-      { "text": "1:N 관계는 작성자 테이블에 게시글 ID 목록을 콤마로 이어 붙인 컬럼을 두는 것이 정석이다", "correct": false },
-      { "text": "1:1 관계는 반드시 두 테이블을 하나로 합쳐야 하며, 테이블을 나누는 것은 잘못된 설계다", "correct": false },
-      { "text": "RDB는 N:M 관계를 외래키 하나로 직접 표현할 수 있으므로 중간 테이블이 필요 없다", "correct": false }
+      {
+        "text": "1:N은 N쪽(게시글)에 1쪽 PK를 외래키로 두고, 1:1은 한쪽 외래키에 UNIQUE 제약을 걸며, N:M은 양쪽 PK를 외래키로 갖는 연결 테이블로 푼다",
+        "correct": true
+      },
+      {
+        "text": "1:N 관계는 작성자 테이블에 그 작성자가 쓴 게시글 ID 목록을 콤마로 이어 붙인 컬럼을 두는 것이 정석이고, 조회할 때 그 문자열을 분리해 게시글을 찾는다",
+        "correct": false
+      },
+      {
+        "text": "1:1 관계는 반드시 두 테이블을 하나로 합쳐야 하며, 계정과 프로필처럼 테이블을 나누는 것은 정규화 원칙을 어기는 잘못된 설계다",
+        "correct": false
+      },
+      {
+        "text": "RDB는 N:M 관계를 한쪽 테이블의 외래키 하나로 직접 표현할 수 있으므로, 학생과 강의 사이에 수강 같은 중간 테이블은 필요 없다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "관계형 모델에서 한 컬럼에는 하나의 값만 들어가야 하므로 1:N은 N쪽이 1쪽을 참조하는 외래키로 표현합니다. 1:1은 외래키에 UNIQUE를 걸어 한 행만 연결되도록 보장하며, 자주 안 쓰는 컬럼 분리나 보안상 이유로 테이블을 나누는 것은 흔한 설계입니다. N:M은 직접 표현할 수 없어 연결 테이블로 1:N 두 개로 분해합니다.",
     "modelAnswer": "1:N 관계는 N쪽, 즉 게시글 테이블에 작성자 ID를 외래키로 두는 방식으로 표현합니다. 1:1 관계는 계정과 프로필 중 주로 조회하는 쪽에 상대 PK를 외래키로 두고 UNIQUE 제약을 걸어 하나만 연결되도록 보장하고, 아예 프로필의 PK를 계정 PK와 같게 쓰는 방법도 있습니다. N:M 관계는 RDB가 직접 표현할 수 없어서 학생과 강의라면 수강 테이블처럼 양쪽 PK를 외래키로 갖는 연결 테이블을 만들어 1:N 두 개로 풉니다. 실무에서는 연결 테이블에 신청 일시나 상태 같은 속성이 금방 붙기 때문에, JPA에서도 @ManyToMany 대신 연결 엔티티를 직접 만드는 편입니다.",
-    "keywordGroups": [["외래키", "foreign key", "fk"], ["1:n", "일대다", "1대n"], ["1:1", "일대일", "unique"], ["n:m", "다대다", "n:n"], ["중간 테이블", "연결 테이블", "매핑 테이블", "조인 테이블"]],
-    "followUps": ["외래키 제약 조건을 실제 DB에 거는 것과 안 거는 것은 각각 어떤 장단점이 있나요?", "1:1 관계에서 외래키는 어느 테이블에 두는 게 좋을까요?"],
+    "keywordGroups": [
+      [
+        "외래키",
+        "foreign key",
+        "fk"
+      ],
+      [
+        "1:n",
+        "일대다",
+        "1대n"
+      ],
+      [
+        "1:1",
+        "일대일",
+        "unique"
+      ],
+      [
+        "n:m",
+        "다대다",
+        "n:n"
+      ],
+      [
+        "중간 테이블",
+        "연결 테이블",
+        "매핑 테이블",
+        "조인 테이블"
+      ]
+    ],
+    "followUps": [
+      "외래키 제약 조건을 실제 DB에 거는 것과 안 거는 것은 각각 어떤 장단점이 있나요?",
+      "1:1 관계에서 외래키는 어느 테이블에 두는 게 좋을까요?"
+    ],
     "source": "YouTube: 신입 백엔드 개발자 업무역량에 대한 최소 기준과 대비책 (원투코딩 OneTwoCoding) https://www.youtube.com/watch?v=vixYMoSJZfE"
   },
   {
@@ -492,15 +1705,61 @@
     "difficulty": 2,
     "interviewerQuestion": "테이블이 너무 커져서 파티셔닝을 고려한다고 해 볼게요. 파티셔닝이 무엇인지, 수평 파티셔닝과 수직 파티셔닝은 어떻게 다른지, 그리고 샤딩과는 뭐가 다른지 설명해 주시겠어요?",
     "choices": [
-      { "text": "파티셔닝은 큰 테이블을 논리적으로는 하나로 둔 채 물리적으로 나누는 것으로, 수평은 행을 범위·해시 등으로, 수직은 컬럼을 나누며, 샤딩은 수평으로 나눈 조각을 서로 다른 DB 서버에 분산하는 것이다", "correct": true },
-      { "text": "파티셔닝은 항상 컬럼 단위로만 나누는 것을 의미하고, 행 단위로 나누는 것은 모두 샤딩이라고 부른다", "correct": false },
-      { "text": "파티셔닝을 하면 쿼리 조건과 상관없이 모든 쿼리가 자동으로 빨라진다", "correct": false },
-      { "text": "샤딩은 한 DB 서버 안에서 테이블을 나누는 것이고, 파티셔닝은 여러 서버로 나누는 것이다", "correct": false }
+      {
+        "text": "큰 테이블을 논리적으로는 하나로 둔 채 물리적으로 나누는 것으로, 수평은 행을, 수직은 컬럼을 나누며, 샤딩은 수평 분할 조각을 여러 DB 서버에 두는 것이다",
+        "correct": true
+      },
+      {
+        "text": "파티셔닝은 항상 컬럼 단위로 나누는 것만 의미하고, 행 단위로 나누는 것은 한 서버 안에서 하든 여러 서버로 하든 모두 샤딩이라고 부른다",
+        "correct": false
+      },
+      {
+        "text": "파티셔닝을 하면 파티션 키 조건이 없는 쿼리를 포함해 모든 쿼리가 자동으로 필요한 파티션만 읽게 되어, 쿼리 조건과 상관없이 항상 빨라지고 인덱스도 필요 없어진다",
+        "correct": false
+      },
+      {
+        "text": "샤딩은 한 DB 서버 안에서 하나의 테이블을 여러 개로 나누는 것이고, 파티셔닝은 테이블을 여러 DB 서버로 나눠 쓰기를 분산하는 것이다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "일반적으로 MySQL·PostgreSQL에서 파티셔닝이라고 하면 같은 DB 안에서 하나의 테이블을 날짜 범위나 해시 기준으로 행을 나누는 수평 파티셔닝을 가리키는 경우가 많고, 컬럼을 별도 테이블로 떼는 것은 수직 파티셔닝입니다. 파티션 키가 조건에 있어야 불필요한 파티션을 건너뛰는 파티션 프루닝이 일어나므로 모든 쿼리가 빨라지지는 않습니다. 샤딩은 수평 분할 조각을 여러 서버에 나눠 쓰기와 용량을 확장하는 것입니다.",
     "modelAnswer": "파티셔닝은 애플리케이션에서는 하나의 테이블로 보이지만 내부적으로는 여러 조각으로 나눠 저장하는 기법입니다. 수평 파티셔닝은 주문 테이블을 월별 범위나 회원 ID 해시처럼 행 기준으로 나누는 것이고, 수직 파티셔닝은 자주 안 쓰는 큰 컬럼이나 본문 같은 컬럼을 별도 테이블로 떼어 내는 것입니다. 쿼리에 파티션 키 조건이 있으면 필요한 파티션만 읽는 파티션 프루닝이 일어나고, 오래된 데이터를 파티션 단위로 DROP할 수 있어 대량 삭제도 빨라집니다. 샤딩은 이렇게 행 단위로 나눈 조각을 아예 서로 다른 DB 서버에 두는 것이라 쓰기와 용량까지 확장되지만, 샤드 간 조인과 트랜잭션이 어려워집니다. 예를 들어 로그성 테이블은 월별 파티셔닝으로 보관 기간이 지난 파티션을 통째로 지우는 방식이 실무에서 많이 쓰입니다.",
-    "keywordGroups": [["수평", "horizontal", "행 단위", "row"], ["수직", "vertical", "컬럼 단위", "column"], ["샤딩", "sharding", "샤드"], ["파티션 프루닝", "partition pruning", "프루닝", "파티션 키"], ["범위", "range", "해시", "hash"]],
-    "followUps": ["MySQL에서 파티션 테이블의 PK나 유니크 키에는 어떤 제약이 있나요?", "파티션 키 조건이 없는 쿼리는 어떻게 실행되나요?", "해시 기반 샤딩에서 샤드를 추가하면 어떤 문제가 생기나요?"],
+    "keywordGroups": [
+      [
+        "수평",
+        "horizontal",
+        "행 단위",
+        "row"
+      ],
+      [
+        "수직",
+        "vertical",
+        "컬럼 단위",
+        "column"
+      ],
+      [
+        "샤딩",
+        "sharding",
+        "샤드"
+      ],
+      [
+        "파티션 프루닝",
+        "partition pruning",
+        "프루닝",
+        "파티션 키"
+      ],
+      [
+        "범위",
+        "range",
+        "해시",
+        "hash"
+      ]
+    ],
+    "followUps": [
+      "MySQL에서 파티션 테이블의 PK나 유니크 키에는 어떤 제약이 있나요?",
+      "파티션 키 조건이 없는 쿼리는 어떻게 실행되나요?",
+      "해시 기반 샤딩에서 샤드를 추가하면 어떤 문제가 생기나요?"
+    ],
     "source": "YouTube: 개발자 전공 면접 - 3. 데이터베이스 (개발자 장고) https://www.youtube.com/watch?v=xkCeakMCKHc / 웹 조사: 개발자 기술면접 꼬리물기 질문 - Partitioning and Sharding (https://chained-tech-interview-questions.gitbook.io/ctiq/03-database/partitioning-and-sharding)"
   },
   {
@@ -510,15 +1769,57 @@
     "difficulty": 3,
     "interviewerQuestion": "MySQL InnoDB에서는 PK가 클러스터드 인덱스라고 하는데요, 클러스터드 인덱스와 세컨더리 인덱스가 어떻게 다르고, 세컨더리 인덱스로 조회하면 내부적으로 어떤 과정을 거치는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "클러스터드 인덱스는 리프 노드에 행 데이터 자체가 PK 순서로 저장되고, 세컨더리 인덱스 리프에는 인덱스 컬럼과 PK 값이 들어 있어 세컨더리 인덱스로 찾은 뒤 PK로 클러스터드 인덱스를 한 번 더 탐색한다", "correct": true },
-      { "text": "세컨더리 인덱스 리프에는 행의 물리 디스크 주소가 저장되어 있어 PK와 상관없이 바로 행을 읽는다", "correct": false },
-      { "text": "클러스터드 인덱스는 테이블마다 여러 개 만들 수 있으며, 컬럼마다 하나씩 만드는 것이 일반적이다", "correct": false },
-      { "text": "InnoDB는 PK가 없으면 클러스터드 인덱스 없이 행을 입력 순서대로 힙에 쌓는다", "correct": false }
+      {
+        "text": "클러스터드 인덱스는 리프에 행 데이터가 PK 순으로 저장되고, 세컨더리 인덱스 리프에는 인덱스 컬럼과 PK가 있어 찾은 PK로 클러스터드 인덱스를 다시 탐색한다",
+        "correct": true
+      },
+      {
+        "text": "세컨더리 인덱스 리프에는 행의 물리 디스크 주소가 저장되어 있어서, PK를 거치지 않고 바로 행을 읽으므로 클러스터드 인덱스를 다시 탐색할 일이 없고 행이 옮겨져도 영향이 없다",
+        "correct": false
+      },
+      {
+        "text": "클러스터드 인덱스는 테이블마다 여러 개 만들 수 있고 컬럼마다 하나씩 두는 것이 일반적이며, 세컨더리 인덱스는 PK 컬럼에만 만들 수 있다",
+        "correct": false
+      },
+      {
+        "text": "InnoDB는 PK가 없으면 클러스터드 인덱스 없이 행을 입력 순서대로 힙 파일에 쌓고, 세컨더리 인덱스는 그 힙의 행 번호를 가리킨다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "InnoDB 테이블은 PK 기준 B+Tree인 클러스터드 인덱스 자체가 데이터 저장소이므로 테이블당 하나뿐입니다. 세컨더리 인덱스는 물리 주소 대신 PK를 갖고 있어서 행이 페이지 분할 등으로 이동해도 세컨더리 인덱스를 고칠 필요가 없습니다. PK가 없으면 NOT NULL 유니크 인덱스를, 그것도 없으면 숨겨진 row ID로 클러스터드 인덱스를 만듭니다.",
     "modelAnswer": "클러스터드 인덱스는 인덱스의 리프 노드에 실제 행 데이터가 PK 순서대로 저장되는 구조라, InnoDB에서는 PK 인덱스가 곧 테이블이고 테이블당 하나만 존재합니다. 세컨더리 인덱스는 리프에 인덱스 컬럼 값과 해당 행의 PK를 갖고 있어서, 세컨더리 인덱스로 PK를 찾은 다음 그 PK로 클러스터드 인덱스를 다시 타고 내려가 행을 읽습니다. 그래서 세컨더리 인덱스로 많은 행을 읽으면 이 추가 탐색이 랜덤 I/O가 되어 느려지고, 필요한 컬럼이 인덱스에 다 있으면 이 과정을 생략하는 커버링 인덱스가 효과적입니다. 또 모든 세컨더리 인덱스가 PK를 품고 있으니 PK는 짧고 순차적으로 증가하는 값이 유리하다고 판단해서, 프로젝트에서도 BIGINT auto increment를 PK로 썼습니다.",
-    "keywordGroups": [["클러스터드", "clustered", "클러스터링"], ["세컨더리", "secondary", "보조 인덱스"], ["리프", "leaf"], ["pk", "기본키", "primary key"], ["랜덤 i/o", "추가 탐색", "다시 조회", "두 번"]],
-    "followUps": ["세컨더리 인덱스가 행 주소 대신 PK를 저장하는 이유는 무엇일까요?", "PK를 랜덤 UUID로 하면 클러스터드 인덱스에 어떤 영향이 있나요?", "PostgreSQL은 클러스터드 인덱스 구조가 아닌데, 그럼 인덱스가 무엇을 가리키나요?"],
+    "keywordGroups": [
+      [
+        "클러스터드",
+        "clustered",
+        "클러스터링"
+      ],
+      [
+        "세컨더리",
+        "secondary",
+        "보조 인덱스"
+      ],
+      [
+        "리프",
+        "leaf"
+      ],
+      [
+        "pk",
+        "기본키",
+        "primary key"
+      ],
+      [
+        "랜덤 i/o",
+        "추가 탐색",
+        "다시 조회",
+        "두 번"
+      ]
+    ],
+    "followUps": [
+      "세컨더리 인덱스가 행 주소 대신 PK를 저장하는 이유는 무엇일까요?",
+      "PK를 랜덤 UUID로 하면 클러스터드 인덱스에 어떤 영향이 있나요?",
+      "PostgreSQL은 클러스터드 인덱스 구조가 아닌데, 그럼 인덱스가 무엇을 가리키나요?"
+    ],
     "source": "웹 조사: MySQL Reference Manual - Clustered and Secondary Indexes (https://dev.mysql.com/doc/refman/8.0/en/innodb-index-types.html), velog 클러스터링 인덱스 정리 (https://velog.io/@saewoohan/클러스터링-인덱스)"
   },
   {
@@ -528,15 +1829,55 @@
     "difficulty": 3,
     "interviewerQuestion": "MySQL InnoDB는 REPEATABLE READ에서도 팬텀 리드가 거의 생기지 않는다고 하는데요, 갭 락과 넥스트 키 락이 무엇이고 어떻게 팬텀을 막는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "갭 락은 인덱스 레코드 사이의 빈 구간을 잠가 새 INSERT를 막고, 넥스트 키 락은 레코드 락과 그 앞 갭 락을 합친 것으로, 잠금 읽기나 UPDATE 시 범위를 이렇게 잠가 다른 트랜잭션이 범위 안에 행을 끼워 넣지 못하게 한다", "correct": true },
-      { "text": "갭 락은 테이블 전체를 잠그는 락이라서 걸리는 순간 다른 트랜잭션의 모든 읽기와 쓰기가 멈춘다", "correct": false },
-      { "text": "넥스트 키 락은 일반 SELECT에도 항상 걸리므로 REPEATABLE READ에서는 읽기끼리도 서로 기다린다", "correct": false },
-      { "text": "팬텀 리드는 이미 있는 행의 값이 바뀌는 현상이라 행 락만으로 완전히 막을 수 있고 갭 락은 관련이 없다", "correct": false }
+      {
+        "text": "갭 락은 인덱스 레코드 사이 빈 구간을 잠가 INSERT를 막고, 넥스트 키 락은 레코드 락과 그 앞 갭 락을 합친 것으로, 잠금 읽기·UPDATE 시 범위에 행이 끼지 못하게 한다",
+        "correct": true
+      },
+      {
+        "text": "갭 락은 테이블 전체를 잠그는 락이라 걸리는 순간 다른 트랜잭션의 모든 읽기와 쓰기가 멈추며, 그래서 팬텀뿐 아니라 모든 이상 현상이 한꺼번에 사라진다",
+        "correct": false
+      },
+      {
+        "text": "넥스트 키 락은 일반 SELECT에도 항상 걸리므로 REPEATABLE READ에서는 읽기끼리도 서로 기다리게 되고, 바로 이 읽기 대기 덕분에 다른 트랜잭션이 범위에 끼어들지 못해 팬텀이 생기지 않는다",
+        "correct": false
+      },
+      {
+        "text": "팬텀 리드는 이미 있는 행의 값이 바뀌는 현상이라 행 락만으로 완전히 막을 수 있고, 갭 락은 팬텀과 관계없이 데드락 방지용으로만 쓰이는 락이다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "팬텀은 같은 범위를 다시 조회했을 때 없던 행이 새로 보이는 현상이라 기존 행만 잠가서는 막을 수 없습니다. InnoDB는 잠금 읽기(FOR UPDATE, FOR SHARE)와 UPDATE/DELETE에서 인덱스 레코드와 그 사이 갭을 함께 잠가 INSERT를 막고, 일반 SELECT는 락 없이 MVCC 스냅샷을 읽어 일관성을 유지합니다. 갭 락끼리는 충돌하지 않지만 INSERT와는 충돌해 데드락의 원인이 되기도 합니다.",
     "modelAnswer": "팬텀 리드는 같은 범위를 다시 읽었을 때 다른 트랜잭션이 넣은 새 행이 보이는 현상인데, 아직 존재하지 않는 행이라 일반 레코드 락으로는 막을 수 없습니다. 그래서 InnoDB는 인덱스 레코드 사이의 빈 구간을 잠그는 갭 락과, 레코드 락에 그 앞 갭까지 합친 넥스트 키 락을 씁니다. SELECT ... FOR UPDATE나 UPDATE로 age BETWEEN 20 AND 30 같은 범위를 잠그면 그 구간에 다른 트랜잭션이 INSERT하지 못하고 대기하게 됩니다. 일반 SELECT는 락 대신 MVCC 스냅샷을 읽기 때문에 역시 새 행이 보이지 않습니다. 다만 인덱스가 없는 조건으로 잠그면 넓은 범위가 잠기고 갭 락과 INSERT가 엉켜 데드락이 날 수 있어서, 잠금 쿼리의 조건 컬럼에는 인덱스를 꼭 확인합니다.",
-    "keywordGroups": [["갭 락", "gap lock", "갭락"], ["넥스트 키 락", "next-key lock", "넥스트키"], ["팬텀", "phantom"], ["insert", "삽입"], ["mvcc", "스냅샷", "snapshot"]],
-    "followUps": ["READ COMMITTED로 바꾸면 갭 락은 어떻게 되나요?", "유니크 인덱스로 존재하는 행 하나를 FOR UPDATE하면 어떤 락이 걸리나요?", "갭 락 때문에 데드락이 생기는 시나리오를 설명해 주시겠어요?"],
+    "keywordGroups": [
+      [
+        "갭 락",
+        "gap lock",
+        "갭락"
+      ],
+      [
+        "넥스트 키 락",
+        "next-key lock",
+        "넥스트키"
+      ],
+      [
+        "팬텀",
+        "phantom"
+      ],
+      [
+        "insert",
+        "삽입"
+      ],
+      [
+        "mvcc",
+        "스냅샷",
+        "snapshot"
+      ]
+    ],
+    "followUps": [
+      "READ COMMITTED로 바꾸면 갭 락은 어떻게 되나요?",
+      "유니크 인덱스로 존재하는 행 하나를 FOR UPDATE하면 어떤 락이 걸리나요?",
+      "갭 락 때문에 데드락이 생기는 시나리오를 설명해 주시겠어요?"
+    ],
     "source": "웹 조사: MySQL Reference Manual - InnoDB Locking (https://dev.mysql.com/doc/refman/8.0/en/innodb-locking.html), 개발자 기술면접 꼬리물기 질문 - 격리 수준(MySQL) (https://chained-tech-interview-questions.gitbook.io/ctiq/database/mysql)"
   },
   {
@@ -546,15 +1887,56 @@
     "difficulty": 3,
     "interviewerQuestion": "커밋된 데이터는 서버가 갑자기 죽어도 사라지지 않아야 하잖아요. DB가 이걸 어떻게 보장하는지 WAL, redo 로그, undo 로그를 중심으로 설명해 주시겠어요?",
     "choices": [
-      { "text": "변경 내용을 데이터 파일보다 먼저 로그에 순차 기록하는 WAL 원칙으로, 커밋 시 redo 로그만 디스크에 확실히 쓰고, 장애 후에는 redo로 커밋된 변경을 재적용하고 undo로 커밋되지 않은 변경을 되돌린다", "correct": true },
-      { "text": "커밋할 때마다 변경된 데이터 페이지 전체를 즉시 디스크의 데이터 파일에 덮어쓰기 때문에 로그는 필요 없다", "correct": false },
-      { "text": "undo 로그는 장애 후 커밋된 트랜잭션을 다시 적용하는 용도이고, redo 로그는 롤백 용도이다", "correct": false },
-      { "text": "WAL은 로그를 메모리에만 쌓아 두었다가 체크포인트 때 한 번에 쓰기 때문에, 커밋 직후 장애가 나면 데이터가 유실되는 것이 정상이다", "correct": false }
+      {
+        "text": "변경을 데이터 파일보다 먼저 로그에 순차 기록하는 WAL로, 커밋 시 redo 로그만 디스크에 확실히 쓰고, 장애 후 redo로 커밋분을 재적용하고 undo로 미커밋분을 되돌린다",
+        "correct": true
+      },
+      {
+        "text": "커밋할 때마다 변경된 데이터 페이지 전체를 즉시 데이터 파일에 덮어쓰기 때문에 장애가 나도 파일이 항상 최신이고, 그래서 별도의 로그나 체크포인트라는 개념 자체가 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "undo 로그는 장애 후 커밋된 트랜잭션을 다시 적용하는 용도이고 redo 로그는 커밋되지 않은 변경을 롤백하는 용도라, 둘 다 원자성만 담당한다",
+        "correct": false
+      },
+      {
+        "text": "WAL은 로그를 메모리에만 쌓아 두었다가 체크포인트 때 한 번에 쓰기 때문에, 커밋 직후 장애가 나면 커밋된 데이터가 유실되는 것이 정상이다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "데이터 페이지를 매번 랜덤하게 쓰는 것은 느리므로 DB는 변경을 로그에 순차로 먼저 쓰고 페이지는 나중에 체크포인트로 반영합니다. redo는 지속성(커밋된 변경의 재적용), undo는 원자성(미완료 변경의 되돌림)을 담당하며 InnoDB에서 undo는 MVCC의 이전 버전 제공에도 쓰입니다. PostgreSQL의 WAL은 redo 성격이고, 이전 버전은 테이블 안의 튜플로 남겨 둡니다.",
     "modelAnswer": "DB는 데이터 파일을 바로 고치기 전에 변경 내용을 로그에 먼저 기록하는 WAL 원칙으로 지속성을 보장합니다. 커밋 시점에는 랜덤 위치의 데이터 페이지 대신 순차 쓰기인 redo 로그만 디스크에 확실히 flush하면 되기 때문에 빠르고, 실제 페이지는 나중에 체크포인트로 반영합니다. 장애 후 재시작하면 redo 로그를 따라 커밋됐지만 페이지에 반영 안 된 변경을 다시 적용하고, undo 로그로 커밋되지 않은 트랜잭션의 변경을 되돌립니다. InnoDB에서는 undo 로그가 롤백뿐 아니라 MVCC에서 이전 버전을 읽는 데도 쓰이기 때문에, 오래 열린 트랜잭션이 있으면 undo가 정리되지 못하고 쌓인다는 점도 운영에서 주의합니다.",
-    "keywordGroups": [["wal", "write-ahead", "선행 기록", "로그 선행"], ["redo", "리두"], ["undo", "언두"], ["체크포인트", "checkpoint"], ["지속성", "durability", "원자성", "atomicity"]],
-    "followUps": ["innodb_flush_log_at_trx_commit 값을 바꾸면 성능과 안정성이 어떻게 달라지나요?", "MySQL의 binlog와 redo 로그는 어떻게 다른가요?", "체크포인트 간격이 너무 길면 어떤 문제가 생기나요?"],
+    "keywordGroups": [
+      [
+        "wal",
+        "write-ahead",
+        "선행 기록",
+        "로그 선행"
+      ],
+      [
+        "redo",
+        "리두"
+      ],
+      [
+        "undo",
+        "언두"
+      ],
+      [
+        "체크포인트",
+        "checkpoint"
+      ],
+      [
+        "지속성",
+        "durability",
+        "원자성",
+        "atomicity"
+      ]
+    ],
+    "followUps": [
+      "innodb_flush_log_at_trx_commit 값을 바꾸면 성능과 안정성이 어떻게 달라지나요?",
+      "MySQL의 binlog와 redo 로그는 어떻게 다른가요?",
+      "체크포인트 간격이 너무 길면 어떤 문제가 생기나요?"
+    ],
     "source": "웹 조사: Write-ahead logging - Wikipedia (https://en.wikipedia.org/wiki/Write-ahead_logging), velog MySQL Redo / Undo Log 정리 (https://velog.io/@pk3669/Mysql-Redo-Undo-Log)"
   },
   {
@@ -564,15 +1946,57 @@
     "difficulty": 2,
     "interviewerQuestion": "재고가 1개 남은 상품에 주문 두 건이 동시에 들어왔는데 둘 다 성공해서 재고가 -1이 됐다고 해 볼게요. 왜 트랜잭션을 걸었는데도 이런 일이 생기는지, 그리고 낙관적 락과 비관적 락 중 무엇으로 어떻게 막으시겠는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "두 트랜잭션이 같은 재고를 읽고 각자 계산해 덮어쓰는 갱신 손실 때문이며, 충돌이 잦고 실패 비용이 크면 SELECT ... FOR UPDATE 같은 비관적 락으로 먼저 잠그고, 충돌이 드물면 버전 컬럼으로 커밋 시 충돌을 감지하는 낙관적 락과 재시도를 쓴다", "correct": true },
-      { "text": "@Transactional만 붙이면 같은 행에 대한 동시 요청이 자동으로 한 줄로 직렬화되므로 이런 문제는 생기지 않는다", "correct": false },
-      { "text": "낙관적 락은 DB에 행 락을 미리 걸어 두는 방식이라 충돌이 많은 상황에서 가장 성능이 좋다", "correct": false },
-      { "text": "격리 수준을 READ UNCOMMITTED로 낮추면 다른 트랜잭션의 변경을 바로 볼 수 있으므로 갱신 손실이 해결된다", "correct": false }
+      {
+        "text": "같은 재고를 읽고 각자 덮어쓰는 갱신 손실 때문이며, 충돌이 잦으면 FOR UPDATE 같은 비관적 락으로 먼저 잠그고, 드물면 버전 컬럼으로 충돌을 감지하는 낙관적 락과 재시도를 쓴다",
+        "correct": true
+      },
+      {
+        "text": "@Transactional만 붙이면 같은 행에 대한 동시 요청이 자동으로 한 줄로 직렬화되므로, 트랜잭션을 건 상태에서는 이런 문제가 생길 수 없고 원인은 애플리케이션 캐시라고 봐야 한다",
+        "correct": false
+      },
+      {
+        "text": "낙관적 락은 읽는 시점에 DB에 행 락을 미리 걸어 두는 방식이라 충돌이 많은 상황에서 가장 성능이 좋고, 비관적 락은 버전 컬럼으로 충돌을 사후에 감지하는 방식이다",
+        "correct": false
+      },
+      {
+        "text": "격리 수준을 READ UNCOMMITTED로 낮추면 다른 트랜잭션이 바꾼 재고를 커밋 전에도 바로 볼 수 있으므로, 두 주문이 같은 값을 읽는 갱신 손실이 해결된다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "기본 격리 수준에서 일반 SELECT는 락 없이 스냅샷을 읽으므로 두 트랜잭션이 같은 재고 1을 읽고 각자 0으로 쓰는 갱신 손실이 생길 수 있습니다. 비관적 락은 읽을 때 배타 락을 걸어 순서를 강제하고, 낙관적 락은 version 조건으로 UPDATE해 영향받은 행이 0이면 충돌로 보고 재시도합니다. 격리 수준을 낮추면 오히려 더 많은 이상 현상이 생깁니다.",
     "modelAnswer": "트랜잭션을 걸어도 기본 격리 수준에서 일반 SELECT는 락 없이 읽기 때문에, 두 요청이 똑같이 재고 1을 읽고 각자 차감해서 저장하면 한쪽 변경이 덮어써지는 갱신 손실이 생깁니다. 비관적 락은 SELECT ... FOR UPDATE로 읽는 순간 행을 잠가서 다른 요청이 기다리게 하는 방식이라 정합성은 확실하지만 대기와 데드락 비용이 있습니다. 낙관적 락은 version 컬럼을 두고 UPDATE ... WHERE id = ? AND version = ?으로 갱신해서 바뀐 행이 없으면 충돌로 보고 재시도하는 방식이라, 충돌이 드문 곳에서 가볍습니다. 그래서 인기 상품 재고처럼 충돌이 잦으면 비관적 락이나 UPDATE stock = stock - 1 WHERE stock > 0 같은 원자적 UPDATE를 쓰고, 게시글 수정처럼 충돌이 드문 곳은 JPA @Version으로 낙관적 락을 걸었습니다.",
-    "keywordGroups": [["갱신 손실", "lost update", "덮어쓰"], ["비관적 락", "pessimistic", "for update"], ["낙관적 락", "optimistic", "@version", "버전"], ["재시도", "retry"], ["충돌", "conflict", "경합"]],
-    "followUps": ["낙관적 락에서 충돌이 나면 재시도는 어떻게 설계하시겠어요?", "서버가 여러 대일 때도 DB 락만으로 충분할까요?", "원자적 UPDATE 한 줄로 처리하는 방식은 어떤 한계가 있나요?"],
+    "keywordGroups": [
+      [
+        "갱신 손실",
+        "lost update",
+        "덮어쓰"
+      ],
+      [
+        "비관적 락",
+        "pessimistic",
+        "for update"
+      ],
+      [
+        "낙관적 락",
+        "optimistic",
+        "@version",
+        "버전"
+      ],
+      [
+        "재시도",
+        "retry"
+      ],
+      [
+        "충돌",
+        "conflict",
+        "경합"
+      ]
+    ],
+    "followUps": [
+      "낙관적 락에서 충돌이 나면 재시도는 어떻게 설계하시겠어요?",
+      "서버가 여러 대일 때도 DB 락만으로 충분할까요?",
+      "원자적 UPDATE 한 줄로 처리하는 방식은 어떤 한계가 있나요?"
+    ],
     "source": "웹 조사: velog \"동시에 같은 데이터를 수정하면 어떻게 되나요?\" 동시성 제어 가이드 (https://velog.io/@querydaily/a-deep-dive-into-concurrency-control-and-locking), velog 쇼핑몰 재고관리 동시성 문제 해결방법 탐구 (https://velog.io/@dangddoong/learning-solutions-concurrency-issues-e-commerce-inventory-management-logic)"
   },
   {
@@ -582,15 +2006,58 @@
     "difficulty": 3,
     "interviewerQuestion": "서버가 여러 대로 늘어난 상황에서 선착순 쿠폰 발급처럼 동시성 제어가 필요하다면 어떻게 하시겠어요? 분산 락을 쓴다면 어떤 방식이 있고 각각 주의할 점은 무엇인지 말씀해 주세요.",
     "choices": [
-      { "text": "애플리케이션 내부 락(synchronized)은 서버 한 대 안에서만 유효하므로, Redis(SET NX + 만료 시간, Redisson)나 MySQL Named Lock(GET_LOCK)처럼 모든 서버가 공유하는 저장소에 락을 두고, 만료 시간·해제 보장·락 범위와 트랜잭션 순서를 함께 설계한다", "correct": true },
-      { "text": "synchronized를 서비스 메서드에 붙이면 서버가 여러 대여도 JVM끼리 락을 공유하므로 충분하다", "correct": false },
-      { "text": "Redis 분산 락은 만료 시간을 두지 않는 것이 안전하다. 락을 잡은 서버가 죽어도 락이 계속 유지되어야 정합성이 지켜지기 때문이다", "correct": false },
-      { "text": "분산 락을 걸면 DB 트랜잭션이 필요 없으므로 락을 트랜잭션 안쪽에서 해제해도 아무 문제가 없다", "correct": false }
+      {
+        "text": "synchronized는 서버 한 대 안에서만 유효하므로 Redis(SET NX+만료)나 MySQL GET_LOCK처럼 모든 서버가 공유하는 곳에 락을 두고, 만료·해제와 트랜잭션 순서를 설계한다",
+        "correct": true
+      },
+      {
+        "text": "synchronized를 서비스 메서드에 붙이면 서버가 여러 대여도 JVM끼리 네트워크로 락 정보를 자동 공유하므로, 별도 저장소 없이도 다중 서버 환경의 동시성 제어가 충분히 된다",
+        "correct": false
+      },
+      {
+        "text": "Redis 분산 락은 만료 시간을 두지 않는 것이 안전하다. 락을 잡은 서버가 죽더라도 락이 계속 유지되어야 다른 서버가 끼어들지 못해 정합성이 지켜지기 때문이다",
+        "correct": false
+      },
+      {
+        "text": "분산 락을 걸면 DB 트랜잭션이 필요 없어지므로, 락을 트랜잭션 커밋 전에 먼저 해제해도 다른 요청이 커밋 안 된 데이터를 볼 일이 없어 아무 문제가 없다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "synchronized나 ReentrantLock은 JVM 프로세스 단위라 다중 서버에서는 동작하지 않습니다. Redis 락은 SET key value NX PX로 원자적으로 획득하고 만료 시간으로 데드락을 막으며, Redisson은 pub/sub 기반 대기와 watchdog 자동 연장을 제공합니다. 락을 트랜잭션 커밋 전에 풀면 다른 요청이 아직 커밋되지 않은 데이터를 읽을 수 있으므로 락 획득 → 트랜잭션 → 커밋 → 락 해제 순서가 중요합니다.",
-    "modelAnswer": "synchronized 같은 애플리케이션 락은 JVM 하나 안에서만 유효해서, 서버가 여러 대면 모든 인스턴스가 공유하는 곳에 락을 둬야 합니다. 대표적으로 Redis에 SET NX와 만료 시간을 걸어 락을 잡는 방식이 있고, 실무에서는 재시도와 대기를 pub/sub으로 처리해 주는 Redisson을 많이 씁니다. 추가 인프라 없이 MySQL의 GET_LOCK 같은 Named Lock을 쓸 수도 있지만, 락이 커넥션에 묶여 있어서 커넥션 풀을 따로 관리해야 합니다. 주의할 점은 락 만료 시간을 작업 시간보다 넉넉히 잡되 서버가 죽어도 풀리게 해야 하고, 트랜잭션이 커밋된 뒤에 락을 해제해야 한다는 겁니다. 쿠폰 발급에서는 락을 쓰더라도 쿠폰 ID에 유니크 제약을 걸어 최종 방어선을 DB에 두는 게 안전하다고 생각합니다.",
-    "keywordGroups": [["분산 락", "distributed lock", "분산락"], ["redis", "redisson", "레디스"], ["setnx", "set nx", "nx"], ["만료", "ttl", "타임아웃", "lease"], ["named lock", "get_lock", "네임드 락"]],
-    "followUps": ["락을 트랜잭션 안에서 해제하면 어떤 문제가 생기나요?", "Redis 서버가 한 대뿐인데 그 Redis가 장애가 나면 어떻게 되나요?", "Lettuce로 직접 스핀 락을 구현하는 것과 Redisson을 쓰는 것은 어떻게 다른가요?"],
+    "modelAnswer": "synchronized 같은 애플리케이션 락은 JVM 하나 안에서만 유효해서, 서버가 여러 대면 모든 인스턴스가 공유하는 곳에 분산 락을 둬야 합니다. 대표적으로 Redis에 SET NX와 만료 시간을 걸어 락을 잡는 방식이 있고, 실무에서는 재시도와 대기를 pub/sub으로 처리해 주는 Redisson을 많이 씁니다. 추가 인프라 없이 MySQL의 GET_LOCK 같은 Named Lock을 쓸 수도 있지만, 락이 커넥션에 묶여 있어서 커넥션 풀을 따로 관리해야 합니다. 주의할 점은 락 만료 시간을 작업 시간보다 넉넉히 잡되 서버가 죽어도 풀리게 해야 하고, 트랜잭션이 커밋된 뒤에 락을 해제해야 한다는 겁니다. 쿠폰 발급에서는 락을 쓰더라도 쿠폰 ID에 유니크 제약을 걸어 최종 방어선을 DB에 두는 게 안전하다고 생각합니다.",
+    "keywordGroups": [
+      [
+        "분산 락",
+        "distributed lock",
+        "분산락"
+      ],
+      [
+        "redis",
+        "redisson",
+        "레디스"
+      ],
+      [
+        "setnx",
+        "set nx",
+        "nx"
+      ],
+      [
+        "만료",
+        "ttl",
+        "타임아웃",
+        "lease"
+      ],
+      [
+        "named lock",
+        "get_lock",
+        "네임드 락"
+      ]
+    ],
+    "followUps": [
+      "락을 트랜잭션 안에서 해제하면 어떤 문제가 생기나요?",
+      "Redis 서버가 한 대뿐인데 그 Redis가 장애가 나면 어떻게 되나요?",
+      "Lettuce로 직접 스핀 락을 구현하는 것과 Redisson을 쓰는 것은 어떻게 다른가요?"
+    ],
     "source": "웹 조사: velog 네임드 락 & Redis 분산 락 정리 (https://velog.io/@hyojhand/named-lock-distributed-lock-with-redis), 인프런 질문 \"DB락과 분산락\" (https://www.inflearn.com/community/questions/1529691/db락과-분산락)"
   },
   {
@@ -600,15 +2067,63 @@
     "difficulty": 2,
     "interviewerQuestion": "@Transactional 메서드 안에서 결제사 API 같은 외부 API를 호출하는 코드를 종종 보게 되는데요, 이렇게 하면 어떤 문제가 생길 수 있고 어떻게 개선하시겠어요?",
     "choices": [
-      { "text": "외부 응답을 기다리는 동안 DB 커넥션과 행 락을 계속 쥐고 있어 커넥션 풀 고갈·락 대기·데드락으로 번질 수 있고, DB 롤백으로 외부 호출은 되돌릴 수 없으므로 외부 호출을 트랜잭션 밖으로 빼고 상태 저장·보상 처리·타임아웃을 둔다", "correct": true },
-      { "text": "@Transactional 안에서 호출한 외부 API도 예외가 나면 DB와 함께 자동으로 롤백되므로 정합성 문제는 없다", "correct": false },
-      { "text": "트랜잭션은 커밋 시점에만 커넥션을 가져오므로 트랜잭션이 길어도 커넥션 풀에는 영향이 없다", "correct": false },
-      { "text": "외부 API는 느릴수록 트랜잭션 안에 넣어야 격리 수준 덕분에 응답이 빨라진다", "correct": false }
+      {
+        "text": "외부 응답을 기다리는 동안 커넥션과 행 락을 쥐어 풀 고갈·락 대기로 번질 수 있고, DB 롤백으로 외부 호출을 되돌릴 수 없으니 호출을 트랜잭션 밖으로 빼고 상태 저장·보상을 둔다",
+        "correct": true
+      },
+      {
+        "text": "@Transactional 안에서 호출한 외부 API도 예외가 나면 스프링이 해당 서비스에 취소 요청을 보내 DB와 함께 자동으로 롤백하므로, 정합성 문제가 없고 보상 처리도 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "트랜잭션은 커밋 시점에만 커넥션을 잠깐 가져와 쓰므로, 트랜잭션 안에서 외부 API를 몇 초씩 기다려도 커넥션 풀이나 다른 요청에는 영향이 없다",
+        "correct": false
+      },
+      {
+        "text": "외부 API는 느릴수록 트랜잭션 안에 넣어야 격리 수준 덕분에 다른 요청과 경합하지 않아 응답이 빨라지고, 타임아웃도 트랜잭션이 대신 관리해 준다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "Spring의 트랜잭션은 시작 시점에 커넥션을 획득해 끝날 때까지 점유하므로 외부 API가 느려지면 커넥션 풀과 톰캣 스레드가 함께 고갈됩니다. 또 DB 롤백은 이미 실행된 외부 결제나 알림을 취소하지 못합니다. 그래서 외부 호출을 트랜잭션 밖으로 분리하고, 결제 대기 같은 상태를 먼저 커밋한 뒤 결과에 따라 갱신하거나 보상 처리하는 방식이 일반적입니다.",
     "modelAnswer": "트랜잭션은 시작할 때 DB 커넥션을 잡아서 끝날 때까지 놓지 않기 때문에, 그 안에서 외부 API가 몇 초씩 걸리면 그동안 커넥션과 행 락을 계속 쥐고 있게 됩니다. 트래픽이 몰리면 커넥션 풀이 바닥나서 외부 API와 상관없는 요청까지 커넥션을 기다리다 실패하고, 락 대기가 길어져 데드락이 날 수도 있습니다. 또 외부 결제는 성공했는데 이후 DB 작업이 실패해 롤백되면, DB는 되돌아가도 결제는 되돌릴 수 없어서 정합성이 깨집니다. 그래서 저는 주문을 결제 대기 상태로 먼저 짧게 커밋하고, 트랜잭션 밖에서 타임아웃을 건 외부 호출을 한 뒤 결과에 따라 다시 짧은 트랜잭션으로 상태를 바꾸고, 실패하면 취소 API로 보상하는 구조로 나눕니다.",
-    "keywordGroups": [["커넥션", "connection", "커넥션 풀"], ["락", "lock", "락 대기"], ["롤백", "rollback", "되돌릴 수 없"], ["트랜잭션 밖", "트랜잭션 분리", "범위 최소화", "범위를 줄"], ["타임아웃", "timeout"], ["보상", "상태", "outbox", "아웃박스"]],
-    "followUps": ["외부 API 호출은 성공했는데 서버가 그 직후 죽으면 상태는 어떻게 맞추시겠어요?", "트랜잭션이 오래 열려 있으면 MySQL undo 로그에는 어떤 영향이 있나요?", "@TransactionalEventListener(AFTER_COMMIT)은 이 문제를 어떻게 도와주나요?"],
+    "keywordGroups": [
+      [
+        "커넥션",
+        "connection",
+        "커넥션 풀"
+      ],
+      [
+        "락",
+        "lock",
+        "락 대기"
+      ],
+      [
+        "롤백",
+        "rollback",
+        "되돌릴 수 없"
+      ],
+      [
+        "트랜잭션 밖",
+        "트랜잭션 분리",
+        "범위 최소화",
+        "범위를 줄"
+      ],
+      [
+        "타임아웃",
+        "timeout"
+      ],
+      [
+        "보상",
+        "상태",
+        "outbox",
+        "아웃박스"
+      ]
+    ],
+    "followUps": [
+      "외부 API 호출은 성공했는데 서버가 그 직후 죽으면 상태는 어떻게 맞추시겠어요?",
+      "트랜잭션이 오래 열려 있으면 MySQL undo 로그에는 어떤 영향이 있나요?",
+      "@TransactionalEventListener(AFTER_COMMIT)은 이 문제를 어떻게 도와주나요?"
+    ],
     "source": "웹 조사: hyoguoo tech-log 트랜잭션 범위 최소화를 통한 성능 및 안정성 향상 (https://hyoguoo.gitbook.io/tech-log/posts/minimize-transaction-scope), 인프런 질문 \"외부 API 호출이 실패한 경우 내 서비스 DB 데이터의 정합성\" (https://www.inflearn.com/community/questions/1686639)"
   },
   {
@@ -618,15 +2133,59 @@
     "difficulty": 2,
     "interviewerQuestion": "조회 성능 때문에 Redis 캐시를 붙였다고 해 볼게요. 어떤 캐시 전략을 쓰시겠고, DB 데이터가 바뀌었을 때 캐시와 DB가 어긋나지 않게 하려면 어떻게 하시겠어요?",
     "choices": [
-      { "text": "읽을 때 캐시를 먼저 보고 없으면 DB에서 읽어 채우는 Cache-Aside(Look-Aside)를 기본으로 하고, 수정 시에는 DB를 먼저 커밋한 뒤 캐시를 삭제(무효화)하며, TTL로 불일치가 생겨도 결국 맞춰지게 한다", "correct": true },
-      { "text": "캐시를 붙이면 DB와 캐시가 Redis에 의해 자동으로 동기화되므로 수정 시 따로 할 일이 없다", "correct": false },
-      { "text": "수정할 때는 캐시를 먼저 새 값으로 갱신하고 그 다음에 DB를 갱신해야 롤백이 나도 항상 일관성이 보장된다", "correct": false },
-      { "text": "TTL을 두면 정합성이 깨지므로 캐시 데이터에는 만료 시간을 두지 않는 것이 원칙이다", "correct": false }
+      {
+        "text": "읽을 때 캐시를 먼저 보고 없으면 DB에서 채우는 Cache-Aside를 쓰고, 수정 시에는 DB 커밋 후 캐시를 삭제하며, TTL로 불일치가 생겨도 결국 맞춰지게 한다",
+        "correct": true
+      },
+      {
+        "text": "캐시를 붙이면 Redis가 DB의 변경 로그를 구독해 DB와 캐시를 자동으로 동기화해 주므로, 데이터를 수정할 때 애플리케이션에서 따로 할 일이 없다",
+        "correct": false
+      },
+      {
+        "text": "수정할 때는 캐시를 먼저 새 값으로 갱신한 다음 DB를 갱신해야 하며, 이 순서를 지키면 DB 트랜잭션이 롤백되더라도 항상 일관성이 보장되므로 캐시 삭제는 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "TTL을 두면 만료 순간마다 정합성이 깨지므로 캐시 데이터에는 만료 시간을 두지 않는 것이 원칙이고, 변경분은 서버 재시작 때 한꺼번에 반영한다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "Cache-Aside는 캐시 장애 시에도 DB로 조회할 수 있어 가장 널리 쓰입니다. 갱신 시 캐시를 새 값으로 덮어쓰면 동시 요청 순서에 따라 오래된 값이 남을 수 있어 보통 DB 커밋 후 캐시 키를 삭제하고 다음 조회에서 다시 채웁니다. 캐시를 먼저 바꾸고 DB가 롤백되면 캐시에만 틀린 값이 남고, TTL은 놓친 무효화를 결국 회복시키는 안전장치입니다.",
-    "modelAnswer": "기본은 Cache-Aside, 즉 조회할 때 캐시를 먼저 보고 없으면 DB에서 읽어 캐시에 넣는 방식을 쓰겠습니다. 캐시가 죽어도 DB로 조회가 되니까 안정적이고, 실제로 읽히는 데이터만 캐시에 올라간다는 장점이 있습니다. 수정할 때는 DB 트랜잭션이 커밋된 다음 캐시를 새 값으로 덮어쓰기보다 키를 삭제해서 다음 조회 때 최신 값으로 다시 채우게 하는데, 덮어쓰기는 동시 요청 순서가 꼬이면 옛날 값이 남을 수 있기 때문입니다. 그리고 삭제가 실패하거나 누락될 수 있으니 TTL을 꼭 걸어서 불일치가 생겨도 일정 시간 뒤에는 맞춰지게 하고, 잔액처럼 강한 정합성이 필요한 데이터는 애초에 캐시하지 않습니다.",
-    "keywordGroups": [["cache-aside", "look-aside", "캐시 어사이드", "룩어사이드"], ["삭제", "무효화", "evict", "invalidate"], ["ttl", "만료"], ["커밋 후", "커밋 이후", "after commit", "db 먼저"], ["정합성", "일관성", "consistency"]],
-    "followUps": ["캐시가 한꺼번에 만료돼서 DB로 요청이 몰리는 상황은 어떻게 막으시겠어요?", "Write-Through와 Write-Back 방식은 어떤 경우에 쓰나요?", "로컬 캐시(Caffeine)와 Redis 같은 글로벌 캐시는 어떻게 골라 쓰시겠어요?"],
+    "modelAnswer": "기본은 Cache-Aside, 즉 조회할 때 캐시를 먼저 보고 없으면 DB에서 읽어 캐시에 넣는 방식을 쓰겠습니다. 캐시가 죽어도 DB로 조회가 되니까 안정적이고, 실제로 읽히는 데이터만 캐시에 올라간다는 장점이 있습니다. 수정할 때는 DB 트랜잭션 커밋 후에 캐시를 새 값으로 덮어쓰기보다 키를 삭제해서 다음 조회 때 최신 값으로 다시 채우게 하는데, 덮어쓰기는 동시 요청 순서가 꼬이면 옛날 값이 남을 수 있기 때문입니다. 그리고 삭제가 실패하거나 누락될 수 있으니 TTL을 꼭 걸어서 불일치가 생겨도 일정 시간 뒤에는 맞춰지게 하고, 잔액처럼 강한 정합성이 필요한 데이터는 애초에 캐시하지 않습니다.",
+    "keywordGroups": [
+      [
+        "cache-aside",
+        "look-aside",
+        "캐시 어사이드",
+        "룩어사이드"
+      ],
+      [
+        "삭제",
+        "무효화",
+        "evict",
+        "invalidate"
+      ],
+      [
+        "ttl",
+        "만료"
+      ],
+      [
+        "커밋 후",
+        "커밋 이후",
+        "after commit",
+        "db 먼저"
+      ],
+      [
+        "정합성",
+        "일관성",
+        "consistency"
+      ]
+    ],
+    "followUps": [
+      "캐시가 한꺼번에 만료돼서 DB로 요청이 몰리는 상황은 어떻게 막으시겠어요?",
+      "Write-Through와 Write-Back 방식은 어떤 경우에 쓰나요?",
+      "로컬 캐시(Caffeine)와 Redis 같은 글로벌 캐시는 어떻게 골라 쓰시겠어요?"
+    ],
     "source": "웹 조사: velog \"캐시 써보셨죠? 캐시 전략은요?\" (https://velog.io/@querydaily/cache-strategy), WikiDocs 캐시 일관성 문제: Cache-Aside vs Write-Through/Back (https://wikidocs.net/298687)"
   },
   {
@@ -636,15 +2195,57 @@
     "difficulty": 3,
     "interviewerQuestion": "운영 중인 수천만 건짜리 테이블에 컬럼을 추가하거나 인덱스를 만들어야 한다면 어떻게 진행하시겠어요? ALTER TABLE을 그냥 실행하면 어떤 위험이 있는지도 말씀해 주세요.",
     "choices": [
-      { "text": "MySQL 8.0은 컬럼 추가 등 일부 작업을 INSTANT/INPLACE로 온라인 처리하지만, ALTER는 메타데이터 락이 필요해 긴 트랜잭션이 있으면 뒤의 쿼리까지 줄줄이 막힐 수 있으므로 ALGORITHM·LOCK을 명시하고 긴 트랜잭션 확인, lock_wait_timeout 설정, 필요하면 gh-ost·pt-osc 같은 도구로 진행한다", "correct": true },
-      { "text": "ALTER TABLE은 데이터 양과 상관없이 항상 즉시 끝나고 어떤 락도 잡지 않으므로 피크 시간에 실행해도 된다", "correct": false },
-      { "text": "인덱스 추가는 읽기 전용 작업이라 메타데이터 락이나 복제 지연과는 관계가 없다", "correct": false },
-      { "text": "대용량 테이블 변경은 테이블을 DROP 후 다시 CREATE하는 것이 가장 안전한 표준 방법이다", "correct": false }
+      {
+        "text": "INSTANT/INPLACE로 온라인 처리되는 작업도 메타데이터 락은 필요해 긴 트랜잭션이 있으면 뒤 쿼리까지 막히므로, ALGORITHM·LOCK 명시, 긴 트랜잭션 확인, gh-ost 같은 도구를 쓴다",
+        "correct": true
+      },
+      {
+        "text": "ALTER TABLE은 데이터 양과 상관없이 메타데이터만 바꾸므로 항상 즉시 끝나고 어떤 락도 잡지 않아서, 트래픽이 가장 많은 피크 시간에 실행해도 서비스에 영향이 없다",
+        "correct": false
+      },
+      {
+        "text": "인덱스 추가는 기존 데이터를 읽기만 하는 읽기 전용 작업이라 메타데이터 락이나 레플리카 복제 지연과는 관계가 없으므로, 수천만 건이어도 별다른 준비 없이 피크 시간에 바로 실행해도 된다",
+        "correct": false
+      },
+      {
+        "text": "대용량 테이블 변경은 데이터를 덤프한 뒤 테이블을 DROP하고 새 스키마로 다시 CREATE해 적재하는 것이 서비스 중단 없이 진행할 수 있는 가장 안전한 표준 방법이다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "MySQL Online DDL은 작업 종류에 따라 INSTANT, INPLACE, COPY로 처리되며, ALGORITHM과 LOCK을 명시하면 기대한 방식이 불가능할 때 에러로 멈춰 의도치 않은 테이블 복사를 막습니다. 어떤 방식이든 시작과 끝에 배타적 메타데이터 락이 필요해서, 오래 열린 트랜잭션이 있으면 ALTER가 대기하고 그 뒤 쿼리들이 모두 막히는 장애가 납니다. 긴 DDL은 레플리카에서도 같은 시간만큼 복제 지연을 만듭니다.",
-    "modelAnswer": "먼저 그 변경이 MySQL에서 INSTANT나 INPLACE로 처리 가능한지 확인하고, ALGORITHM과 LOCK을 명시해서 의도치 않게 테이블 전체를 복사하는 방식으로 떨어지지 않게 하겠습니다. 가장 조심할 건 메타데이터 락인데, ALTER는 잠깐이라도 배타적 메타데이터 락이 필요해서 오래 열린 트랜잭션이 있으면 ALTER가 기다리고 그 뒤에 오는 일반 쿼리들까지 전부 막혀 장애가 날 수 있습니다. 그래서 실행 전에 processlist로 긴 트랜잭션이 없는지 보고, lock_wait_timeout을 짧게 걸어 오래 못 잡으면 포기하게 하고, 트래픽이 적은 시간에 진행합니다. 테이블 복사가 필요한 큰 변경은 gh-ost나 pt-online-schema-change처럼 새 테이블에 복사해 가며 마지막에 교체하는 도구를 쓰고, 레플리카 복제 지연도 같이 모니터링하겠습니다.",
-    "keywordGroups": [["online ddl", "온라인 ddl", "온라인 스키마"], ["instant", "inplace", "algorithm"], ["메타데이터 락", "metadata lock", "mdl"], ["긴 트랜잭션", "long transaction", "장기 트랜잭션"], ["gh-ost", "pt-online-schema-change", "pt-osc"]],
-    "followUps": ["메타데이터 락 대기로 쿼리가 줄줄이 막혔을 때 어떻게 원인을 찾으시겠어요?", "NOT NULL 컬럼을 기본값 없이 추가하는 건 어떤 문제가 있을까요?", "JPA ddl-auto=update를 운영에서 쓰면 안 되는 이유는 무엇인가요?"],
+    "modelAnswer": "먼저 그 변경이 MySQL Online DDL에서 INSTANT나 INPLACE로 처리 가능한지 확인하고, ALGORITHM과 LOCK을 명시해서 의도치 않게 테이블 전체를 복사하는 방식으로 떨어지지 않게 하겠습니다. 가장 조심할 건 메타데이터 락인데, ALTER는 잠깐이라도 배타적 메타데이터 락이 필요해서 오래 열린 트랜잭션이 있으면 ALTER가 기다리고 그 뒤에 오는 일반 쿼리들까지 전부 막혀 장애가 날 수 있습니다. 그래서 실행 전에 processlist로 긴 트랜잭션이 없는지 보고, lock_wait_timeout을 짧게 걸어 오래 못 잡으면 포기하게 하고, 트래픽이 적은 시간에 진행합니다. 테이블 복사가 필요한 큰 변경은 gh-ost나 pt-online-schema-change처럼 새 테이블에 복사해 가며 마지막에 교체하는 도구를 쓰고, 레플리카 복제 지연도 같이 모니터링하겠습니다.",
+    "keywordGroups": [
+      [
+        "online ddl",
+        "온라인 ddl",
+        "온라인 스키마"
+      ],
+      [
+        "instant",
+        "inplace",
+        "algorithm"
+      ],
+      [
+        "메타데이터 락",
+        "metadata lock",
+        "mdl"
+      ],
+      [
+        "긴 트랜잭션",
+        "long transaction",
+        "장기 트랜잭션"
+      ],
+      [
+        "gh-ost",
+        "pt-online-schema-change",
+        "pt-osc"
+      ]
+    ],
+    "followUps": [
+      "메타데이터 락 대기로 쿼리가 줄줄이 막혔을 때 어떻게 원인을 찾으시겠어요?",
+      "NOT NULL 컬럼을 기본값 없이 추가하는 건 어떤 문제가 있을까요?",
+      "JPA ddl-auto=update를 운영에서 쓰면 안 되는 이유는 무엇인가요?"
+    ],
     "source": "웹 조사: MySQL Reference Manual - Online DDL Performance and Concurrency (https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-performance.html), kimdubi 대용량 테이블 DDL 실패 시나리오 (https://kimdubi.github.io/mysql/ddl_failcase)"
   },
   {
@@ -654,15 +2255,54 @@
     "difficulty": 1,
     "interviewerQuestion": "데이터베이스에서 키의 종류로 슈퍼키, 후보키, 기본키, 대체키, 외래키가 있는데요, 각각 무엇인지, 그리고 기본키는 어떤 기준으로 고르시는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "슈퍼키는 유일성만 만족하는 속성 집합, 후보키는 유일성과 최소성을 모두 만족하는 키, 기본키는 후보키 중 대표로 고른 키(NULL 불가), 대체키는 나머지 후보키, 외래키는 다른 테이블의 키를 참조하는 컬럼이다", "correct": true },
-      { "text": "후보키는 유일성은 없어도 되고 최소성만 만족하면 되며, 슈퍼키는 후보키 중 하나를 고른 것이다", "correct": false },
-      { "text": "외래키는 참조하는 테이블에 없는 값도 자유롭게 넣을 수 있고, 그래서 참조 무결성과는 관계가 없다", "correct": false },
-      { "text": "기본키는 여러 개를 지정할 수 있으며, 기본키 컬럼에는 NULL도 한 번은 허용된다", "correct": false }
+      {
+        "text": "슈퍼키는 유일성만, 후보키는 유일성·최소성을 만족하는 키, 기본키는 후보키 중 고른 대표 키, 대체키는 남은 후보키, 외래키는 다른 테이블의 키를 참조하는 컬럼이다",
+        "correct": true
+      },
+      {
+        "text": "후보키는 유일성은 없어도 되고 최소성만 만족하면 되는 키이며, 슈퍼키는 후보키 중 하나를 대표로 고른 것이고, 대체키는 외래키를 부르는 다른 이름일 뿐이다",
+        "correct": false
+      },
+      {
+        "text": "외래키는 참조하는 테이블에 없는 값도 자유롭게 넣을 수 있어서 참조 무결성과는 관계가 없고, 기본키는 후보키 중 컬럼 수가 가장 많은 키를 고른다",
+        "correct": false
+      },
+      {
+        "text": "기본키는 한 테이블에 여러 개를 지정할 수 있고 기본키 컬럼에는 NULL도 한 번은 허용되며, 후보키는 최소성 없이 유일성만 만족하면 되는 키다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "포함 관계는 슈퍼키 ⊇ 후보키 ⊇ 기본키이며, 후보키는 속성을 하나라도 빼면 유일성이 깨지는 최소 집합입니다. 기본키는 테이블당 하나이고 NULL과 중복이 허용되지 않는 개체 무결성을 따릅니다. 외래키 값은 참조 대상 키에 존재하거나 NULL이어야 한다는 참조 무결성을 따릅니다.",
-    "modelAnswer": "슈퍼키는 행을 유일하게 구분할 수 있는 속성들의 집합이고, 그중에서 속성을 하나라도 빼면 구분이 안 되는 최소한의 집합이 후보키입니다. 후보키 중 테이블의 대표 식별자로 고른 것이 기본키이고 NULL과 중복이 허용되지 않으며, 선택받지 못한 나머지 후보키를 대체키라고 합니다. 외래키는 다른 테이블의 기본키를 참조하는 컬럼으로, 참조하는 값이 실제로 존재하거나 NULL이어야 한다는 참조 무결성을 보장합니다. 실무에서는 이메일이나 주민번호 같은 자연키는 바뀌거나 민감할 수 있어서 기본키는 비즈니스와 무관한 auto increment 대리키로 두고, 이메일에는 유니크 제약을 걸어 대체키처럼 씁니다.",
-    "keywordGroups": [["슈퍼키", "super key"], ["후보키", "candidate key"], ["기본키", "primary key", "pk"], ["외래키", "foreign key", "fk"], ["유일성", "최소성", "uniqueness"]],
-    "followUps": ["자연키 대신 대리키를 기본키로 쓰는 이유는 무엇인가요?", "복합 기본키는 언제 쓰고, JPA에서는 어떻게 매핑하나요?"],
+    "modelAnswer": "슈퍼키는 행을 유일하게 구분할 수 있는, 즉 유일성을 만족하는 속성들의 집합이고, 그중에서 속성을 하나라도 빼면 구분이 안 되는 최소성까지 갖춘 집합이 후보키입니다. 후보키 중 테이블의 대표 식별자로 고른 것이 기본키이고 NULL과 중복이 허용되지 않으며, 선택받지 못한 나머지 후보키를 대체키라고 합니다. 외래키는 다른 테이블의 기본키를 참조하는 컬럼으로, 참조하는 값이 실제로 존재하거나 NULL이어야 한다는 참조 무결성을 보장합니다. 실무에서는 이메일이나 주민번호 같은 자연키는 바뀌거나 민감할 수 있어서 기본키는 비즈니스와 무관한 auto increment 대리키로 두고, 이메일에는 유니크 제약을 걸어 대체키처럼 씁니다.",
+    "keywordGroups": [
+      [
+        "슈퍼키",
+        "super key"
+      ],
+      [
+        "후보키",
+        "candidate key"
+      ],
+      [
+        "기본키",
+        "primary key",
+        "pk"
+      ],
+      [
+        "외래키",
+        "foreign key",
+        "fk"
+      ],
+      [
+        "유일성",
+        "최소성",
+        "uniqueness"
+      ]
+    ],
+    "followUps": [
+      "자연키 대신 대리키를 기본키로 쓰는 이유는 무엇인가요?",
+      "복합 기본키는 언제 쓰고, JPA에서는 어떻게 매핑하나요?"
+    ],
     "source": "웹 조사: velog DB 면접 대비용 (https://velog.io/@new_guy/DB-면접-대비용), velog [면접준비] DataBase (https://velog.io/@ky0_hw/면접준비-DataBase)"
   },
   {
@@ -672,15 +2312,53 @@
     "difficulty": 2,
     "interviewerQuestion": "분산 데이터베이스 이야기를 하다 보면 CAP 이론이 자주 나오는데요, CAP 이론이 무엇을 말하는지, 그리고 최종적 일관성(Eventual Consistency)은 어떤 개념인지 설명해 주시겠어요?",
     "choices": [
-      { "text": "네트워크 분할이 생긴 순간에는 일관성과 가용성 중 하나를 포기해야 한다는 것이 핵심이고, 최종적 일관성은 잠시 노드마다 값이 달라도 결국 같은 값으로 수렴함을 보장한다", "correct": true },
-      { "text": "분산 시스템은 일관성, 가용성, 분할 내성 세 가지 중 항상 아무거나 두 개를 골라 설계할 수 있으므로 분할 내성을 포기한 CA 시스템을 만드는 것이 가장 일반적인 선택이다", "correct": false },
-      { "text": "CAP의 일관성은 ACID의 일관성과 같은 의미로, 트랜잭션 전후에 제약 조건이 지켜진다는 뜻이다", "correct": false },
-      { "text": "최종적 일관성은 쓰기가 끝나는 즉시 모든 노드에서 같은 값을 읽을 수 있음을 보장하는 가장 강한 일관성 모델이다", "correct": false }
+      {
+        "text": "네트워크 분할이 생긴 순간에는 일관성과 가용성 중 하나를 포기해야 한다는 것이 핵심이고, 최종적 일관성은 잠시 노드마다 값이 달라도 결국 같은 값으로 수렴함을 보장한다",
+        "correct": true
+      },
+      {
+        "text": "분산 시스템은 일관성, 가용성, 분할 내성 세 가지 중 항상 아무거나 두 개를 골라 설계할 수 있으므로 분할 내성을 포기한 CA 시스템을 만드는 것이 가장 일반적인 선택이다",
+        "correct": false
+      },
+      {
+        "text": "CAP의 일관성은 ACID의 일관성과 같은 의미로, 트랜잭션 전후에 제약 조건이 지켜진다는 뜻이다",
+        "correct": false
+      },
+      {
+        "text": "최종적 일관성은 쓰기가 끝나는 즉시 모든 노드에서 같은 값을 읽을 수 있음을 보장하는 가장 강한 일관성 모델이다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "CAP에서 분할 내성은 네트워크 장애가 실제로 생기는 분산 환경에서 사실상 포기할 수 없으므로, 분할 순간에 일관성(C)과 가용성(A) 중 무엇을 택하느냐의 문제로 보는 것이 정확합니다. CAP의 C는 모든 노드가 같은 최신 값을 보여 주는 것으로 ACID의 C와 다릅니다. 최종적 일관성은 즉시 일치를 보장하지 않고 업데이트가 멈추면 결국 수렴한다는 약한 모델입니다.",
     "modelAnswer": "CAP 이론은 분산 시스템이 일관성(consistency), 가용성(availability), 분할 내성(partition tolerance)을 동시에 완벽히 만족할 수 없다는 이론인데, 실제로는 네트워크 분할이 언젠가 생기니까 분할이 난 순간에 일관성과 가용성 중 무엇을 택하느냐의 문제로 이해하고 있습니다. 일관성을 택하면 동기화가 안 된 노드는 응답을 거부하고, 가용성을 택하면 오래된 값이라도 응답합니다. 여기서 C는 모든 노드가 같은 최신 값을 보여 준다는 뜻이라 ACID의 C와는 다릅니다. 최종적 일관성은 잠깐은 노드마다 값이 다를 수 있지만 쓰기가 멈추면 결국 같은 값으로 수렴한다는 보장이라, 좋아요 수나 피드처럼 약간 늦게 반영돼도 되는 데이터에 쓰고 결제나 재고처럼 틀리면 안 되는 데이터에는 강한 일관성을 택합니다. 분할이 없을 때도 지연 시간과 일관성 사이의 트레이드오프가 있다는 PACELC도 같이 고려합니다.",
-    "keywordGroups": [["cap"], ["일관성", "consistency"], ["가용성", "availability"], ["분할 내성", "partition tolerance"], ["최종적 일관성"], ["pacelc"]],
-    "followUps": ["MySQL 소스-레플리카 구성은 CAP 관점에서 어디에 가깝다고 보시나요?", "최종적 일관성을 택한 시스템에서 사용자가 자기 글이 안 보인다고 하면 어떻게 하시겠어요?", "PACELC에서 EL과 EC는 각각 어떤 선택인가요?"],
+    "keywordGroups": [
+      [
+        "cap"
+      ],
+      [
+        "일관성",
+        "consistency"
+      ],
+      [
+        "가용성",
+        "availability"
+      ],
+      [
+        "분할 내성",
+        "partition tolerance"
+      ],
+      [
+        "최종적 일관성"
+      ],
+      [
+        "pacelc"
+      ]
+    ],
+    "followUps": [
+      "MySQL 소스-레플리카 구성은 CAP 관점에서 어디에 가깝다고 보시나요?",
+      "최종적 일관성을 택한 시스템에서 사용자가 자기 글이 안 보인다고 하면 어떻게 하시겠어요?",
+      "PACELC에서 EL과 EC는 각각 어떤 선택인가요?"
+    ],
     "source": "웹 조사: ksundong/backend-interview-question (https://github.com/ksundong/backend-interview-question), zeikar/backend-interview-guide 트랜잭션과 일관성 (https://github.com/zeikar/backend-interview-guide/blob/main/database/transaction.md)"
   },
   {
@@ -690,15 +2368,51 @@
     "difficulty": 3,
     "interviewerQuestion": "읽기는 레플리카로, 쓰기는 소스 DB로 보내도록 구성했는데, 사용자가 프로필을 수정하고 저장 버튼을 누르자마자 다시 조회하면 수정 전 값이 보인다는 문의가 들어왔다고 해 볼게요. 원인이 무엇이고 어떻게 해결하시겠어요?",
     "choices": [
-      { "text": "비동기 복제 지연 때문이므로, 쓴 직후 본인 조회는 소스로 보내거나 복제 위치를 확인한 뒤 레플리카에서 읽는다", "correct": true },
-      { "text": "레플리카는 소스와 같은 트랜잭션 안에서 동기적으로 커밋되므로 이 현상은 애플리케이션 캐시 문제일 뿐이고 DB 구성과는 관계가 없다", "correct": false },
-      { "text": "레플리카의 격리 수준을 SERIALIZABLE로 올리면 소스의 커밋이 레플리카에 즉시 반영되어 문제가 해결된다", "correct": false },
-      { "text": "모든 조회를 레플리카에서 하되 응답 직전에 Thread.sleep을 몇 초 넣어 두면 항상 최신 값을 읽을 수 있으므로 가장 확실한 해결책이다", "correct": false }
+      {
+        "text": "비동기 복제 지연 때문이므로, 쓴 직후 본인 조회는 소스로 보내거나 복제 위치를 확인한 뒤 레플리카에서 읽는다",
+        "correct": true
+      },
+      {
+        "text": "레플리카는 소스와 같은 트랜잭션 안에서 동기적으로 커밋되므로 이 현상은 애플리케이션 캐시 문제일 뿐이고 DB 구성과는 관계가 없다",
+        "correct": false
+      },
+      {
+        "text": "레플리카의 격리 수준을 SERIALIZABLE로 올리면 소스의 커밋이 레플리카에 즉시 반영되어 문제가 해결된다",
+        "correct": false
+      },
+      {
+        "text": "모든 조회를 레플리카에서 하되 응답 직전에 Thread.sleep을 몇 초 넣어 두면 항상 최신 값을 읽을 수 있으므로 가장 확실한 해결책이다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "MySQL 기본 복제와 PostgreSQL 스트리밍 복제는 보통 비동기라 소스 커밋 후 레플리카 반영까지 지연이 있습니다. 격리 수준은 복제 지연과 무관하며, 고정 sleep은 지연이 커지면 여전히 실패하고 응답만 느려집니다. 쓰기 직후 읽기를 소스로 보내거나, 쓴 시점의 GTID나 LSN까지 레플리카가 따라왔는지 확인하는 방식이 정석입니다.",
     "modelAnswer": "원인은 복제 지연입니다. 소스에서 커밋된 변경이 비동기로 레플리카에 전달되기 때문에, 저장 직후 조회가 레플리카로 가면 아직 반영되지 않은 예전 값을 읽게 됩니다. 이렇게 자기가 쓴 데이터는 바로 보여야 한다는 요구를 read-your-writes라고 하는데, 가장 간단한 해결은 수정 직후 몇 초 동안이나 본인 데이터 조회는 소스로 라우팅하는 겁니다. 더 정교하게는 쓰기 시점의 GTID나 LSN 같은 복제 위치를 기억해 두고 레플리카가 그 위치까지 따라왔을 때만 레플리카에서 읽게 할 수 있습니다. 그리고 레플리카 지연 시간을 지표로 모니터링해서 지연이 커지면 알림을 받고, 결제처럼 정합성이 중요한 조회는 처음부터 소스에서 읽도록 분리하겠습니다.",
-    "keywordGroups": [["복제 지연"], ["비동기"], ["read-your-writes"], ["소스로 라우팅"], ["gtid", "lsn"], ["모니터링"]],
-    "followUps": ["동기 복제나 반동기 복제를 쓰면 이 문제가 사라지나요? 대신 무엇을 잃나요?", "Spring에서 쓰기 직후 요청만 소스로 보내려면 어떻게 구현하시겠어요?", "레플리카마다 지연이 달라 새로고침할 때마다 값이 왔다 갔다 한다면 어떤 보장이 필요한가요?"],
+    "keywordGroups": [
+      [
+        "복제 지연"
+      ],
+      [
+        "비동기"
+      ],
+      [
+        "read-your-writes"
+      ],
+      [
+        "소스로 라우팅"
+      ],
+      [
+        "gtid",
+        "lsn"
+      ],
+      [
+        "모니터링"
+      ]
+    ],
+    "followUps": [
+      "동기 복제나 반동기 복제를 쓰면 이 문제가 사라지나요? 대신 무엇을 잃나요?",
+      "Spring에서 쓰기 직후 요청만 소스로 보내려면 어떻게 구현하시겠어요?",
+      "레플리카마다 지연이 달라 새로고침할 때마다 값이 왔다 갔다 한다면 어떤 보장이 필요한가요?"
+    ],
     "source": "웹 조사: zeikar/backend-interview-guide 데이터베이스 스케일링 (https://github.com/zeikar/backend-interview-guide/blob/main/database/scaling.md), VSFe/Tech-Interview 04-DATABASE (https://github.com/VSFe/Tech-Interview/blob/main/04-DATABASE.md)"
   },
   {
@@ -708,16 +2422,51 @@
     "difficulty": 3,
     "interviewerQuestion": "JOIN은 결과만 보면 단순한데 내부적으로는 여러 방식으로 실행된다고 하잖아요. Nested Loop Join, Hash Join, Sort Merge Join이 각각 어떻게 동작하고, 인덱스와 드라이빙 테이블이 성능에 어떤 영향을 주는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "Nested Loop는 드라이빙 행마다 드리븐을 찾아 드리븐 쪽 인덱스가 중요하고, Hash Join은 작은 쪽 해시 테이블로 등가 조인을 처리한다", "correct": true },
-      { "text": "Hash Join은 범위 조건과 부등호 조인에 가장 효율적이라 BETWEEN 조인에서 옵티마이저가 항상 선택하는 방식이다", "correct": false },
-      { "text": "Nested Loop Join은 인덱스 유무와 상관없이 항상 두 테이블을 정렬한 뒤 병합하기 때문에 드라이빙 테이블 순서는 성능에 영향이 없다", "correct": false },
-      { "text": "JOIN 방식은 SQL에 INNER, LEFT를 무엇으로 썼는지에 따라 정해지며 옵티마이저나 통계 정보, 인덱스와는 무관하게 매번 같은 방식으로 실행된다", "correct": false }
+      {
+        "text": "Nested Loop는 드라이빙 행마다 드리븐을 찾아 드리븐 쪽 인덱스가 중요하고, Hash Join은 작은 쪽 해시 테이블로 등가 조인을 처리한다",
+        "correct": true
+      },
+      {
+        "text": "Hash Join은 범위 조건과 부등호 조인에 가장 효율적이라 BETWEEN 조인에서 옵티마이저가 항상 선택하는 방식이다",
+        "correct": false
+      },
+      {
+        "text": "Nested Loop Join은 인덱스 유무와 상관없이 항상 두 테이블을 정렬한 뒤 병합하기 때문에 드라이빙 테이블 순서는 성능에 영향이 없다",
+        "correct": false
+      },
+      {
+        "text": "JOIN 방식은 SQL에 INNER, LEFT를 무엇으로 썼는지에 따라 정해지며 옵티마이저나 통계 정보, 인덱스와는 무관하게 매번 같은 방식으로 실행된다",
+        "correct": false
+      }
     ],
-    "choiceExplanation": "Nested Loop는 드라이빙 테이블의 각 행에 대해 드리븐 테이블을 탐색하므로 드리븐 쪽 조인 컬럼에 인덱스가 있어야 효율적입니다. Hash Join은 등가 조건에서만 쓸 수 있고, Sort Merge는 양쪽을 조인 키로 정렬해 병합합니다. 어떤 방식을 쓸지는 옵티마이저가 통계와 인덱스를 보고 정하며 실행계획으로 확인합니다.",
-    "modelAnswer": "Nested Loop Join은 드라이빙 테이블의 행을 하나씩 읽으면서 드리븐 테이블에서 짝을 찾는 방식이라, 드리븐 테이블의 조인 컬럼에 인덱스가 있으면 빠르고 없으면 행마다 풀 스캔을 해서 급격히 느려집니다. 그래서 조건으로 많이 걸러지는 작은 쪽이 드라이빙 테이블이 되는 게 유리합니다. Hash Join은 작은 쪽 테이블로 메모리에 해시 테이블을 만들고 큰 쪽을 훑으면서 맞춰 보는 방식이라 인덱스가 없는 대량 등가 조인에 강하지만 범위 조건에는 못 씁니다. Sort Merge Join은 양쪽을 조인 키로 정렬한 뒤 병합하는 방식이고, PostgreSQL은 세 방식을 모두 쓰며 MySQL은 8.0.18부터 Hash Join을 지원합니다. 실무에서는 EXPLAIN으로 어떤 조인 방식과 순서가 선택됐는지 보고, 드리븐 테이블 조인 컬럼에 인덱스가 빠져 있지 않은지 먼저 확인합니다.",
-    "keywordGroups": [["nested loop"], ["hash join"], ["sort merge"], ["드라이빙 테이블"], ["인덱스"], ["explain"]],
-    "followUps": ["LEFT JOIN에서는 드라이빙 테이블을 자유롭게 바꿀 수 있나요?", "세 개 이상의 테이블을 조인하면 조인 순서는 어떻게 정해지나요?", "Hash Join을 하다가 메모리가 부족하면 어떻게 되나요?"],
-    "source": "웹 조사: VSFe/Tech-Interview 04-DATABASE (https://github.com/VSFe/Tech-Interview/blob/main/04-DATABASE.md), zeikar/backend-interview-guide RDBMS와 SQL (https://github.com/zeikar/backend-interview-guide/blob/main/database/sql-and-rdbms.md)"
+    "choiceExplanation": "Nested Loop는 드라이빙 테이블의 각 행에 대해 드리븐 테이블을 탐색하므로 드리븐 쪽 조인 컬럼에 인덱스가 있어야 효율적입니다. Hash Join은 해시로 짝을 찾으므로 이점이 등가 조인에서 나오고(MySQL은 8.0.20부터 Block Nested Loop를 없애고 비등가 조인에도 해시 조인을 쓰지만, 이때는 사실상 필터링이라 범위 조건에 유리한 것은 아닙니다), Sort Merge는 양쪽을 조인 키로 정렬해 병합합니다. 어떤 방식을 쓸지는 옵티마이저가 통계와 인덱스를 보고 정하며 실행계획으로 확인합니다.",
+    "modelAnswer": "Nested Loop Join은 드라이빙 테이블의 행을 하나씩 읽으면서 드리븐 테이블에서 짝을 찾는 방식이라, 드리븐 테이블의 조인 컬럼에 인덱스가 있으면 빠르고 없으면 행마다 풀 스캔을 해서 급격히 느려집니다. 그래서 조건으로 많이 걸러지는 작은 쪽이 드라이빙 테이블이 되는 게 유리합니다. Hash Join은 작은 쪽 테이블로 메모리에 해시 테이블을 만들고 큰 쪽을 훑으면서 맞춰 보는 방식이라 인덱스가 없는 대량 등가 조인에 강하지만 범위 조건에서는 해시의 이점이 없습니다. Sort Merge Join은 양쪽을 조인 키로 정렬한 뒤 병합하는 방식이고, PostgreSQL은 세 방식을 모두 쓰고, MySQL은 8.0.18부터 Hash Join을 지원하며(8.0.20부터 Block Nested Loop 대체) Sort Merge Join은 쓰지 않습니다. 실무에서는 EXPLAIN으로 어떤 조인 방식과 순서가 선택됐는지 보고, 드리븐 테이블 조인 컬럼에 인덱스가 빠져 있지 않은지 먼저 확인합니다.",
+    "keywordGroups": [
+      [
+        "nested loop"
+      ],
+      [
+        "hash join"
+      ],
+      [
+        "sort merge"
+      ],
+      [
+        "드라이빙 테이블"
+      ],
+      [
+        "인덱스"
+      ],
+      [
+        "explain"
+      ]
+    ],
+    "followUps": [
+      "LEFT JOIN에서는 드라이빙 테이블을 자유롭게 바꿀 수 있나요?",
+      "세 개 이상의 테이블을 조인하면 조인 순서는 어떻게 정해지나요?",
+      "Hash Join을 하다가 메모리가 부족하면 어떻게 되나요?"
+    ],
+    "source": "웹 조사: VSFe/Tech-Interview 04-DATABASE (https://github.com/VSFe/Tech-Interview/blob/main/04-DATABASE.md), zeikar/backend-interview-guide RDBMS와 SQL (https://github.com/zeikar/backend-interview-guide/blob/main/database/sql-and-rdbms.md) / 검증: MySQL 8.0 Reference Manual - Hash Join Optimization (https://dev.mysql.com/doc/refman/8.0/en/hash-joins.html)"
   },
   {
     "code": "DATABASE-041",
@@ -726,15 +2475,46 @@
     "difficulty": 1,
     "interviewerQuestion": "개수를 셀 때 COUNT(*), COUNT(1), COUNT(컬럼명)을 쓰는 코드를 다 보게 되는데요, 세 가지가 결과와 성능 면에서 어떻게 다른지 설명해 주시겠어요?",
     "choices": [
-      { "text": "COUNT(*)와 COUNT(1)은 행 수를 세서 결과가 같고, COUNT(컬럼)은 그 컬럼이 NULL인 행을 빼고 센다", "correct": true },
-      { "text": "COUNT(1)은 첫 번째 컬럼만 읽기 때문에 COUNT(*)보다 항상 훨씬 빠르므로 성능을 위해 반드시 COUNT(1)을 써야 한다", "correct": false },
-      { "text": "COUNT(*)는 모든 컬럼 값을 읽어서 NULL이 하나라도 있는 행은 제외하고 센다", "correct": false },
-      { "text": "세 가지는 모두 같은 결과를 내며 NULL 처리도 동일하므로 어떤 것을 쓰든 LEFT JOIN 결과의 개수도 항상 같다", "correct": false }
+      {
+        "text": "COUNT(*)와 COUNT(1)은 행 수를 세서 결과가 같고, COUNT(컬럼)은 그 컬럼이 NULL인 행을 빼고 센다",
+        "correct": true
+      },
+      {
+        "text": "COUNT(1)은 첫 번째 컬럼만 읽기 때문에 COUNT(*)보다 항상 훨씬 빠르므로 성능을 위해 반드시 COUNT(1)을 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "COUNT(*)는 모든 컬럼 값을 읽어서 NULL이 하나라도 있는 행은 제외하고 센다",
+        "correct": false
+      },
+      {
+        "text": "세 가지는 모두 같은 결과를 내며 NULL 처리도 동일하므로 어떤 것을 쓰든 LEFT JOIN 결과의 개수도 항상 같다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "COUNT(*)와 COUNT(1)은 모두 행의 수를 세며 MySQL과 PostgreSQL에서 사실상 같은 방식으로 처리되어 의미 있는 성능 차이가 없습니다. COUNT(컬럼)은 해당 컬럼이 NULL이 아닌 행만 셉니다. 그래서 LEFT JOIN 후 짝이 없는 행은 COUNT(*)로는 1, COUNT(오른쪽 컬럼)으로는 0이 됩니다.",
     "modelAnswer": "COUNT(*)와 COUNT(1)은 둘 다 조건에 맞는 행의 수를 세고, 요즘 MySQL이나 PostgreSQL에서는 같은 방식으로 처리돼서 성능 차이는 사실상 없습니다. 반면 COUNT(컬럼)은 그 컬럼 값이 NULL인 행을 빼고 세기 때문에 결과가 달라질 수 있습니다. 이 차이가 실제로 드러나는 게 LEFT JOIN인데, 회원별 주문 수를 셀 때 COUNT(*)를 쓰면 주문이 없는 회원도 1로 나오고 COUNT(o.id)를 써야 0으로 나옵니다. 그래서 저는 행 수를 셀 때는 의도가 분명한 COUNT(*)를 쓰고, 값이 있는 것만 셀 때만 COUNT(컬럼)을 씁니다. 참고로 InnoDB는 테이블 전체 행 수를 따로 저장해 두지 않아서 큰 테이블에서 조건 없는 COUNT(*)도 느릴 수 있습니다.",
-    "keywordGroups": [["count(*)"], ["count(1)"], ["null"], ["left join"], ["innodb"]],
-    "followUps": ["COUNT(DISTINCT 컬럼)은 어떻게 동작하나요?", "수천만 건 테이블에서 전체 개수를 자주 보여 줘야 한다면 어떻게 하시겠어요?"],
+    "keywordGroups": [
+      [
+        "count(*)"
+      ],
+      [
+        "count(1)"
+      ],
+      [
+        "null"
+      ],
+      [
+        "left join"
+      ],
+      [
+        "innodb"
+      ]
+    ],
+    "followUps": [
+      "COUNT(DISTINCT 컬럼)은 어떻게 동작하나요?",
+      "수천만 건 테이블에서 전체 개수를 자주 보여 줘야 한다면 어떻게 하시겠어요?"
+    ],
     "source": "웹 조사: VSFe/Tech-Interview 04-DATABASE (https://github.com/VSFe/Tech-Interview/blob/main/04-DATABASE.md), 인프런 커뮤니티 COUNT 질문 답변 (https://www.inflearn.com/community/questions/1665283)"
   },
   {
@@ -744,15 +2524,50 @@
     "difficulty": 2,
     "interviewerQuestion": "Redis는 메모리에 데이터를 두잖아요. 그럼 Redis 서버가 재시작되면 데이터가 다 사라지는지, Redis가 제공하는 RDB와 AOF 방식이 각각 무엇이고 어떻게 골라 쓰시는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "RDB는 시점 스냅샷이라 복구가 빠르지만 이후 변경을 잃을 수 있고, AOF는 쓰기 명령 로그라 유실이 적은 대신 파일이 크다", "correct": true },
-      { "text": "Redis는 메모리 저장소라서 어떤 설정을 해도 재시작하면 데이터가 모두 사라지며 디스크에 기록하는 기능 자체가 없다", "correct": false },
-      { "text": "AOF는 매 명령마다 반드시 디스크 동기화를 하므로 어떤 설정에서도 데이터 유실이 전혀 없고, 그래서 RDB보다 쓰기 성능도 항상 더 좋다", "correct": false },
-      { "text": "RDB를 켜 두면 레플리카나 별도 백업이 필요 없고, 실수로 FLUSHALL을 실행해도 RDB 파일에서 자동으로 직전 상태로 되돌려 준다", "correct": false }
+      {
+        "text": "RDB는 시점 스냅샷이라 복구가 빠르지만 이후 변경을 잃을 수 있고, AOF는 쓰기 명령 로그라 유실이 적은 대신 파일이 크다",
+        "correct": true
+      },
+      {
+        "text": "Redis는 메모리 저장소라서 어떤 설정을 해도 재시작하면 데이터가 모두 사라지며 디스크에 기록하는 기능 자체가 없다",
+        "correct": false
+      },
+      {
+        "text": "AOF는 매 명령마다 반드시 디스크 동기화를 하므로 어떤 설정에서도 데이터 유실이 전혀 없고, 그래서 RDB보다 쓰기 성능도 항상 더 좋다",
+        "correct": false
+      },
+      {
+        "text": "RDB를 켜 두면 레플리카나 별도 백업이 필요 없고, 실수로 FLUSHALL을 실행해도 RDB 파일에서 자동으로 직전 상태로 되돌려 준다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "RDB는 fork한 자식 프로세스가 주기적으로 전체 데이터를 바이너리 스냅샷으로 저장해서 파일이 작고 재시작이 빠르지만 스냅샷 사이의 변경은 유실될 수 있습니다. AOF는 쓰기 명령을 로그로 남기며 기본 fsync 정책인 everysec에서는 보통 1초 정도의 유실을 감수합니다. 영속성은 백업을 대체하지 않으며, 잘못된 명령도 그대로 기록됩니다.",
     "modelAnswer": "Redis도 디스크에 남기는 방법이 있고, 대표적으로 RDB와 AOF 두 가지가 있습니다. RDB는 일정 주기마다 fork로 자식 프로세스를 만들어 그 시점 데이터 전체를 스냅샷 파일로 저장하는 방식이라 파일이 작고 재시작 시 로딩이 빠르지만, 마지막 스냅샷 이후의 변경은 장애가 나면 잃습니다. AOF는 쓰기 명령을 순서대로 파일에 덧붙이는 방식이라 기본 설정인 everysec 기준으로 대략 1초 정도만 유실될 수 있는 대신 파일이 커서 주기적으로 재작성이 필요합니다. 그래서 단순 캐시는 영속성을 끄거나 RDB만 쓰고, 세션처럼 잃으면 곤란한 데이터는 AOF를 켜거나 둘을 함께 씁니다. 다만 fork 시점에 메모리가 일시적으로 더 필요할 수 있어서 메모리 여유를 두고, 영속성과 별개로 백업은 따로 받아야 한다고 생각합니다.",
-    "keywordGroups": [["rdb"], ["aof"], ["스냅샷"], ["everysec"], ["fork"], ["백업"]],
-    "followUps": ["RDB 저장 중에 쓰기가 많으면 메모리 사용량이 늘어나는 이유는 무엇인가요?", "AOF 파일이 계속 커지면 Redis는 어떻게 처리하나요?", "Redis를 캐시가 아니라 주 저장소로 써도 될까요?"],
+    "keywordGroups": [
+      [
+        "rdb"
+      ],
+      [
+        "aof"
+      ],
+      [
+        "스냅샷"
+      ],
+      [
+        "everysec"
+      ],
+      [
+        "fork"
+      ],
+      [
+        "백업"
+      ]
+    ],
+    "followUps": [
+      "RDB 저장 중에 쓰기가 많으면 메모리 사용량이 늘어나는 이유는 무엇인가요?",
+      "AOF 파일이 계속 커지면 Redis는 어떻게 처리하나요?",
+      "Redis를 캐시가 아니라 주 저장소로 써도 될까요?"
+    ],
     "source": "웹 조사: ksundong/backend-interview-question (https://github.com/ksundong/backend-interview-question), zeikar/backend-interview-guide Redis (https://github.com/zeikar/backend-interview-guide/blob/main/database/redis.md), Redis 공식 문서 Persistence (https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)"
   },
   {
@@ -762,15 +2577,52 @@
     "difficulty": 2,
     "interviewerQuestion": "게시글 검색을 WHERE title LIKE '%키워드%'로 구현했는데 데이터가 늘면서 검색이 너무 느려졌다고 해 볼게요. 왜 느린지, 그리고 Elasticsearch 같은 검색 엔진이나 DB의 전문 검색은 어떤 구조라서 빠른지 설명해 주시겠어요?",
     "choices": [
-      { "text": "앞에 %가 붙으면 B-Tree 정렬 순서를 못 써 풀 스캔이 되고, 검색 엔진은 단어별 문서 목록인 역색인으로 찾는다", "correct": true },
-      { "text": "LIKE '%키워드%'도 title에 B-Tree 인덱스만 있으면 인덱스 범위 스캔으로 처리되므로 느려진 원인은 커넥션 풀 크기 부족일 가능성이 가장 높다", "correct": false },
-      { "text": "Elasticsearch는 RDB와 같은 B-Tree 인덱스를 메모리에 올려 둔 것뿐이라 구조적 차이는 없고, 메모리에 있어서 빠를 뿐이다", "correct": false },
-      { "text": "역색인은 데이터를 저장하는 즉시 모든 노드에서 동기적으로 반영되므로 원본 DB와 검색 결과가 어긋날 걱정 없이 원본 저장소로 그대로 써도 된다", "correct": false }
+      {
+        "text": "앞에 %가 붙으면 B-Tree 정렬 순서를 못 써 풀 스캔이 되고, 검색 엔진은 단어별 문서 목록인 역색인으로 찾는다",
+        "correct": true
+      },
+      {
+        "text": "LIKE '%키워드%'도 title에 B-Tree 인덱스만 있으면 인덱스 범위 스캔으로 처리되므로 느려진 원인은 커넥션 풀 크기 부족일 가능성이 가장 높다",
+        "correct": false
+      },
+      {
+        "text": "Elasticsearch는 RDB와 같은 B-Tree 인덱스를 메모리에 올려 둔 것뿐이라 구조적 차이는 없고, 메모리에 있어서 빠를 뿐이다",
+        "correct": false
+      },
+      {
+        "text": "역색인은 데이터를 저장하는 즉시 모든 노드에서 동기적으로 반영되므로 원본 DB와 검색 결과가 어긋날 걱정 없이 원본 저장소로 그대로 써도 된다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "B-Tree 인덱스는 값의 앞부분부터 정렬되어 있어 접두어 검색(LIKE '키워드%')은 범위 스캔이 가능하지만 앞에 와일드카드가 붙으면 모든 행을 확인해야 합니다. 역색인은 토큰(단어)마다 그 단어가 나오는 문서 ID 목록을 저장해 두므로 단어 검색이 빠르고 관련도 점수 계산도 가능합니다. 검색 엔진은 보통 원본 DB를 동기화한 읽기 모델로 쓰며 반영 지연이 있습니다.",
     "modelAnswer": "B-Tree 인덱스는 값의 앞부분부터 정렬된 구조라 LIKE '키워드%'처럼 앞이 고정된 검색은 인덱스를 타지만, '%키워드%'처럼 앞에 와일드카드가 붙으면 정렬 순서를 쓸 수 없어서 결국 풀 스캔을 하게 됩니다. 검색 엔진은 문서를 저장할 때 형태소 분석으로 단어를 쪼개고, 단어마다 그 단어가 들어간 문서 목록을 만들어 두는 역색인(inverted index) 구조라서 키워드로 바로 문서를 찾고 관련도 순 정렬도 할 수 있습니다. 규모가 크지 않으면 별도 시스템 전에 MySQL의 FULLTEXT 인덱스와 ngram 파서나 PostgreSQL의 tsvector, pg_trgm 같은 DB 내장 기능으로 먼저 버텨 보겠습니다. Elasticsearch를 도입한다면 원본은 DB에 두고 변경을 이벤트로 동기화하는 읽기 모델로 쓰면서, 반영이 약간 늦는 최종적 일관성을 감수한다는 점을 같이 설계하겠습니다.",
-    "keywordGroups": [["like"], ["풀 스캔"], ["역색인", "inverted index"], ["형태소 분석"], ["fulltext", "ngram"], ["elasticsearch"]],
-    "followUps": ["한국어 검색에서 형태소 분석기와 ngram 방식은 어떤 차이가 있나요?", "DB 데이터를 Elasticsearch로 동기화할 때 누락이나 순서 문제는 어떻게 다루시겠어요?", "검색 결과의 관련도 점수는 대략 어떤 기준으로 매겨지나요?"],
+    "keywordGroups": [
+      [
+        "like"
+      ],
+      [
+        "풀 스캔"
+      ],
+      [
+        "역색인",
+        "inverted index"
+      ],
+      [
+        "형태소 분석"
+      ],
+      [
+        "fulltext",
+        "ngram"
+      ],
+      [
+        "elasticsearch"
+      ]
+    ],
+    "followUps": [
+      "한국어 검색에서 형태소 분석기와 ngram 방식은 어떤 차이가 있나요?",
+      "DB 데이터를 Elasticsearch로 동기화할 때 누락이나 순서 문제는 어떻게 다루시겠어요?",
+      "검색 결과의 관련도 점수는 대략 어떤 기준으로 매겨지나요?"
+    ],
     "source": "웹 조사: ksundong/backend-interview-question (https://github.com/ksundong/backend-interview-question), zeikar/backend-interview-guide 검색과 인덱싱 (https://github.com/zeikar/backend-interview-guide/blob/main/database/search-and-indexing.md)"
   },
   {
@@ -780,15 +2632,51 @@
     "difficulty": 3,
     "interviewerQuestion": "병원 당직 시스템에서 '당직자는 최소 1명 남아 있어야 한다'는 규칙이 있다고 해 볼게요. 당직자 두 명이 동시에 당직 해제를 요청했고, 각 트랜잭션은 '당직자가 2명이니 나 하나 빠져도 된다'고 확인한 뒤 자기 행만 수정했는데 결과적으로 당직자가 0명이 됐습니다. REPEATABLE READ인데도 왜 이런 일이 생기고 어떻게 막으시겠어요?",
     "choices": [
-      { "text": "같은 스냅샷을 읽고 서로 다른 행을 고친 쓰기 스큐라서, 근거가 된 행들을 FOR UPDATE로 잠그거나 SERIALIZABLE을 쓴다", "correct": true },
-      { "text": "REPEATABLE READ는 같은 행을 두 트랜잭션이 수정할 때만 문제가 되므로, 이 상황은 격리 수준과 상관없는 애플리케이션 버그일 뿐이며 DB 차원에서는 막을 방법이 없다", "correct": false },
-      { "text": "이 현상은 Dirty Read 때문이므로 격리 수준을 READ COMMITTED로 바꾸면 커밋된 데이터만 읽게 되어 자연스럽게 해결된다", "correct": false },
-      { "text": "각 트랜잭션이 자기 행을 UPDATE할 때 행 잠금이 걸리므로 다른 트랜잭션은 COUNT 조회부터 대기하게 되고, 따라서 이런 결과는 실제로는 발생할 수 없다", "correct": false }
+      {
+        "text": "같은 스냅샷을 읽고 서로 다른 행을 고친 쓰기 스큐라서, 근거가 된 행들을 FOR UPDATE로 잠그거나 SERIALIZABLE을 쓴다",
+        "correct": true
+      },
+      {
+        "text": "REPEATABLE READ는 같은 행을 두 트랜잭션이 수정할 때만 문제가 되므로, 이 상황은 격리 수준과 상관없는 애플리케이션 버그일 뿐이며 DB 차원에서는 막을 방법이 없다",
+        "correct": false
+      },
+      {
+        "text": "이 현상은 Dirty Read 때문이므로 격리 수준을 READ COMMITTED로 바꾸면 커밋된 데이터만 읽게 되어 자연스럽게 해결된다",
+        "correct": false
+      },
+      {
+        "text": "각 트랜잭션이 자기 행을 UPDATE할 때 행 잠금이 걸리므로 다른 트랜잭션은 COUNT 조회부터 대기하게 되고, 따라서 이런 결과는 실제로는 발생할 수 없다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "쓰기 스큐는 두 트랜잭션이 같은 조건을 읽고 각자 다른 행을 수정해, 개별로는 문제가 없지만 합쳐 보면 불변식이 깨지는 이상 현상입니다. 스냅샷 기반 REPEATABLE READ(MySQL InnoDB의 일반 SELECT, PostgreSQL REPEATABLE READ)는 이를 막지 못합니다. 판단에 쓴 행들을 SELECT ... FOR UPDATE로 잠그거나, SERIALIZABLE을 쓰거나, 충돌이 생기도록 모델을 바꿔야 합니다.",
     "modelAnswer": "이건 쓰기 스큐(write skew)라는 이상 현상입니다. 두 트랜잭션이 같은 스냅샷에서 당직자 수를 2명으로 읽고, 각자 서로 다른 행만 수정하니까 같은 행에 대한 쓰기 충돌이 없어서 둘 다 커밋되고, 합쳐 보면 '최소 1명'이라는 불변식이 깨집니다. REPEATABLE READ는 같은 행을 다시 읽을 때 값이 같다는 걸 보장할 뿐 여러 행에 걸친 규칙까지 지켜 주지는 않아서 MySQL이나 PostgreSQL의 REPEATABLE READ에서도 생길 수 있습니다. 막으려면 판단 근거가 된 당직자 행들을 SELECT ... FOR UPDATE로 함께 잠가서 두 번째 트랜잭션이 기다렸다가 최신 값으로 다시 판단하게 하거나, 해당 로직만 SERIALIZABLE로 실행하고 직렬화 실패가 나면 재시도하는 방법이 있습니다. 아니면 당직 슬롯을 별도 행으로 두고 그 행을 갱신하게 만들어서 충돌이 같은 행에서 일어나도록 모델을 바꾸는 것도 방법입니다.",
-    "keywordGroups": [["쓰기 스큐", "write skew"], ["스냅샷"], ["불변식"], ["for update"], ["serializable"], ["재시도"]],
-    "followUps": ["갱신 손실(Lost Update)과 쓰기 스큐는 어떻게 다른가요?", "PostgreSQL의 SERIALIZABLE은 락을 많이 거는 방식인가요, 아니면 다른 방식인가요?", "회의실 예약처럼 '겹치는 시간에 예약이 없어야 한다'는 규칙은 어떻게 지키시겠어요?"],
+    "keywordGroups": [
+      [
+        "쓰기 스큐",
+        "write skew"
+      ],
+      [
+        "스냅샷"
+      ],
+      [
+        "불변식"
+      ],
+      [
+        "for update"
+      ],
+      [
+        "serializable"
+      ],
+      [
+        "재시도"
+      ]
+    ],
+    "followUps": [
+      "갱신 손실(Lost Update)과 쓰기 스큐는 어떻게 다른가요?",
+      "PostgreSQL의 SERIALIZABLE은 락을 많이 거는 방식인가요, 아니면 다른 방식인가요?",
+      "회의실 예약처럼 '겹치는 시간에 예약이 없어야 한다'는 규칙은 어떻게 지키시겠어요?"
+    ],
     "source": "웹 조사: zeikar/backend-interview-guide 트랜잭션과 일관성 (https://github.com/zeikar/backend-interview-guide/blob/main/database/transaction.md), Vlad Mihalcea - read and write skew phenomena (https://vladmihalcea.com/a-beginners-guide-to-read-and-write-skew-phenomena)"
   },
   {
@@ -798,15 +2686,50 @@
     "difficulty": 3,
     "interviewerQuestion": "주문 서비스와 결제 서비스, 재고 서비스가 각자 다른 DB를 쓰는 구조라면 하나의 @Transactional로 묶을 수가 없잖아요. 이런 분산 환경에서 데이터 정합성을 어떻게 맞추는지, 2PC와 Saga 패턴을 비교해서 설명해 주시겠어요?",
     "choices": [
-      { "text": "2PC는 준비·커밋 두 단계로 원자성을 주지만 블로킹 위험이 있고, Saga는 로컬 트랜잭션과 보상 트랜잭션으로 최종 일관성을 맞춘다", "correct": true },
-      { "text": "Saga 패턴은 여러 DB에 걸쳐 실제 ACID 트랜잭션을 하나로 만들어 주기 때문에 중간 상태가 다른 요청에 보이는 일이 없다", "correct": false },
-      { "text": "2PC는 각 서비스가 독립적으로 커밋한 뒤 실패한 서비스만 나중에 재시도하는 방식이라 코디네이터가 필요 없다", "correct": false },
-      { "text": "서비스마다 DB가 달라도 Spring의 @Transactional을 바깥 서비스에 붙이면 하위 서비스 호출까지 HTTP를 통해 자동으로 롤백되므로 별도 패턴이 필요 없다", "correct": false }
+      {
+        "text": "2PC는 준비·커밋 두 단계로 원자성을 주지만 블로킹 위험이 있고, Saga는 로컬 트랜잭션과 보상 트랜잭션으로 최종 일관성을 맞춘다",
+        "correct": true
+      },
+      {
+        "text": "Saga 패턴은 여러 DB에 걸쳐 실제 ACID 트랜잭션을 하나로 만들어 주기 때문에 중간 상태가 다른 요청에 보이는 일이 없다",
+        "correct": false
+      },
+      {
+        "text": "2PC는 각 서비스가 독립적으로 커밋한 뒤 실패한 서비스만 나중에 재시도하는 방식이라 코디네이터가 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "서비스마다 DB가 달라도 Spring의 @Transactional을 바깥 서비스에 붙이면 하위 서비스 호출까지 HTTP를 통해 자동으로 롤백되므로 별도 패턴이 필요 없다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "2PC는 코디네이터가 모든 참여자에게 prepare를 받은 뒤 commit을 지시해 원자성을 보장하지만, 참여자가 준비 상태에서 락을 잡은 채 기다려야 하고 코디네이터 장애 시 블로킹될 수 있습니다. Saga는 각 서비스가 로컬 트랜잭션을 커밋하고 다음 단계로 넘어가며, 실패하면 앞 단계들을 보상 트랜잭션으로 취소하므로 격리가 없고 최종적 일관성만 보장합니다.",
     "modelAnswer": "하나의 DB 트랜잭션으로 묶을 수 없으니 분산 트랜잭션 전략이 필요한데, 대표적으로 2PC와 Saga가 있습니다. 2PC는 코디네이터가 모든 참여자에게 먼저 커밋할 준비가 됐는지 묻고, 모두 준비되면 일괄 커밋하는 두 단계 방식이라 강한 일관성을 주지만, 준비 단계에서 락을 잡은 채 기다리고 코디네이터가 죽으면 참여자가 묶여 버리는 블로킹 문제가 있어 MSA에서는 잘 안 씁니다. Saga는 주문 생성, 결제, 재고 차감을 각자 로컬 트랜잭션으로 커밋하면서 이어 가고, 중간에 재고 차감이 실패하면 결제 취소, 주문 취소 같은 보상 트랜잭션을 거꾸로 실행해서 되돌리는 방식입니다. 이벤트로 서로 반응하는 코레오그래피와 중앙 오케스트레이터가 순서를 지휘하는 오케스트레이션 방식이 있고, 중간 상태가 잠깐 보이는 최종적 일관성을 받아들여야 합니다. 그래서 보상 트랜잭션도 실패할 수 있다고 보고 멱등하게 만들고 재시도하며, 이벤트 발행은 아웃박스 패턴으로 DB 커밋과 함께 보장하는 식으로 설계하겠습니다.",
-    "keywordGroups": [["2pc"], ["코디네이터"], ["saga"], ["보상 트랜잭션"], ["최종적 일관성"], ["멱등"]],
-    "followUps": ["코레오그래피와 오케스트레이션 방식은 각각 어떤 장단점이 있나요?", "보상 트랜잭션이 실패하면 어떻게 하시겠어요?", "Saga의 중간 상태를 다른 요청이 읽어서 생기는 문제는 어떻게 줄이나요?"],
+    "keywordGroups": [
+      [
+        "2pc"
+      ],
+      [
+        "코디네이터"
+      ],
+      [
+        "saga"
+      ],
+      [
+        "보상 트랜잭션"
+      ],
+      [
+        "최종적 일관성"
+      ],
+      [
+        "멱등"
+      ]
+    ],
+    "followUps": [
+      "코레오그래피와 오케스트레이션 방식은 각각 어떤 장단점이 있나요?",
+      "보상 트랜잭션이 실패하면 어떻게 하시겠어요?",
+      "Saga의 중간 상태를 다른 요청이 읽어서 생기는 문제는 어떻게 줄이나요?"
+    ],
     "source": "웹 조사: zeikar/backend-interview-guide 트랜잭션과 일관성 (https://github.com/zeikar/backend-interview-guide/blob/main/database/transaction.md), VSFe/Tech-Interview 04-DATABASE (https://github.com/VSFe/Tech-Interview/blob/main/04-DATABASE.md), Baeldung - Two-Phase Commit vs Saga Pattern (https://www.baeldung.com/cs/two-phase-commit-vs-saga-pattern)"
   },
   {
@@ -816,15 +2739,50 @@
     "difficulty": 2,
     "interviewerQuestion": "게시글 좋아요 기능에서 같은 사용자의 좋아요가 두 번 저장되는 버그가 생겼는데요, 코드는 '이미 눌렀는지 조회하고 없으면 INSERT'하도록 되어 있었습니다. 왜 이런 일이 생겼고 어떻게 고치시겠어요?",
     "choices": [
-      { "text": "조회와 INSERT 사이에 다른 요청이 끼어드는 경쟁 상태이므로, (user_id, post_id)에 UNIQUE 제약을 걸고 중복 예외를 처리한다", "correct": true },
-      { "text": "조회와 INSERT를 같은 @Transactional 메서드 안에 두기만 하면 기본 격리 수준에서도 두 번째 요청의 조회가 자동으로 대기하므로 트랜잭션을 빠뜨린 것이 원인이다", "correct": false },
-      { "text": "중복은 프론트엔드에서 버튼을 여러 번 누른 것이 원인이므로 버튼 비활성화만 하면 서버와 DB에서는 따로 막을 필요가 없다", "correct": false },
-      { "text": "UNIQUE 제약은 INSERT마다 테이블 전체를 잠그기 때문에 성능상 쓰면 안 되고, 대신 매일 배치로 중복 행을 찾아 지우는 방식이 표준이다", "correct": false }
+      {
+        "text": "조회와 INSERT 사이에 다른 요청이 끼어드는 경쟁 상태이므로, (user_id, post_id)에 UNIQUE 제약을 걸고 중복 예외를 처리한다",
+        "correct": true
+      },
+      {
+        "text": "조회와 INSERT를 같은 @Transactional 메서드 안에 두기만 하면 기본 격리 수준에서도 두 번째 요청의 조회가 자동으로 대기하므로 트랜잭션을 빠뜨린 것이 원인이다",
+        "correct": false
+      },
+      {
+        "text": "중복은 프론트엔드에서 버튼을 여러 번 누른 것이 원인이므로 버튼 비활성화만 하면 서버와 DB에서는 따로 막을 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "UNIQUE 제약은 INSERT마다 테이블 전체를 잠그기 때문에 성능상 쓰면 안 되고, 대신 매일 배치로 중복 행을 찾아 지우는 방식이 표준이다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "애플리케이션에서 존재 여부를 확인한 뒤 INSERT하면 두 요청이 동시에 '없음'을 확인하고 둘 다 INSERT할 수 있습니다. 일반 SELECT는 기본 격리 수준에서 잠금을 걸지 않아 트랜잭션만으로는 막히지 않습니다. UNIQUE 제약은 DB가 인덱스 수준에서 중복을 원천 차단하므로 서버가 여러 대여도 안전하고, 위반 예외만 처리하면 됩니다.",
     "modelAnswer": "조회해서 없으면 넣는 방식은 조회와 INSERT 사이에 틈이 있어서, 요청 두 개가 거의 동시에 들어오면 둘 다 '아직 없음'을 보고 둘 다 INSERT하는 check-then-act 경쟁 상태가 생깁니다. 일반 SELECT는 잠금을 걸지 않기 때문에 트랜잭션으로 감싸도 이건 막히지 않습니다. 가장 확실한 방법은 좋아요 테이블의 (user_id, post_id)에 UNIQUE 제약을 거는 것으로, 그러면 DB가 인덱스 수준에서 두 번째 INSERT를 거부해 주니까 서버가 여러 대여도 정합성이 지켜집니다. 애플리케이션에서는 중복 키 예외, Spring에서는 DataIntegrityViolationException을 잡아서 이미 눌린 상태로 응답하거나, MySQL의 INSERT IGNORE나 PostgreSQL의 ON CONFLICT DO NOTHING을 써서 멱등하게 처리합니다. 프론트의 버튼 비활성화는 사용자 경험용 보조 수단으로 두고, 정합성의 최종 방어선은 DB 제약에 맡기는 편입니다.",
-    "keywordGroups": [["check-then-act"], ["경쟁 상태"], ["unique"], ["중복 키"], ["on conflict"], ["멱등"]],
-    "followUps": ["UNIQUE 제약을 걸 수 없는 '하루에 한 번만 출석' 같은 규칙은 어떻게 막으시겠어요?", "중복 키 예외가 발생한 트랜잭션은 이후에 계속 쓸 수 있나요?", "좋아요 수를 게시글 테이블에 카운트 컬럼으로 따로 두면 어떤 동시성 문제가 생길 수 있나요?"],
+    "keywordGroups": [
+      [
+        "check-then-act"
+      ],
+      [
+        "경쟁 상태"
+      ],
+      [
+        "unique"
+      ],
+      [
+        "중복 키"
+      ],
+      [
+        "on conflict"
+      ],
+      [
+        "멱등"
+      ]
+    ],
+    "followUps": [
+      "UNIQUE 제약을 걸 수 없는 '하루에 한 번만 출석' 같은 규칙은 어떻게 막으시겠어요?",
+      "중복 키 예외가 발생한 트랜잭션은 이후에 계속 쓸 수 있나요?",
+      "좋아요 수를 게시글 테이블에 카운트 컬럼으로 따로 두면 어떤 동시성 문제가 생길 수 있나요?"
+    ],
     "source": "웹 조사: zeikar/backend-interview-guide 동시성 제어와 락 (https://github.com/zeikar/backend-interview-guide/blob/main/database/concurrency-control-and-locking.md)"
   },
   {
@@ -834,15 +2792,50 @@
     "difficulty": 3,
     "interviewerQuestion": "WHERE status = 'PAID' ORDER BY created_at DESC LIMIT 20 같은 쿼리가 데이터가 늘면서 느려졌고, 실행계획에 Using filesort가 보인다고 해 볼게요. 정렬이 인덱스와 어떤 관계가 있는지, 그리고 어떤 인덱스를 만드시겠는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "(status, created_at) 복합 인덱스면 해당 status 구간이 이미 시간순이라 정렬 없이 20건만 읽고 멈출 수 있다", "correct": true },
-      { "text": "ORDER BY는 항상 결과를 모은 뒤 메모리에서 정렬하므로 인덱스와는 관계가 없고, sort_buffer_size를 충분히 늘리는 것만이 해결책이다", "correct": false },
-      { "text": "created_at 단일 인덱스와 status 단일 인덱스를 각각 만들어 두면 옵티마이저가 둘을 항상 합쳐서 정렬 없이 처리하므로 복합 인덱스는 필요 없다", "correct": false },
-      { "text": "(created_at, status) 순서로 만들든 (status, created_at) 순서로 만들든 컬럼 구성만 같으면 정렬과 필터링 효율은 완전히 같다", "correct": false }
+      {
+        "text": "(status, created_at) 복합 인덱스면 해당 status 구간이 이미 시간순이라 정렬 없이 20건만 읽고 멈출 수 있다",
+        "correct": true
+      },
+      {
+        "text": "ORDER BY는 항상 결과를 모은 뒤 메모리에서 정렬하므로 인덱스와는 관계가 없고, sort_buffer_size를 충분히 늘리는 것만이 해결책이다",
+        "correct": false
+      },
+      {
+        "text": "created_at 단일 인덱스와 status 단일 인덱스를 각각 만들어 두면 옵티마이저가 둘을 항상 합쳐서 정렬 없이 처리하므로 복합 인덱스는 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "(created_at, status) 순서로 만들든 (status, created_at) 순서로 만들든 컬럼 구성만 같으면 정렬과 필터링 효율은 완전히 같다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "B-Tree 인덱스는 정렬된 구조라, 동등 조건 컬럼 다음에 정렬 컬럼이 오는 복합 인덱스를 만들면 정렬된 순서로 읽기만 하면 되어 filesort가 사라지고 LIMIT에서 바로 멈출 수 있습니다. 내림차순은 인덱스를 역방향으로 스캔해서 처리할 수 있습니다. 범위 조건이 정렬 컬럼보다 앞에 오면 그 뒤 컬럼의 정렬은 활용하기 어렵습니다.",
     "modelAnswer": "Using filesort는 인덱스 순서를 활용하지 못해서 조건에 맞는 행을 다 모은 다음 별도로 정렬했다는 뜻이라, PAID 주문이 많아질수록 20건만 보여 주는데도 전부 읽고 정렬하는 비용이 커집니다. 인덱스는 정렬된 구조이니 (status, created_at) 복합 인덱스를 만들면 status = 'PAID'인 구간 안에서는 created_at이 이미 정렬돼 있어서, 그 구간을 뒤에서부터 역방향으로 읽어 20건만 가져오고 멈출 수 있습니다. 이때 순서가 중요해서 동등 조건 컬럼을 앞에, 정렬 컬럼을 뒤에 두고, status IN이나 범위 조건이 정렬 컬럼보다 앞에 오면 정렬을 인덱스로 못 할 수 있다는 점을 주의합니다. GROUP BY도 마찬가지로 그룹핑 컬럼 순서대로 인덱스가 있으면 임시 테이블과 정렬 없이 처리될 수 있습니다. 적용 후에는 EXPLAIN에서 filesort가 사라졌는지와 실제 실행 시간을 비교해서 확인하겠습니다.",
-    "keywordGroups": [["filesort"], ["복합 인덱스"], ["동등 조건"], ["정렬"], ["group by"], ["explain"]],
-    "followUps": ["ORDER BY created_at DESC, id ASC처럼 정렬 방향이 섞이면 인덱스를 어떻게 설계해야 하나요?", "WHERE status IN ('PAID', 'SHIPPED')로 바뀌면 이 인덱스로 정렬까지 처리될까요?", "커버링 인덱스까지 고려하면 이 쿼리를 더 빠르게 만들 수 있을까요?"],
+    "keywordGroups": [
+      [
+        "filesort"
+      ],
+      [
+        "복합 인덱스"
+      ],
+      [
+        "동등 조건"
+      ],
+      [
+        "정렬"
+      ],
+      [
+        "group by"
+      ],
+      [
+        "explain"
+      ]
+    ],
+    "followUps": [
+      "ORDER BY created_at DESC, id ASC처럼 정렬 방향이 섞이면 인덱스를 어떻게 설계해야 하나요?",
+      "WHERE status IN ('PAID', 'SHIPPED')로 바뀌면 이 인덱스로 정렬까지 처리될까요?",
+      "커버링 인덱스까지 고려하면 이 쿼리를 더 빠르게 만들 수 있을까요?"
+    ],
     "source": "웹 조사: VSFe/Tech-Interview 04-DATABASE (https://github.com/VSFe/Tech-Interview/blob/main/04-DATABASE.md), zeikar/backend-interview-guide 데이터베이스 최적화 (https://github.com/zeikar/backend-interview-guide/blob/main/database/optimization.md)"
   },
   {
@@ -852,15 +2845,50 @@
     "difficulty": 2,
     "interviewerQuestion": "MongoDB 같은 문서형 DB를 쓴다면, 게시글과 댓글처럼 관계가 있는 데이터를 한 문서 안에 넣을지 컬렉션을 나눠 참조할지 결정해야 하잖아요. 어떤 기준으로 임베딩과 참조를 고르시겠어요?",
     "choices": [
-      { "text": "함께 읽히고 개수가 제한된 데이터는 임베딩, 계속 늘거나 따로 수정·공유되는 데이터는 참조로 둔다", "correct": true },
-      { "text": "문서형 DB에서는 조인이 불가능하므로 관계가 있는 데이터는 개수와 상관없이 모두 하나의 문서에 임베딩하는 것이 유일하게 올바른 방법이다", "correct": false },
-      { "text": "임베딩한 데이터는 다른 문서에서 중복으로 갖고 있어도 DB가 자동으로 모든 복사본을 동기화해 주므로 수정 비용을 고려할 필요가 없다", "correct": false },
-      { "text": "MongoDB 문서는 크기 제한이 없어서 댓글이 수십만 개가 되어도 한 문서 배열에 계속 추가하는 편이 조회 성능상 가장 유리하다", "correct": false }
+      {
+        "text": "함께 읽히고 개수가 제한된 데이터는 임베딩, 계속 늘거나 따로 수정·공유되는 데이터는 참조로 둔다",
+        "correct": true
+      },
+      {
+        "text": "문서형 DB에서는 조인이 불가능하므로 관계가 있는 데이터는 개수와 상관없이 모두 하나의 문서에 임베딩하는 것이 유일하게 올바른 방법이다",
+        "correct": false
+      },
+      {
+        "text": "임베딩한 데이터는 다른 문서에서 중복으로 갖고 있어도 DB가 자동으로 모든 복사본을 동기화해 주므로 수정 비용을 고려할 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "MongoDB 문서는 크기 제한이 없어서 댓글이 수십만 개가 되어도 한 문서 배열에 계속 추가하는 편이 조회 성능상 가장 유리하다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "임베딩은 한 번의 조회로 필요한 데이터를 읽고 한 문서 단위로 원자적 수정이 가능하지만, 문서 크기 제한(16MB)과 무한히 커지는 배열, 중복 데이터 수정 비용이 문제가 됩니다. 참조는 독립적으로 바뀌거나 공유되는 데이터에 적합하지만 $lookup이나 추가 쿼리가 필요합니다. 기준은 접근 패턴입니다.",
     "modelAnswer": "문서형 DB 모델링은 정규화보다 조회 패턴을 기준으로 생각합니다. 항상 함께 읽히고, 개수가 적게 제한되며, 부모와 생명주기가 같은 데이터는 임베딩해서 한 번의 조회로 가져오고, 한 문서 안의 수정은 원자적으로 처리되는 장점을 얻습니다. 예를 들어 주문 안의 주문 상품 목록이나 사용자 프로필의 주소 몇 개는 임베딩하기 좋습니다. 반면 게시글 댓글처럼 계속 늘어나는 데이터는 MongoDB 문서 크기 제한인 16MB나 배열 비대화 문제가 있어서, 댓글 컬렉션을 따로 두고 게시글 ID로 참조하는 편이 맞습니다. 여러 문서에서 공유되거나 자주 바뀌는 회원 정보도 중복해서 넣으면 수정할 곳이 많아지니 참조로 두고, 꼭 필요한 닉네임 정도만 의도적으로 복제하는 식으로 절충합니다.",
-    "keywordGroups": [["임베딩"], ["참조"], ["조회 패턴"], ["원자적"], ["16mb"], ["중복"]],
-    "followUps": ["MongoDB에서도 여러 문서에 걸친 트랜잭션을 쓸 수 있나요? 쓴다면 어떤 비용이 있나요?", "임베딩해서 복제해 둔 닉네임이 바뀌면 어떻게 동기화하시겠어요?", "이런 데이터라면 처음부터 RDB를 쓰는 게 낫지 않을까요?"],
+    "keywordGroups": [
+      [
+        "임베딩"
+      ],
+      [
+        "참조"
+      ],
+      [
+        "조회 패턴"
+      ],
+      [
+        "원자적"
+      ],
+      [
+        "16mb"
+      ],
+      [
+        "중복"
+      ]
+    ],
+    "followUps": [
+      "MongoDB에서도 여러 문서에 걸친 트랜잭션을 쓸 수 있나요? 쓴다면 어떤 비용이 있나요?",
+      "임베딩해서 복제해 둔 닉네임이 바뀌면 어떻게 동기화하시겠어요?",
+      "이런 데이터라면 처음부터 RDB를 쓰는 게 낫지 않을까요?"
+    ],
     "source": "웹 조사: ksundong/backend-interview-question (https://github.com/ksundong/backend-interview-question), zeikar/backend-interview-guide NoSQL 데이터 모델링 (https://github.com/zeikar/backend-interview-guide/blob/main/database/nosql-data-modeling.md), 위키독스 임베딩과 레퍼런싱의 근본적 차이 (https://wikidocs.net/299943)"
   },
   {
@@ -870,15 +2898,49 @@
     "difficulty": 2,
     "interviewerQuestion": "회원 탈퇴를 실제로 지우지 않고 deleted_at 컬럼으로 표시하는 soft delete로 구현했는데, 탈퇴한 사용자가 같은 이메일로 재가입하려고 하니 이메일 UNIQUE 제약 때문에 가입이 실패한다고 해 볼게요. 어떻게 해결하시겠어요?",
     "choices": [
-      { "text": "삭제되지 않은 행끼리만 유일하면 되므로, 부분 유니크 인덱스(PostgreSQL)나 생성 컬럼(MySQL)으로 활성 행에만 제약을 건다", "correct": true },
-      { "text": "UNIQUE 제약은 soft delete와 함께 쓸 수 없으므로 제약을 아예 제거하고 애플리케이션에서 이메일 중복 여부를 조회로만 확인하는 것이 일반적인 해결책이다", "correct": false },
-      { "text": "deleted_at 컬럼을 UNIQUE 제약에 그대로 추가해 (email, deleted_at)으로 만들면 DB 종류와 상관없이 활성 사용자 중복까지 완벽하게 막을 수 있다", "correct": false },
-      { "text": "soft delete를 하면 해당 행은 DB가 인덱스에서 자동으로 제외하므로 이 에러는 캐시 문제이며, 캐시를 비우면 재가입이 된다", "correct": false }
+      {
+        "text": "삭제되지 않은 행끼리만 유일하면 되므로, 부분 유니크 인덱스(PostgreSQL)나 생성 컬럼(MySQL)으로 활성 행에만 제약을 건다",
+        "correct": true
+      },
+      {
+        "text": "UNIQUE 제약은 soft delete와 함께 쓸 수 없으므로 제약을 아예 제거하고 애플리케이션에서 이메일 중복 여부를 조회로만 확인하는 것이 일반적인 해결책이다",
+        "correct": false
+      },
+      {
+        "text": "deleted_at 컬럼을 UNIQUE 제약에 그대로 추가해 (email, deleted_at)으로 만들면 DB 종류와 상관없이 활성 사용자 중복까지 완벽하게 막을 수 있다",
+        "correct": false
+      },
+      {
+        "text": "soft delete를 하면 해당 행은 DB가 인덱스에서 자동으로 제외하므로 이 에러는 캐시 문제이며, 캐시를 비우면 재가입이 된다",
+        "correct": false
+      }
     ],
-    "choiceExplanation": "일반 UNIQUE 제약은 삭제 표시된 행까지 검사하므로 재가입이 막힙니다. PostgreSQL은 WHERE deleted_at IS NULL 부분 유니크 인덱스로 활성 행만 유일성을 검사할 수 있습니다. (email, deleted_at) 복합 유니크는 NULL끼리 같지 않은 것으로 취급되어 활성 행 중복을 막지 못하는 함정이 있고, MySQL은 부분 인덱스가 없어 생성 컬럼 같은 우회가 필요합니다.",
+    "choiceExplanation": "일반 UNIQUE 제약은 삭제 표시된 행까지 검사하므로 재가입이 막힙니다. PostgreSQL은 WHERE deleted_at IS NULL 부분 유니크 인덱스로 활성 행만 유일성을 검사할 수 있습니다. (email, deleted_at) 복합 유니크는 기본적으로 NULL끼리 같지 않은 것으로 취급되어 활성 행 중복을 막지 못하는 함정이 있고(PostgreSQL 15+의 NULLS NOT DISTINCT 옵션을 쓰는 경우는 예외), MySQL은 부분 인덱스가 없어 생성 컬럼 같은 우회가 필요합니다.",
     "modelAnswer": "일반 UNIQUE 제약은 삭제 표시된 행도 똑같이 검사하니까 탈퇴한 행의 이메일과 새 가입이 충돌하는 겁니다. 필요한 건 '삭제되지 않은 행끼리만 이메일이 유일하다'는 규칙이라, PostgreSQL이면 WHERE deleted_at IS NULL 조건을 붙인 부분 유니크 인덱스로 깔끔하게 해결됩니다. (email, deleted_at)으로 복합 유니크를 거는 방법은 활성 행의 deleted_at이 모두 NULL이고 UNIQUE는 NULL끼리 중복으로 보지 않아서 활성 사용자 중복을 못 막는 함정이 있습니다. MySQL은 부분 인덱스가 없어서 활성일 때만 이메일 값을 갖는 생성 컬럼을 만들어 거기에 유니크를 거는 식으로 우회합니다. 그리고 기술적인 해결과 별개로 재가입 시 기존 행을 복구할지 새로 만들지, 개인정보 보관 기간이 지나면 실제로 지울지도 정책으로 같이 정해야 한다고 생각합니다.",
-    "keywordGroups": [["삭제 표시"], ["deleted_at"], ["부분 유니크 인덱스"], ["null"], ["생성 컬럼"], ["개인정보"]],
-    "followUps": ["soft delete를 쓰면 모든 조회 쿼리에 조건을 붙여야 하는데, JPA에서는 어떻게 처리하시겠어요?", "soft delete된 행이 계속 쌓이면 어떤 문제가 생기고 어떻게 관리하시겠어요?"],
+    "keywordGroups": [
+      [
+        "삭제 표시"
+      ],
+      [
+        "deleted_at"
+      ],
+      [
+        "부분 유니크 인덱스"
+      ],
+      [
+        "null"
+      ],
+      [
+        "생성 컬럼"
+      ],
+      [
+        "개인정보"
+      ]
+    ],
+    "followUps": [
+      "soft delete를 쓰면 모든 조회 쿼리에 조건을 붙여야 하는데, JPA에서는 어떻게 처리하시겠어요?",
+      "soft delete된 행이 계속 쌓이면 어떤 문제가 생기고 어떻게 관리하시겠어요?"
+    ],
     "source": "웹 조사: zeikar/backend-interview-guide PostgreSQL / MySQL (https://github.com/zeikar/backend-interview-guide/blob/main/database/postgresql-mysql.md), PHP Architect - Unique index patterns for soft deletes (https://www.phparch.com/2026/02/advanced-unique-index-patterns-for-soft-deletes-mysql-and-postgresql/)"
   },
   {
@@ -888,15 +2950,51 @@
     "difficulty": 3,
     "interviewerQuestion": "메인 페이지 인기 상품 목록을 Redis에 TTL 10분으로 캐시해 두었는데, 캐시가 만료되는 순간마다 DB CPU가 치솟고 응답이 느려진다고 해 볼게요. 무슨 현상이고 어떻게 막으시겠어요?",
     "choices": [
-      { "text": "만료 순간 요청이 DB로 몰리는 캐시 스탬피드로, 한 요청만 재계산하게 락을 걸거나 만료 전에 미리 갱신한다", "correct": true },
-      { "text": "Redis가 만료된 키를 지우는 동안 싱글 스레드가 멈춰서 생기는 현상이므로 TTL을 없애고 Redis를 멀티 스레드 모드로 바꾸면 해결된다", "correct": false },
-      { "text": "DB 커넥션 풀이 작아서 생기는 문제이므로 캐시와 상관없이 커넥션 풀을 최대한 크게 늘리면 근본적으로 해결된다", "correct": false },
-      { "text": "TTL을 1초처럼 아주 짧게 줄이면 한 번에 몰리는 요청 수가 줄어서 DB 부하가 항상 감소한다", "correct": false }
+      {
+        "text": "만료 순간 요청이 DB로 몰리는 캐시 스탬피드로, 한 요청만 재계산하게 락을 걸거나 만료 전에 미리 갱신한다",
+        "correct": true
+      },
+      {
+        "text": "Redis가 만료된 키를 지우는 동안 싱글 스레드가 멈춰서 생기는 현상이므로 TTL을 없애고 Redis를 멀티 스레드 모드로 바꾸면 해결된다",
+        "correct": false
+      },
+      {
+        "text": "DB 커넥션 풀이 작아서 생기는 문제이므로 캐시와 상관없이 커넥션 풀을 최대한 크게 늘리면 근본적으로 해결된다",
+        "correct": false
+      },
+      {
+        "text": "TTL을 1초처럼 아주 짧게 줄이면 한 번에 몰리는 요청 수가 줄어서 DB 부하가 항상 감소한다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "캐시 스탬피드(thundering herd)는 많이 조회되는 키가 만료되는 순간 다수 요청이 동시에 DB에서 같은 값을 재계산하는 현상입니다. 분산 락으로 한 요청만 DB를 조회하게 하고 나머지는 잠시 기다리거나 이전 값을 쓰게 하는 방법, 만료 전에 확률적으로 또는 백그라운드로 미리 갱신하는 방법, 여러 키가 동시에 만료되지 않도록 TTL에 무작위 지터를 더하는 방법이 있습니다. TTL을 줄이면 미스가 더 잦아질 뿐입니다.",
     "modelAnswer": "이건 캐시 스탬피드, thundering herd라고 부르는 현상으로, 요청이 많은 키가 만료되는 순간 그 사이에 들어온 요청들이 모두 캐시 미스를 보고 동시에 DB에서 같은 무거운 쿼리를 실행해서 생깁니다. 첫 번째 방법은 락을 써서 캐시를 다시 채우는 작업은 한 요청만 하게 하고, 나머지는 잠깐 기다렸다가 캐시를 다시 읽거나 직전 값을 반환하게 하는 겁니다. 두 번째는 만료되기 전에 미리 갱신하는 방식으로, 스케줄러가 백그라운드에서 주기적으로 캐시를 덮어쓰거나 만료가 가까워지면 확률적으로 일부 요청이 미리 재계산하게 할 수 있습니다. 세 번째로 여러 키를 한꺼번에 넣었다면 TTL에 무작위 지터를 더해서 동시에 만료되지 않게 합니다. 인기 상품 목록처럼 키가 몇 개 안 되고 약간 오래된 값이어도 괜찮다면, 저는 백그라운드 갱신으로 만료 자체를 없애는 쪽을 먼저 고려하겠습니다.",
-    "keywordGroups": [["캐시 스탬피드", "thundering herd"], ["캐시 미스"], ["락"], ["미리 갱신"], ["지터"], ["ttl"]],
-    "followUps": ["락을 얻지 못한 요청들은 어떻게 처리하는 게 좋을까요?", "Redis 자체가 장애로 내려가서 모든 요청이 DB로 간다면 어떻게 보호하시겠어요?", "로컬 캐시와 Redis를 2단으로 두면 스탬피드에 어떤 영향이 있나요?"],
+    "keywordGroups": [
+      [
+        "캐시 스탬피드",
+        "thundering herd"
+      ],
+      [
+        "캐시 미스"
+      ],
+      [
+        "락"
+      ],
+      [
+        "미리 갱신"
+      ],
+      [
+        "지터"
+      ],
+      [
+        "ttl"
+      ]
+    ],
+    "followUps": [
+      "락을 얻지 못한 요청들은 어떻게 처리하는 게 좋을까요?",
+      "Redis 자체가 장애로 내려가서 모든 요청이 DB로 간다면 어떻게 보호하시겠어요?",
+      "로컬 캐시와 Redis를 2단으로 두면 스탬피드에 어떤 영향이 있나요?"
+    ],
     "source": "웹 조사: zeikar/backend-interview-guide 캐싱 (https://github.com/zeikar/backend-interview-guide/blob/main/database/caching.md), Redis Blog - How to tame the thundering herd problem (https://redis.io/blog/how-to-tame-the-thundering-herd-problem)"
   },
   {
@@ -906,15 +3004,50 @@
     "difficulty": 2,
     "interviewerQuestion": "게시글 조회수처럼 조회할 때마다 1씩 증가하는 값을 매번 UPDATE로 DB에 쓰니 인기 글에서 락 경합과 부하가 심하다고 해 볼게요. 캐시를 활용한다면 어떤 쓰기 전략을 쓰시겠고, 그 대가는 무엇인지 말씀해 주시겠어요?",
     "choices": [
-      { "text": "Redis INCR로 모았다가 주기적으로 DB에 일괄 반영하는 Write-Back을 쓰고, 반영 전 장애 시 유실을 감수한다", "correct": true },
-      { "text": "Write-Through는 캐시와 DB에 비동기로 나중에 쓰는 방식이라 조회수처럼 쓰기가 많은 값에 가장 적합하며 DB 쓰기 횟수를 크게 줄여 준다", "correct": false },
-      { "text": "조회수는 Redis에 저장하면 원자성이 보장되지 않으므로 반드시 DB에서 SELECT 후 애플리케이션에서 +1 하여 UPDATE하는 방식으로 처리해야 한다", "correct": false },
-      { "text": "Write-Back 방식은 DB 반영 전 데이터가 캐시에만 있어도 Redis가 자동으로 DB에 복제해 주므로 어떤 장애에서도 유실이 없다", "correct": false }
+      {
+        "text": "Redis INCR로 모았다가 주기적으로 DB에 일괄 반영하는 Write-Back을 쓰고, 반영 전 장애 시 유실을 감수한다",
+        "correct": true
+      },
+      {
+        "text": "Write-Through는 캐시와 DB에 비동기로 나중에 쓰는 방식이라 조회수처럼 쓰기가 많은 값에 가장 적합하며 DB 쓰기 횟수를 크게 줄여 준다",
+        "correct": false
+      },
+      {
+        "text": "조회수는 Redis에 저장하면 원자성이 보장되지 않으므로 반드시 DB에서 SELECT 후 애플리케이션에서 +1 하여 UPDATE하는 방식으로 처리해야 한다",
+        "correct": false
+      },
+      {
+        "text": "Write-Back 방식은 DB 반영 전 데이터가 캐시에만 있어도 Redis가 자동으로 DB에 복제해 주므로 어떤 장애에서도 유실이 없다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "Write-Back(Write-Behind)은 캐시에 먼저 쓰고 DB에는 나중에 모아서 반영하므로 DB 쓰기를 크게 줄이지만, 반영 전에 캐시가 죽으면 유실됩니다. Write-Through는 캐시와 DB에 동시에 동기적으로 써서 일관성은 좋지만 쓰기 부하는 줄지 않습니다. Redis INCR은 싱글 스레드로 실행되는 원자적 명령이라 동시 증가에 안전합니다.",
     "modelAnswer": "조회수는 정확히 실시간일 필요는 없고 쓰기가 매우 많은 값이라 Write-Back 전략이 잘 맞는다고 생각합니다. 조회할 때 DB를 바로 UPDATE하지 않고 Redis에서 게시글별 키에 INCR로 증가시키면, INCR은 원자적이라 동시 요청에도 값이 꼬이지 않고 DB 행 락 경합도 사라집니다. 그리고 스케줄러가 1분 정도마다 쌓인 증가분을 읽어 DB에 배치로 한 번에 더하고 그만큼 Redis 값을 차감하는 식으로 반영합니다. 대가는 반영 전에 Redis가 죽으면 그 사이 증가분이 유실될 수 있고, 화면에 보이는 값과 DB 값이 잠시 다를 수 있다는 점인데, 조회수라면 감수할 만하다고 판단합니다. 반대로 Write-Through는 캐시와 DB에 동시에 써서 일관성은 좋지만 DB 쓰기 횟수는 그대로라 이 문제의 해결책은 아닙니다.",
-    "keywordGroups": [["write-back"], ["incr"], ["원자적"], ["배치"], ["유실"], ["write-through"]],
-    "followUps": ["증가분을 DB에 반영하는 도중 서버가 죽으면 중복 반영이나 유실을 어떻게 막으시겠어요?", "같은 사용자가 새로고침을 반복할 때 조회수가 계속 오르지 않게 하려면 어떻게 하시겠어요?", "좋아요 수처럼 사용자에게 정확해야 하는 값에도 같은 전략을 쓰시겠어요?"],
+    "keywordGroups": [
+      [
+        "write-back"
+      ],
+      [
+        "incr"
+      ],
+      [
+        "원자적"
+      ],
+      [
+        "배치"
+      ],
+      [
+        "유실"
+      ],
+      [
+        "write-through"
+      ]
+    ],
+    "followUps": [
+      "증가분을 DB에 반영하는 도중 서버가 죽으면 중복 반영이나 유실을 어떻게 막으시겠어요?",
+      "같은 사용자가 새로고침을 반복할 때 조회수가 계속 오르지 않게 하려면 어떻게 하시겠어요?",
+      "좋아요 수처럼 사용자에게 정확해야 하는 값에도 같은 전략을 쓰시겠어요?"
+    ],
     "source": "웹 조사: zeikar/backend-interview-guide 캐싱 (https://github.com/zeikar/backend-interview-guide/blob/main/database/caching.md), zeikar/backend-interview-guide Redis (https://github.com/zeikar/backend-interview-guide/blob/main/database/redis.md)"
   },
   {
@@ -924,15 +3057,46 @@
     "difficulty": 1,
     "interviewerQuestion": "데이터베이스에서 스키마라는 말을 자주 쓰는데요, 스키마가 무엇인지, 그리고 외부·개념·내부 스키마로 나누는 3단계 구조는 왜 두는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "스키마는 데이터 구조와 제약의 정의이고, 3단계로 나누면 한 단계가 바뀌어도 다른 단계가 덜 영향받는 데이터 독립성을 얻는다", "correct": true },
-      { "text": "스키마는 테이블에 실제로 저장된 데이터 값 자체를 말하며, 3단계 구조는 데이터를 세 번 중복 저장해서 장애에 대비하기 위한 백업 구조다", "correct": false },
-      { "text": "외부 스키마는 디스크에 저장되는 물리적 구조이고 내부 스키마는 사용자가 보는 화면 구조라서, 둘은 서로 독립적이지 않고 항상 함께 바뀐다", "correct": false },
-      { "text": "3단계 스키마는 MySQL에서만 쓰는 개념이며 PostgreSQL이나 다른 DBMS는 스키마라는 개념 자체가 없다", "correct": false }
+      {
+        "text": "스키마는 데이터 구조와 제약의 정의이고, 3단계로 나누면 한 단계가 바뀌어도 다른 단계가 덜 영향받는 데이터 독립성을 얻는다",
+        "correct": true
+      },
+      {
+        "text": "스키마는 테이블에 실제로 저장된 데이터 값 자체를 말하며, 3단계 구조는 데이터를 세 번 중복 저장해서 장애에 대비하기 위한 백업 구조다",
+        "correct": false
+      },
+      {
+        "text": "외부 스키마는 디스크에 저장되는 물리적 구조이고 내부 스키마는 사용자가 보는 화면 구조라서, 둘은 서로 독립적이지 않고 항상 함께 바뀐다",
+        "correct": false
+      },
+      {
+        "text": "3단계 스키마는 MySQL에서만 쓰는 개념이며 PostgreSQL이나 다른 DBMS는 스키마라는 개념 자체가 없다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "스키마는 데이터베이스의 구조, 즉 테이블, 컬럼, 타입, 관계, 제약 조건 같은 메타데이터를 정의한 것입니다. 외부 스키마는 사용자나 애플리케이션별 관점, 개념 스키마는 조직 전체의 논리적 구조, 내부 스키마는 물리적 저장 방식입니다. 단계 사이의 매핑 덕분에 논리적·물리적 데이터 독립성이 생깁니다.",
     "modelAnswer": "스키마는 데이터베이스에 어떤 테이블과 컬럼이 있고, 타입과 관계, 제약 조건이 무엇인지 정의한 구조 설명서 같은 것입니다. 3단계 구조에서 외부 스키마는 사용자나 애플리케이션마다 보는 관점, 예를 들어 특정 컬럼만 보여 주는 뷰 같은 것이고, 개념 스키마는 전체 테이블과 관계를 정의한 논리적 구조, 내부 스키마는 인덱스나 파일 배치처럼 실제로 디스크에 어떻게 저장되는지를 다룹니다. 이렇게 나누는 이유는 데이터 독립성 때문인데, 인덱스를 추가하거나 저장 방식을 바꿔도 테이블 구조는 그대로인 물리적 독립성, 테이블 구조를 바꿔도 뷰를 통해 애플리케이션 쪽 영향을 줄이는 논리적 독립성을 얻을 수 있습니다. 실무에서는 Flyway 같은 도구로 스키마 변경 이력을 버전 관리하는 것도 같은 맥락에서 중요하다고 생각합니다.",
-    "keywordGroups": [["스키마"], ["외부 스키마"], ["개념 스키마"], ["내부 스키마"], ["데이터 독립성"]],
-    "followUps": ["MySQL에서 말하는 스키마와 PostgreSQL에서 말하는 스키마는 같은 의미인가요?", "운영 중에 스키마를 바꿀 때 애플리케이션과 호환성을 유지하려면 어떻게 하시겠어요?"],
+    "keywordGroups": [
+      [
+        "스키마"
+      ],
+      [
+        "외부 스키마"
+      ],
+      [
+        "개념 스키마"
+      ],
+      [
+        "내부 스키마"
+      ],
+      [
+        "데이터 독립성"
+      ]
+    ],
+    "followUps": [
+      "MySQL에서 말하는 스키마와 PostgreSQL에서 말하는 스키마는 같은 의미인가요?",
+      "운영 중에 스키마를 바꿀 때 애플리케이션과 호환성을 유지하려면 어떻게 하시겠어요?"
+    ],
     "source": "웹 조사: VSFe/Tech-Interview 04-DATABASE (https://github.com/VSFe/Tech-Interview/blob/main/04-DATABASE.md)"
   },
   {
@@ -942,15 +3106,46 @@
     "difficulty": 1,
     "interviewerQuestion": "캐시 저장소로 Redis와 Memcached가 많이 비교되는데요, 둘의 차이가 무엇이고 요즘 Redis를 더 많이 쓰는 이유가 뭐라고 생각하시는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "Memcached는 멀티 스레드 단순 키-값 캐시이고, Redis는 다양한 자료구조와 영속성·복제까지 제공한다", "correct": true },
-      { "text": "Redis와 Memcached는 둘 다 디스크 기반 저장소라 서버가 재시작되어도 모든 데이터가 기본으로 보존되며 기능 차이는 거의 없다", "correct": false },
-      { "text": "Memcached는 List, Hash, Sorted Set 같은 자료구조를 지원하지만 Redis는 문자열만 지원하므로 랭킹 같은 기능은 Memcached로 구현하는 것이 일반적이다", "correct": false },
-      { "text": "Redis는 싱글 스레드라 동시 요청을 처리하지 못해 트래픽이 조금만 늘어도 사용할 수 없으므로 대규모 서비스는 반드시 Memcached를 쓴다", "correct": false }
+      {
+        "text": "Memcached는 멀티 스레드 단순 키-값 캐시이고, Redis는 다양한 자료구조와 영속성·복제까지 제공한다",
+        "correct": true
+      },
+      {
+        "text": "Redis와 Memcached는 둘 다 디스크 기반 저장소라 서버가 재시작되어도 모든 데이터가 기본으로 보존되며 기능 차이는 거의 없다",
+        "correct": false
+      },
+      {
+        "text": "Memcached는 List, Hash, Sorted Set 같은 자료구조를 지원하지만 Redis는 문자열만 지원하므로 랭킹 같은 기능은 Memcached로 구현하는 것이 일반적이다",
+        "correct": false
+      },
+      {
+        "text": "Redis는 싱글 스레드라 동시 요청을 처리하지 못해 트래픽이 조금만 늘어도 사용할 수 없으므로 대규모 서비스는 반드시 Memcached를 쓴다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "Memcached는 멀티 스레드로 동작하는 단순한 키-값 캐시로, 영속성이나 복잡한 자료구조 없이 문자열 값 캐싱에 집중합니다. Redis는 명령 실행이 싱글 스레드지만 메모리 연산이라 매우 빠르고, Hash, List, Set, Sorted Set 같은 자료구조와 RDB/AOF 영속성, 복제, Pub/Sub, TTL 등을 제공해 세션, 랭킹, 분산 락 등 다양한 용도로 쓰입니다.",
     "modelAnswer": "둘 다 메모리 기반 키-값 저장소지만, Memcached는 멀티 스레드로 동작하면서 단순한 문자열 값 캐싱에 집중한 가벼운 캐시이고, Redis는 String 외에 Hash, List, Set, Sorted Set 같은 자료구조를 서버에서 직접 제공합니다. 또 Redis는 RDB나 AOF로 디스크에 남길 수 있는 영속성과 복제, Pub/Sub, 키별 TTL을 지원해서 단순 캐시뿐 아니라 세션 저장소, 실시간 랭킹, 분산 락, 선착순 처리 같은 용도로 폭넓게 쓸 수 있습니다. Redis는 명령 실행이 싱글 스레드라 큰 인스턴스 하나의 CPU를 다 활용하기는 어렵지만, 메모리 연산이라 대부분의 서비스에는 충분히 빠르고 필요하면 클러스터로 나눕니다. 그래서 순수한 대용량 문자열 캐시라면 Memcached도 좋은 선택이지만, 하나의 인프라로 여러 요구를 해결할 수 있어서 요즘은 Redis를 더 많이 고른다고 생각합니다.",
-    "keywordGroups": [["memcached"], ["멀티 스레드"], ["자료구조"], ["영속성"], ["싱글 스레드"]],
-    "followUps": ["로컬 캐시(Caffeine)와 Redis 같은 원격 캐시는 어떻게 나눠 쓰시겠어요?", "Redis 메모리가 가득 차면 어떻게 되나요? eviction 정책을 말씀해 주세요."],
+    "keywordGroups": [
+      [
+        "memcached"
+      ],
+      [
+        "멀티 스레드"
+      ],
+      [
+        "자료구조"
+      ],
+      [
+        "영속성"
+      ],
+      [
+        "싱글 스레드"
+      ]
+    ],
+    "followUps": [
+      "로컬 캐시(Caffeine)와 Redis 같은 원격 캐시는 어떻게 나눠 쓰시겠어요?",
+      "Redis 메모리가 가득 차면 어떻게 되나요? eviction 정책을 말씀해 주세요."
+    ],
     "source": "웹 조사: ksundong/backend-interview-question (https://github.com/ksundong/backend-interview-question)"
   },
   {
@@ -960,15 +3155,51 @@
     "difficulty": 2,
     "interviewerQuestion": "운영 DB에 레플리카를 두 대나 두고 있으니 따로 백업은 필요 없지 않느냐는 의견이 나왔다고 해 볼게요. 어떻게 답하시겠어요? 누군가 실수로 WHERE 없이 DELETE를 실행했다면 어떻게 복구하시겠는지도 말씀해 주세요.",
     "choices": [
-      { "text": "레플리카는 잘못된 DELETE도 복제하므로 백업이 따로 필요하고, 백업에 binlog·WAL을 이어 적용하는 PITR로 복구한다", "correct": true },
-      { "text": "레플리카는 소스와 별도로 데이터를 보관하므로 소스에서 DELETE를 실행해도 레플리카에는 원본이 남아 있어 레플리카를 승격하면 바로 복구된다", "correct": false },
-      { "text": "트랜잭션 로그는 커밋 이후 바로 삭제되므로 특정 시점 복구는 불가능하며, 마지막 전체 백업 시점으로만 되돌릴 수 있다", "correct": false },
-      { "text": "WHERE 없는 DELETE는 DB가 자동으로 실행을 거부하므로 운영에서 일어날 수 없고, 백업은 디스크 장애 대비용으로만 고려하면 된다", "correct": false }
+      {
+        "text": "레플리카는 잘못된 DELETE도 복제하므로 백업이 따로 필요하고, 백업에 binlog·WAL을 이어 적용하는 PITR로 복구한다",
+        "correct": true
+      },
+      {
+        "text": "레플리카는 소스와 별도로 데이터를 보관하므로 소스에서 DELETE를 실행해도 레플리카에는 원본이 남아 있어 레플리카를 승격하면 바로 복구된다",
+        "correct": false
+      },
+      {
+        "text": "트랜잭션 로그는 커밋 이후 바로 삭제되므로 특정 시점 복구는 불가능하며, 마지막 전체 백업 시점으로만 되돌릴 수 있다",
+        "correct": false
+      },
+      {
+        "text": "WHERE 없는 DELETE는 DB가 자동으로 실행을 거부하므로 운영에서 일어날 수 없고, 백업은 디스크 장애 대비용으로만 고려하면 된다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "레플리카는 고가용성과 읽기 분산을 위한 것이며, 소스의 잘못된 변경도 거의 즉시 똑같이 반영합니다. 실수나 버그로부터 되돌리려면 백업이 필요합니다. PITR은 기준이 되는 전체 백업을 복원한 뒤 MySQL binlog나 PostgreSQL WAL을 사고 직전까지 재적용하는 방식이라, 백업과 함께 로그 보존이 필수입니다.",
     "modelAnswer": "레플리카는 장애가 났을 때 빨리 넘겨받기 위한 고가용성 장치지 백업이 아닙니다. 소스에서 실행된 잘못된 DELETE도 레플리카에 거의 바로 그대로 복제되기 때문에, 실수나 버그로부터 데이터를 되돌리는 데는 도움이 안 됩니다. 이런 경우에는 PITR, 즉 특정 시점 복구를 하는데, 가장 최근 전체 백업을 별도 서버에 복원한 다음 MySQL의 binlog나 PostgreSQL의 WAL을 사고 직전 시점까지만 다시 적용해서 그 시점 데이터를 만들고, 지워진 데이터를 운영 DB로 옮깁니다. 그래서 백업 설계는 얼마만큼의 데이터 유실까지 허용할지인 RPO와 몇 시간 안에 복구해야 하는지인 RTO를 먼저 정하고, 백업 주기와 로그 보존 기간을 맞춰야 합니다. 그리고 복원해 보지 않은 백업은 믿을 수 없어서 주기적으로 실제 복구 훈련을 해 보는 게 중요하다고 생각합니다.",
-    "keywordGroups": [["레플리카"], ["고가용성"], ["pitr"], ["binlog", "wal"], ["rpo"], ["rto"]],
-    "followUps": ["논리 백업(mysqldump, pg_dump)과 물리 백업은 어떤 차이가 있나요?", "운영 중에 백업을 받으면서도 일관된 시점의 데이터를 얻으려면 어떻게 하나요?", "일부러 몇 시간 늦게 따라가는 지연 레플리카는 어떤 상황에 도움이 되나요?"],
+    "keywordGroups": [
+      [
+        "레플리카"
+      ],
+      [
+        "고가용성"
+      ],
+      [
+        "pitr"
+      ],
+      [
+        "binlog",
+        "wal"
+      ],
+      [
+        "rpo"
+      ],
+      [
+        "rto"
+      ]
+    ],
+    "followUps": [
+      "논리 백업(mysqldump, pg_dump)과 물리 백업은 어떤 차이가 있나요?",
+      "운영 중에 백업을 받으면서도 일관된 시점의 데이터를 얻으려면 어떻게 하나요?",
+      "일부러 몇 시간 늦게 따라가는 지연 레플리카는 어떤 상황에 도움이 되나요?"
+    ],
     "source": "웹 조사: zeikar/backend-interview-guide 백업과 복구 (https://github.com/zeikar/backend-interview-guide/blob/main/database/backup-and-recovery.md)"
   },
   {
@@ -978,15 +3209,50 @@
     "difficulty": 2,
     "interviewerQuestion": "같은 쿼리인데 어제까지 잘 타던 인덱스를 오늘은 안 타고 풀 스캔을 한다는 제보가 왔다고 해 볼게요. DB 옵티마이저가 실행계획을 어떻게 정하는지, 그리고 통계 정보가 어떤 역할을 하는지 설명해 주시겠어요?",
     "choices": [
-      { "text": "비용 기반 옵티마이저가 통계로 비용을 추정하므로, 통계나 데이터 분포가 바뀌면 다른 계획을 고를 수 있다", "correct": true },
-      { "text": "옵티마이저는 SQL에 쓴 WHERE 조건 순서대로 항상 같은 규칙을 적용하므로 데이터가 바뀌어도 실행계획은 절대 바뀌지 않는다", "correct": false },
-      { "text": "인덱스가 있으면 옵티마이저는 비용과 상관없이 무조건 인덱스를 사용하므로 풀 스캔이 나왔다면 인덱스가 삭제된 것이 유일한 원인이다", "correct": false },
-      { "text": "통계 정보는 DBA가 보고서를 만들 때만 쓰는 참고용 데이터이고, 실행계획 선택에는 전혀 사용되지 않는다", "correct": false }
+      {
+        "text": "비용 기반 옵티마이저가 통계로 비용을 추정하므로, 통계나 데이터 분포가 바뀌면 다른 계획을 고를 수 있다",
+        "correct": true
+      },
+      {
+        "text": "옵티마이저는 SQL에 쓴 WHERE 조건 순서대로 항상 같은 규칙을 적용하므로 데이터가 바뀌어도 실행계획은 절대 바뀌지 않는다",
+        "correct": false
+      },
+      {
+        "text": "인덱스가 있으면 옵티마이저는 비용과 상관없이 무조건 인덱스를 사용하므로 풀 스캔이 나왔다면 인덱스가 삭제된 것이 유일한 원인이다",
+        "correct": false
+      },
+      {
+        "text": "통계 정보는 DBA가 보고서를 만들 때만 쓰는 참고용 데이터이고, 실행계획 선택에는 전혀 사용되지 않는다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "현대 RDBMS는 비용 기반 옵티마이저를 써서, 테이블 행 수, 컬럼 카디널리티, 값 분포(히스토그램) 같은 통계로 후보 계획의 비용을 추정합니다. 조건에 걸리는 행이 많다고 판단하면 랜덤 I/O가 많은 인덱스 스캔보다 순차 읽기인 풀 스캔을 고를 수 있습니다. 통계가 실제와 다르면 잘못된 계획이 나오므로 ANALYZE로 갱신합니다.",
     "modelAnswer": "요즘 DB는 비용 기반 옵티마이저라서, 테이블 행 수나 컬럼의 카디널리티, 값 분포 같은 통계 정보를 보고 각 실행 방법의 예상 비용을 계산해서 가장 싸 보이는 계획을 고릅니다. 인덱스로 읽으면 인덱스를 찾고 다시 테이블로 가는 랜덤 I/O가 생기기 때문에, 조건에 걸리는 행이 전체의 상당 부분이라고 예측되면 차라리 순차로 쭉 읽는 풀 스캔이 더 싸다고 판단할 수 있습니다. 그래서 대량 적재나 삭제로 데이터 분포가 바뀌었는데 통계가 오래됐거나, 특정 값에 데이터가 몰려 있으면 어제와 다른 계획이 나올 수 있습니다. 저는 먼저 EXPLAIN으로 예상 행 수와 실제 행 수가 크게 다른지 확인하고, 다르면 MySQL의 ANALYZE TABLE이나 PostgreSQL의 ANALYZE로 통계를 갱신해 보겠습니다. 그래도 안 되면 쿼리나 인덱스를 고치고, 인덱스 힌트는 데이터가 바뀌면 오히려 독이 될 수 있어서 마지막 수단으로 쓰겠습니다.",
-    "keywordGroups": [["비용 기반 옵티마이저"], ["통계 정보"], ["카디널리티"], ["랜덤 i/o"], ["풀 스캔"], ["analyze"]],
-    "followUps": ["EXPLAIN과 EXPLAIN ANALYZE는 어떤 차이가 있나요?", "바인딩 변수 값에 따라 최적의 계획이 달라지는 경우는 어떻게 대응하나요?", "인덱스 힌트를 썼다가 문제가 됐던 사례를 상상해 본다면 어떤 경우일까요?"],
+    "keywordGroups": [
+      [
+        "비용 기반 옵티마이저"
+      ],
+      [
+        "통계 정보"
+      ],
+      [
+        "카디널리티"
+      ],
+      [
+        "랜덤 i/o"
+      ],
+      [
+        "풀 스캔"
+      ],
+      [
+        "analyze"
+      ]
+    ],
+    "followUps": [
+      "EXPLAIN과 EXPLAIN ANALYZE는 어떤 차이가 있나요?",
+      "바인딩 변수 값에 따라 최적의 계획이 달라지는 경우는 어떻게 대응하나요?",
+      "인덱스 힌트를 썼다가 문제가 됐던 사례를 상상해 본다면 어떤 경우일까요?"
+    ],
     "source": "웹 조사: VSFe/Tech-Interview 04-DATABASE (https://github.com/VSFe/Tech-Interview/blob/main/04-DATABASE.md), WeareSoft/tech-interview Database (옵티마이저) (https://github.com/WeareSoft/tech-interview)"
   },
   {
@@ -996,15 +3262,49 @@
     "difficulty": 2,
     "interviewerQuestion": "MySQL에서 스토리지 엔진이라는 말을 들어 보셨을 텐데요, 스토리지 엔진이 정확히 무슨 일을 하는지, 그리고 InnoDB와 MyISAM은 어떻게 다르고 왜 InnoDB가 기본인지 설명해 주시겠어요?",
     "choices": [
-      { "text": "저장·인덱스·락을 담당하는 계층이고, InnoDB는 트랜잭션·행 단위 락·외래키·크래시 복구를 지원해 기본이 됐다", "correct": true },
-      { "text": "스토리지 엔진은 SQL 문법을 해석하는 파서라서 엔진을 바꾸면 SELECT 문법이 달라지며, InnoDB와 MyISAM은 지원하는 SQL 키워드만 다르다", "correct": false },
-      { "text": "MyISAM은 행 단위 락과 MVCC를 지원해 동시 쓰기에 더 강하고, InnoDB는 테이블 전체를 잠그기 때문에 읽기 위주 서비스에서만 쓴다", "correct": false },
-      { "text": "InnoDB와 MyISAM은 모두 트랜잭션과 롤백을 지원하므로 결제 같은 데이터를 어느 엔진에 두더라도 원자성은 똑같이 보장된다", "correct": false }
+      {
+        "text": "저장·인덱스·락을 담당하는 계층이고, InnoDB는 트랜잭션·행 단위 락·외래키·크래시 복구를 지원해 기본이 됐다",
+        "correct": true
+      },
+      {
+        "text": "스토리지 엔진은 SQL 문법을 해석하는 파서라서 엔진을 바꾸면 SELECT 문법이 달라지며, InnoDB와 MyISAM은 지원하는 SQL 키워드만 다르다",
+        "correct": false
+      },
+      {
+        "text": "MyISAM은 행 단위 락과 MVCC를 지원해 동시 쓰기에 더 강하고, InnoDB는 테이블 전체를 잠그기 때문에 읽기 위주 서비스에서만 쓴다",
+        "correct": false
+      },
+      {
+        "text": "InnoDB와 MyISAM은 모두 트랜잭션과 롤백을 지원하므로 결제 같은 데이터를 어느 엔진에 두더라도 원자성은 똑같이 보장된다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "MySQL은 SQL 파싱과 최적화를 하는 서버 계층과 실제 데이터 저장·인덱스·락을 처리하는 스토리지 엔진 계층이 분리돼 있어 테이블마다 엔진을 고를 수 있습니다. InnoDB는 트랜잭션, 행 단위 락, MVCC, 외래키, redo 로그 기반 크래시 복구를 지원하고 MySQL 5.5부터 기본입니다. MyISAM은 트랜잭션이 없고 테이블 단위 락을 써서 동시 쓰기에 약합니다.",
     "modelAnswer": "MySQL은 SQL을 해석하고 실행계획을 세우는 서버 계층과, 실제로 데이터를 디스크에 어떻게 저장하고 인덱스를 관리하고 락을 거는지를 담당하는 스토리지 엔진 계층이 나뉘어 있어서 테이블마다 엔진을 고를 수 있습니다. InnoDB는 트랜잭션과 롤백, 행 단위 락, MVCC, 외래키를 지원하고, redo 로그로 크래시가 나도 커밋된 데이터를 복구할 수 있어서 MySQL 5.5부터 기본 엔진이 됐습니다. MyISAM은 트랜잭션이 없고 테이블 단위 락이라 쓰기가 동시에 들어오면 서로 막히고, 크래시 후 테이블이 깨질 수도 있습니다. 또 InnoDB는 PK 기준 클러스터드 인덱스로 데이터를 저장해서 PK 설계가 성능에 영향을 줍니다. 그래서 요즘 서비스에서 MyISAM을 새로 고를 이유는 거의 없고, 저도 InnoDB를 전제로 인덱스와 락을 설계합니다.",
-    "keywordGroups": [["스토리지 엔진"], ["innodb"], ["myisam"], ["행 단위 락"], ["테이블 단위 락"], ["트랜잭션"]],
-    "followUps": ["InnoDB의 버퍼 풀은 어떤 역할을 하나요?", "InnoDB 테이블에 PK를 지정하지 않으면 어떻게 되나요?"],
+    "keywordGroups": [
+      [
+        "스토리지 엔진"
+      ],
+      [
+        "innodb"
+      ],
+      [
+        "myisam"
+      ],
+      [
+        "행 단위 락"
+      ],
+      [
+        "테이블 단위 락"
+      ],
+      [
+        "트랜잭션"
+      ]
+    ],
+    "followUps": [
+      "InnoDB의 버퍼 풀은 어떤 역할을 하나요?",
+      "InnoDB 테이블에 PK를 지정하지 않으면 어떻게 되나요?"
+    ],
     "source": "웹 조사: VSFe/Tech-Interview 04-DATABASE (https://github.com/VSFe/Tech-Interview/blob/main/04-DATABASE.md)"
   },
   {
@@ -1014,15 +3314,50 @@
     "difficulty": 2,
     "interviewerQuestion": "외래키는 참조 무결성을 지켜 준다고 하는데, 실무에서는 외래키 제약을 일부러 안 거는 팀도 꽤 있더라고요. 외래키 컬럼에 인덱스가 왜 중요한지, 그리고 외래키 제약을 거는 것과 안 거는 것의 트레이드오프를 말씀해 주시겠어요?",
     "choices": [
-      { "text": "인덱스가 없으면 조인과 부모 삭제 시 자식 확인이 느려지고, 제약은 무결성을 주는 대신 쓰기 비용을 늘린다", "correct": true },
-      { "text": "외래키 제약을 걸면 DB가 자식 테이블을 부모 테이블과 같은 파일에 물리적으로 합쳐 저장하므로 조인이 필요 없어져 조회가 항상 빨라진다", "correct": false },
-      { "text": "외래키 컬럼에는 어떤 DB에서도 인덱스가 자동으로 만들어지므로 PostgreSQL에서도 따로 인덱스를 고민할 필요가 없다", "correct": false },
-      { "text": "외래키 제약은 INSERT에만 영향을 주고 부모 행 삭제나 수정에는 아무 검사도 하지 않기 때문에 락이나 성능 문제와는 관계가 없다", "correct": false }
+      {
+        "text": "인덱스가 없으면 조인과 부모 삭제 시 자식 확인이 느려지고, 제약은 무결성을 주는 대신 쓰기 비용을 늘린다",
+        "correct": true
+      },
+      {
+        "text": "외래키 제약을 걸면 DB가 자식 테이블을 부모 테이블과 같은 파일에 물리적으로 합쳐 저장하므로 조인이 필요 없어져 조회가 항상 빨라진다",
+        "correct": false
+      },
+      {
+        "text": "외래키 컬럼에는 어떤 DB에서도 인덱스가 자동으로 만들어지므로 PostgreSQL에서도 따로 인덱스를 고민할 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "외래키 제약은 INSERT에만 영향을 주고 부모 행 삭제나 수정에는 아무 검사도 하지 않기 때문에 락이나 성능 문제와는 관계가 없다",
+        "correct": false
+      }
     ],
     "choiceExplanation": "외래키 컬럼은 조인 조건이자, 부모 행을 삭제·수정할 때 자식 행 존재 여부를 확인하는 데 쓰이므로 인덱스가 없으면 풀 스캔과 넓은 잠금이 생길 수 있습니다. MySQL InnoDB는 외래키에 인덱스가 없으면 자동으로 만들지만 PostgreSQL은 참조하는 쪽에 자동으로 만들지 않습니다. 제약을 두면 무결성은 확실하지만 쓰기 시 부모 확인과 잠금 비용, 대량 작업·샤딩 시의 제약이 따릅니다.",
     "modelAnswer": "외래키 컬럼은 조인할 때도 쓰이지만, 부모 행을 지우거나 키를 바꿀 때 DB가 그 부모를 참조하는 자식 행이 있는지 확인하는 데도 쓰입니다. 그래서 인덱스가 없으면 부모 삭제 한 번에 자식 테이블 풀 스캔이 일어나고 잠금 범위도 넓어질 수 있습니다. MySQL InnoDB는 외래키를 만들 때 인덱스가 없으면 자동으로 만들어 주지만, PostgreSQL은 참조하는 쪽 컬럼에 인덱스를 자동으로 만들지 않아서 직접 챙겨야 합니다. 외래키 제약을 걸면 존재하지 않는 회원의 주문 같은 데이터를 DB가 원천적으로 막아 주는 참조 무결성 보장이 장점이고, 대신 INSERT 때마다 부모 확인과 잠금 비용이 들고 대량 데이터 이관이나 샤딩처럼 테이블을 나눌 때 걸림돌이 됩니다. 저는 데이터 규모가 크지 않고 정합성이 중요한 서비스라면 제약을 거는 편이고, 걸지 않는다면 애플리케이션 검증과 정합성 점검 배치로 그 책임을 대신 진다는 걸 팀이 명확히 합의해야 한다고 생각합니다.",
-    "keywordGroups": [["외래키"], ["참조 무결성"], ["인덱스"], ["풀 스캔"], ["잠금"], ["샤딩"]],
-    "followUps": ["ON DELETE CASCADE는 언제 쓰고, 왜 조심해야 하나요?", "외래키 컬럼에 NULL을 허용하는 건 어떤 의미인가요?", "JPA 연관관계 매핑과 DB 외래키 제약은 어떤 관계인가요?"],
+    "keywordGroups": [
+      [
+        "외래키"
+      ],
+      [
+        "참조 무결성"
+      ],
+      [
+        "인덱스"
+      ],
+      [
+        "풀 스캔"
+      ],
+      [
+        "잠금"
+      ],
+      [
+        "샤딩"
+      ]
+    ],
+    "followUps": [
+      "ON DELETE CASCADE는 언제 쓰고, 왜 조심해야 하나요?",
+      "외래키 컬럼에 NULL을 허용하는 건 어떤 의미인가요?",
+      "JPA 연관관계 매핑과 DB 외래키 제약은 어떤 관계인가요?"
+    ],
     "source": "웹 조사: VSFe/Tech-Interview 04-DATABASE (https://github.com/VSFe/Tech-Interview/blob/main/04-DATABASE.md)"
   }
 ]

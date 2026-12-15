@@ -7,19 +7,19 @@
     "interviewerQuestion": "스프링의 핵심 개념으로 IoC와 DI를 많이 이야기하는데요, 각각 무엇인지, 그리고 DI를 쓰면 어떤 점이 좋은지 설명해 주시겠어요?",
     "choices": [
       {
-        "text": "IoC는 객체 생성과 의존관계 관리의 제어권을 개발자 코드가 아닌 컨테이너가 갖는 것이고, DI는 그 방법으로 필요한 의존 객체를 외부에서 주입하는 것이다. 결합도가 낮아져 구현 교체와 테스트가 쉬워진다",
+        "text": "IoC는 객체 생성·연결의 제어권을 컨테이너가 갖는 것이고, DI는 그 구현 방식으로 의존 객체를 외부에서 넣어 줘 결합도를 낮추고 테스트를 쉽게 한다",
         "correct": true
       },
       {
-        "text": "DI는 클래스 내부에서 new 키워드로 필요한 객체를 직접 생성하는 방식을 말한다",
+        "text": "DI는 클래스가 필요한 객체를 내부에서 new로 직접 생성해 의존관계를 고정하는 방식이고, IoC는 그렇게 만든 객체들을 static 필드에 모아 두는 패턴이다",
         "correct": false
       },
       {
-        "text": "IoC는 상속 계층을 역전시켜 자식 클래스가 부모 클래스를 생성하는 패턴이다",
+        "text": "IoC는 상속 계층을 역전시켜 자식 클래스가 부모 클래스를 생성하게 하는 패턴이고, DI는 이를 위해 모든 부모 클래스에 기본 생성자를 강제하는 규칙이다",
         "correct": false
       },
       {
-        "text": "DI를 사용하면 인터페이스 없이 구체 클래스에만 의존하게 되어 결합도가 높아진다",
+        "text": "DI를 쓰면 인터페이스 대신 구체 클래스에 직접 의존하게 되어 결합도는 높아지지만, 컨테이너가 객체를 캐싱해 실행 속도가 빨라지는 것이 핵심 장점이다",
         "correct": false
       }
     ],
@@ -67,19 +67,19 @@
     "interviewerQuestion": "의존성 주입 방법으로 필드 주입, setter 주입, 생성자 주입이 있는데요, 스프링에서 생성자 주입을 권장하는 이유가 뭔지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "의존성을 final로 선언해 불변을 보장할 수 있고, 누락 시 객체 생성 자체가 안 되어 안전하며, 스프링 없이도 테스트에서 직접 생성해 주입할 수 있고, 순환 참조를 애플리케이션 시작 시점에 발견할 수 있기 때문이다",
+        "text": "final로 불변을 보장하고, 누락 시 객체 생성 자체가 실패하며, 스프링 없이 테스트에서 직접 생성할 수 있고, 순환 참조를 시작 시점에 발견할 수 있기 때문이다",
         "correct": true
       },
       {
-        "text": "생성자 주입만 런타임 성능이 빠르고, 필드 주입은 매 요청마다 리플렉션으로 다시 주입되기 때문이다",
+        "text": "생성자 주입만 런타임 성능이 빠르기 때문인데, 필드 주입은 요청이 들어올 때마다 리플렉션으로 의존성을 다시 주입해서 매 요청마다 오버헤드가 생기기 때문이다",
         "correct": false
       },
       {
-        "text": "필드 주입은 스프링 부트 3부터 아예 동작하지 않기 때문이다",
+        "text": "필드 주입과 setter 주입은 스프링 부트 3부터 아예 동작하지 않도록 제거되었기 때문에, 부트 3 이상에서는 생성자 주입 외에는 선택지가 남아 있지 않기 때문이다",
         "correct": false
       },
       {
-        "text": "생성자 주입을 쓰면 순환 참조가 있어도 스프링이 자동으로 해결해 주기 때문이다",
+        "text": "생성자 주입을 쓰면 순환 참조가 생겨도 스프링이 프록시를 끼워 자동으로 해결해 주므로, 설계를 신경 쓰지 않아도 애플리케이션이 항상 정상 기동되기 때문이다",
         "correct": false
       }
     ],
@@ -125,19 +125,19 @@
     "interviewerQuestion": "스프링 빈은 기본이 싱글톤인데요, 싱글톤 빈을 설계할 때 꼭 지켜야 할 점이 뭔지, 그리고 싱글톤 말고 어떤 스코프가 있는지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "싱글톤 빈은 여러 요청 스레드가 하나의 인스턴스를 공유하므로 요청별로 바뀌는 값을 필드에 저장하지 않는 무상태로 설계해야 하며, 그 외에 prototype, request, session 등의 스코프가 있다",
+        "text": "여러 요청 스레드가 인스턴스 하나를 공유하므로 요청별 값을 필드에 두지 않는 무상태로 설계해야 하고, 그 외에 prototype, request, session 스코프 등이 있다",
         "correct": true
       },
       {
-        "text": "스프링 싱글톤 빈은 요청마다 새 인스턴스가 만들어지므로 필드에 사용자 정보를 저장해도 안전하다",
+        "text": "싱글톤 빈이라도 HTTP 요청마다 새 인스턴스가 만들어지므로 필드에 로그인 사용자 정보를 저장해도 안전하며, 그 외에 global, thread 스코프가 기본으로 제공된다",
         "correct": false
       },
       {
-        "text": "싱글톤 빈은 스프링이 내부적으로 모든 메서드에 synchronized를 걸어 주므로 상태를 가져도 안전하다",
+        "text": "스프링이 싱글톤 빈의 모든 public 메서드에 synchronized를 자동으로 걸어 주므로 필드에 상태를 가져도 안전하고, 싱글톤 외의 스코프로는 prototype 하나만 존재한다",
         "correct": false
       },
       {
-        "text": "prototype 빈은 컨테이너가 생성부터 소멸까지 관리하므로 @PreDestroy가 항상 호출된다",
+        "text": "prototype 빈은 컨테이너가 생성부터 소멸까지 모두 관리해 @PreDestroy가 항상 호출되므로, 상태가 필요한 빈은 prototype으로 바꾸기만 하면 동시성 문제가 사라진다",
         "correct": false
       }
     ],
@@ -183,23 +183,23 @@
     "interviewerQuestion": "스프링 AOP가 내부적으로 어떻게 동작하는지 설명해 주시겠어요? 그리고 실제로 AOP를 써 보신 경험이 있으면 같이 말씀해 주세요.",
     "choices": [
       {
-        "text": "스프링 AOP는 대상 빈을 감싸는 프록시 객체를 만들어 빈 대신 등록하고, 프록시가 메서드 호출을 가로채 부가 기능(Advice)을 실행한 뒤 실제 객체를 호출하는 런타임 프록시 방식이다",
+        "text": "대상 빈을 감싼 프록시를 빈 대신 등록하고, 프록시가 메서드 호출을 가로채 Advice를 실행한 뒤 실제 객체를 호출하는 런타임 프록시 방식이다",
         "correct": true
       },
       {
-        "text": "스프링 AOP는 컴파일 시점에 바이트코드를 직접 수정해 부가 기능 코드를 원본 클래스에 삽입한다",
+        "text": "AspectJ 컴파일러로 빌드 시점에 바이트코드를 직접 수정해 부가 기능 코드를 원본 클래스 메서드 안에 삽입하므로, 런타임에는 별도 객체가 없다",
         "correct": false
       },
       {
-        "text": "스프링 AOP는 private 메서드와 필드 접근에도 Advice를 적용할 수 있다",
+        "text": "프록시 없이 JVM 에이전트가 모든 메서드 호출을 감시하는 방식이라 private 메서드와 필드 접근, 같은 클래스 내부 호출에도 Advice가 적용된다",
         "correct": false
       },
       {
-        "text": "스프링 부트는 기본적으로 인터페이스가 있으면 무조건 JDK 동적 프록시만 사용하고 CGLIB은 쓰지 않는다",
+        "text": "스프링 부트는 인터페이스가 있으면 무조건 JDK 동적 프록시만 쓰고 CGLIB은 쓰지 않으며, 인터페이스가 없는 클래스에는 AOP를 적용할 수 없다",
         "correct": false
       }
     ],
-    "choiceExplanation": "컴파일·로드 타임 위빙은 AspectJ 방식이고, 스프링 AOP는 런타임 프록시 기반이라 public 메서드 실행 조인포인트만 지원합니다. 스프링 부트 2.0부터 기본값은 proxyTargetClass=true로 인터페이스가 있어도 CGLIB 클래스 기반 프록시를 사용합니다.",
+    "choiceExplanation": "컴파일·로드 타임 위빙은 AspectJ 방식이고, 스프링 AOP는 런타임 프록시 기반이라 메서드 실행 조인포인트만 지원하며 프록시를 거치지 않는 private 메서드나 내부 호출에는 적용되지 않습니다(JDK 동적 프록시는 인터페이스의 public 메서드, CGLIB 프록시는 protected·패키지 메서드까지 가로챌 수 있습니다). 스프링 부트 2.0부터 기본값은 proxyTargetClass=true로 인터페이스가 있어도 CGLIB 클래스 기반 프록시를 사용합니다.",
     "modelAnswer": "스프링 AOP는 프록시 기반으로 동작합니다. 빈 후처리기가 포인트컷에 해당하는 빈을 발견하면 원본 객체 대신 그걸 감싼 프록시 객체를 컨테이너에 등록하고, 다른 빈들은 이 프록시를 주입받습니다. 메서드가 호출되면 프록시가 먼저 받아서 Advice, 즉 부가 기능을 실행하고 실제 객체의 메서드를 호출합니다. 스프링 부트는 기본적으로 CGLIB으로 클래스를 상속한 프록시를 만들기 때문에 final 클래스나 메서드에는 적용이 안 되고, 메서드 실행 시점에만 적용됩니다. 저는 외부 AI API 호출 메서드에 커스텀 애너테이션을 붙이고 @Around 어드바이스로 실행 시간과 실패 로그를 남기는 데 AOP를 써서, 비즈니스 코드에 로깅 코드가 섞이지 않게 했습니다. @Transactional도 같은 프록시 원리로 동작합니다.",
     "keywordGroups": [
       [
@@ -240,19 +240,19 @@
     "interviewerQuestion": "같은 클래스 안에서 @Transactional이 붙지 않은 메서드가 @Transactional이 붙은 다른 메서드를 this로 호출하면 트랜잭션이 적용될까요? 이유와 해결 방법을 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "적용되지 않는다. 외부 호출은 프록시를 거치지만 내부 호출은 this, 즉 프록시가 아닌 실제 객체의 메서드를 직접 호출하므로 Advice가 끼어들 수 없다. 해당 메서드를 별도 빈으로 분리하는 것이 일반적인 해결책이다",
+        "text": "적용되지 않는다. this 호출은 프록시가 아닌 실제 객체의 메서드를 직접 부르므로 Advice가 끼어들 수 없고, 보통 해당 메서드를 별도 빈으로 분리해 해결한다",
         "correct": true
       },
       {
-        "text": "적용된다. @Transactional은 컴파일 시점에 메서드 코드에 직접 삽입되기 때문이다",
+        "text": "적용된다. @Transactional은 컴파일 시점에 메서드 본문 앞뒤로 트랜잭션 시작·커밋 코드가 직접 삽입되므로 어떤 경로로 호출하든 항상 동작한다",
         "correct": false
       },
       {
-        "text": "적용된다. 스프링이 this 참조를 자동으로 프록시 객체로 바꿔 주기 때문이다",
+        "text": "적용된다. 스프링이 빈을 등록할 때 클래스 안의 this 참조를 프록시 객체로 바꿔 주므로, 내부 호출도 프록시를 거쳐 트랜잭션이 정상적으로 시작된다",
         "correct": false
       },
       {
-        "text": "적용되지 않는다. 이유는 @Transactional이 private 메서드에만 적용되기 때문이며, 메서드를 private으로 바꾸면 해결된다",
+        "text": "적용되지 않는다. @Transactional은 private 메서드에만 적용되는 애너테이션이기 때문이며, 호출되는 메서드를 private으로 바꾸기만 하면 해결된다",
         "correct": false
       }
     ],
@@ -297,19 +297,19 @@
     "interviewerQuestion": "@Transactional을 메서드에 붙이면 내부적으로 어떤 흐름으로 트랜잭션이 시작되고 커밋, 롤백되는지 설명해 주시겠어요?",
     "choices": [
       {
-        "text": "프록시가 메서드 호출을 가로채 트랜잭션 매니저로 커넥션을 얻어 auto-commit을 끄고 트랜잭션 동기화 매니저에 보관한 뒤 실제 메서드를 실행하고, 정상 종료면 커밋, 롤백 대상 예외면 롤백한다",
+        "text": "프록시가 트랜잭션 매니저로 커넥션을 얻어 auto-commit을 끄고 동기화 매니저에 보관한 뒤 메서드를 실행하고, 정상 종료면 커밋, 롤백 대상 예외면 롤백한다",
         "correct": true
       },
       {
-        "text": "@Transactional은 데이터베이스에 트리거를 생성해서 SQL마다 자동으로 커밋 여부를 판단하게 한다",
+        "text": "@Transactional 메서드가 처음 호출될 때 DB에 트리거를 생성해 두고, 이후에는 그 트리거가 SQL마다 커밋 여부를 판단해 자동으로 커밋하거나 롤백한다",
         "correct": false
       },
       {
-        "text": "@Transactional 메서드 안에서 실행되는 각 SQL은 서로 다른 커넥션을 사용하고, 메서드가 끝날 때 한꺼번에 커밋된다",
+        "text": "메서드 안의 각 SQL은 커넥션 풀에서 서로 다른 커넥션을 받아 실행되고, 메서드가 끝나면 프록시가 그 커넥션들을 모아 한꺼번에 커밋한다",
         "correct": false
       },
       {
-        "text": "@Transactional은 메서드 안에서 발생하는 모든 예외를 잡아서 삼키기 때문에 호출자에게는 예외가 전달되지 않는다",
+        "text": "프록시가 메서드 안에서 발생한 모든 예외를 잡아 롤백한 뒤 삼키므로, 호출자에게는 예외가 전달되지 않고 null이나 기본값이 반환된다",
         "correct": false
       }
     ],
@@ -357,23 +357,23 @@
     "interviewerQuestion": "트랜잭션 전파 속성 중에 REQUIRED와 REQUIRES_NEW의 차이를 설명해 주시겠어요? REQUIRES_NEW를 실무에서 어떤 상황에 쓸 수 있을지도 같이 말씀해 주세요.",
     "choices": [
       {
-        "text": "REQUIRED는 기존 트랜잭션이 있으면 참여하고 없으면 새로 만드는 기본값이고, REQUIRES_NEW는 항상 기존 트랜잭션을 보류하고 별도 커넥션으로 새 트랜잭션을 시작한다. 본 작업이 롤백돼도 남겨야 하는 실패 이력 저장 등에 쓴다",
+        "text": "REQUIRED는 기존 트랜잭션에 참여하고 없으면 새로 만드는 기본값이고, REQUIRES_NEW는 기존 것을 보류하고 별도 트랜잭션을 시작해 실패 이력 저장 등에 쓴다",
         "correct": true
       },
       {
-        "text": "REQUIRED에서 내부 메서드가 예외를 던지고 외부에서 그 예외를 catch하면 외부 트랜잭션은 정상 커밋된다",
+        "text": "REQUIRED로 참여한 내부 @Transactional 메서드가 롤백 대상 예외를 던져도, 외부 메서드에서 그 예외를 catch하면 외부 트랜잭션은 문제없이 정상 커밋된다",
         "correct": false
       },
       {
-        "text": "REQUIRES_NEW는 같은 커넥션 안에서 savepoint를 만들어 부분 롤백하는 방식이다",
+        "text": "REQUIRES_NEW는 같은 커넥션 안에서 savepoint를 만들어 내부 작업만 부분 롤백하는 방식이라, 커넥션을 추가로 쓰지 않아 커넥션 풀 고갈 걱정이 없다",
         "correct": false
       },
       {
-        "text": "REQUIRES_NEW로 시작한 내부 트랜잭션이 롤백되면 외부 트랜잭션도 반드시 함께 롤백된다",
+        "text": "REQUIRES_NEW로 시작한 내부 트랜잭션이 롤백되면 외부 트랜잭션도 반드시 함께 롤백되므로, 두 트랜잭션의 커밋·롤백 결과는 항상 같아진다",
         "correct": false
       }
     ],
-    "choiceExplanation": "REQUIRED에서 내부 논리 트랜잭션이 롤백되면 물리 트랜잭션에 rollback-only가 표시되어, 외부에서 예외를 잡아도 커밋 시 UnexpectedRollbackException이 발생합니다. savepoint 방식은 NESTED입니다. REQUIRES_NEW는 독립된 물리 트랜잭션이라 내부 롤백 예외를 외부에서 처리하면 외부는 커밋될 수 있습니다.",
+    "choiceExplanation": "REQUIRED로 참여한 내부 @Transactional 메서드가 롤백 대상 예외로 끝나면 물리 트랜잭션에 rollback-only가 표시되어, 외부에서 예외를 잡아도 커밋 시 UnexpectedRollbackException이 발생합니다. savepoint 방식은 NESTED입니다. REQUIRES_NEW는 독립된 물리 트랜잭션이라 내부 롤백 예외를 외부에서 처리하면 외부는 커밋될 수 있습니다.",
     "modelAnswer": "REQUIRED는 기본값으로, 이미 진행 중인 트랜잭션이 있으면 거기에 참여하고 없으면 새로 시작합니다. 그래서 내부 메서드에서 롤백 대상 예외가 나면 전체 트랜잭션에 rollback-only 표시가 되고, 외부에서 그 예외를 catch해도 결국 커밋 시점에 UnexpectedRollbackException이 나며 전부 롤백됩니다. REQUIRES_NEW는 기존 트랜잭션을 잠시 보류하고 새 커넥션으로 완전히 독립된 트랜잭션을 시작하기 때문에, 서로의 커밋과 롤백이 영향을 주지 않습니다. 실무에서는 결제나 AI 요청 처리가 실패해서 본 트랜잭션은 롤백되더라도 실패 로그나 시도 이력은 남겨야 할 때 이력 저장을 REQUIRES_NEW로 분리할 수 있습니다. 다만 한 요청이 커넥션을 두 개 동시에 쓰기 때문에 트래픽이 많으면 커넥션 풀 고갈에 주의해야 합니다.",
     "keywordGroups": [
       [
@@ -416,19 +416,19 @@
     "interviewerQuestion": "조회 메서드에 @Transactional(readOnly = true)를 붙이는 경우가 많은데요, readOnly를 붙이면 실제로 어떤 효과가 있는지 설명해 주시겠어요?",
     "choices": [
       {
-        "text": "JPA에서는 플러시 모드가 MANUAL로 설정되어 변경 감지용 스냅샷 비교와 flush를 생략해 성능상 이점이 있고, 읽기 전용임을 코드로 드러내며, 드라이버·DB에 따라 읽기 전용 힌트나 레플리카 라우팅에 활용할 수 있다",
+        "text": "Hibernate 플러시 모드가 MANUAL이 되어 스냅샷 비교와 flush를 생략하고, 읽기 전용 의도를 드러내며, DB·드라이버 힌트나 레플리카 라우팅에도 쓸 수 있다",
         "correct": true
       },
       {
-        "text": "readOnly = true면 DB 커넥션을 아예 사용하지 않고 캐시에서만 데이터를 읽는다",
+        "text": "readOnly = true면 트랜잭션이 DB 커넥션을 아예 얻지 않고 1차 캐시와 2차 캐시에서만 데이터를 읽기 때문에, 조회 메서드가 커넥션 풀을 전혀 소모하지 않는다",
         "correct": false
       },
       {
-        "text": "readOnly = true인 트랜잭션에서 save를 호출하면 컴파일 에러가 발생한다",
+        "text": "readOnly = true인 메서드 안에서 save나 setter를 호출하면 스프링이 컴파일 단계에서 이를 감지해 컴파일 에러를 내므로 실수로 데이터를 바꾸는 일을 원천 차단한다",
         "correct": false
       },
       {
-        "text": "readOnly = true는 조회 결과를 자동으로 2차 캐시에 저장해 다음 요청부터 DB를 조회하지 않게 한다",
+        "text": "readOnly = true는 조회 결과를 자동으로 2차 캐시에 저장해서, 같은 조건의 다음 요청부터는 DB를 조회하지 않고 캐시된 결과를 반환하게 한다",
         "correct": false
       }
     ],
@@ -477,19 +477,19 @@
     "interviewerQuestion": "공통 처리를 하려고 할 때 Filter, Interceptor, AOP 중에 선택할 수 있는데요, 세 가지가 어떻게 다르고 각각 언제 쓰시는지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "Filter는 서블릿 컨테이너 레벨에서 DispatcherServlet 앞단에 동작하고, Interceptor는 스프링 MVC 안에서 핸들러 호출 전후에 동작하며, AOP는 스프링 빈의 메서드 호출을 대상으로 한다. 인증·인코딩은 Filter, 핸들러 기반 공통 처리는 Interceptor, 서비스 로직의 횡단 관심사는 AOP에 적합하다",
+        "text": "Filter는 DispatcherServlet 앞 서블릿 레벨, Interceptor는 MVC 핸들러 호출 전후, AOP는 빈 메서드 호출에 적용되어 각각 인증·인코딩, 핸들러 공통 처리, 서비스 횡단 관심사에 쓴다",
         "correct": true
       },
       {
-        "text": "Interceptor가 Filter보다 먼저 실행되며 서블릿 컨테이너가 직접 관리한다",
+        "text": "Interceptor가 Filter보다 먼저 실행되며 서블릿 컨테이너가 직접 관리하고, Filter는 DispatcherServlet이 컨트롤러를 찾은 뒤에 호출되므로 어떤 핸들러가 실행될지 알 수 있다",
         "correct": false
       },
       {
-        "text": "Filter는 스프링 빈의 메서드 단위로 적용되고, 컨트롤러 메서드의 파라미터 값을 직접 수정할 수 있다",
+        "text": "Filter는 스프링 빈의 메서드 단위로 적용되어 컨트롤러 메서드의 파라미터 값을 직접 수정할 수 있고, Interceptor는 서비스 계층 메서드 호출 전후에만 동작하는 기능이다",
         "correct": false
       },
       {
-        "text": "AOP는 HTTP 요청 단위로만 동작하므로 서비스 계층에는 적용할 수 없다",
+        "text": "AOP는 HTTP 요청 단위로만 동작해 서비스 계층에는 적용할 수 없으므로, 트랜잭션 처리나 실행 시간 측정 같은 공통 처리는 모두 Filter나 Interceptor에서 처리해야 한다",
         "correct": false
       }
     ],
@@ -532,19 +532,19 @@
     "interviewerQuestion": "클라이언트가 REST API를 호출했을 때, 요청이 DispatcherServlet에 들어와서 JSON 응답이 나가기까지의 흐름을 설명해 주시겠어요?",
     "choices": [
       {
-        "text": "DispatcherServlet이 HandlerMapping으로 처리할 컨트롤러 메서드를 찾고, HandlerAdapter가 ArgumentResolver로 파라미터를 바인딩해 호출하며, @ResponseBody 반환값은 HttpMessageConverter(Jackson)가 JSON으로 변환해 응답 본문에 쓴다",
+        "text": "HandlerMapping이 핸들러를 찾고 HandlerAdapter가 ArgumentResolver로 인자를 바인딩해 호출하며, 반환값은 HttpMessageConverter가 JSON으로 쓴다",
         "correct": true
       },
       {
-        "text": "@RestController의 반환값도 반드시 ViewResolver를 거쳐 JSP로 렌더링된 뒤 JSON으로 변환된다",
+        "text": "@RestController의 반환값도 반드시 ViewResolver를 거쳐 JSP로 렌더링된 다음, 그 HTML을 Jackson이 다시 JSON으로 변환해서 응답 본문에 쓰는 구조다",
         "correct": false
       },
       {
-        "text": "요청마다 새로운 DispatcherServlet 인스턴스가 생성되어 해당 요청만 처리하고 소멸한다",
+        "text": "요청마다 새로운 DispatcherServlet 인스턴스가 생성되어 해당 요청의 매핑과 변환을 처리하고, 응답을 보내고 나면 바로 GC 대상이 되어 소멸한다",
         "correct": false
       },
       {
-        "text": "HandlerMapping이 컨트롤러 메서드를 직접 실행하고, DispatcherServlet은 응답만 반환한다",
+        "text": "HandlerMapping이 찾은 컨트롤러 메서드를 직접 실행하고 JSON 변환까지 맡으며, DispatcherServlet은 완성된 응답을 클라이언트에 넘기기만 한다",
         "correct": false
       }
     ],
@@ -590,19 +590,19 @@
     "interviewerQuestion": "스프링 부트를 쓰면 의존성만 추가해도 DataSource나 Jackson 같은 것들이 알아서 설정되잖아요. 자동 설정이 어떤 원리로 동작하는지 설명해 주시겠어요?",
     "choices": [
       {
-        "text": "@SpringBootApplication에 포함된 @EnableAutoConfiguration이 AutoConfiguration.imports 파일에 등록된 자동 설정 클래스들을 읽고, @ConditionalOnClass·@ConditionalOnMissingBean 같은 조건을 만족할 때만 빈을 등록한다",
+        "text": "@EnableAutoConfiguration이 AutoConfiguration.imports의 자동 설정 클래스를 읽고, @ConditionalOnClass·@ConditionalOnMissingBean 등 조건이 맞을 때만 빈을 등록한다",
         "correct": true
       },
       {
-        "text": "스프링 부트는 classpath의 모든 클래스를 무조건 빈으로 등록하고, 사용하지 않는 빈은 런타임에 삭제한다",
+        "text": "스프링 부트는 클래스패스에 있는 모든 클래스를 일단 빈으로 등록한 뒤, 애플리케이션이 뜬 후 한 번도 주입되지 않은 빈을 런타임에 찾아 삭제하는 방식으로 동작한다",
         "correct": false
       },
       {
-        "text": "자동 설정 빈은 개발자가 같은 타입의 빈을 직접 등록하더라도 항상 우선 적용되어 덮어쓸 수 없다",
+        "text": "자동 설정 빈은 개발자가 같은 타입의 빈을 직접 등록해도 항상 우선 적용되므로, 기본 DataSource나 ObjectMapper를 사용자 정의 빈으로 덮어쓰는 것은 불가능하다",
         "correct": false
       },
       {
-        "text": "Spring Boot 3에서도 자동 설정 클래스 목록은 META-INF/spring.factories 파일에만 등록할 수 있다",
+        "text": "Spring Boot 3에서도 자동 설정 클래스 목록은 META-INF/spring.factories의 EnableAutoConfiguration 키에만 등록할 수 있고, AutoConfiguration.imports 같은 별도 파일 방식은 지원하지 않는다",
         "correct": false
       }
     ],
@@ -650,19 +650,19 @@
     "interviewerQuestion": "스프링 빈을 등록할 때 @Component를 쓰는 방법과 @Configuration 클래스 안에서 @Bean을 쓰는 방법이 있는데요, 둘의 차이와 각각 언제 쓰는지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "@Component는 클래스에 붙여 컴포넌트 스캔으로 자동 등록하고, @Bean은 메서드가 반환하는 객체를 등록하는 방식이라 직접 수정할 수 없는 외부 라이브러리 객체나 생성 로직을 세밀하게 제어할 때 쓴다",
+        "text": "@Component는 클래스에 붙여 컴포넌트 스캔으로 등록하고, @Bean은 메서드 반환 객체를 등록해 외부 라이브러리 객체나 생성 로직을 직접 제어할 때 쓴다",
         "correct": true
       },
       {
-        "text": "@Bean은 클래스 레벨에 붙이고, @Component는 메서드 레벨에 붙인다",
+        "text": "@Bean은 클래스 레벨에 붙여 컴포넌트 스캔 대상으로 만들고, @Component는 @Configuration 클래스 안의 메서드에 붙여 그 반환 객체를 빈으로 등록한다",
         "correct": false
       },
       {
-        "text": "@Component로 등록한 빈은 프로토타입 스코프이고, @Bean으로 등록한 빈만 싱글톤이다",
+        "text": "@Component로 등록한 빈은 기본이 프로토타입 스코프라 주입할 때마다 새로 만들어지고, @Bean으로 등록한 빈만 기본이 싱글톤 스코프로 관리된다",
         "correct": false
       },
       {
-        "text": "@Configuration 없이 일반 클래스에서 @Bean 메서드를 서로 호출해도 항상 같은 싱글톤 인스턴스가 반환된다",
+        "text": "@Configuration 없이 일반 클래스에 둔 @Bean 메서드끼리 서로 호출해도 스프링이 호출을 가로채 주므로 항상 같은 싱글톤 인스턴스가 반환된다",
         "correct": false
       }
     ],
@@ -708,24 +708,24 @@
     "interviewerQuestion": "API 서버에서 예외가 발생했을 때 클라이언트에 일관된 에러 응답을 주려면 어떻게 하시나요? 프로젝트에서 예외 처리를 어떻게 구성하셨는지 말씀해 주세요.",
     "choices": [
       {
-        "text": "@RestControllerAdvice와 @ExceptionHandler로 예외 타입별 핸들러를 한곳에 모아, 커스텀 비즈니스 예외는 에러 코드와 적절한 HTTP 상태로, 검증 예외는 400으로, 그 외는 500으로 공통 포맷(예: ProblemDetail)에 담아 응답한다",
+        "text": "@RestControllerAdvice와 @ExceptionHandler로 처리를 한곳에 모아, 비즈니스 예외·검증 실패·그 밖의 예외를 알맞은 상태 코드와 공통 포맷으로 응답한다",
         "correct": true
       },
       {
-        "text": "모든 컨트롤러 메서드마다 try-catch를 작성하고 catch 블록에서 200 OK와 에러 메시지를 반환한다",
+        "text": "모든 컨트롤러 메서드에 try-catch를 두고, 클라이언트가 파싱하기 쉽도록 예외가 나도 항상 200 OK와 함께 본문의 success 필드로 실패 여부를 알려 준다",
         "correct": false
       },
       {
-        "text": "@ControllerAdvice는 서블릿 필터에서 발생한 예외까지 모두 잡아 주므로 Security 예외도 여기서 처리하면 된다",
+        "text": "@ControllerAdvice는 서블릿 필터에서 발생한 예외까지 모두 잡아 주므로, Spring Security 인증 실패 예외도 별도 처리 없이 여기서 한꺼번에 처리하면 된다",
         "correct": false
       },
       {
-        "text": "예외 스택 트레이스 전체를 응답 본문에 담아 클라이언트가 디버깅할 수 있게 하는 것이 좋다",
+        "text": "예외가 나면 스택 트레이스 전체와 실행된 SQL을 응답 본문에 그대로 담아서, 클라이언트 개발자가 서버 로그 없이도 원인을 바로 디버깅할 수 있게 하는 것이 좋다",
         "correct": false
       }
     ],
     "choiceExplanation": "@ControllerAdvice는 DispatcherServlet 내부, 즉 핸들러 실행 중 발생한 예외만 처리하며 필터 단계 예외(Spring Security 인증 실패 등)는 AuthenticationEntryPoint 등에서 따로 처리해야 합니다. 에러를 200으로 내리면 클라이언트가 상태 코드로 판단할 수 없고, 스택 트레이스 노출은 보안상 위험합니다.",
-    "modelAnswer": "저는 @RestControllerAdvice로 전역 예외 처리기를 만들어서 예외 처리를 한곳에 모았습니다. 비즈니스 예외는 RuntimeException을 상속한 커스텀 예외에 에러 코드 enum을 담아서, 핸들러에서 그 코드에 맞는 HTTP 상태와 메시지로 응답하게 했고, @Valid 검증 실패인 MethodArgumentNotValidException은 400과 함께 필드별 오류 목록을 내려 줬습니다. 예상하지 못한 예외는 서버 로그에 스택 트레이스를 남기고 클라이언트에는 500과 일반적인 메시지만 줘서 내부 정보가 노출되지 않게 했습니다. Spring Boot 3부터는 RFC 7807 기반의 ProblemDetail을 지원해서 응답 포맷을 표준에 맞추기도 좋습니다. 다만 Spring Security 필터에서 나는 인증, 인가 예외는 ControllerAdvice까지 오지 않아서 AuthenticationEntryPoint와 AccessDeniedHandler를 따로 구현했습니다.",
+    "modelAnswer": "저는 @RestControllerAdvice 클래스에 예외 타입별 @ExceptionHandler 메서드를 두어 예외 처리를 한곳에 모았습니다. 비즈니스 예외는 RuntimeException을 상속한 커스텀 예외에 에러 코드 enum을 담아서, 핸들러에서 그 코드에 맞는 HTTP 상태와 메시지로 응답하게 했고, @Valid 검증 실패인 MethodArgumentNotValidException은 400과 함께 필드별 오류 목록을 내려 줬습니다. 예상하지 못한 예외는 서버 로그에 스택 트레이스를 남기고 클라이언트에는 500과 일반적인 메시지만 줘서 내부 정보가 노출되지 않게 했습니다. Spring Boot 3부터는 RFC 7807(현재는 RFC 9457로 개정) 기반의 ProblemDetail을 지원해서 응답 포맷을 표준에 맞추기도 좋습니다. 다만 Spring Security 필터에서 나는 인증, 인가 예외는 ControllerAdvice까지 오지 않아서 AuthenticationEntryPoint와 AccessDeniedHandler를 따로 구현했습니다.",
     "keywordGroups": [
       [
         "controlleradvice",
@@ -766,19 +766,19 @@
     "interviewerQuestion": "Spring Security가 요청을 어떻게 가로채서 인증과 인가를 처리하는지, 전체적인 구조를 설명해 주시겠어요?",
     "choices": [
       {
-        "text": "DelegatingFilterProxy가 서블릿 필터로 등록되어 FilterChainProxy에 위임하고, SecurityFilterChain의 여러 보안 필터가 순서대로 인증을 수행해 성공 시 Authentication을 SecurityContextHolder에 저장하며, 이후 AuthorizationFilter가 권한을 검사한다",
+        "text": "DelegatingFilterProxy가 FilterChainProxy에 위임하고, SecurityFilterChain의 필터들이 인증해 Authentication을 SecurityContextHolder에 저장한 뒤 AuthorizationFilter가 권한을 검사한다",
         "correct": true
       },
       {
-        "text": "Spring Security는 컨트롤러 메서드마다 AOP로 인증 로직을 삽입하는 방식으로만 동작한다",
+        "text": "Spring Security는 컨트롤러 메서드마다 AOP 프록시로 인증 로직을 삽입하는 방식으로만 동작하므로, 서블릿 필터와는 관계없이 컨트롤러가 호출되는 시점에 인증과 인가를 함께 처리한다",
         "correct": false
       },
       {
-        "text": "인증에 성공한 사용자 정보는 기본적으로 DB의 세션 테이블에 저장되고, 매 요청마다 DB를 조회해 SecurityContext를 만든다",
+        "text": "인증에 성공한 사용자 정보는 기본적으로 DB의 세션 테이블에 저장되고, 이후 매 요청마다 그 테이블을 조회해 SecurityContext를 다시 만드는 방식으로 인증 상태를 유지한다",
         "correct": false
       },
       {
-        "text": "Spring Boot 3에서는 WebSecurityConfigurerAdapter를 상속해 configure 메서드를 오버라이드하는 것이 표준 설정 방식이다",
+        "text": "Spring Boot 3에서도 WebSecurityConfigurerAdapter를 상속해 configure 메서드를 오버라이드하는 방식이 표준이며, SecurityFilterChain을 빈으로 등록하는 방식은 지원되지 않아 기존 상속 구조를 그대로 유지해야 한다",
         "correct": false
       }
     ],
@@ -824,19 +824,19 @@
     "interviewerQuestion": "프로젝트에서 JWT로 인증을 구현하셨던데요, 로그인부터 이후 API 요청까지 인증 흐름을 어떻게 구성하셨는지, 그리고 Access Token과 Refresh Token은 어떻게 다루셨는지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "로그인 성공 시 서명된 짧은 수명의 Access Token과 긴 수명의 Refresh Token을 발급하고, 이후 요청은 커스텀 필터가 Authorization 헤더의 토큰 서명과 만료를 검증해 SecurityContext에 인증 정보를 넣는다. 세션은 STATELESS로 두고 Refresh Token은 서버에 저장해 재발급·폐기를 관리한다",
+        "text": "로그인 시 짧은 Access Token과 긴 Refresh Token을 발급하고, 필터가 토큰 서명·만료를 검증해 SecurityContext에 넣으며, Refresh Token은 서버에 저장해 재발급·폐기를 관리한다",
         "correct": true
       },
       {
-        "text": "JWT의 Payload는 암호화되어 있으므로 비밀번호나 주민번호 같은 민감한 정보를 넣어도 안전하다",
+        "text": "JWT의 Payload는 서버 비밀키로 암호화되어 있으므로 비밀번호나 주민번호 같은 민감 정보를 넣어도 안전하고, 그래서 사용자 조회 없이 Payload만으로 인증과 개인정보 표시를 모두 끝낼 수 있다",
         "correct": false
       },
       {
-        "text": "JWT는 서버에 상태가 없으므로 발급된 Access Token을 만료 전에 서버가 즉시 무효화하는 것이 기본으로 지원된다",
+        "text": "JWT는 표준 스펙에 폐기 기능이 들어 있어서, 발급된 Access Token을 만료 전에 서버가 즉시 무효화하는 것이 블랙리스트나 별도 저장소 없이도 기본으로 지원되므로 Refresh Token은 필요 없다",
         "correct": false
       },
       {
-        "text": "Access Token의 유효기간을 몇 달로 길게 잡으면 Refresh Token이 필요 없어 보안상 더 안전하다",
+        "text": "Access Token 유효기간을 몇 달로 길게 잡으면 Refresh Token이 필요 없어 구조가 단순해지고, 토큰이 탈취되어도 서명이 있어 공격자는 사용할 수 없으므로 보안상으로도 더 안전하다",
         "correct": false
       }
     ],
@@ -888,19 +888,19 @@
     "interviewerQuestion": "API로 들어오는 요청 값은 어떻게 검증하시나요? @Valid를 쓰셨다면 동작 방식과 검증 실패 시 처리까지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "요청 DTO 필드에 @NotBlank, @Size 같은 Bean Validation(jakarta.validation) 제약을 달고 컨트롤러 파라미터에 @Valid를 붙이면, 바인딩 시 검증되어 실패하면 MethodArgumentNotValidException이 발생하므로 전역 핸들러에서 400으로 응답한다",
+        "text": "DTO에 @NotBlank 같은 Bean Validation 제약을 달고 @RequestBody에 @Valid를 붙이면, 실패 시 MethodArgumentNotValidException이 나 전역 핸들러가 400으로 응답한다",
         "correct": true
       },
       {
-        "text": "@Valid를 붙이면 검증 실패 시 해당 필드를 자동으로 null로 바꾸고 컨트롤러 로직을 그대로 실행한다",
+        "text": "@Valid를 붙이면 검증에 실패한 필드를 스프링이 자동으로 null이나 기본값으로 바꾼 뒤 컨트롤러 로직을 그대로 실행하므로, 서비스 계층에서 null 체크만 해 주면 된다",
         "correct": false
       },
       {
-        "text": "Spring Boot 3에서는 javax.validation 패키지를 그대로 사용하며, 별도의 starter 없이 spring-boot-starter-web만으로 검증이 동작한다",
+        "text": "Spring Boot 3에서도 javax.validation 패키지를 그대로 쓰며, 별도 starter 없이 spring-boot-starter-web 하나만 추가해도 Bean Validation 검증이 자동으로 동작한다",
         "correct": false
       },
       {
-        "text": "@NotNull, @NotEmpty, @NotBlank는 모두 같은 의미라 공백 문자열 \"  \"도 똑같이 거부한다",
+        "text": "@NotNull, @NotEmpty, @NotBlank는 모두 같은 의미라서 공백만 있는 문자열 \"  \"도 똑같이 거부하므로, 셋 중 아무거나 골라 써도 검증 결과가 항상 같다",
         "correct": false
       }
     ],
@@ -947,19 +947,19 @@
     "interviewerQuestion": "DB 비밀번호나 JWT 서명 키, 외부 AI API 키 같은 비밀값은 어떻게 관리하셨나요? 로컬과 운영 환경 설정은 어떻게 나누셨는지도 말씀해 주세요.",
     "choices": [
       {
-        "text": "환경별 설정은 application-{profile}.yml과 spring.profiles.active로 나누고, 비밀값은 저장소에 커밋하지 않고 ${ENV_VAR} 플레이스홀더로 받아 배포 환경(예: Render, Docker)의 환경변수나 시크릿 저장소로 주입한다",
+        "text": "환경별 설정은 application-{profile}.yml과 spring.profiles.active로 나누고, 비밀값은 커밋하지 않고 ${ENV_VAR}로 받아 배포 환경의 환경변수·시크릿으로 주입한다",
         "correct": true
       },
       {
-        "text": "application.yml에 API 키를 평문으로 적고 private 저장소에 커밋하면 충분히 안전하다",
+        "text": "application.yml에 API 키를 평문으로 적더라도 private 저장소에 커밋하면 외부인이 볼 수 없으므로 충분히 안전하고, 환경별로는 yml 파일을 복사해 값만 바꿔서 함께 커밋하면 된다",
         "correct": false
       },
       {
-        "text": "API 키를 Base64로 인코딩해서 application.yml에 넣으면 암호화된 것과 같으므로 공개 저장소에 올려도 된다",
+        "text": "API 키를 Base64로 인코딩해서 application.yml에 넣으면 암호화한 것과 같은 효과가 있으므로 공개 저장소에 올려도 되고, 런타임에 디코딩해서 쓰면 된다",
         "correct": false
       },
       {
-        "text": "프론트엔드 코드에 AI API 키를 넣고 브라우저에서 직접 외부 AI API를 호출하는 것이 서버 부하를 줄이는 권장 방식이다",
+        "text": "프론트엔드 코드에 AI API 키를 넣고 브라우저에서 외부 AI API를 직접 호출하면 서버 부하와 키 관리 부담이 모두 줄어들어 가장 권장되는 방식이다",
         "correct": false
       }
     ],
@@ -1008,19 +1008,19 @@
     "interviewerQuestion": "테스트 코드를 작성하실 때 @SpringBootTest와 @WebMvcTest를 어떻게 구분해서 쓰시나요? 각각의 특징을 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "@SpringBootTest는 전체 애플리케이션 컨텍스트를 띄우는 통합 테스트용이라 느리지만 실제와 가깝고, @WebMvcTest는 컨트롤러와 MVC 관련 빈만 로드하는 슬라이스 테스트라 서비스 등 의존성은 목(@MockitoBean)으로 대체해 빠르게 웹 계층만 검증한다",
+        "text": "@SpringBootTest는 전체 컨텍스트를 띄우는 실제에 가까운 통합 테스트이고, @WebMvcTest는 MVC 빈만 올리는 슬라이스 테스트라 서비스는 @MockitoBean으로 대체한다",
         "correct": true
       },
       {
-        "text": "@WebMvcTest는 서비스와 리포지토리 빈까지 모두 로드하므로 별도로 목을 만들 필요가 없다",
+        "text": "@WebMvcTest는 컨트롤러뿐 아니라 서비스와 리포지토리 빈, 내장 DB까지 모두 로드하므로 별도로 목을 만들 필요 없이 실제 요청 흐름을 그대로 끝까지 검증할 수 있다",
         "correct": false
       },
       {
-        "text": "@SpringBootTest는 기본적으로 실제 톰캣 서버를 랜덤 포트로 항상 띄운다",
+        "text": "@SpringBootTest는 기본 설정만으로도 항상 실제 톰캣 서버를 랜덤 포트로 띄우므로, MockMvc는 쓸 수 없고 RestTemplate으로 실제 HTTP 요청을 보내 테스트해야 한다",
         "correct": false
       },
       {
-        "text": "@DataJpaTest와 @WebMvcTest는 모두 전체 컨텍스트를 로드하며, 이름만 다를 뿐 기능은 같다",
+        "text": "@DataJpaTest와 @WebMvcTest는 모두 전체 애플리케이션 컨텍스트를 로드하며 이름만 다를 뿐이라, 어느 쪽을 써도 로드되는 빈 구성과 테스트 속도가 같다",
         "correct": false
       }
     ],
@@ -1067,19 +1067,19 @@
     "interviewerQuestion": "프로젝트에서 WebSocket과 STOMP로 실시간 기능을 만드셨던데요, HTTP 폴링 대신 WebSocket을 쓴 이유와, STOMP를 얹으면 뭐가 좋은지 설명해 주시겠어요?",
     "choices": [
       {
-        "text": "WebSocket은 한 번 핸드셰이크 후 연결을 유지하며 서버와 클라이언트가 양방향으로 메시지를 주고받아 폴링보다 지연과 오버헤드가 적고, STOMP는 그 위에서 destination 기반 publish/subscribe 메시지 규약을 제공해 @MessageMapping과 메시지 브로커로 라우팅을 쉽게 한다",
+        "text": "WebSocket은 핸드셰이크 후 연결을 유지해 양방향으로 메시지를 주고받아 폴링보다 지연·오버헤드가 적고, STOMP는 destination 기반 pub/sub 규약을 얹어 준다",
         "correct": true
       },
       {
-        "text": "WebSocket은 매 메시지마다 새 HTTP 요청과 응답을 주고받는 단방향 프로토콜이다",
+        "text": "WebSocket은 메시지마다 새 HTTP 요청과 응답을 주고받는 단방향 프로토콜이라 서버가 먼저 보낼 수 없고, STOMP는 이를 양방향 통신으로 바꿔 주는 암호화 계층이다",
         "correct": false
       },
       {
-        "text": "STOMP는 WebSocket을 대체하는 별도의 전송 프로토콜이라 WebSocket 연결 없이 TCP 위에서만 동작한다",
+        "text": "STOMP는 WebSocket을 대체하는 별도 전송 프로토콜이라 WebSocket 연결 없이 TCP 위에서만 동작하고, 스프링에서는 @MessageMapping 없이 일반 서블릿으로 처리한다",
         "correct": false
       },
       {
-        "text": "스프링의 SimpleBroker는 여러 서버 인스턴스 간 메시지를 자동으로 공유하므로 서버를 수평 확장해도 별도 설정이 필요 없다",
+        "text": "스프링의 SimpleBroker는 여러 서버 인스턴스 사이에서 구독 정보와 메시지를 자동으로 공유하므로, 서버를 수평 확장해도 외부 브로커나 별도 설정이 필요 없다",
         "correct": false
       }
     ],
@@ -1130,19 +1130,19 @@
     "interviewerQuestion": "백엔드에서 Gemini나 Claude 같은 외부 AI API를 호출하셨던데요, 응답이 수 초씩 걸리는 외부 호출을 처리할 때 트랜잭션이나 타임아웃 측면에서 어떤 점을 신경 쓰셨는지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "외부 호출은 트랜잭션 밖에서 수행해 그동안 DB 커넥션을 붙잡지 않도록 하고, RestClient 등에 연결·읽기 타임아웃을 설정하며, 실패에 대비한 예외 변환과 재시도·폴백 정책을 둔다",
+        "text": "외부 호출은 트랜잭션 밖에서 해 그동안 DB 커넥션을 잡지 않게 하고, HTTP 클라이언트에 연결·읽기 타임아웃을 명시하며, 예외 변환과 재시도·폴백을 둔다",
         "correct": true
       },
       {
-        "text": "외부 API 호출도 @Transactional로 감싸면 실패 시 외부 서비스에서 처리된 작업까지 자동으로 롤백된다",
+        "text": "외부 API 호출도 @Transactional로 감싸 두면, DB 작업이 실패해 롤백될 때 외부 서비스에서 이미 처리된 작업까지 함께 자동으로 취소된다",
         "correct": false
       },
       {
-        "text": "RestTemplate과 RestClient는 기본적으로 짧은 타임아웃이 설정되어 있으므로 별도로 설정할 필요가 없다",
+        "text": "RestTemplate과 RestClient는 기본적으로 수 초 단위의 짧은 타임아웃이 설정되어 있으므로, 외부 API가 느려도 별도로 타임아웃을 설정할 필요가 없다",
         "correct": false
       },
       {
-        "text": "외부 API가 느리면 @Transactional의 timeout 속성을 늘리는 것만으로 HTTP 호출 대기 시간도 함께 제어된다",
+        "text": "@Transactional의 timeout 속성을 넉넉히 늘려 두면 그 값이 HTTP 클라이언트에도 전파되어, 외부 API 호출 대기 시간까지 함께 제어된다",
         "correct": false
       }
     ],
@@ -1189,24 +1189,24 @@
     "interviewerQuestion": "스프링을 써 보셨다면 스프링이 무엇인지 한마디로 설명해 주시겠어요? 그리고 스프링이 왜 생겨났는지, 순수 자바나 예전 방식과 비교해서 뭐가 좋아졌는지도 말씀해 주세요.",
     "choices": [
       {
-        "text": "스프링은 객체 생성과 의존관계를 컨테이너가 관리하는 IoC/DI를 중심으로 AOP, 서비스 추상화(PSA)를 제공하는 POJO 기반 경량 프레임워크로, 무겁고 컨테이너 종속적이던 EJB의 대안으로 등장해 개발자가 비즈니스 로직에 집중할 수 있게 했다",
+        "text": "IoC/DI를 중심으로 AOP, 서비스 추상화를 제공하는 POJO 기반 경량 프레임워크로, 무겁고 컨테이너에 종속적이던 EJB의 대안으로 등장했다",
         "correct": true
       },
       {
-        "text": "스프링은 자바 웹 화면을 그리기 위한 템플릿 엔진으로, JSP를 대체하기 위해 만들어졌다",
+        "text": "스프링은 자바 웹 화면을 그리기 위한 템플릿 엔진으로, JSP의 복잡한 문법을 대체하기 위해 만들어졌으며 서버 사이드 렌더링을 쉽게 해 주는 것이 핵심 기능이다",
         "correct": false
       },
       {
-        "text": "스프링은 EJB를 더 쉽게 쓰기 위한 확장 라이브러리라서 EJB 컨테이너 위에서만 동작한다",
+        "text": "스프링은 EJB를 더 쉽게 쓰기 위한 확장 라이브러리라서 EJB 컨테이너가 있는 애플리케이션 서버 위에서만 동작하고, 평범한 자바 객체(POJO)만으로는 쓸 수 없다",
         "correct": false
       },
       {
-        "text": "스프링 부트가 등장하면서 스프링 프레임워크의 IoC 컨테이너는 더 이상 사용되지 않는다",
+        "text": "스프링 부트가 등장하면서 스프링 프레임워크의 IoC 컨테이너는 더 이상 쓰이지 않고, 부트가 자체 런타임으로 객체를 직접 생성하고 관리하는 구조로 바뀌었다",
         "correct": false
       }
     ],
     "choiceExplanation": "스프링의 핵심은 화면 기술이 아니라 IoC 컨테이너와 DI, AOP, PSA입니다. 스프링은 EJB의 무거움과 컨테이너 종속성에 대한 반발로 나온 POJO 기반 프레임워크이며 EJB 컨테이너가 필요 없습니다. 스프링 부트는 스프링 위에 자동 설정과 내장 서버를 더한 것이고 내부적으로 같은 IoC 컨테이너를 씁니다.",
-    "modelAnswer": "스프링은 자바 객체의 생성과 의존관계 연결을 개발자 대신 IoC 컨테이너가 관리해 주는 POJO 기반의 경량 애플리케이션 프레임워크입니다. 예전 EJB는 특정 인터페이스를 상속해야 하고 무거운 애플리케이션 서버에 종속돼서 테스트도 어렵고 비즈니스 로직보다 기술 코드가 더 많았는데, 스프링은 평범한 자바 객체에 DI로 의존성을 넣어 주는 방식으로 이 문제를 풀었습니다. 그 위에 트랜잭션이나 로깅 같은 공통 관심사를 AOP로 분리하고, @Transactional처럼 JDBC든 JPA든 같은 방식으로 쓰게 해 주는 서비스 추상화를 제공해서 기술이 바뀌어도 비즈니스 코드가 덜 흔들립니다. 스프링 부트는 여기에 자동 설정과 내장 톰캣을 더해 설정 부담을 줄인 것이라, 제 프로젝트에서도 의존성만 추가하고 서비스와 리포지토리 코드에 집중할 수 있었습니다.",
+    "modelAnswer": "스프링은 자바 객체의 생성과 의존관계 연결을 개발자 대신 IoC 컨테이너가 관리해 주는 POJO 기반의 경량 애플리케이션 프레임워크입니다. 예전 EJB는 특정 인터페이스를 상속해야 하고 무거운 애플리케이션 서버에 종속돼서 테스트도 어렵고 비즈니스 로직보다 기술 코드가 더 많았는데, 스프링은 평범한 자바 객체에 DI, 즉 의존성 주입으로 필요한 객체를 넣어 주는 방식으로 이 문제를 풀었습니다. 그 위에 트랜잭션이나 로깅 같은 공통 관심사를 AOP로 분리하고, @Transactional처럼 JDBC든 JPA든 같은 방식으로 쓰게 해 주는 서비스 추상화를 제공해서 기술이 바뀌어도 비즈니스 코드가 덜 흔들립니다. 스프링 부트는 여기에 자동 설정과 내장 톰캣을 더해 설정 부담을 줄인 것이라, 제 프로젝트에서도 의존성만 추가하고 서비스와 리포지토리 코드에 집중할 수 있었습니다.",
     "keywordGroups": [
       [
         "ioc",
@@ -1249,24 +1249,24 @@
     "interviewerQuestion": "@Async를 붙였는데 실제로는 비동기로 실행되지 않는다는 문의를 받았다고 해 볼게요. @Async가 어떻게 동작하는지, 그리고 어떤 경우에 적용되지 않거나 문제가 생기는지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "@Async는 @EnableAsync가 켜진 상태에서 프록시가 호출을 가로채 TaskExecutor에 넘기는 방식이라, private 메서드나 같은 클래스 내부 호출에는 적용되지 않고, void 메서드의 예외는 호출자에게 전달되지 않으며, 실행기 설정을 확인하지 않으면 작업이 큐에 무한정 쌓일 수 있다",
+        "text": "프록시가 호출을 TaskExecutor에 넘기는 방식이라 private·내부 호출엔 적용되지 않고, void 메서드 예외는 호출자에게 안 가며, 실행기 큐 설정도 확인해야 한다",
         "correct": true
       },
       {
-        "text": "@Async는 컴파일러가 메서드 본문을 새 스레드 코드로 바꾸는 방식이라 private 메서드나 내부 호출에도 항상 적용된다",
+        "text": "@Async는 컴파일러가 메서드 본문을 새 스레드 생성 코드로 바꿔 주는 방식이라, @EnableAsync가 없어도 private 메서드나 같은 클래스 내부 호출에도 항상 적용된다",
         "correct": false
       },
       {
-        "text": "@Async 메서드에서 발생한 예외는 반환 타입이 void여도 호출한 메서드의 catch 블록에서 그대로 잡힌다",
+        "text": "@Async 메서드에서 발생한 예외는 반환 타입이 void여도 호출한 메서드의 catch 블록으로 그대로 전파되므로, 호출하는 쪽에서 try-catch로 감싸 처리하면 된다",
         "correct": false
       },
       {
-        "text": "@Async는 호출할 때마다 새 OS 스레드를 만들고 작업이 끝나면 버리기 때문에 별도의 스레드 풀 설정은 의미가 없다",
+        "text": "@Async는 호출할 때마다 새 OS 스레드를 만들고 작업이 끝나면 바로 버리기 때문에 작업이 큐에 쌓일 일이 없고, 별도의 스레드 풀이나 실행기 설정은 의미가 없다",
         "correct": false
       }
     ],
-    "choiceExplanation": "@Async는 AOP 프록시 기반이라 프록시를 거치지 않는 private 메서드와 self-invocation에는 적용되지 않습니다. void 반환 메서드의 예외는 다른 스레드에서 나므로 AsyncUncaughtExceptionHandler로 처리해야 합니다. 스프링 부트는 ThreadPoolTaskExecutor를 기본 실행기로 등록하며, 큐 용량 같은 설정이 운영 안정성에 직접 영향을 줍니다.",
-    "modelAnswer": "@Async는 @EnableAsync를 켜면 스프링이 해당 빈을 프록시로 감싸고, 프록시가 메서드 호출을 가로채서 TaskExecutor에 작업을 넘긴 뒤 바로 반환하는 방식으로 동작합니다. 그래서 @EnableAsync가 없거나, private 메서드에 붙였거나, 같은 클래스 안에서 this로 호출하면 프록시를 거치지 않아 그냥 동기로 실행되는데, 문의가 오면 이 세 가지부터 확인합니다. 반환 타입은 void나 CompletableFuture를 쓰는데, void면 예외가 호출한 쪽으로 전달되지 않으니 AsyncUncaughtExceptionHandler로 로그를 남기고, 결과가 필요하면 CompletableFuture로 받습니다. 실행기는 스프링 부트가 기본 ThreadPoolTaskExecutor를 만들어 주지만 큐가 사실상 무제한이라, 오래 걸리는 작업이면 용도별 실행기 빈을 따로 만들어 @Async(\"이름\")으로 지정하고 큐 크기와 거절 정책을 정합니다. 그리고 호출한 스레드의 트랜잭션이나 ThreadLocal 값은 비동기 스레드로 넘어가지 않는다는 점도 주의합니다.",
+    "choiceExplanation": "@Async는 AOP 프록시 기반이라 프록시를 거치지 않는 private 메서드와 self-invocation에는 적용되지 않습니다. void 반환 메서드의 예외는 다른 스레드에서 나므로 AsyncUncaughtExceptionHandler로 처리해야 합니다. 스프링 부트는 가상 스레드를 켜지 않은 기본 설정에서 ThreadPoolTaskExecutor를 기본 실행기로 등록하며, 큐 용량 같은 설정이 운영 안정성에 직접 영향을 줍니다.",
+    "modelAnswer": "@Async는 @EnableAsync를 켜면 스프링이 해당 빈을 프록시로 감싸고, 프록시가 메서드 호출을 가로채서 TaskExecutor에 작업을 넘긴 뒤 바로 반환하는 방식으로 동작합니다. 그래서 @EnableAsync가 없거나, private 메서드에 붙였거나, 같은 클래스 안에서 this로 호출하면 프록시를 거치지 않아 그냥 동기로 실행되는데, 문의가 오면 이 세 가지부터 확인합니다. 반환 타입은 void나 CompletableFuture를 쓰는데, void면 예외가 호출한 쪽으로 전달되지 않으니 AsyncUncaughtExceptionHandler로 로그를 남기고, 결과가 필요하면 CompletableFuture로 받습니다. 실행기는 가상 스레드를 켜지 않은 기본 설정이면 스프링 부트가 ThreadPoolTaskExecutor를 만들어 주는데, 큐 용량이 사실상 무제한이라, 오래 걸리는 작업이면 용도별 실행기 빈을 따로 만들어 @Async(\"이름\")으로 지정하고 큐 크기와 거절 정책을 정합니다. 그리고 호출한 스레드의 트랜잭션이나 ThreadLocal 값은 비동기 스레드로 넘어가지 않는다는 점도 주의합니다.",
     "keywordGroups": [
       [
         "프록시",
@@ -1308,19 +1308,19 @@
     "interviewerQuestion": "스프링 빈이 생성되고 소멸할 때까지 어떤 순서로 생명주기가 흘러가는지 설명해 주시겠어요? 초기화 로직은 생성자에 넣는 것과 @PostConstruct에 넣는 것 중 어떻게 하시는지도 말씀해 주세요.",
     "choices": [
       {
-        "text": "컨테이너가 빈을 생성하고 의존관계를 주입한 뒤 @PostConstruct 같은 초기화 콜백을 호출하고, BeanPostProcessor가 프록시 등으로 감싼 뒤 사용되며, 컨테이너 종료 시 @PreDestroy 같은 소멸 콜백이 호출된다",
+        "text": "컨테이너가 빈을 생성하고 의존관계를 주입한 뒤 @PostConstruct 같은 초기화 콜백을 호출하고, 후처리기가 프록시로 감싼 뒤 사용되며, 종료 시 @PreDestroy가 호출된다",
         "correct": true
       },
       {
-        "text": "의존관계 주입은 @PostConstruct가 끝난 뒤에 이루어지므로, @PostConstruct 안에서는 주입받은 필드를 쓸 수 없다",
+        "text": "의존관계 주입은 @PostConstruct가 끝난 뒤에 이루어지므로 @PostConstruct 안에서는 주입받은 필드가 아직 null이라 쓸 수 없고, 초기화는 생성자에서 해야 한다",
         "correct": false
       },
       {
-        "text": "프로토타입 스코프 빈도 컨테이너가 종료될 때 @PreDestroy가 자동으로 호출된다",
+        "text": "프로토타입 스코프 빈도 싱글톤과 똑같이 컨테이너가 끝까지 관리하므로, 컨테이너가 종료될 때 모든 프로토타입 인스턴스의 @PreDestroy가 자동으로 호출된다",
         "correct": false
       },
       {
-        "text": "@PostConstruct 메서드에서 @Transactional을 쓰면 프록시가 이미 적용된 상태라 트랜잭션이 항상 정상 동작한다",
+        "text": "@PostConstruct 시점에는 AOP 프록시가 이미 적용된 상태라, @PostConstruct 안에서 자기 자신의 @Transactional 메서드를 호출해도 트랜잭션이 항상 정상 동작한다",
         "correct": false
       }
     ],
@@ -1365,19 +1365,19 @@
     "interviewerQuestion": "결제 서비스 인터페이스에 카드 결제, 계좌 이체 구현체가 둘 다 빈으로 등록돼 있는데 인터페이스 타입으로 주입받으려고 하면 어떤 일이 생길까요? 어떻게 해결하시는지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "같은 타입 후보가 둘 이상이면 NoUniqueBeanDefinitionException이 나므로, @Qualifier로 특정 빈을 지정하거나 @Primary로 기본 빈을 정하고(@Qualifier가 우선), 모두 필요하면 List나 Map으로 전부 주입받아 상황에 맞게 고른다",
+        "text": "NoUniqueBeanDefinitionException이 나므로 @Qualifier로 지정하거나 @Primary로 기본 빈을 정하고(@Qualifier 우선), 모두 필요하면 List·Map으로 받는다",
         "correct": true
       },
       {
-        "text": "스프링이 먼저 등록된 빈을 자동으로 골라 주입하므로 아무 문제가 없다",
+        "text": "스프링이 먼저 등록된 빈을 자동으로 골라 주입하므로 아무 문제가 없고, 등록 순서는 클래스 이름의 알파벳 순서로 정해지기 때문에 주입 결과도 항상 일정하다",
         "correct": false
       },
       {
-        "text": "@Primary와 @Qualifier가 함께 있으면 @Primary가 항상 우선한다",
+        "text": "@Primary와 @Qualifier가 함께 있으면 @Primary가 항상 우선하므로, 주입받는 쪽에서 @Qualifier로 다른 빈 이름을 지정하더라도 결국 @Primary가 붙은 빈이 주입된다",
         "correct": false
       },
       {
-        "text": "같은 인터페이스의 구현체는 하나만 빈으로 등록할 수 있어서 애플리케이션이 아예 컴파일되지 않는다",
+        "text": "같은 인터페이스의 구현체는 하나만 빈으로 등록할 수 있어서, 두 번째 구현체에 @Service를 붙이는 순간 컴파일 단계에서 에러가 나 빌드 자체가 되지 않는다",
         "correct": false
       }
     ],
@@ -1423,19 +1423,19 @@
     "interviewerQuestion": "A 서비스가 B 서비스를, B 서비스가 다시 A 서비스를 생성자로 주입받으면 어떤 일이 생기나요? 순환 참조가 생겼을 때 어떻게 해결하시는지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "생성자 주입끼리 순환하면 서로가 먼저 만들어져야 해서 애플리케이션 시작 시 BeanCurrentlyInCreationException으로 실패하고, 스프링 부트 2.6부터는 필드 주입의 순환도 기본으로 금지되므로, 공통 로직을 별도 컴포넌트로 분리하거나 이벤트로 방향을 끊는 식으로 설계를 고친다",
+        "text": "서로가 먼저 생성돼야 해서 시작 시 BeanCurrentlyInCreationException으로 실패하므로, 공통 로직을 별도 컴포넌트로 분리하거나 이벤트로 의존 방향을 끊는다",
         "correct": true
       },
       {
-        "text": "스프링이 프록시로 자동 해결해 주므로 생성자 주입이어도 순환 참조는 아무 문제가 없다",
+        "text": "스프링이 생성자 주입끼리의 순환을 감지하면 한쪽에 지연 프록시를 자동으로 끼워 넣어 해결해 주므로, 생성자 주입을 쓰는 한 순환 참조는 아무 문제가 되지 않는다",
         "correct": false
       },
       {
-        "text": "순환 참조는 런타임에 메서드를 호출할 때만 StackOverflowError로 드러나고 시작 시점에는 알 수 없다",
+        "text": "순환 참조는 시작 시점에는 드러나지 않고, 런타임에 두 서비스가 서로의 메서드를 호출하는 순간 StackOverflowError로만 발견되므로 부하 테스트로 찾아야 한다",
         "correct": false
       },
       {
-        "text": "가장 좋은 해결책은 spring.main.allow-circular-references=true로 설정해 경고를 없애는 것이다",
+        "text": "가장 좋은 해결책은 spring.main.allow-circular-references=true로 설정하는 것으로, 이 옵션을 켜면 생성자 주입끼리의 순환도 스프링이 정상적으로 생성해 준다",
         "correct": false
       }
     ],
@@ -1481,19 +1481,19 @@
     "interviewerQuestion": "스프링 부트 2에서 3으로 올리는 작업을 한다면 어떤 변화들을 신경 써야 할까요? 직접 해 보셨거나 알고 계신 주요 변경점을 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "스프링 부트 3는 자바 17 이상과 Jakarta EE를 요구해 javax 패키지를 jakarta로 바꿔야 하고, 하위 라이브러리의 jakarta 지원 여부와 Hibernate 6, Spring Security 6의 SecurityFilterChain 방식 같은 연쇄 변경을 함께 확인해야 한다",
+        "text": "자바 17 이상과 Jakarta EE가 필수라 javax를 jakarta로 바꾸고, 서드파티 라이브러리 호환과 Hibernate 6, Spring Security 6 변경까지 함께 확인해야 한다",
         "correct": true
       },
       {
-        "text": "스프링 부트 3는 자바 8과 11을 계속 지원하므로 JDK는 그대로 두고 의존성 버전만 올리면 된다",
+        "text": "스프링 부트 3도 자바 8과 11을 계속 지원하므로 JDK는 그대로 두고 빌드 파일의 스프링 부트 버전만 올리면, 대부분의 코드와 라이브러리가 수정 없이 그대로 동작한다",
         "correct": false
       },
       {
-        "text": "javax에서 jakarta로의 변경은 IDE에서 import 문자열만 바꾸면 끝나며, 서드파티 라이브러리에는 영향이 없다",
+        "text": "javax에서 jakarta로의 변경은 IDE에서 import 문자열만 일괄 치환하면 끝나며, 서드파티 라이브러리는 부트가 런타임에 자동으로 변환해 주므로 아무 영향이 없다",
         "correct": false
       },
       {
-        "text": "스프링 부트 3부터는 WebSecurityConfigurerAdapter를 상속하는 방식만 지원한다",
+        "text": "스프링 부트 3부터는 SecurityFilterChain 빈 방식이 제거되어 WebSecurityConfigurerAdapter를 상속하는 방식만 지원하므로, 보안 설정을 모두 그쪽으로 옮겨야 한다",
         "correct": false
       }
     ],
@@ -1537,24 +1537,24 @@
     "interviewerQuestion": "주문이 커밋된 다음에 알림 이력을 저장하려고 @TransactionalEventListener의 AFTER_COMMIT 리스너에서 save를 호출했는데, 로그상 에러는 없는데 DB에 저장이 안 됐다고 해 볼게요. 왜 그런지, 어떻게 고치시는지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "AFTER_COMMIT 시점에는 원래 트랜잭션이 이미 커밋된 상태인데 리스너의 쓰기 작업이 그 끝난 트랜잭션에 참여하게 되어 다시 커밋되지 않으므로, 리스너를 REQUIRES_NEW 트랜잭션으로 분리하거나 비동기로 별도 트랜잭션에서 처리해야 한다",
+        "text": "AFTER_COMMIT 시점에도 리스너의 쓰기는 이미 커밋이 끝난 원래 트랜잭션에 참여해 다시 커밋되지 않으므로, 리스너를 REQUIRES_NEW 같은 새 트랜잭션으로 분리한다",
         "correct": true
       },
       {
-        "text": "AFTER_COMMIT 리스너는 커밋 직전에 실행되므로 저장이 안 되는 건 DB 커넥션 풀이 고갈됐기 때문이다",
+        "text": "AFTER_COMMIT 리스너는 이름과 달리 실제로는 커밋 직전에 실행되기 때문에, 저장이 안 된 건 그 순간 다른 요청이 몰려 DB 커넥션 풀이 고갈됐기 때문이다",
         "correct": false
       },
       {
-        "text": "@TransactionalEventListener는 트랜잭션이 없어도 항상 즉시 실행되므로, 저장이 안 된 원인은 이벤트 발행 순서 때문이다",
+        "text": "@TransactionalEventListener는 트랜잭션 유무와 상관없이 발행 즉시 실행되므로, 저장이 안 된 원인은 리스너 쪽이 아니라 이벤트 발행 순서가 잘못됐기 때문이다",
         "correct": false
       },
       {
-        "text": "AFTER_COMMIT 리스너에서 예외가 나면 이미 커밋된 주문 트랜잭션도 함께 롤백된다",
+        "text": "AFTER_COMMIT 리스너에서 save가 실패하면 이미 커밋된 주문 트랜잭션도 함께 롤백되므로, 에러 로그가 없었다면 주문과 이력이 모두 저장되지 않은 것이다",
         "correct": false
       }
     ],
-    "choiceExplanation": "AFTER_COMMIT은 커밋 이후에 실행되고, 이때 트랜잭션 리소스가 남아 있어 기존 트랜잭션에 참여한 쓰기는 다시 커밋되지 않습니다. 트랜잭션 없이 발행된 이벤트는 fallbackExecution=true가 아니면 리스너가 실행되지 않습니다. 커밋이 끝난 뒤의 예외는 원래 트랜잭션을 되돌리지 못합니다.",
-    "modelAnswer": "AFTER_COMMIT 리스너는 원래 트랜잭션이 커밋된 직후에 실행되는데, 이 시점에도 트랜잭션 동기화 자원은 아직 남아 있어서 리스너 안의 save가 이미 커밋이 끝난 기존 트랜잭션에 참여한 것처럼 동작하고, 그 뒤로는 커밋이 다시 일어나지 않아 변경이 반영되지 않습니다. 그래서 리스너에서 DB 쓰기가 필요하면 @Transactional(propagation = REQUIRES_NEW)를 붙여 새 트랜잭션에서 커밋하거나, @Async와 함께 별도 스레드의 새 트랜잭션에서 처리하는데, 스프링 6.1부터는 REQUIRES_NEW나 NOT_SUPPORTED가 아닌 @Transactional을 같이 붙이면 시작 시점에 막아 주기도 합니다. 또 하나 주의할 점은 트랜잭션 없이 이벤트를 발행하면 이 리스너는 기본적으로 아예 실행되지 않는다는 것이고, 리스너에서 실패해도 주문은 이미 커밋돼 롤백되지 않으니 재시도나 실패 기록이 필요합니다. 그래서 반드시 전달돼야 하는 이벤트라면 같은 트랜잭션에 이벤트 테이블을 함께 저장하는 아웃박스 방식까지 고려합니다.",
+    "choiceExplanation": "AFTER_COMMIT은 커밋 이후에 실행되고, 이때 트랜잭션 리소스가 남아 있어 기존 트랜잭션에 참여한 쓰기는 다시 커밋되지 않습니다. 트랜잭션 없이 발행된 이벤트는 fallbackExecution=true가 아니면 리스너가 실행되지 않습니다. 커밋이 끝난 뒤의 예외는 원래 트랜잭션을 되돌리지 못합니다. 참고로 스프링 6.1부터는 @TransactionalEventListener 메서드(또는 클래스)에 REQUIRES_NEW·NOT_SUPPORTED가 아닌 @Transactional이 붙어 있으면 리스너 등록 시점에 IllegalStateException이 납니다.",
+    "modelAnswer": "@TransactionalEventListener의 AFTER_COMMIT 리스너는 원래 트랜잭션이 커밋된 직후에 실행되는데, 이 시점에도 트랜잭션 동기화 자원은 아직 남아 있어서 리스너 안의 save가 이미 커밋이 끝난 기존 트랜잭션에 참여한 것처럼 동작하고, 그 뒤로는 커밋이 다시 일어나지 않아 변경이 반영되지 않습니다. 그래서 리스너에서 DB 쓰기가 필요하면 @Transactional(propagation = REQUIRES_NEW)를 붙여 새 트랜잭션에서 커밋하고, 오래 걸리는 작업이면 @Async로 별도 스레드에서 실행합니다. 참고로 스프링 6.1부터는 @Async를 함께 쓰더라도 리스너에 REQUIRES_NEW나 NOT_SUPPORTED가 아닌 @Transactional을 붙이면 리스너 등록 시점에 IllegalStateException으로 막아 줍니다. 또 하나 주의할 점은 트랜잭션 없이 이벤트를 발행하면 이 리스너는 기본적으로 아예 실행되지 않는다는 것이고, 리스너에서 실패해도 주문은 이미 커밋돼 롤백되지 않으니 재시도나 실패 기록이 필요합니다. 그래서 반드시 전달돼야 하는 이벤트라면 같은 트랜잭션에 이벤트 테이블을 함께 저장하는 아웃박스 방식까지 고려합니다.",
     "keywordGroups": [
       [
         "after_commit",
@@ -1586,7 +1586,7 @@
       "@EventListener와 @TransactionalEventListener는 어떻게 다른가요?",
       "이벤트가 유실되면 안 되는 경우에는 어떤 방식을 쓰시겠어요?"
     ],
-    "source": "웹 조사: Spring Framework Reference - Transaction-bound Events (https://docs.spring.io/spring-framework/reference/data-access/transaction/event.html) / 웹 조사: velog [Spring] TransactionPhase.AFTER_COMMIT 적용기 (https://velog.io/@jayaione_ele/Spring-TransactionPhase.AFTERCOMMIT-적용기)"
+    "source": "웹 조사: Spring Framework Reference - Transaction-bound Events (https://docs.spring.io/spring-framework/reference/data-access/transaction/event.html) / 웹 조사: velog [Spring] TransactionPhase.AFTER_COMMIT 적용기 (https://velog.io/@jayaione_ele/Spring-TransactionPhase.AFTERCOMMIT-적용기) / 검증: spring-framework RestrictedTransactionalEventListenerFactory (since 6.1) (https://github.com/spring-projects/spring-framework/blob/main/spring-tx/src/main/java/org/springframework/transaction/annotation/RestrictedTransactionalEventListenerFactory.java)"
   },
   {
     "code": "SPRING-028",
@@ -1596,19 +1596,19 @@
     "interviewerQuestion": "조회가 많은 API에 @Cacheable을 붙여서 캐시를 적용하려고 하는데요, @Cacheable이 어떻게 동작하는지, 그리고 붙였는데도 캐시가 안 되거나 오래된 데이터가 보이는 경우는 왜 생기는지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "@Cacheable은 @EnableCaching이 켜진 상태에서 프록시가 메서드 인자로 키를 만들어 캐시에 값이 있으면 메서드를 실행하지 않고 반환하는 방식이라, 내부 호출에는 적용되지 않고, 데이터 변경 시 @CacheEvict나 @CachePut, TTL로 무효화하지 않으면 오래된 값이 남는다",
+        "text": "프록시가 인자로 키를 만들어 캐시에 값이 있으면 메서드를 건너뛰므로, 내부 호출엔 안 걸리고 @CacheEvict·@CachePut·TTL로 무효화하지 않으면 옛 값이 남는다",
         "correct": true
       },
       {
-        "text": "@Cacheable은 메서드 결과를 DB 쿼리 캐시에 저장하는 기능이라 같은 클래스 내부 호출에도 항상 적용된다",
+        "text": "@Cacheable은 메서드 결과를 DB의 쿼리 캐시에 저장하는 기능이라 프록시와 무관하게 동작하므로, 같은 클래스 안에서 this로 호출해도 항상 캐시가 적용되고 만료도 DB가 알아서 한다",
         "correct": false
       },
       {
-        "text": "@Cacheable을 붙이면 데이터가 바뀔 때 스프링이 자동으로 감지해서 캐시를 갱신해 준다",
+        "text": "@Cacheable을 붙이면 스프링이 엔티티 변경을 감지해 관련 캐시를 자동으로 갱신해 주므로, 수정·삭제 메서드에 따로 무효화 설정을 하지 않아도 항상 최신 값이 보인다",
         "correct": false
       },
       {
-        "text": "캐시 키는 항상 메서드 이름 하나로만 만들어지므로 인자가 달라도 같은 값이 반환된다",
+        "text": "캐시 키는 항상 메서드 이름 하나로만 만들어지므로 인자가 달라도 같은 값이 반환되며, 인자별로 다른 결과를 캐시하려면 메서드를 인자 경우의 수만큼 나눠야 한다",
         "correct": false
       }
     ],
@@ -1658,24 +1658,24 @@
     "interviewerQuestion": "@Scheduled로 여러 개의 주기 작업을 돌리고 있는데, 그중 한 작업이 오래 걸리자 다른 작업들도 제시간에 실행되지 않았다고 해 볼게요. 왜 그런지, 그리고 fixedRate, fixedDelay, cron은 각각 어떻게 다른지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "스프링 부트의 기본 스케줄러는 스레드가 하나라 모든 @Scheduled 작업이 같은 스레드에서 순서대로 실행되므로 한 작업이 길어지면 나머지가 밀리고, fixedDelay는 이전 실행이 끝난 뒤 간격을, fixedRate는 이전 실행 시작 기준 간격을, cron은 달력 기반 시각을 기준으로 실행한다",
+        "text": "기본 스케줄러는 스레드가 하나라 작업이 차례로 실행돼 밀리며, fixedDelay는 이전 종료 기준, fixedRate는 이전 시작 기준 간격, cron은 달력 시각 기준이다",
         "correct": true
       },
       {
-        "text": "@Scheduled 작업은 각각 전용 스레드를 자동으로 하나씩 받기 때문에 서로 영향을 주지 않는다",
+        "text": "@Scheduled 작업은 각자 전용 스레드를 자동으로 하나씩 받기 때문에 서로 영향을 주지 않으므로, 다른 작업이 밀린 원인은 스케줄러가 아니라 GC 멈춤 때문이라고 봐야 한다",
         "correct": false
       },
       {
-        "text": "fixedRate와 fixedDelay는 이름만 다르고 둘 다 이전 실행이 끝난 시점부터 간격을 잰다",
+        "text": "fixedRate와 fixedDelay는 이름만 다르고 둘 다 이전 실행이 끝난 시점부터 간격을 재며, cron은 애플리케이션 시작 시각을 기준으로 상대 시간을 계산해 실행한다",
         "correct": false
       },
       {
-        "text": "cron 표현식으로 등록한 작업은 이전 실행이 끝나지 않았어도 같은 작업이 다른 스레드에서 자동으로 겹쳐 실행된다",
+        "text": "cron으로 등록한 작업은 이전 실행이 끝나지 않았어도 다음 시각이 되면 새 스레드에서 같은 작업이 자동으로 겹쳐 실행되므로 다른 작업이 밀리는 일은 생길 수 없다",
         "correct": false
       }
     ],
-    "choiceExplanation": "기본 스케줄러 풀 크기는 1이라 작업들이 한 스레드를 공유합니다. fixedDelay는 종료 시점 기준, fixedRate는 시작 시점 기준입니다. 기본 단일 스레드에서는 같은 작업이 겹쳐 실행되지 않고 다음 실행이 밀립니다.",
-    "modelAnswer": "스프링 부트가 기본으로 만들어 주는 스케줄러는 스레드 풀 크기가 1이라, 등록된 모든 @Scheduled 작업이 한 스레드를 같이 씁니다. 그래서 한 작업이 외부 API 지연 같은 이유로 오래 걸리면 그동안 다른 작업은 실행될 차례를 못 받아 밀리게 되고, 저는 spring.task.scheduling.pool.size로 풀 크기를 늘리거나 무거운 작업은 별도 실행기로 넘기는 식으로 해결합니다. 실행 방식은 fixedDelay가 이전 실행이 끝난 시점부터 지정한 시간만큼 쉬고 다시 실행하는 것이라 작업이 겹칠 걱정이 적고, fixedRate는 이전 실행이 시작된 시점 기준으로 일정 간격마다 실행하려고 하며, cron은 매일 새벽 3시처럼 달력 기준 시각에 실행합니다. cron을 쓸 때는 zone 속성으로 시간대를 명시하고, 작업마다 실행 시간과 실패를 로그와 메트릭으로 남겨 밀림을 빨리 알아차리게 합니다. 서버를 여러 대로 늘리면 각 서버가 같은 작업을 실행하므로, 그때는 ShedLock 같은 분산 락이나 배치 분리를 함께 고려합니다.",
+    "choiceExplanation": "가상 스레드를 켜지 않은 기본 설정에서 스케줄러 풀 크기는 1이라 작업들이 한 스레드를 공유합니다. fixedDelay는 종료 시점 기준, fixedRate는 시작 시점 기준입니다. 기본 단일 스레드에서는 같은 작업이 겹쳐 실행되지 않고 다음 실행이 밀립니다.",
+    "modelAnswer": "스프링 부트가 기본으로 만들어 주는 스케줄러는 스레드 풀 크기가 1이라, 등록된 모든 @Scheduled 작업이 한 스레드를 같이 씁니다(가상 스레드를 켜면 스케줄러 구현이 바뀌어 이 동작도 달라집니다). 그래서 한 작업이 외부 API 지연 같은 이유로 오래 걸리면 그동안 다른 작업은 실행될 차례를 못 받아 밀리게 되고, 저는 spring.task.scheduling.pool.size로 풀 크기를 늘리거나 무거운 작업은 별도 실행기로 넘기는 식으로 해결합니다. 실행 방식은 fixedDelay가 이전 실행이 끝난 시점부터 지정한 시간만큼 쉬고 다시 실행하는 것이라 작업이 겹칠 걱정이 적고, fixedRate는 이전 실행이 시작된 시점 기준으로 일정 간격마다 실행하려고 하며, cron은 매일 새벽 3시처럼 달력 기준 시각에 실행합니다. cron을 쓸 때는 zone 속성으로 시간대를 명시하고, 작업마다 실행 시간과 실패를 로그와 메트릭으로 남겨 밀림을 빨리 알아차리게 합니다. 서버를 여러 대로 늘리면 각 서버가 같은 작업을 실행하므로, 그때는 ShedLock 같은 분산 락이나 배치 분리를 함께 고려합니다.",
     "keywordGroups": [
       [
         "스레드 하나",
@@ -1715,24 +1715,24 @@
     "interviewerQuestion": "스프링에서 외부 API를 호출할 때 RestTemplate, WebClient, RestClient 중 무엇을 쓰시나요? 세 가지의 차이와 선택 기준을 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "RestTemplate은 오래된 동기 블로킹 클라이언트로 유지보수 단계이고, WebClient는 WebFlux 기반의 논블로킹 리액티브 클라이언트, RestClient는 스프링 6.1(부트 3.2)에서 추가된 동기 클라이언트로 WebClient 같은 fluent API를 MVC 환경에서 쓸 수 있어 새 동기 코드에 권장된다",
+        "text": "RestTemplate은 deprecation이 예고된 유지보수 모드 동기 클라이언트, WebClient는 WebFlux의 논블로킹 클라이언트, RestClient는 스프링 6.1에 추가된 fluent 동기 클라이언트다",
         "correct": true
       },
       {
-        "text": "RestClient는 WebFlux 의존성이 반드시 필요한 리액티브 클라이언트라서 Spring MVC 프로젝트에서는 쓸 수 없다",
+        "text": "RestClient는 WebFlux 의존성이 반드시 필요한 리액티브 클라이언트라서 Spring MVC 프로젝트에서는 쓸 수 없고, MVC에서 동기 호출을 하려면 RestTemplate만 선택할 수 있다",
         "correct": false
       },
       {
-        "text": "WebClient를 쓰면 응답 결과에 .block()을 붙여도 전체 애플리케이션이 논블로킹으로 동작한다",
+        "text": "WebClient를 쓰면 응답에 .block()을 붙여도 요청 스레드가 막히지 않으므로, MVC 서버에서 클라이언트를 WebClient로 바꾸기만 해도 애플리케이션 전체가 논블로킹으로 동작한다",
         "correct": false
       },
       {
-        "text": "RestTemplate은 스프링 부트 3에서 완전히 삭제되어 더 이상 사용할 수 없다",
+        "text": "RestTemplate은 스프링 부트 3(스프링 프레임워크 6)에서 완전히 삭제되어 의존성을 추가해도 클래스를 찾을 수 없으므로, 부트 3 이상에서는 반드시 RestClient로 바꿔야 한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "RestClient는 spring-web에 포함된 동기 클라이언트로 MVC에서 바로 쓸 수 있습니다. WebClient에서 block을 호출하면 그 스레드는 결과가 올 때까지 막히므로 논블로킹 이점이 사라집니다. RestTemplate은 스프링 6에서도 사용할 수 있으며, 새 기능 추가 없이 유지보수되는 상태입니다.",
-    "modelAnswer": "RestTemplate은 오래 써 온 동기 블로킹 방식 클라이언트로 아직 동작하지만 새 기능 없이 유지보수되는 상태이고, 스프링 팀도 앞으로 deprecated할 계획을 밝힌 만큼 새 코드에는 잘 쓰지 않습니다. WebClient는 WebFlux에 들어 있는 논블로킹 리액티브 클라이언트라서 적은 스레드로 많은 호출을 동시에 처리하거나 스트리밍 응답을 받을 때 유리하지만, MVC에서 쓰면서 매번 block을 호출하면 그 이점이 사라지고 WebFlux 의존성만 추가됩니다. RestClient는 스프링 6.1, 스프링 부트 3.2에서 추가된 동기 클라이언트로, WebClient처럼 메서드 체이닝으로 읽기 좋게 쓰면서 RestTemplate의 메시지 컨버터와 인터셉터 같은 인프라를 그대로 쓸 수 있습니다. 그래서 저는 일반적인 Spring MVC 서버에서 AI API처럼 동기 호출이 필요하면 RestClient를 쓰고, 연결 타임아웃과 읽기 타임아웃을 꼭 따로 설정하며, 리액티브 스택이거나 SSE 스트리밍을 받아야 할 때만 WebClient를 씁니다.",
+    "choiceExplanation": "RestClient는 spring-web에 포함된 동기 클라이언트로 MVC에서 바로 쓸 수 있습니다. WebClient에서 block을 호출하면 그 스레드는 결과가 올 때까지 막히므로 논블로킹 이점이 사라집니다. RestTemplate은 스프링 6에서도 그대로 사용할 수 있고 새 기능 없이 유지보수되는 상태입니다. 스프링 팀은 프레임워크 7.0(2025년 11월)과 함께 deprecation 계획을 공지했으며, 7.1에서 @Deprecated(제거 예정)로 표시하고 8.0에서 제거하는 일정을 밝혔습니다.",
+    "modelAnswer": "RestTemplate은 오래 써 온 동기 블로킹 방식 클라이언트로 아직 동작하지만 새 기능 없이 유지보수되는 상태이고, 스프링 팀이 프레임워크 7.1에서 공식 deprecated로 표시하고 8.0에서 제거하겠다는 계획을 밝혀서 새 코드에는 쓰지 않습니다. WebClient는 WebFlux에 들어 있는 논블로킹 리액티브 클라이언트라서 적은 스레드로 많은 호출을 동시에 처리하거나 스트리밍 응답을 받을 때 유리하지만, MVC에서 쓰면서 매번 block을 호출하면 그 이점이 사라지고 WebFlux 의존성만 추가됩니다. RestClient는 스프링 6.1, 스프링 부트 3.2에서 추가된 동기 클라이언트로, WebClient처럼 메서드 체이닝으로 읽기 좋게 쓰면서 RestTemplate의 메시지 컨버터와 인터셉터 같은 인프라를 그대로 쓸 수 있습니다. 그래서 저는 일반적인 Spring MVC 서버에서 AI API처럼 동기 호출이 필요하면 RestClient를 쓰고, 연결 타임아웃과 읽기 타임아웃을 꼭 따로 설정하며, 리액티브 스택이거나 SSE 스트리밍을 받아야 할 때만 WebClient를 씁니다.",
     "keywordGroups": [
       [
         "resttemplate"
@@ -1773,19 +1773,19 @@
     "interviewerQuestion": "스프링 부트 Actuator를 써 보셨나요? Actuator로 무엇을 할 수 있는지, 그리고 운영 환경에서 Actuator 엔드포인트를 열 때 주의할 점은 뭔지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "Actuator는 health, metrics, info 같은 운영용 엔드포인트를 제공하고 Micrometer로 Prometheus 등에 메트릭을 내보낼 수 있는데, env나 heapdump처럼 민감한 엔드포인트가 노출되지 않도록 필요한 것만 노출하고 관리 포트 분리나 인증으로 접근을 제한해야 한다",
+        "text": "health·metrics 같은 운영 엔드포인트와 Micrometer 메트릭을 제공하며, env·heapdump 같은 민감 엔드포인트는 노출하지 않고 관리 포트 분리나 인증으로 보호한다",
         "correct": true
       },
       {
-        "text": "Actuator 엔드포인트는 기본적으로 모두 HTTP로 공개되어 있으므로 따로 설정할 필요가 없다",
+        "text": "Actuator 엔드포인트는 기본적으로 env, heapdump까지 모두 HTTP로 공개되어 있으며, 운영 정보가 노출돼도 읽기 전용이라 보안상 따로 설정할 필요가 없다",
         "correct": false
       },
       {
-        "text": "Actuator는 애플리케이션 로그 파일을 수집해 검색해 주는 도구라 Prometheus와는 관계가 없다",
+        "text": "Actuator는 애플리케이션 로그 파일을 수집해 검색해 주는 도구라 메트릭과는 관계가 없고, Prometheus 연동은 Actuator 없이 Logback 설정만으로 이뤄지므로 따로 노출 설정이 필요 없다",
         "correct": false
       },
       {
-        "text": "쿠버네티스의 liveness 프로브에 DB 연결 상태까지 포함하면, DB가 잠깐 끊겼을 때 파드를 재시작해 주므로 가장 안전하다",
+        "text": "쿠버네티스 liveness 프로브에 DB 연결 상태까지 포함하면 DB가 잠깐 끊겼을 때 모든 파드를 재시작해 연결을 새로 맺어 주므로 가장 안전한 구성이다",
         "correct": false
       }
     ],
@@ -1831,19 +1831,19 @@
     "interviewerQuestion": "Spring MVC와 Spring WebFlux의 차이를 설명해 주시겠어요? 그리고 WebFlux가 더 빠르다고 하니 기존 MVC 프로젝트를 WebFlux로 바꾸자는 의견이 나오면 어떻게 판단하시겠어요?",
     "choices": [
       {
-        "text": "MVC는 서블릿 기반으로 요청마다 스레드를 점유하는 동기 블로킹 모델이고, WebFlux는 적은 이벤트 루프 스레드로 논블로킹 처리하는 리액티브 모델이라 I/O 대기가 긴 대량 동시 요청이나 스트리밍에 유리하지만, JPA나 JDBC 같은 블로킹 라이브러리를 쓰면 이점이 사라지므로 무조건 빠른 것은 아니다",
+        "text": "MVC는 요청마다 스레드를 점유하는 블로킹 모델, WebFlux는 소수 이벤트 루프로 논블로킹 처리하는 모델이라 I/O 대기가 많을 때 유리하지만 블로킹 라이브러리를 쓰면 이점이 사라진다",
         "correct": true
       },
       {
-        "text": "WebFlux는 개별 요청의 CPU 연산 자체를 빠르게 만들기 때문에 어떤 애플리케이션이든 바꾸면 응답 시간이 줄어든다",
+        "text": "WebFlux는 개별 요청의 CPU 연산 자체를 빠르게 만들어 주는 프레임워크라서, 단순 CRUD든 계산 위주 서비스든 어떤 애플리케이션이든 WebFlux로 바꾸기만 하면 응답 시간이 줄어든다",
         "correct": false
       },
       {
-        "text": "WebFlux에서도 JPA와 JDBC를 그대로 쓰면 자동으로 논블로킹으로 바뀌므로 코드 변경이 거의 없다",
+        "text": "WebFlux에서도 JPA와 JDBC를 그대로 쓰면 스프링이 자동으로 논블로킹 호출로 바꿔 주므로, 리포지토리 코드를 전혀 바꾸지 않고도 이벤트 루프 모델의 이점을 그대로 얻을 수 있다",
         "correct": false
       },
       {
-        "text": "Spring MVC는 요청마다 새 프로세스를 띄우기 때문에 WebFlux보다 메모리를 훨씬 많이 쓴다",
+        "text": "Spring MVC는 요청마다 새 프로세스를 띄워 처리하기 때문에 WebFlux보다 메모리를 훨씬 많이 쓰고, 그래서 동시 요청이 수백 개만 넘어도 서버가 멈추는 구조적 한계가 있다",
         "correct": false
       }
     ],
@@ -1893,19 +1893,19 @@
     "interviewerQuestion": "application.yml에 있는 설정값을 코드에서 읽을 때 @Value와 @ConfigurationProperties를 쓸 수 있는데요, 둘의 차이와 어떤 상황에 어떤 걸 쓰시는지 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "@Value는 값 하나를 바로 주입하고 SpEL을 쓸 수 있어 간단한 경우에 편하고, @ConfigurationProperties는 같은 prefix의 설정을 타입 안전한 객체로 묶어 바인딩하며 완화된 바인딩과 검증, 불변 객체(record) 바인딩을 지원해 관련 설정이 여러 개일 때 적합하다",
+        "text": "@Value는 값 하나를 바로 주입하고 SpEL을 쓸 수 있어 단순한 경우에, @ConfigurationProperties는 prefix 설정을 타입 안전한 객체로 묶어 완화된 바인딩·검증·record를 지원한다",
         "correct": true
       },
       {
-        "text": "@ConfigurationProperties는 SpEL 표현식을 지원하고 @Value는 지원하지 않는다",
+        "text": "@ConfigurationProperties는 SpEL 표현식을 지원하고 @Value는 지원하지 않으므로, 설정값에 계산식이나 다른 빈 참조가 들어가면 반드시 @ConfigurationProperties를 써야 한다",
         "correct": false
       },
       {
-        "text": "@Value로 주입한 값은 애플리케이션 실행 중에 yml 파일을 수정하면 자동으로 바뀐다",
+        "text": "@Value로 주입한 값은 애플리케이션 실행 중에 application.yml 파일을 수정하면 재시작 없이 자동으로 바뀌지만, @ConfigurationProperties는 시작 시 한 번만 바인딩된다",
         "correct": false
       },
       {
-        "text": "@ConfigurationProperties 클래스는 반드시 setter가 있어야 해서 불변 객체로 만들 수 없다",
+        "text": "@ConfigurationProperties 클래스는 반드시 기본 생성자와 setter가 있어야 바인딩되므로, record나 final 필드를 가진 불변 객체로는 만들 수 없다는 한계가 있다",
         "correct": false
       }
     ],
