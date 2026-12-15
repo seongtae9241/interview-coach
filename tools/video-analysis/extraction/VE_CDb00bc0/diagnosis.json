@@ -2,20 +2,49 @@
   "video_id": "VE_CDb00bc0",
   "url": "https://www.youtube.com/watch?v=VE_CDb00bc0",
   "title": "개발자 전공 면접 - 5. 자바",
-  "collected_at": "2026-12-15T14:25:09+00:00",
+  "collected_at": "2026-12-15T15:24:32+00:00",
   "uploader_subtitles": "unknown(메타데이터 미확보)",
   "auto_caption_korean": "unknown(메타데이터 미확보)",
   "auth_used": "none",
   "attempts": [
     {
+      "method": "gemini:gemini-3.8-flash",
+      "retry": 0,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "method": "gemini:gemini-3.8-flash",
+      "retry": 1,
+      "result": "fail",
+      "cause": "GEMINI_RATE_LIMIT",
+      "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+    },
+    {
+      "method": "gemini:gemini-3.8-flash",
+      "retry": 2,
+      "result": "fail",
+      "cause": "GEMINI_RATE_LIMIT",
+      "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+    },
+    {
+      "method": "gemini:gemini-3.8-flash",
+      "retry": 3,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
       "method": "gemini:gemini-3.5-flash-lite",
       "retry": 0,
-      "seen_title": "",
-      "title_check": "mismatch",
-      "finish_reason": "RECITATION",
+      "seen_title": "[비전공자 대기업 가기] 3탄- 기술면접 JAVA - 면접 질문",
+      "title_check": "partial",
+      "finish_reason": "STOP",
       "usage": {
         "promptTokenCount": 116930,
-        "totalTokenCount": 116930,
+        "candidatesTokenCount": 4986,
+        "totalTokenCount": 121916,
         "promptTokensDetails": [
           {
             "modality": "TEXT",
@@ -28,10 +57,10 @@
         ],
         "serviceTier": "standard"
       },
-      "result": "fail",
-      "cause": "GEMINI_CANNOT_ACCESS_VIDEO"
+      "result": "ok",
+      "cause": null
     }
   ],
-  "main_failure_cause": "GEMINI_CANNOT_ACCESS_VIDEO",
-  "final_data": "title+channel only"
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=partial, gemini_seen_title=[비전공자 대기업 가기] 3탄- 기술면접 JAVA - 면접 질문)"
 }

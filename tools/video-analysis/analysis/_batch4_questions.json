@@ -1,0 +1,166 @@
+[
+  {
+    "videoId": "JOwZ9YEAMrY",
+    "category": "NETWORK",
+    "question": "OSI 7계층이 뭐예요?",
+    "followUps": [],
+    "context": "예상 질문·모범답안 강의. 모범답안: 네트워킹 표준을 7개 층으로 나눈 것 + 7개 계층 나열"
+  },
+  {
+    "videoId": "JOwZ9YEAMrY",
+    "category": "NETWORK",
+    "question": "TCP와 UDP에 대해 설명해 주세요.",
+    "followUps": [
+      "TCP의 연결/해제 과정(3way, 4way 핸드셰이크)은?",
+      "흐름제어와 혼잡제어는 무엇인가요?",
+      "UDP는 어디에 쓰이나요?"
+    ],
+    "context": "꼬리는 영상이 모범답안에 포함시킨 포인트를 질문형으로 옮긴 것(면접관 꼬리질문으로 명시되지는 않음)"
+  },
+  {
+    "videoId": "JOwZ9YEAMrY",
+    "category": "NETWORK",
+    "question": "IP가 뭐예요?",
+    "followUps": [
+      "IP의 두 가지 특징(비연결성, 비신뢰성)은?"
+    ],
+    "context": "모범답안: 인터넷 망으로 패킷을 전달하는 프로토콜. ICMP 관련 설명은 기술 검토 필요"
+  },
+  {
+    "videoId": "JOwZ9YEAMrY",
+    "category": "NETWORK",
+    "question": "DNS가 뭐예요?",
+    "followUps": [
+      "DNS는 어떤 순서로 동작하나요?"
+    ],
+    "context": "모범답안: 도메인 주소를 IP 주소로 변환하는 시스템 + ISP 해석기→루트→TLD→하위 서버 순서"
+  },
+  {
+    "videoId": "JOwZ9YEAMrY",
+    "category": "NETWORK",
+    "question": "로드밸런서가 뭐예요?",
+    "followUps": [
+      "L4와 L7 로드밸런서의 차이는?"
+    ],
+    "context": "모범답안: 서버 부하 분산 시스템. L4는 MAC/IP/포트, L7은 응용 계층 정보로 분산, L7은 DDoS 필터링 가능"
+  },
+  {
+    "videoId": "QVI3kIS_Tek",
+    "category": "EXPERIENCE",
+    "question": "1분 자기소개 해 주세요.",
+    "followUps": [],
+    "context": "직무 무관 일반 면접 팁 영상. 본격적인 첫 질문 예시로 언급. 자신을 설명할 키워드+지원 회사 이슈 키워드를 준비해 끝까지 일관되게 유지하라고 함"
+  },
+  {
+    "videoId": "aoqkB8FuhP4",
+    "category": "PROJECT",
+    "question": "이 화면에서 진짜 풀려고 했던 문제가 뭐였어요?",
+    "followUps": [
+      "그 문제를 화면에서 어떻게 풀어냈나요?",
+      "요즘은 누르자마자 예약 완료부터 보여주는 방식도 있잖아요? 왜 응답을 기다리게 했어요?"
+    ],
+    "context": "면접관(11년차 개발자)이 AI로 만든 프로젝트에 던지는 꼬리질문 체인. 기능 나열이 아니라 문제를 한 문장으로, 판단은 대안의 장점+감수한 것으로 답하라고 함"
+  },
+  {
+    "videoId": "aoqkB8FuhP4",
+    "category": "PROJECT",
+    "question": "이 기능 왜 이렇게 짰어요?",
+    "followUps": [
+      "예약이 거절되면 화면에서는 어떻게 처리하나요?"
+    ],
+    "context": "AI 추천 코드를 쓴 지원자가 말문이 막히는 질문으로 제시. 꼬리는 화면 자막 질문"
+  },
+  {
+    "videoId": "aoqkB8FuhP4",
+    "category": "PROJECT",
+    "question": "다른 사람이 먼저 예약했는데, 내 화면은 아직 빈 시간이에요?",
+    "followUps": [],
+    "context": "검증 단계 질문(화면 자막). 두 계정으로 동시 예약 상황을 직접 재현해 확인한 경험을 좋은 답으로 제시"
+  },
+  {
+    "videoId": "aoqkB8FuhP4",
+    "category": "AI_USAGE",
+    "question": "AI가 만든 코드 중에 그대로 쓴 부분과 직접 고친 부분을 하나씩 말해주세요. 각각 근거는요?",
+    "followUps": [],
+    "context": "AI 활용 전제 면접에서 코드 검토 책임을 묻는 질문. '전부 검토해서 문제없었다'는 나쁜 답 예시"
+  },
+  {
+    "videoId": "aoqkB8FuhP4",
+    "category": "PROJECT",
+    "question": "중복 예약 처리는 왜 이 방식으로 하셨어요?",
+    "followUps": [],
+    "context": "이력서에 기능이 아닌 판단을 적은 한 줄이 있으면 면접관이 먼저 묻게 되는 질문으로 제시"
+  },
+  {
+    "videoId": "yA4d5ZydVVQ",
+    "category": "PROJECT",
+    "question": "이 프레임워크를 사용한 이유가 뭔가요?",
+    "followUps": [],
+    "context": "최종 기술 면접 탈락 유형 '대충형' 예시. '그냥 유명해서요'는 나쁜 답, 장단점과 보완 방법까지 설명해야 함"
+  },
+  {
+    "videoId": "yA4d5ZydVVQ",
+    "category": "DESIGN_PATTERN",
+    "question": "이 패턴을 선택한 이유가 뭔가요?",
+    "followUps": [],
+    "context": "'대충형' 예시(원문 'XX 패턴'). '그냥 다 쓰길래요'는 나쁜 답"
+  },
+  {
+    "videoId": "yA4d5ZydVVQ",
+    "category": "DATA_STRUCTURE",
+    "question": "이 자료구조를 선택한 이유가 뭔가요?",
+    "followUps": [],
+    "context": "'대충형' 예시. '그냥 항상 쓰던 거라'는 나쁜 답"
+  },
+  {
+    "videoId": "yA4d5ZydVVQ",
+    "category": "DATA_STRUCTURE",
+    "question": "이런 문제가 있는데 한번 구현해 보실까요?",
+    "followUps": [],
+    "context": "'과묵형' 예시. 구체 문제는 없음. 침묵하지 말고 문제 이해·접근 계획을 말로 설명하라고 함"
+  },
+  {
+    "videoId": "yA4d5ZydVVQ",
+    "category": "EXPERIENCE",
+    "question": "잘 하고 계신데 우리 한번 이렇게 해 보는 건 어떨까요?",
+    "followUps": [
+      "그러면 우리 한번 이 방식으로 한번 변경해 볼까요?"
+    ],
+    "context": "면접관이 일부러 다른 의견을 제시하는 '고집형' 판별 예시. 근거 없이 '제 방식이 더 맞다'를 반복하면 레드 플래그"
+  },
+  {
+    "videoId": "VE_CDb00bc0",
+    "category": "JAVA",
+    "question": "자바 프로그램은 어떻게 실행되나요?",
+    "followUps": [],
+    "context": "예상 질문·모범답안 강의. 모범답안 요지: 컴파일러→바이트코드, 클래스 로더→런타임 데이터 영역, 실행 엔진"
+  },
+  {
+    "videoId": "VE_CDb00bc0",
+    "category": "JAVA",
+    "question": "자바 메모리 구조가 어떻게 되어 있나요?",
+    "followUps": [],
+    "context": "예상 질문·모범답안 강의. 모범답안 요지: 스레드별 PC Register·JVM Stack·Native Method Stack, 공통 Heap·Method Area"
+  },
+  {
+    "videoId": "VE_CDb00bc0",
+    "category": "JAVA",
+    "question": "GC(가비지 컬렉션)가 뭐예요?",
+    "followUps": [],
+    "context": "예상 질문·모범답안 강의. 모범답안 요지: 참조되지 않는 Heap 객체 제거, 장점 vs Stop-the-world 단점"
+  },
+  {
+    "videoId": "VE_CDb00bc0",
+    "category": "JAVA",
+    "question": "객체지향 프로그래밍이 뭘까요?",
+    "followUps": [],
+    "context": "예상 질문·모범답안 강의. 모범답안 요지: 객체의 상태·행동을 뽑아 프로그래밍 + 추상화·캡슐화·상속·다형성"
+  },
+  {
+    "videoId": "VE_CDb00bc0",
+    "category": "JAVA",
+    "question": "추상 클래스와 인터페이스의 차이는 무엇인가요?",
+    "followUps": [],
+    "context": "예상 질문·모범답안 강의. 모범답안 요지: 문법 차이 + 목적 차이(재사용·확장 vs 동작 보장), 자바 8 이후 차이 질문"
+  }
+]

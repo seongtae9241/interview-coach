@@ -2,7 +2,7 @@
   "video_id": "JOwZ9YEAMrY",
   "url": "https://www.youtube.com/watch?v=JOwZ9YEAMrY",
   "title": "개발자 전공 면접 - 2. 네트워크",
-  "collected_at": "2026-12-15T14:16:18+00:00",
+  "collected_at": "2026-12-15T15:04:28+00:00",
   "uploader_subtitles": "unknown(메타데이터 미확보)",
   "auto_caption_korean": "unknown(메타데이터 미확보)",
   "auth_used": "none",
@@ -10,19 +10,13 @@
     {
       "method": "gemini:gemini-3.5-flash-lite",
       "retry": 0,
-      "result": "fail",
-      "cause": "GEMINI_OVERLOADED",
-      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-    },
-    {
-      "method": "gemini:gemini-3.5-flash-lite",
-      "retry": 1,
-      "seen_title": "",
-      "title_check": "mismatch",
-      "finish_reason": "RECITATION",
+      "seen_title": "[비전공자 대기업 가기] 기술 면접 - 네트워크",
+      "title_check": "match",
+      "finish_reason": "STOP",
       "usage": {
         "promptTokenCount": 135112,
-        "totalTokenCount": 135112,
+        "candidatesTokenCount": 5876,
+        "totalTokenCount": 140988,
         "promptTokensDetails": [
           {
             "modality": "TEXT",
@@ -35,10 +29,10 @@
         ],
         "serviceTier": "standard"
       },
-      "result": "fail",
-      "cause": "GEMINI_CANNOT_ACCESS_VIDEO"
+      "result": "ok",
+      "cause": null
     }
   ],
-  "main_failure_cause": "GEMINI_CANNOT_ACCESS_VIDEO",
-  "final_data": "title+channel only"
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=match, gemini_seen_title=[비전공자 대기업 가기] 기술 면접 - 네트워크)"
 }
