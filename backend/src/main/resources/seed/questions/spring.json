@@ -1944,5 +1944,679 @@
       "설정값이 운영 중에 바뀌어야 한다면 어떤 방법을 고려하시겠어요?"
     ],
     "source": "웹 조사: Spring Boot Reference - @ConfigurationProperties vs. @Value (https://rwinch.github.io/spring-boot/features/external-config/typesafe-configuration-properties/vs-value-annotation.html) / 웹 조사: hyoguoo gitbook Spring Boot Properties (https://hyoguoo.gitbook.io/docs/spring/spring-boot-properties)"
+  },
+  {
+    "code": "SPRING-034",
+    "category": "SPRING",
+    "topic": "@RequestBody vs @ModelAttribute",
+    "difficulty": 1,
+    "interviewerQuestion": "컨트롤러에서 요청 데이터를 객체로 받을 때 @RequestBody와 @ModelAttribute를 쓰는데요, 둘이 어떤 요청을 어떤 방식으로 바인딩하는지 차이를 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "@RequestBody는 JSON 같은 요청 본문을 메시지 컨버터로 역직렬화하고, @ModelAttribute는 쿼리 스트링이나 폼 파라미터를 생성자나 setter로 객체에 바인딩한다",
+        "correct": true
+      },
+      {
+        "text": "@RequestBody와 @ModelAttribute는 이름만 다를 뿐 둘 다 쿼리 스트링과 JSON 본문을 모두 읽어서 같은 방식으로 객체에 넣어 주므로 아무거나 써도 된다",
+        "correct": false
+      },
+      {
+        "text": "@ModelAttribute도 Jackson의 ObjectMapper로 JSON 본문을 읽기 때문에, JSON으로 보낸 POST 요청도 @ModelAttribute로 그대로 받을 수 있다",
+        "correct": false
+      },
+      {
+        "text": "@RequestBody로 받는 DTO는 모든 필드에 setter가 반드시 있어야 하고, setter가 없으면 기본 생성자가 있어도 값이 항상 null로 들어온다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "@RequestBody는 HttpMessageConverter(주로 Jackson)로 본문을 읽고, @ModelAttribute는 요청 파라미터를 데이터 바인딩으로 채우므로 대상이 다릅니다. JSON 본문은 @ModelAttribute로 바인딩되지 않습니다. Jackson은 필드 접근이나 생성자, record로도 객체를 만들 수 있어 setter가 필수는 아닙니다.",
+    "modelAnswer": "@RequestBody는 HTTP 요청 본문을 HttpMessageConverter로 읽어서 객체로 만드는 방식이라, Content-Type이 application/json이면 Jackson이 JSON을 역직렬화합니다. 반면 @ModelAttribute는 쿼리 스트링이나 form 데이터 같은 요청 파라미터를 이름에 맞춰 객체에 바인딩하는 방식이고, 생성자 파라미터나 setter를 통해 값을 채웁니다. 그래서 JSON으로 보낸 POST 요청을 @ModelAttribute로 받으면 값이 비어 있고, 반대로 검색 조건처럼 GET 쿼리 파라미터가 여러 개일 때는 @ModelAttribute로 묶어 받으면 편합니다. 실무에서는 생성, 수정 API는 JSON 본문을 record DTO와 @RequestBody @Valid로 받고, 목록 검색 조건과 페이징은 @ModelAttribute로 받았으며, 단일 값은 @RequestParam이나 @PathVariable을 썼습니다.",
+    "keywordGroups": [
+      [
+        "@requestbody"
+      ],
+      [
+        "httpmessageconverter",
+        "jackson",
+        "역직렬화"
+      ],
+      [
+        "@modelattribute"
+      ],
+      [
+        "쿼리 스트링",
+        "form",
+        "요청 파라미터"
+      ],
+      [
+        "setter",
+        "생성자"
+      ],
+      [
+        "@requestparam",
+        "@pathvariable"
+      ]
+    ],
+    "followUps": [
+      "@RequestBody DTO를 record로 만들면 Jackson은 어떻게 객체를 생성하나요?",
+      "두 방식에서 @Valid 검증이 실패하면 각각 어떤 예외가 나고 어떻게 처리하시나요?"
+    ],
+    "source": "웹 조사: velog [Spring] Spring MVC - @RequestParam, @ModelAttribute, @RequestBody 차이에 대해 (https://velog.io/@choidongkuen/Spring-Spring-MVC-RequestParam-RequestBody-ModelAttribute-차이에-대해) / 웹 조사: velog [SpringBoot 필독!] @RequestBody @ModelAttribute 비교 (https://velog.io/@blackbean99/SpringBoot-필독-RequestBody-ModelAttribute-비교)"
+  },
+  {
+    "code": "SPRING-035",
+    "category": "SPRING",
+    "topic": "@Transactional과 synchronized를 함께 쓸 때의 문제",
+    "difficulty": 3,
+    "interviewerQuestion": "재고 차감 메서드에 @Transactional을 붙인 채로 synchronized까지 붙였는데도 동시성 테스트가 실패했다고 해 볼게요. 왜 그런지, 어떻게 해결하시겠어요?",
+    "choices": [
+      {
+        "text": "프록시가 메서드를 감싸 커밋은 메서드 반환 뒤에 일어나므로, synchronized 락이 풀린 뒤 커밋 전 틈에 다른 스레드가 이전 재고를 읽는다",
+        "correct": true
+      },
+      {
+        "text": "synchronized는 트랜잭션 안에서는 자동으로 무시되도록 스프링이 막아 두기 때문에, @Transactional과 함께 쓰면 락이 아예 걸리지 않아서 동시성이 깨진다",
+        "correct": false
+      },
+      {
+        "text": "@Transactional이 붙으면 격리 수준이 READ UNCOMMITTED로 자동으로 낮아지기 때문에, 다른 스레드가 아직 커밋되지 않은 값을 읽어서 재고가 틀어지는 것이다",
+        "correct": false
+      },
+      {
+        "text": "synchronized는 메서드가 아니라 클래스 단위로만 락을 걸 수 있어서 스프링 빈에서는 동작하지 않으므로, static 메서드로 바꾸면 바로 해결된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "synchronized는 실제 메서드에만 걸리고, 트랜잭션 커밋은 그 바깥의 프록시에서 메서드가 반환된 뒤에 일어납니다. 그래서 락 해제와 커밋 사이에 틈이 생깁니다. 스프링이 synchronized를 무시하거나 격리 수준을 낮추는 것이 아니며, 서버가 여러 대면 JVM 락 자체가 의미가 없어집니다.",
+    "modelAnswer": "@Transactional은 프록시가 트랜잭션을 시작하고 실제 메서드를 호출한 뒤, 메서드가 반환되면 그때 커밋하는 구조입니다. 그런데 synchronized는 실제 메서드에만 걸리기 때문에, 메서드가 끝나 락이 풀린 시점과 프록시가 커밋하는 시점 사이에 틈이 생기고, 그 사이 다른 스레드가 들어와 아직 커밋되지 않은 이전 재고 값을 읽어서 갱신 손실이 발생합니다. 락을 트랜잭션 바깥으로 빼서 트랜잭션 전체를 감싸면 단일 서버에서는 맞출 수 있지만, synchronized는 JVM 하나 안에서만 유효해서 서버가 두 대 이상이면 소용이 없습니다. 그래서 실무에서는 SELECT FOR UPDATE 같은 비관적 락이나 @Version 기반 낙관적 락, 또는 UPDATE 문에서 재고를 조건부로 차감하는 원자적 쿼리를 쓰고, 여러 자원을 묶어야 하면 Redis 분산 락을 검토합니다.",
+    "keywordGroups": [
+      [
+        "프록시"
+      ],
+      [
+        "커밋"
+      ],
+      [
+        "갱신 손실"
+      ],
+      [
+        "jvm",
+        "서버가 두 대"
+      ],
+      [
+        "비관적 락",
+        "select for update"
+      ],
+      [
+        "낙관적 락",
+        "@version",
+        "분산 락"
+      ]
+    ],
+    "followUps": [
+      "락을 트랜잭션 바깥으로 옮기려면 코드 구조를 어떻게 바꾸시겠어요?",
+      "비관적 락과 원자적 UPDATE 쿼리 중 어떤 걸 고르시겠어요?"
+    ],
+    "source": "웹 조사: velog [Spring] synchronized와 @Transactional 을 동시에 사용 시 문제점 (https://velog.io/@on5949/Spring-synchronized와-Transactional-을-동시에-사용-시-문제점) / 웹 조사: 인프런 커뮤니티 @Transactional과 synchronized를 같이 써도 동시성 테스트가 통과돼요 (https://www.inflearn.com/community/questions/1086384/transactional과-synchronized를-같이-써도-동시성-테스트가-통과-돼요)"
+  },
+  {
+    "code": "SPRING-036",
+    "category": "SPRING",
+    "topic": "BeanFactory와 ApplicationContext",
+    "difficulty": 1,
+    "interviewerQuestion": "스프링 IoC 컨테이너를 얘기할 때 BeanFactory와 ApplicationContext가 같이 나오는데요, 둘이 어떤 관계이고 어떤 차이가 있는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "ApplicationContext는 기본 컨테이너인 BeanFactory를 상속해 이벤트, 메시지, 환경 설정 등을 더했고 싱글톤 빈을 시작 시점에 미리 만든다",
+        "correct": true
+      },
+      {
+        "text": "ApplicationContext는 BeanFactory와 완전히 별개인 컨테이너라서 같은 빈을 각각 따로 생성하고, 스프링 부트는 두 컨테이너를 동시에 띄워 관리한다",
+        "correct": false
+      },
+      {
+        "text": "BeanFactory가 ApplicationContext를 상속한 더 큰 인터페이스이고, 실무에서는 기능이 더 많은 BeanFactory를 직접 생성해서 쓰는 것이 일반적이다",
+        "correct": false
+      },
+      {
+        "text": "ApplicationContext는 모든 빈을 처음 getBean 할 때 만드는 지연 생성 방식이라, 설정 오류가 있어도 해당 빈을 쓰는 요청이 들어와야 발견된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "ApplicationContext는 BeanFactory를 상속한 하위 인터페이스로 같은 빈 저장소를 씁니다. 실무에서는 대부분 ApplicationContext를 사용합니다. ApplicationContext는 기본적으로 싱글톤 빈을 시작 시점에 미리 생성하기 때문에 설정 오류를 기동 단계에서 발견할 수 있습니다.",
+    "modelAnswer": "BeanFactory는 빈을 생성하고 의존관계를 주입하고 getBean으로 꺼내 주는 스프링 IoC 컨테이너의 가장 기본 인터페이스입니다. ApplicationContext는 BeanFactory를 상속해서 그 기능을 그대로 가지면서, ApplicationEventPublisher로 이벤트 발행, MessageSource로 메시지 국제화, Environment로 프로파일과 프로퍼티 관리, ResourceLoader로 리소스 로딩 같은 애플리케이션 개발에 필요한 기능을 더한 것입니다. 또 BeanFactory는 빈을 요청할 때 만드는 지연 생성이 기본이지만, ApplicationContext는 싱글톤 빈을 시작 시점에 미리 생성해서 순환 참조나 설정 오류를 애플리케이션이 뜰 때 바로 알 수 있습니다. 그래서 실무에서 BeanFactory를 직접 쓸 일은 거의 없고, 스프링 부트도 SpringApplication.run이 ApplicationContext를 만들어 반환하며, 저는 이벤트를 발행할 때 ApplicationEventPublisher를 주입받아 쓴 적이 있습니다.",
+    "keywordGroups": [
+      [
+        "beanfactory"
+      ],
+      [
+        "applicationcontext"
+      ],
+      [
+        "상속"
+      ],
+      [
+        "이벤트",
+        "applicationeventpublisher"
+      ],
+      [
+        "environment",
+        "프로파일",
+        "messagesource"
+      ],
+      [
+        "시작 시점",
+        "미리 생성",
+        "지연 생성"
+      ]
+    ],
+    "followUps": [
+      "싱글톤 빈을 시작 시점에 미리 만드는 게 왜 유리한가요? 지연 초기화가 필요한 경우는요?",
+      "스프링 부트는 웹 애플리케이션에서 어떤 종류의 ApplicationContext를 쓰나요?"
+    ],
+    "source": "웹 조사: ksundong/backend-interview-question (https://github.com/ksundong/backend-interview-question) / 웹 조사: devSquad-study/2023-CS-Study 스프링 목차 (https://github.com/devSquad-study/2023-CS-Study/blob/main/Spring/README.md)"
+  },
+  {
+    "code": "SPRING-037",
+    "category": "SPRING",
+    "topic": "서블릿과 서블릿 컨테이너(톰캣)",
+    "difficulty": 1,
+    "interviewerQuestion": "스프링 MVC는 서블릿 위에서 동작한다고 하는데요, 서블릿과 톰캣 같은 서블릿 컨테이너가 각각 어떤 역할을 하는지, 그리고 스프링 MVC와는 어떻게 연결되는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "서블릿은 요청을 받아 응답을 만드는 표준 인터페이스, 톰캣은 그 생명주기와 요청별 스레드를 관리하는 컨테이너이고, 스프링은 DispatcherServlet으로 받는다",
+        "correct": true
+      },
+      {
+        "text": "서블릿 컨테이너는 요청이 들어올 때마다 서블릿 객체를 새로 생성해서 그 요청 하나만 처리하게 하고, 응답을 보낸 직후에는 그 객체를 바로 소멸시켜 메모리를 아끼는 방식으로 동작한다",
+        "correct": false
+      },
+      {
+        "text": "스프링 MVC는 서블릿과 관계없는 독자 기술이라서, 톰캣 같은 컨테이너 없이도 컨트롤러가 직접 소켓을 열어 HTTP 요청을 읽고 응답을 써서 처리한다",
+        "correct": false
+      },
+      {
+        "text": "톰캣은 HTML이나 이미지 같은 정적 파일만 서빙하는 웹 서버이고, 자바 코드를 실행하는 일은 항상 별도로 설치한 WAS가 따로 담당하는 구조다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "서블릿은 보통 한 번 생성되어 여러 요청을 여러 스레드가 공유하며 처리합니다. 스프링 MVC는 DispatcherServlet이라는 서블릿을 기반으로 하므로 서블릿 컨테이너가 필요하고, 스프링 부트는 이를 내장 톰캣으로 제공합니다. 톰캣 자체가 서블릿을 실행하는 WAS입니다.",
+    "modelAnswer": "서블릿은 HttpServletRequest를 받아 HttpServletResponse를 만드는 자바 표준 인터페이스로, 개발자가 소켓이나 HTTP 파싱을 직접 하지 않고 요청 처리 로직에만 집중하게 해 줍니다. 톰캣 같은 서블릿 컨테이너는 HTTP 연결을 받아 요청 객체를 만들고, 서블릿을 한 번 생성해 init, service, destroy 생명주기를 관리하며, 요청이 올 때마다 스레드 풀의 스레드를 배정해 같은 서블릿 인스턴스의 service를 호출합니다. 스프링 MVC는 이 위에서 DispatcherServlet이라는 서블릿 하나를 등록해 모든 요청을 받고, 내부에서 핸들러 매핑으로 알맞은 컨트롤러를 찾아 호출하는 프론트 컨트롤러 구조입니다. 스프링 부트는 톰캣을 라이브러리로 내장해서 jar 하나로 실행할 수 있게 해 주고, 서블릿 인스턴스와 컨트롤러가 여러 스레드에 공유되기 때문에 무상태로 만들어야 한다는 점도 여기서 나옵니다.",
+    "keywordGroups": [
+      [
+        "서블릿",
+        "servlet"
+      ],
+      [
+        "서블릿 컨테이너",
+        "톰캣"
+      ],
+      [
+        "생명주기",
+        "init",
+        "destroy"
+      ],
+      [
+        "스레드 풀",
+        "스레드"
+      ],
+      [
+        "dispatcherservlet",
+        "프론트 컨트롤러"
+      ],
+      [
+        "내장"
+      ]
+    ],
+    "followUps": [
+      "요청 하나가 처리되는 동안 톰캣 스레드는 어떤 상태에 있나요? 스레드 풀이 모두 차면 어떻게 되나요?",
+      "Netty 같은 이벤트 루프 기반 서버는 톰캣과 어떻게 다르고 언제 쓰나요?"
+    ],
+    "source": "웹 조사: VSFe/Tech-Interview 언어/프레임워크 관련 질문(Java, Spring) (https://github.com/VSFe/Tech-Interview/blob/main/07-JAVA_SPRING.md) / 웹 조사: WeareSoft/tech-interview ETC (https://github.com/WeareSoft/tech-interview/blob/master/contents/etc.md)"
+  },
+  {
+    "code": "SPRING-038",
+    "category": "SPRING",
+    "topic": "PSA (서비스 추상화)",
+    "difficulty": 2,
+    "interviewerQuestion": "스프링의 핵심 개념으로 IoC, AOP와 함께 PSA를 꼽는데요, PSA가 무엇인지 실제로 쓰고 계신 예시를 들어서 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "PSA는 트랜잭션, 캐시처럼 기술마다 다른 구현을 일관된 인터페이스로 감싸, 기반 기술이 바뀌어도 비즈니스 코드가 덜 흔들리게 하는 추상화다",
+        "correct": true
+      },
+      {
+        "text": "PSA는 스프링이 제공하는 보안 모듈의 이름으로, 비밀번호 암호화와 인증, 인가 처리를 담당하는 Portable Security Architecture를 뜻한다",
+        "correct": false
+      },
+      {
+        "text": "PSA는 모든 서비스 클래스가 스프링이 제공하는 공통 부모 클래스를 상속하도록 강제해서, 서비스 계층의 코드 중복을 줄이는 상속 구조를 말한다",
+        "correct": false
+      },
+      {
+        "text": "PSA 덕분에 JDBC에서 JPA로 바꾸면 리포지토리 코드까지 포함해 애플리케이션 코드를 한 줄도 바꾸지 않아도 모든 기능이 그대로 동작한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "PSA는 Portable Service Abstraction으로, 보안 모듈이나 상속 구조가 아니라 기술 구현을 감추는 추상화 계층입니다. 다만 비즈니스 코드가 덜 흔들린다는 뜻이지, 데이터 접근 코드 자체까지 바꿀 필요가 없다는 뜻은 아닙니다.",
+    "modelAnswer": "PSA는 Portable Service Abstraction의 약자로, 기술마다 사용법이 다른 기능을 스프링이 일관된 인터페이스로 감싸 줘서, 기반 기술을 바꿔도 비즈니스 코드는 거의 바꾸지 않게 해 주는 것입니다. 가장 대표적인 예가 @Transactional인데, JDBC를 쓰면 DataSourceTransactionManager가, JPA를 쓰면 JpaTransactionManager가 PlatformTransactionManager 인터페이스 뒤에서 동작해서 서비스 코드는 어떤 기술인지 몰라도 됩니다. 캐시도 @Cacheable은 그대로 두고 CacheManager 구현만 로컬 캐시에서 Redis로 바꿀 수 있었고, 스프링 MVC 역시 컨트롤러가 서블릿 API를 직접 다루지 않게 해 줍니다. 덕분에 테스트에서는 가벼운 구현으로 바꾸기도 쉽지만, 리포지토리처럼 기술에 직접 닿는 코드는 여전히 바꿔야 하므로 추상화가 모든 변경을 막아 주는 건 아니라고 이해하고 있습니다.",
+    "keywordGroups": [
+      [
+        "psa",
+        "portable service abstraction"
+      ],
+      [
+        "platformtransactionmanager",
+        "@transactional"
+      ],
+      [
+        "jpatransactionmanager",
+        "datasourcetransactionmanager"
+      ],
+      [
+        "@cacheable",
+        "cachemanager"
+      ],
+      [
+        "인터페이스",
+        "일관된"
+      ]
+    ],
+    "followUps": [
+      "PSA가 없다면 트랜잭션 코드는 어떻게 작성해야 했을까요?",
+      "IoC, AOP, PSA가 서로 어떻게 맞물려서 @Transactional이 동작하나요?"
+    ],
+    "source": "웹 조사: devSquad-study/2023-CS-Study 스프링 목차 (https://github.com/devSquad-study/2023-CS-Study/blob/main/Spring/README.md) / 웹 조사: velog Spring 핵심 개념 정리 (POJO, IoC, DI, AOP, PSA) (https://velog.io/@wlstj0901/Spring-핵심-개념-정리-POJO-IoC-DI-AOP-PSA)"
+  },
+  {
+    "code": "SPRING-039",
+    "category": "SPRING",
+    "topic": "@Transactional인데 롤백이 안 될 때",
+    "difficulty": 2,
+    "interviewerQuestion": "@Transactional을 붙였는데 예외가 났는데도 DB에 데이터가 그대로 남아 있었다고 해 볼게요. 어떤 원인들을 의심해 보시겠어요?",
+    "choices": [
+      {
+        "text": "체크 예외라 기본 규칙상 커밋됐는지, catch로 예외를 삼켰는지, 내부 호출이라 프록시를 안 거쳤는지, 다른 스레드에서 실행됐는지 확인한다",
+        "correct": true
+      },
+      {
+        "text": "@Transactional은 체크 예외든 언체크 예외든 어떤 예외가 발생하기만 하면 무조건 롤백하므로, 데이터가 남았다면 DB 장비 장애 외에는 원인이 있을 수 없다",
+        "correct": false
+      },
+      {
+        "text": "예외를 catch 블록에서 잡아 로그만 남기더라도 스프링이 예외 발생 사실을 감지해서 트랜잭션을 자동으로 롤백해 주므로, 이 경우는 원인이 될 수 없다",
+        "correct": false
+      },
+      {
+        "text": "같은 클래스 안에서 @Transactional 메서드를 this로 호출해도 프록시가 항상 가로채므로, 내부 호출이나 private 메서드는 롤백 문제의 원인이 될 수 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "스프링은 기본적으로 RuntimeException과 Error에서만 롤백하고 체크 예외는 커밋합니다. 예외를 잡아서 다시 던지지 않으면 프록시는 정상 종료로 보고 커밋합니다. 내부 호출은 프록시를 거치지 않아 트랜잭션 자체가 적용되지 않을 수 있습니다.",
+    "modelAnswer": "먼저 어떤 예외였는지 보는데, 스프링은 기본적으로 RuntimeException과 Error에서만 롤백하고 체크 예외는 커밋하기 때문에, IOException 같은 체크 예외였다면 rollbackFor를 지정하거나 언체크 예외로 감싸야 합니다. 다음으로 중간에 try-catch로 예외를 잡고 로그만 남겼는지 보는데, 프록시는 예외가 밖으로 나와야 롤백하므로 삼킨 예외는 정상 종료로 보고 커밋합니다. 또 같은 클래스 안에서 this로 호출했거나 private, final 메서드에 붙였다면 프록시를 거치지 않아 트랜잭션 자체가 적용되지 않았을 수 있고, @Async나 직접 만든 스레드에서 실행된 작업은 트랜잭션이 스레드에 묶여 있어서 같은 트랜잭션에 포함되지 않습니다. 확인할 때는 org.springframework.transaction 로그를 DEBUG로 켜서 트랜잭션이 실제로 시작되고 롤백되는지 보고, 테스트로 같은 상황을 재현해서 고친 뒤 회귀를 막습니다.",
+    "keywordGroups": [
+      [
+        "체크 예외",
+        "rollbackfor"
+      ],
+      [
+        "runtimeexception",
+        "언체크"
+      ],
+      [
+        "catch",
+        "삼킨"
+      ],
+      [
+        "this",
+        "프록시"
+      ],
+      [
+        "private",
+        "final"
+      ],
+      [
+        "@async",
+        "스레드"
+      ]
+    ],
+    "followUps": [
+      "반대로 예외를 catch했는데도 롤백되면서 UnexpectedRollbackException이 났다면 원인은 무엇일까요?",
+      "트랜잭션이 실제로 적용되었는지 코드나 로그로 어떻게 확인하시나요?"
+    ],
+    "source": "웹 조사: 인프런 3일 만에 끝내는 백엔드 면접 핵심 압축 공략집 강의 소개 (https://www.inflearn.com/course/3일-완성-백엔드-면접-생존-챌린지) / 웹 조사: ksundong/backend-interview-question (https://github.com/ksundong/backend-interview-question)"
+  },
+  {
+    "code": "SPRING-040",
+    "category": "SPRING",
+    "topic": "Mock과 테스트 더블",
+    "difficulty": 2,
+    "interviewerQuestion": "테스트 코드를 작성하실 때 Mock을 자주 쓰실 텐데요, Mock이 무엇이고 언제 쓰시는지, 그리고 Mock을 너무 많이 쓰면 어떤 문제가 생기는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "Mock은 응답과 호출 검증을 설정할 수 있는 가짜 객체로 통제하기 어려운 외부 의존성을 격리할 때 쓰며, 남용하면 구현에 묶인 깨지기 쉬운 테스트가 된다",
+        "correct": true
+      },
+      {
+        "text": "Mock은 테스트 실행 속도를 높이기 위한 것이므로, DB와 리포지토리를 포함해 테스트 대상이 쓰는 모든 의존성을 Mock으로 바꾸는 것이 가장 좋은 테스트 방식이다",
+        "correct": false
+      },
+      {
+        "text": "Mock을 쓰면 실제 객체를 대신해 진짜 로직까지 그대로 실행해 주기 때문에, Mock으로 통과한 테스트는 운영 환경에서도 똑같이 동작한다고 보장할 수 있다",
+        "correct": false
+      },
+      {
+        "text": "테스트 클래스마다 @MockitoBean으로 목을 다르게 많이 등록할수록 스프링 테스트 컨텍스트가 더 잘 재사용되어 전체 테스트 실행 시간이 계속 짧아진다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Mock은 정해 둔 응답만 돌려주는 가짜이므로 실제 동작이나 쿼리를 검증하지 못합니다. 모든 것을 Mock으로 바꾸면 실제 통합 지점의 버그를 놓칩니다. 테스트마다 다른 @MockitoBean 구성은 컨텍스트 캐시를 깨뜨려 새 컨텍스트를 띄우므로 오히려 느려질 수 있습니다.",
+    "modelAnswer": "Mock은 테스트 더블의 한 종류로, 실제 의존 객체 대신 넣어서 어떤 값을 돌려줄지 정하고 어떤 메서드가 몇 번 호출됐는지 검증할 수 있는 가짜 객체입니다. 저는 결제나 외부 AI API처럼 느리고 비용이 들거나 응답을 통제하기 어려운 의존성을 Mockito로 대체해서, 타임아웃이나 실패 응답 같은 상황도 테스트에서 재현했습니다. 다만 Mock을 남용하면 내부에서 어떤 메서드를 어떤 순서로 부르는지 같은 구현 세부사항을 검증하게 되어 리팩터링만 해도 테스트가 깨지고, 실제 쿼리나 연동에서 나는 버그는 잡지 못합니다. 또 스프링 테스트에서 테스트 클래스마다 @MockitoBean 구성이 다르면 컨텍스트 캐시를 재사용하지 못해 새 컨텍스트를 띄우므로 전체 테스트가 느려집니다. 그래서 도메인 로직은 Mock 없이 순수 단위 테스트로, 리포지토리는 실제 DB로 검증하고, Mock은 경계 바깥의 외부 시스템에 주로 씁니다.",
+    "keywordGroups": [
+      [
+        "mock"
+      ],
+      [
+        "테스트 더블"
+      ],
+      [
+        "외부"
+      ],
+      [
+        "구현 세부사항",
+        "깨지"
+      ],
+      [
+        "컨텍스트 캐시",
+        "@mockitobean"
+      ],
+      [
+        "mockito"
+      ]
+    ],
+    "followUps": [
+      "Mock과 Stub, Fake는 어떻게 다른가요?",
+      "외부 API 연동 코드를 Mock 없이 테스트하려면 어떤 방법이 있을까요?"
+    ],
+    "source": "웹 조사: WeareSoft/tech-interview ETC (https://github.com/WeareSoft/tech-interview/blob/master/contents/etc.md) / 웹 조사: ksundong/backend-interview-question (https://github.com/ksundong/backend-interview-question)"
+  },
+  {
+    "code": "SPRING-041",
+    "category": "SPRING",
+    "topic": "애플리케이션 시작 시점에 코드 실행하기",
+    "difficulty": 1,
+    "interviewerQuestion": "스프링 부트 애플리케이션이 뜰 때 초기 데이터를 넣거나 캐시를 미리 채우는 작업을 하고 싶다면 어떤 방법들이 있고, 각각 어느 시점에 실행되는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "빈 초기화 때의 @PostConstruct, 컨텍스트 준비 후의 ApplicationRunner·CommandLineRunner, 준비 완료 뒤의 ApplicationReadyEvent 리스너가 있다",
+        "correct": true
+      },
+      {
+        "text": "스프링 부트에는 시작 시점에 코드를 실행하는 공식 방법이 없어서, main 메서드에서 SpringApplication.run을 호출하기 전에 직접 초기화 작업을 넣어야만 한다",
+        "correct": false
+      },
+      {
+        "text": "@PostConstruct는 모든 빈이 만들어지고 내장 서버가 요청을 받기 시작한 뒤에 실행되므로, 다른 빈의 트랜잭션 프록시를 언제나 안전하게 사용할 수 있다",
+        "correct": false
+      },
+      {
+        "text": "ApplicationRunner는 애플리케이션이 뜬 뒤 첫 HTTP 요청이 들어왔을 때 한 번만 실행되는 콜백이라서, 요청이 들어오기 전까지는 초기 데이터 적재나 캐시 워밍 같은 작업이 전혀 실행되지 않는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "run 호출 전에는 컨테이너가 없어서 빈을 쓸 수 없습니다. @PostConstruct는 해당 빈의 의존성 주입 직후에 실행되므로 아직 다른 빈이나 서버가 준비되지 않았을 수 있습니다. ApplicationRunner는 요청과 관계없이 컨텍스트 refresh가 끝난 뒤 시작 과정에서 실행됩니다.",
+    "modelAnswer": "SpringApplication.run을 호출하면 Environment를 준비하고 ApplicationContext를 만들어 refresh하는데, 이때 빈들이 생성되고 내장 톰캣도 시작됩니다. 시작 시점에 코드를 실행하는 방법은 크게 세 가지인데, 빈 하나의 의존성 주입 직후 실행되는 @PostConstruct, 컨텍스트 refresh가 끝난 뒤 실행되는 ApplicationRunner와 CommandLineRunner, 그리고 runner까지 끝나고 애플리케이션이 요청을 받을 준비가 됐을 때 발행되는 ApplicationReadyEvent를 @EventListener로 받는 방법입니다. @PostConstruct는 다른 빈이나 트랜잭션 프록시가 아직 준비되지 않았을 수 있어서 그 빈 자신의 초기화에만 쓰고, 초기 데이터 적재나 캐시 워밍처럼 다른 빈과 트랜잭션이 필요한 작업은 ApplicationRunner나 ApplicationReadyEvent에서 합니다. 참고로 runner에서 예외가 나면 애플리케이션 시작 자체가 실패하므로, 실패해도 서비스는 떠야 하는 작업이라면 예외를 처리하거나 비동기로 돌립니다.",
+    "keywordGroups": [
+      [
+        "springapplication.run",
+        "refresh"
+      ],
+      [
+        "@postconstruct"
+      ],
+      [
+        "applicationrunner",
+        "commandlinerunner"
+      ],
+      [
+        "applicationreadyevent",
+        "@eventlistener"
+      ],
+      [
+        "캐시 워밍",
+        "초기 데이터"
+      ]
+    ],
+    "followUps": [
+      "ApplicationRunner와 CommandLineRunner는 어떤 차이가 있나요?",
+      "서버가 여러 대일 때 시작 시 초기화 작업이 중복 실행되는 걸 어떻게 막으시겠어요?"
+    ],
+    "source": "웹 조사: ksundong/backend-interview-question (https://github.com/ksundong/backend-interview-question) / 웹 조사: gyoogle/tech-interview-for-developer [Spring Boot] SpringApplication (https://github.com/gyoogle/tech-interview-for-developer/blob/master/Web/Spring/%5BSpring%20Boot%5D%20SpringApplication.md)"
+  },
+  {
+    "code": "SPRING-042",
+    "category": "SPRING",
+    "topic": "구현체가 하나뿐인데도 빈으로 등록하는 이유",
+    "difficulty": 2,
+    "interviewerQuestion": "어떤 기능을 하는 클래스가 딱 하나뿐이라면 그냥 new로 구체 클래스를 만들어 써도 될 것 같은데요, 그런데도 스프링에서는 왜 빈으로 등록해서 주입받아 쓰는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "빈이면 컨테이너가 생명주기와 의존성 주입을 맡고, @Transactional 같은 AOP 프록시도 빈에만 적용되며 테스트 대역으로 바꾸기도 쉽다",
+        "correct": true
+      },
+      {
+        "text": "스프링 애플리케이션 안에서 new로 객체를 만드는 것은 문법적으로 금지되어 있어서, 모든 객체는 반드시 빈으로 등록해야만 컴파일이 통과한다",
+        "correct": false
+      },
+      {
+        "text": "빈으로 등록하면 해당 클래스의 메서드가 JIT 컴파일 대상으로 우선 처리되어 실행 속도가 빨라지기 때문에, 성능을 높이려고 빈으로 등록하는 것이다",
+        "correct": false
+      },
+      {
+        "text": "구현체가 하나뿐이라면 빈으로 등록해도 아무 이점이 없으므로, 서비스나 리포지토리도 필요한 곳에서 각자 new로 생성해서 쓰는 편이 더 단순하고 낫다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "빈 등록은 문법적 강제나 성능 최적화가 아니라 생명주기와 의존성 관리, AOP 적용을 위한 것입니다. new로 직접 만든 객체는 컨테이너가 모르기 때문에 @Transactional 같은 프록시가 적용되지 않고, 그 객체가 필요로 하는 의존성도 직접 조립해야 합니다.",
+    "modelAnswer": "구현체가 하나뿐이어도 빈으로 등록하면 얻는 게 꽤 있습니다. 우선 컨테이너가 객체를 한 번만 만들어 싱글톤으로 공유하고 생성과 소멸 시점을 관리해 주며, 그 객체가 필요로 하는 리포지토리나 설정값 같은 의존성도 알아서 주입해 줍니다. 무엇보다 @Transactional이나 @Cacheable 같은 기능은 AOP 프록시로 동작하는데, 프록시는 컨테이너가 관리하는 빈에만 적용되기 때문에 new로 만든 객체에서는 아예 동작하지 않습니다. 또 생성자 주입으로 받아 두면 테스트에서 가짜 구현으로 쉽게 바꿀 수 있습니다. 다만 인터페이스는 꼭 만들 필요는 없어서, 저는 구현이 하나뿐이고 바뀔 가능성이 낮으면 구체 클래스를 바로 빈으로 쓰고, 외부 API 클라이언트처럼 교체 가능성이 있는 곳에만 인터페이스를 둡니다.",
+    "keywordGroups": [
+      [
+        "싱글톤"
+      ],
+      [
+        "의존성",
+        "주입"
+      ],
+      [
+        "aop",
+        "프록시"
+      ],
+      [
+        "@transactional",
+        "@cacheable"
+      ],
+      [
+        "테스트",
+        "가짜"
+      ],
+      [
+        "인터페이스"
+      ]
+    ],
+    "followUps": [
+      "그렇다면 모든 클래스에 인터페이스를 만들어 두는 건 어떻게 생각하시나요?",
+      "스프링 빈이 아닌 객체 안에서 빈을 써야 한다면 어떻게 하시겠어요?"
+    ],
+    "source": "웹 조사: VSFe/Tech-Interview 언어/프레임워크 관련 질문(Java, Spring) (https://github.com/VSFe/Tech-Interview/blob/main/07-JAVA_SPRING.md) / 웹 조사: devSquad-study/2023-CS-Study 스프링 예상 질문 (https://github.com/devSquad-study/2023-CS-Study/blob/main/Interview/spring_expected_question.md)"
+  },
+  {
+    "code": "SPRING-043",
+    "category": "SPRING",
+    "topic": "트랜잭션 경계를 서비스 계층에 두는 이유",
+    "difficulty": 2,
+    "interviewerQuestion": "보통 @Transactional을 서비스 계층 메서드에 붙이는데요, 왜 컨트롤러나 리포지토리가 아니라 서비스 계층에 트랜잭션 경계를 두는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "함께 성공하거나 실패해야 하는 업무 단위를 아는 곳이 서비스라서, 여러 리포지토리 호출을 묶고 웹 처리 동안 커넥션을 잡지 않도록 서비스에 둔다",
+        "correct": true
+      },
+      {
+        "text": "리포지토리 메서드마다 각각 트랜잭션을 거는 것이 가장 안전하므로, 서비스에는 트랜잭션을 쓰지 않고 리포지토리 메서드에만 붙이는 것이 표준 방식이다",
+        "correct": false
+      },
+      {
+        "text": "컨트롤러에 @Transactional을 붙이면 스프링이 이를 금지해서 애플리케이션이 아예 시작되지 않기 때문에, 어쩔 수 없이 서비스 계층에 붙이는 것이다",
+        "correct": false
+      },
+      {
+        "text": "서비스 계층에 붙이는 이유는 단지 패키지 구조상의 관례일 뿐이고, 어느 계층에 붙여도 트랜잭션 범위와 커넥션을 잡고 있는 시간은 완전히 같다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "리포지토리마다 따로 커밋하면 주문 저장은 성공하고 재고 차감은 실패하는 식의 불일치가 생깁니다. 컨트롤러에도 기술적으로는 붙일 수 있지만 범위가 넓어져 커넥션을 오래 잡고 웹 관심사가 섞입니다. 어느 계층에 두느냐에 따라 트랜잭션 범위가 실제로 달라집니다.",
+    "modelAnswer": "트랜잭션은 함께 성공하거나 함께 실패해야 하는 작업 단위이고, 주문 저장과 재고 차감과 포인트 사용을 하나로 묶어야 한다는 걸 아는 곳이 비즈니스 흐름을 담당하는 서비스 계층이기 때문입니다. 리포지토리에만 트랜잭션을 걸면 호출마다 따로 커밋되어서 중간에 실패했을 때 앞의 작업만 반영되는 불일치가 생기고, 실제로 Spring Data JPA의 기본 메서드도 각자 트랜잭션을 가지고 있어서 서비스에서 묶어 줘야 합니다. 반대로 컨트롤러에 걸면 요청 파싱, 응답 직렬화 같은 웹 처리 시간 동안에도 DB 커넥션을 붙잡아 커넥션 풀이 빨리 고갈될 수 있고, 웹 관심사와 데이터 일관성 관심사가 섞입니다. 그래서 저는 서비스 메서드 하나가 하나의 유스케이스와 트랜잭션이 되도록 설계하고, 외부 API 호출처럼 오래 걸리는 작업은 트랜잭션 밖으로 빼서 경계를 최대한 짧게 유지합니다.",
+    "keywordGroups": [
+      [
+        "작업 단위",
+        "비즈니스"
+      ],
+      [
+        "서비스 계층",
+        "서비스"
+      ],
+      [
+        "리포지토리",
+        "따로 커밋"
+      ],
+      [
+        "커넥션",
+        "커넥션 풀"
+      ],
+      [
+        "컨트롤러"
+      ],
+      [
+        "외부 api",
+        "짧게"
+      ]
+    ],
+    "followUps": [
+      "서비스 메서드가 다른 서비스 메서드를 호출하면 트랜잭션은 어떻게 되나요?",
+      "조회만 하는 서비스 메서드에도 트랜잭션을 거는 게 좋을까요?"
+    ],
+    "source": "웹 조사: 인프런 3일 만에 끝내는 백엔드 면접 핵심 압축 공략집 강의 소개 (https://www.inflearn.com/course/3일-완성-백엔드-면접-생존-챌린지) / 웹 조사: 인프런 커뮤니티 @Transactional 으로 인한 동시성 문제 발생 원인이 궁금합니다 (https://www.inflearn.com/community/questions/1575880/transactional-으로-인한-동시성-문제-발생-원인이-궁금합니다)"
+  },
+  {
+    "code": "SPRING-044",
+    "category": "SPRING",
+    "topic": "데이터 접근 예외 변환과 JdbcTemplate",
+    "difficulty": 2,
+    "interviewerQuestion": "JDBC를 직접 쓰면 SQLException을 처리해야 하는데요, 스프링의 JdbcTemplate이나 데이터 접근 기술은 예외를 어떻게 다루는지, 그게 왜 유용한지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "스프링은 체크 예외인 SQLException 등을 DB와 무관한 언체크 DataAccessException 계층으로 변환해, 서비스가 특정 기술 예외에 묶이지 않게 한다",
+        "correct": true
+      },
+      {
+        "text": "JdbcTemplate은 SQLException을 감싸지 않고 그대로 던지기 때문에, 이를 호출하는 서비스 메서드마다 throws SQLException을 선언하고 try-catch로 처리해야 한다",
+        "correct": false
+      },
+      {
+        "text": "스프링은 데이터 접근 중 발생한 예외를 모두 로그로만 남기고 내부에서 삼키기 때문에, 서비스 코드에서는 DB 오류가 났는지 신경 쓸 필요가 전혀 없다",
+        "correct": false
+      },
+      {
+        "text": "DataAccessException은 체크 예외라서 컴파일러가 처리를 강제하고, 그래서 @Transactional이 이 예외에 대해서는 기본적으로 롤백하지 않고 커밋한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "스프링은 SQLException을 언체크 예외인 DataAccessException 하위 예외로 변환해 던집니다. 예외를 삼키지 않으며, 언체크 예외이므로 @Transactional의 기본 규칙에 따라 롤백됩니다.",
+    "modelAnswer": "JDBC의 SQLException은 체크 예외라서 모든 계층에 throws가 번지고, 원인도 DB마다 다른 에러 코드로만 알 수 있어서 서비스 코드가 특정 DB에 묶이게 됩니다. 스프링은 JdbcTemplate에서 커넥션 획득, 반납, 예외 처리 같은 반복 코드를 템플릿으로 감춰 주면서, SQLException을 DB 에러 코드를 해석해 DuplicateKeyException이나 DataIntegrityViolationException 같은 DataAccessException 계층의 언체크 예외로 변환해 줍니다. JPA를 쓸 때도 @Repository가 붙은 빈에서 나온 예외는 같은 계층으로 변환되어서, 서비스는 JDBC든 JPA든 같은 예외로 처리할 수 있습니다. 실무에서는 이메일 중복 가입처럼 유니크 제약 위반이 날 수 있는 곳에서 DataIntegrityViolationException을 잡아 비즈니스 예외로 바꿔 409 응답을 내려 줬고, 언체크 예외라서 트랜잭션도 기본 규칙대로 롤백됩니다.",
+    "keywordGroups": [
+      [
+        "sqlexception",
+        "체크 예외"
+      ],
+      [
+        "dataaccessexception",
+        "언체크"
+      ],
+      [
+        "변환"
+      ],
+      [
+        "jdbctemplate",
+        "템플릿"
+      ],
+      [
+        "@repository"
+      ],
+      [
+        "dataintegrityviolationexception",
+        "duplicatekeyexception"
+      ]
+    ],
+    "followUps": [
+      "@Repository 어노테이션은 @Component와 비교해 어떤 추가 역할을 하나요?",
+      "유니크 제약 위반을 미리 SELECT로 확인하는 방식과 예외로 처리하는 방식은 어떤 차이가 있을까요?"
+    ],
+    "source": "웹 조사: WeareSoft/tech-interview Spring (https://github.com/WeareSoft/tech-interview/blob/master/contents/spring.md) / 웹 조사: ksundong/backend-interview-question (https://github.com/ksundong/backend-interview-question)"
+  },
+  {
+    "code": "SPRING-045",
+    "category": "SPRING",
+    "topic": "스프링이 어노테이션으로 기능을 만드는 원리",
+    "difficulty": 3,
+    "interviewerQuestion": "어노테이션 자체는 아무 기능이 없다고 하는데요, 그럼 스프링에서는 @Component나 @Autowired, @Transactional 같은 어노테이션만 붙여도 어떻게 기능이 동작하는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "컨테이너가 시작할 때 스캔으로 어노테이션을 읽어 빈을 등록하고, 빈 후처리기가 @Autowired 주입을 하거나 @Transactional 빈을 프록시로 감싼다",
+        "correct": true
+      },
+      {
+        "text": "자바 컴파일러가 스프링 어노테이션을 발견하면 컴파일 시점에 해당 기능 코드를 클래스 파일 안에 직접 삽입해 두기 때문에, 실행 중에는 따로 처리하는 것이 없다",
+        "correct": false
+      },
+      {
+        "text": "JVM이 스프링 어노테이션을 기본으로 인식하도록 만들어져 있어서, 스프링 라이브러리가 클래스패스에 없어도 @Transactional만 붙이면 트랜잭션이 동작한다",
+        "correct": false
+      },
+      {
+        "text": "스프링은 모든 메서드 호출마다 리플렉션으로 어노테이션을 다시 검사해서 기능을 실행하므로, 어노테이션이 많을수록 요청 처리 비용이 계속 선형으로 늘어난다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "스프링 어노테이션은 컴파일러나 JVM이 아니라 스프링 컨테이너가 시작 과정에서 읽어 처리합니다. 대부분의 처리는 빈 등록과 프록시 생성 같은 기동 시점에 이루어지고, 이후 호출은 이미 만들어진 프록시와 메타데이터 캐시를 사용합니다.",
+    "modelAnswer": "어노테이션은 메타데이터일 뿐이고, 그걸 읽어서 동작을 만드는 건 스프링 컨테이너입니다. 애플리케이션이 시작되면 컴포넌트 스캔이 클래스패스의 클래스 메타데이터를 읽어서 @Component 계열이 붙은 클래스를 빈 정의로 등록합니다. 그 다음 빈을 만들 때 빈 후처리기, 즉 BeanPostProcessor들이 끼어드는데, AutowiredAnnotationBeanPostProcessor가 @Autowired가 붙은 생성자나 필드를 찾아 의존성을 주입하고, CommonAnnotationBeanPostProcessor가 @PostConstruct를 호출합니다. @Transactional이나 @Async는 프록시를 만드는 후처리기가 해당 어노테이션이 붙은 빈을 프록시로 감싸서 컨테이너에 원본 대신 등록하기 때문에, 호출이 프록시를 거칠 때 기능이 붙습니다. 이런 작업은 대부분 시작 시점에 한 번 이루어지기 때문에 요청마다 어노테이션을 매번 다시 해석하지 않고, 대신 프록시를 거치지 않는 내부 호출에서는 기능이 빠지는 한계가 생깁니다.",
+    "keywordGroups": [
+      [
+        "메타데이터",
+        "컨테이너"
+      ],
+      [
+        "컴포넌트 스캔",
+        "클래스패스"
+      ],
+      [
+        "beanpostprocessor",
+        "빈 후처리기"
+      ],
+      [
+        "autowiredannotationbeanpostprocessor",
+        "@autowired"
+      ],
+      [
+        "프록시"
+      ],
+      [
+        "시작 시점",
+        "내부 호출"
+      ]
+    ],
+    "followUps": [
+      "직접 만든 커스텀 어노테이션에 기능을 붙이려면 어떤 방법들이 있을까요?",
+      "@Configuration 클래스와 @Component 클래스에 @Bean을 둘 때 처리 방식은 어떻게 다른가요?"
+    ],
+    "source": "웹 조사: VSFe/Tech-Interview 언어/프레임워크 관련 질문(Java, Spring) (https://github.com/VSFe/Tech-Interview/blob/main/07-JAVA_SPRING.md) / 웹 조사: devSquad-study/2023-CS-Study 스프링 예상 질문 (https://github.com/devSquad-study/2023-CS-Study/blob/main/Interview/spring_expected_question.md)"
   }
 ]

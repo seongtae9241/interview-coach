@@ -1673,5 +1673,586 @@
       "웹훅과 폴링 방식을 비교하면 각각 어떤 장단점이 있나요?"
     ],
     "source": "웹 조사: OpenAI 웹훅 가이드 / Adyen 웹훅 처리 문서 (https://developers.openai.com/ko-KR/api/docs/guides/webhooks)"
+  },
+  {
+    "code": "WEB-028",
+    "category": "WEB",
+    "topic": "502 vs 503 vs 504 트러블슈팅",
+    "difficulty": 2,
+    "interviewerQuestion": "Nginx 뒤에 스프링 서버를 두고 운영하는데, 어떤 날은 502 Bad Gateway가 나고 어떤 날은 504 Gateway Timeout이 난다고 해 볼게요. 두 에러가 각각 무슨 뜻이고, 어디부터 원인을 찾아보시겠어요?",
+    "choices": [
+      {
+        "text": "502는 뒤쪽 서버의 연결 거부·비정상 응답, 504는 응답 시간 초과라서 502는 앱 생존을, 504는 느린 처리를 먼저 본다",
+        "correct": true
+      },
+      {
+        "text": "502와 504는 모두 클라이언트가 잘못된 요청을 보냈다는 뜻이므로, 요청 파라미터와 헤더 형식부터 프론트엔드에서 고쳐야 한다",
+        "correct": false
+      },
+      {
+        "text": "504는 Nginx 자체가 죽었다는 뜻이고 502는 DB가 죽었다는 뜻이라, 각각 Nginx 재시작과 DB 재시작이 정해진 해결 방법이다",
+        "correct": false
+      },
+      {
+        "text": "504가 나면 proxy_read_timeout 값을 충분히 크게 늘리는 것이 근본 해결책이므로, 애플리케이션 쪽은 따로 볼 필요가 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "5xx 게이트웨이 에러는 클라이언트가 아니라 앞단과 업스트림 사이의 문제입니다. 502는 업스트림이 죽었거나 연결을 거부·리셋하거나 잘못된 응답을 준 경우, 504는 업스트림 응답이 타임아웃 안에 오지 않은 경우입니다. 타임아웃을 늘리는 것은 증상 완화일 뿐 느린 쿼리나 외부 호출 같은 원인을 찾아야 합니다.",
+    "modelAnswer": "502와 504는 둘 다 Nginx 같은 앞단 프록시가 뒤쪽 서버와 통신하다 생긴 문제라 클라이언트 요청 문제는 아닙니다. 502는 뒤쪽 서버가 연결을 거부하거나 응답 도중 연결을 끊거나 이상한 응답을 줬을 때라서, 앱 프로세스가 죽었는지, 배포 중 재시작 타이밍이었는지, 포트 설정이 맞는지부터 보고 Nginx 에러 로그의 connection refused 같은 메시지를 확인합니다. 504는 연결은 됐지만 정해진 시간 안에 응답이 안 온 것이라, 느린 쿼리나 외부 API 호출, 스레드 풀이나 커넥션 풀 고갈 같은 처리 지연을 의심하고 해당 시간대의 응답 시간과 슬로 쿼리 로그를 봅니다. 503은 서버가 과부하나 점검으로 일시적으로 요청을 못 받는 상태라 헬스 체크 실패나 대상 서버가 하나도 없는 경우에 자주 봅니다. 504를 보고 타임아웃만 늘리면 스레드가 더 오래 묶여 장애가 커질 수 있으니, 원인을 고치는 게 먼저라고 생각합니다.",
+    "keywordGroups": [
+      [
+        "502",
+        "bad gateway"
+      ],
+      [
+        "504",
+        "gateway timeout"
+      ],
+      [
+        "503"
+      ],
+      [
+        "타임아웃",
+        "timeout"
+      ],
+      [
+        "로그",
+        "log"
+      ],
+      [
+        "느린 쿼리",
+        "슬로 쿼리",
+        "커넥션 풀",
+        "스레드 풀"
+      ]
+    ],
+    "followUps": [
+      "배포할 때마다 몇 초씩 502가 난다면 무엇이 원인이고 어떻게 없애시겠어요?",
+      "Nginx의 proxy_read_timeout과 애플리케이션의 타임아웃은 어떻게 맞춰야 할까요?"
+    ],
+    "source": "웹 조사: velog 백엔드 기본기 Nginx 리버스 프록시 502와 504를 로그로 읽기 (https://velog.io/@jun2k5/bb-12-nginx-proxy) / New Relic Nginx 에러 트러블슈팅 (https://newrelic.com/kr/blog/how-to-relic/troubleshoot-nginx-errors)"
+  },
+  {
+    "code": "WEB-029",
+    "category": "WEB",
+    "topic": "HTTP 압축 (gzip, Brotli)",
+    "difficulty": 2,
+    "interviewerQuestion": "웹 성능 최적화 방법으로 gzip이나 Brotli 같은 HTTP 압축을 많이 이야기하는데요, 브라우저와 서버가 압축 방식을 어떻게 정하는지, 그리고 어떤 리소스는 압축하지 않는 게 좋은지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "Accept-Encoding과 Content-Encoding으로 방식을 협상하고, 이미 압축된 이미지나 아주 작은 응답은 보통 제외한다",
+        "correct": true
+      },
+      {
+        "text": "서버가 압축 방식을 일방적으로 정하고 브라우저는 모든 압축 형식을 지원해야 하므로, 협상 과정 없이 항상 Brotli로 보내면 된다",
+        "correct": false
+      },
+      {
+        "text": "JPEG나 PNG 같은 이미지는 텍스트보다 용량이 크기 때문에 gzip을 한 번 더 적용했을 때 압축 효과가 가장 크게 나타난다",
+        "correct": false
+      },
+      {
+        "text": "HTTP 압축은 HTTPS를 쓰면 TLS가 데이터를 함께 압축해 주므로, HTTPS 환경에서는 따로 설정할 필요가 없는 기능이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "압축 방식은 요청의 Accept-Encoding과 응답의 Content-Encoding으로 협상됩니다. JPEG·PNG·WebP·동영상처럼 이미 압축된 형식은 다시 압축해도 거의 줄지 않고 CPU만 쓰므로 제외하는 것이 일반적입니다. TLS 압축은 보안 문제로 사실상 쓰지 않기 때문에 HTTP 단의 압축을 따로 켭니다.",
+    "modelAnswer": "브라우저는 요청에 Accept-Encoding: gzip, br처럼 자기가 풀 수 있는 압축 방식을 보내고, 서버는 그중 하나로 압축해서 Content-Encoding 헤더로 어떤 방식인지 알려 줍니다. HTML, CSS, JS, JSON 같은 텍스트는 반복이 많아 크기가 크게 줄어서 전송 시간이 줄고, Brotli는 보통 gzip보다 압축률이 좋아 정적 파일에 많이 씁니다. 반면 JPEG, PNG, 동영상처럼 이미 압축된 파일은 다시 압축해도 거의 줄지 않고 CPU만 쓰고, 아주 작은 응답도 이득보다 오버헤드가 커서 최소 크기 기준을 둡니다. 저는 Nginx에서 gzip을 켜고 압축할 MIME 타입을 지정했고, Vite 빌드 시 미리 압축 파일을 만들어 두면 요청마다 압축하는 CPU 비용도 줄일 수 있습니다. 캐시가 있다면 Vary: Accept-Encoding 헤더로 압축본과 원본이 섞이지 않게 해야 합니다.",
+    "keywordGroups": [
+      [
+        "accept-encoding"
+      ],
+      [
+        "content-encoding"
+      ],
+      [
+        "gzip"
+      ],
+      [
+        "brotli"
+      ],
+      [
+        "이미지",
+        "jpeg",
+        "png"
+      ],
+      [
+        "vary"
+      ]
+    ],
+    "followUps": [
+      "CDN이나 캐시 서버가 있을 때 Vary 헤더가 왜 중요한가요?",
+      "동적 응답을 실시간으로 압축하는 것과 빌드 시 미리 압축하는 것은 어떤 트레이드오프가 있나요?"
+    ],
+    "source": "웹 조사: JaeYeopHan Interview_Question_for_Beginner FrontEnd (웹 성능: gzip 압축 사용) (https://github.com/JaeYeopHan/Interview_Question_for_Beginner/tree/master/FrontEnd) / web.dev 성능 학습 자료 (https://web.dev/performance?hl=ko)"
+  },
+  {
+    "code": "WEB-030",
+    "category": "WEB",
+    "topic": "서비스 워커와 PWA",
+    "difficulty": 2,
+    "interviewerQuestion": "PWA라는 말을 들어 보셨을 텐데요, 웹 앱이 오프라인에서도 동작하거나 앱처럼 설치될 수 있게 해 주는 핵심 기술이 무엇이고 어떻게 동작하는지 설명해 주시겠어요? 도입할 때 주의할 점도 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "서비스 워커가 요청을 가로채 캐시로 응답하고 매니페스트로 설치되며, HTTPS가 필요하고 캐시 갱신을 잘못하면 옛 버전이 남는다",
+        "correct": true
+      },
+      {
+        "text": "PWA는 웹 코드를 네이티브 앱 코드로 자동 변환해 앱 스토어에 등록해 주는 빌드 도구이므로, 서비스 워커나 캐시 설정은 따로 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "서비스 워커는 메인 스레드에서 DOM을 직접 조작하며 동작하기 때문에, 페이지가 닫히면 함께 종료되고 HTTP 환경에서도 사용할 수 있다",
+        "correct": false
+      },
+      {
+        "text": "서비스 워커로 한 번 캐시한 파일은 브라우저가 자동으로 최신 버전과 비교해 교체해 주므로, 배포 후 갱신 문제를 신경 쓸 필요가 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "PWA의 핵심은 서비스 워커(요청 가로채기·캐시·푸시), 웹 앱 매니페스트(설치 정보), HTTPS입니다. 서비스 워커는 DOM에 접근할 수 없는 별도 워커로, 보안상 HTTPS(또는 localhost)에서만 등록됩니다. 캐시 전략과 버전 관리를 직접 설계해야 하며, 새 워커는 기존 페이지가 모두 닫혀야 활성화되는 등 갱신 흐름을 이해해야 합니다.",
+    "modelAnswer": "PWA의 핵심은 서비스 워커인데, 페이지와 네트워크 사이에서 프록시처럼 동작하는 별도의 백그라운드 스크립트라서 fetch 이벤트로 요청을 가로채 Cache Storage에 저장한 응답을 돌려줄 수 있습니다. 그래서 앱 셸과 정적 파일을 미리 캐시해 두면 네트워크가 끊겨도 화면이 뜨고, 웹 앱 매니페스트에 이름과 아이콘을 정의하면 홈 화면에 설치할 수도 있습니다. 서비스 워커는 요청을 가로챌 수 있는 강력한 기능이라 HTTPS에서만 등록되고, DOM에는 직접 접근할 수 없습니다. 주의할 점은 캐시 전략인데, 정적 파일은 캐시 우선, API는 네트워크 우선이나 stale-while-revalidate처럼 리소스마다 다르게 정해야 하고, 버전 관리를 잘못하면 배포 후에도 사용자가 옛 화면을 계속 보게 됩니다. 새 서비스 워커는 기존 탭이 모두 닫혀야 활성화되기 때문에, 업데이트가 있으면 새로고침을 안내하는 흐름도 함께 만들어 둡니다.",
+    "keywordGroups": [
+      [
+        "서비스 워커",
+        "service worker"
+      ],
+      [
+        "캐시",
+        "cache"
+      ],
+      [
+        "fetch"
+      ],
+      [
+        "매니페스트",
+        "manifest"
+      ],
+      [
+        "https"
+      ],
+      [
+        "갱신",
+        "업데이트",
+        "버전"
+      ]
+    ],
+    "followUps": [
+      "캐시 우선, 네트워크 우선, stale-while-revalidate 전략은 각각 어떤 리소스에 어울리나요?",
+      "서비스 워커 때문에 배포 후에도 옛 화면이 보인다는 문의가 오면 어떻게 대응하시겠어요?"
+    ],
+    "source": "웹 조사: gyoogle tech-interview-for-developer (PWA) (https://github.com/gyoogle/tech-interview-for-developer) / web.dev PWA 서비스 워커 (https://web.dev/learn/pwa/service-workers/?hl=ko)"
+  },
+  {
+    "code": "WEB-031",
+    "category": "WEB",
+    "topic": "번들러·트랜스파일러·폴리필",
+    "difficulty": 1,
+    "interviewerQuestion": "React 프로젝트를 빌드할 때 Vite나 Webpack 같은 번들러와 Babel 같은 트랜스파일러가 쓰이는데요, 각각 무슨 역할을 하는지, 그리고 폴리필은 트랜스파일과 무엇이 다른지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "번들러는 모듈을 묶어 최적화하고, 트랜스파일러는 문법을 변환하며, 폴리필은 브라우저에 없는 기능 자체를 코드로 채운다",
+        "correct": true
+      },
+      {
+        "text": "번들러는 JSX를 브라우저가 이해하는 HTML로 바꿔 주는 도구이고, 트랜스파일러는 여러 파일을 하나로 합쳐 주는 도구라서 둘은 이름만 다르다",
+        "correct": false
+      },
+      {
+        "text": "Babel로 트랜스파일하면 Promise나 fetch 같은 API가 없는 구형 브라우저에서도 자동으로 동작하므로 폴리필은 따로 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "폴리필은 코드를 압축해 용량을 줄이는 도구이며, 번들 크기를 줄이려면 모든 브라우저를 대상으로 폴리필을 최대한 많이 넣는 것이 좋다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "번들러는 import 그래프를 따라 모듈을 묶고, 코드 분할·트리 셰이킹·압축 같은 최적화를 합니다. 트랜스파일러는 화살표 함수·JSX·TS처럼 '문법'을 변환하고, Promise·Array.prototype.includes처럼 런타임에 없는 '기능'은 폴리필로 구현을 추가해야 합니다. 폴리필은 번들 크기를 키우므로 browserslist로 필요한 대상만 넣습니다.",
+    "modelAnswer": "번들러는 import로 연결된 수많은 모듈을 의존성 그래프로 따라가서 브라우저에 보낼 몇 개의 번들 파일로 묶어 주고, 그 과정에서 코드 분할, 트리 셰이킹, 압축 같은 최적화도 합니다. 트랜스파일러는 JSX나 TypeScript, 최신 자바스크립트 문법을 지원 대상 브라우저가 이해할 수 있는 문법으로 바꿔 주는 도구로, 대표적으로 Babel이 있고 Vite는 개발 중에 esbuild로 빠르게 변환합니다. 폴리필은 문법이 아니라 구형 브라우저에 아예 없는 Promise나 Array.prototype.includes 같은 기능을 코드로 구현해 채워 넣는 것이라, 문법 변환만으로는 해결되지 않습니다. 다만 폴리필은 번들 크기를 키우니 browserslist로 지원할 브라우저 범위를 정하고 필요한 것만 넣습니다. 요즘은 대부분 최신 브라우저만 지원해서, 저는 지원 범위를 먼저 기획과 맞추고 설정을 정하는 편입니다.",
+    "keywordGroups": [
+      [
+        "번들러",
+        "bundler",
+        "webpack",
+        "vite"
+      ],
+      [
+        "트랜스파일",
+        "transpil",
+        "babel"
+      ],
+      [
+        "폴리필",
+        "polyfill"
+      ],
+      [
+        "의존성",
+        "dependency"
+      ],
+      [
+        "트리 셰이킹",
+        "tree shaking"
+      ],
+      [
+        "browserslist",
+        "지원 범위"
+      ]
+    ],
+    "followUps": [
+      "Vite가 개발 서버에서 Webpack보다 빠른 이유는 무엇인가요?",
+      "번들을 하나로 크게 만드는 것과 여러 개로 나누는 것은 어떤 트레이드오프가 있나요?"
+    ],
+    "source": "웹 조사: JaeYeopHan Interview_Question_for_Beginner FrontEnd (웹팩이란? 바벨과 폴리필이란?) (https://github.com/JaeYeopHan/Interview_Question_for_Beginner/tree/master/FrontEnd) / baeharam Must-Know-About-Frontend (모듈 번들러와 트랜스파일러) (https://github.com/baeharam/Must-Know-About-Frontend)"
+  },
+  {
+    "code": "WEB-032",
+    "category": "WEB",
+    "topic": "오래 걸리는 작업의 API 설계 (202 Accepted)",
+    "difficulty": 3,
+    "interviewerQuestion": "사용자가 버튼을 누르면 대용량 엑셀 리포트를 만들거나 AI로 긴 문서를 분석하는 기능이 있는데, 처리에 1~2분이 걸린다고 해 볼게요. 이 API를 동기로 만들면 어떤 문제가 있고, 어떻게 설계하시겠어요?",
+    "choices": [
+      {
+        "text": "작업을 큐에 넣고 202와 작업 ID를 바로 돌려준 뒤 상태 조회·SSE로 완료를 알리고, 작업 생성은 멱등하게 만든다",
+        "correct": true
+      },
+      {
+        "text": "요청 스레드에서 끝까지 처리하되 Nginx와 브라우저의 타임아웃을 10분 이상으로 늘리면, 별도의 비동기 설계 없이도 안전하게 운영할 수 있다",
+        "correct": false
+      },
+      {
+        "text": "202 Accepted는 작업이 성공적으로 끝났다는 뜻이므로, 작업을 큐에 넣는 순간 결과 파일이 이미 만들어진 것으로 보고 다운로드 링크를 준다",
+        "correct": false
+      },
+      {
+        "text": "오래 걸리는 작업은 @Async 메서드로 돌리고 응답은 200 OK만 주면 충분하며, 클라이언트는 몇 분 뒤 같은 요청을 다시 보내 결과를 받으면 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "긴 작업을 동기로 처리하면 요청 스레드와 커넥션을 오래 점유하고, 중간 프록시 타임아웃과 재시도로 중복 실행되기 쉽습니다. 202는 '접수했지만 아직 완료되지 않았다'는 뜻이라 상태 조회 경로(Location)나 작업 ID를 함께 줘야 합니다. 같은 요청을 다시 보내는 방식은 작업을 또 만들 수 있어 작업 ID와 멱등 키로 결과를 조회하게 해야 합니다.",
+    "modelAnswer": "1~2분짜리 작업을 동기 API로 만들면 그동안 톰캣 스레드와 커넥션이 묶이고, 중간의 로드밸런서나 Nginx 타임아웃에 걸려 끊기며, 사용자가 답답해서 다시 누르면 같은 작업이 중복으로 돌게 됩니다. 그래서 요청이 오면 작업을 DB에 PENDING 상태로 저장하고 큐에 넣은 뒤, 202 Accepted와 함께 작업 ID와 상태 조회 경로를 바로 돌려주겠습니다. 워커가 작업을 처리하면서 상태를 RUNNING, SUCCEEDED, FAILED로 바꾸고, 클라이언트는 상태 API를 일정 간격으로 폴링하거나 SSE로 진행률을 받아 완료되면 결과를 내려받습니다. 버튼 연타나 네트워크 재시도로 작업이 두 번 생기지 않도록 Idempotency-Key나 같은 조건의 진행 중 작업을 재사용하는 방식으로 멱등성을 챙기고, 워커가 죽었을 때 재처리와 실패 알림, 오래된 결과 파일 정리까지 정책으로 정해 두겠습니다.",
+    "keywordGroups": [
+      [
+        "202",
+        "accepted"
+      ],
+      [
+        "작업 id",
+        "job id"
+      ],
+      [
+        "큐",
+        "queue"
+      ],
+      [
+        "폴링",
+        "polling",
+        "sse",
+        "웹훅"
+      ],
+      [
+        "멱등",
+        "idempotency"
+      ],
+      [
+        "타임아웃",
+        "timeout"
+      ]
+    ],
+    "followUps": [
+      "폴링 간격은 어떻게 정하고, 클라이언트가 많아지면 서버 부담은 어떻게 줄이시겠어요?",
+      "워커가 작업 도중 죽으면 그 작업이 영원히 RUNNING으로 남는 문제는 어떻게 막으시겠어요?"
+    ],
+    "source": "웹 조사: MDN 202 Accepted (https://developer.mozilla.org/ko-KR/docs/Web/HTTP/Status/202) / Microsoft Azure 비동기 요청-회신 패턴 (https://learn.microsoft.com/azure/architecture/patterns/async-request-reply)"
+  },
+  {
+    "code": "WEB-033",
+    "category": "WEB",
+    "topic": "BFF (Backend for Frontend)",
+    "difficulty": 2,
+    "interviewerQuestion": "웹과 모바일 앱이 같은 백엔드 API를 쓰는데, 화면마다 필요한 데이터가 달라서 앱은 API를 여러 번 호출하고 웹은 안 쓰는 필드까지 받는 문제가 있다고 해 볼게요. BFF 패턴이 무엇이고 이 문제를 어떻게 해결하는지, 단점은 무엇인지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "클라이언트별 전용 백엔드가 여러 호출을 모아 화면에 맞게 가공하지만, 홉·운영 부담이 늘고 비즈니스 로직이 새면 중복된다",
+        "correct": true
+      },
+      {
+        "text": "BFF는 프론트엔드 코드 안에서 여러 API 응답을 합쳐 주는 상태 관리 라이브러리라서, 서버 쪽 배포나 운영 부담은 전혀 늘지 않는다",
+        "correct": false
+      },
+      {
+        "text": "BFF를 도입하면 모든 비즈니스 로직과 DB 접근을 BFF로 옮겨야 하므로, 기존 도메인 서비스는 더 이상 필요하지 않게 된다",
+        "correct": false
+      },
+      {
+        "text": "BFF와 API 게이트웨이는 완전히 같은 개념이라, 인증·라우팅용 게이트웨이를 하나 두면 클라이언트별 응답 가공 문제도 자동으로 해결된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "BFF는 웹, 앱 등 클라이언트별로 두는 서버 계층으로, 하위 서비스 호출을 집계하고 화면에 맞게 응답을 변환합니다. 핵심 도메인 로직은 하위 서비스에 남기고 BFF는 조합·변환에 집중해야 합니다. API 게이트웨이는 인증·라우팅·rate limit 같은 공통 관심사를 맡는 경우가 많고 BFF와 함께 쓰이기도 합니다.",
+    "modelAnswer": "BFF는 웹, iOS·안드로이드 앱처럼 클라이언트 종류마다 전용으로 두는 백엔드 계층으로, 그 화면이 필요로 하는 형태로 데이터를 모아 주는 역할을 합니다. 예를 들어 앱의 상품 상세 화면이 상품, 재고, 리뷰 API를 따로 부르던 걸 BFF가 서버 쪽에서 한 번에 모아 화면에 필요한 필드만 내려주면, 모바일의 느린 네트워크에서 왕복 횟수와 응답 크기가 줄어듭니다. 또 프론트 팀이 화면 요구에 맞춰 BFF를 직접 바꿀 수 있어서, 공용 API 하나에 모든 클라이언트 요구가 몰리는 병목도 줄어듭니다. 단점은 네트워크 홉이 하나 늘고 운영할 서비스가 늘어난다는 점, 그리고 할인 계산 같은 핵심 비즈니스 로직이 웹 BFF와 앱 BFF에 각각 들어가면 중복과 불일치가 생긴다는 점입니다. 그래서 BFF는 조합과 변환에만 집중하게 하고, 인증이나 rate limit 같은 공통 기능은 API 게이트웨이에 두는 식으로 역할을 나누겠습니다.",
+    "keywordGroups": [
+      [
+        "bff",
+        "backend for frontend"
+      ],
+      [
+        "클라이언트",
+        "client"
+      ],
+      [
+        "집계",
+        "모아",
+        "aggregat"
+      ],
+      [
+        "홉",
+        "hop",
+        "지연"
+      ],
+      [
+        "비즈니스 로직"
+      ],
+      [
+        "api 게이트웨이",
+        "api gateway",
+        "게이트웨이"
+      ]
+    ],
+    "followUps": [
+      "GraphQL을 쓰면 BFF 없이도 같은 문제를 해결할 수 있을까요?",
+      "BFF에서 하위 서비스 하나가 느려지면 전체 응답은 어떻게 처리하시겠어요?"
+    ],
+    "source": "웹 조사: velog Backend For Frontend (a.k.a. BFF) (https://velog.io/@jong-kyung/Backend-For-Frontend-a.k.a.-BFF) / Microsoft Learn Backends for Frontends 패턴 (https://learn.microsoft.com/ar-sa/azure/architecture/patterns/backends-for-frontends)"
+  },
+  {
+    "code": "WEB-034",
+    "category": "WEB",
+    "topic": "서블릿과 서블릿 컨테이너",
+    "difficulty": 1,
+    "interviewerQuestion": "스프링 MVC도 결국 서블릿 위에서 동작한다고 하는데요, 서블릿과 서블릿 컨테이너가 각각 무엇이고, 서블릿 객체는 요청마다 새로 만들어지는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "서블릿은 요청을 처리하는 자바 표준 컴포넌트이고, 톰캣이 생명주기와 스레드를 관리하며, 인스턴스 하나를 여러 스레드가 공유한다",
+        "correct": true
+      },
+      {
+        "text": "서블릿은 요청이 올 때마다 새 객체가 만들어지고 응답 후 바로 버려지므로, 서블릿 필드에 요청별 데이터를 저장해도 동시성 문제가 없다",
+        "correct": false
+      },
+      {
+        "text": "서블릿 컨테이너는 브라우저 안에서 동작하는 자바 실행 환경이라, 서블릿 코드는 사용자 PC에 내려받아져 실행된다",
+        "correct": false
+      },
+      {
+        "text": "스프링 MVC는 서블릿을 쓰지 않고 자체 HTTP 서버로 요청을 처리하기 때문에, 톰캣 없이도 스프링 부트 웹 애플리케이션이 동작한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "서블릿 컨테이너(톰캣 등)는 서블릿을 생성·초기화(init)하고, 요청마다 스레드를 배정해 service를 호출하며, 종료 시 destroy합니다. 서블릿 인스턴스는 기본적으로 하나라 여러 요청 스레드가 공유하므로 필드에 요청 상태를 두면 동시성 문제가 납니다. 스프링 MVC는 DispatcherServlet이라는 서블릿 하나로 요청을 받으며, 스프링 부트는 내장 톰캣을 함께 띄웁니다.",
+    "modelAnswer": "서블릿은 HTTP 요청을 받아 처리하고 응답을 만들어 내는 자바 표준 컴포넌트로, 개발자가 HttpServletRequest와 HttpServletResponse를 다루는 부분만 작성하면 됩니다. 소켓 연결, HTTP 파싱, 스레드 관리, 서블릿 객체의 생성과 init, destroy 같은 생명주기는 톰캣 같은 서블릿 컨테이너가 맡습니다. 서블릿 객체는 보통 처음 한 번만 만들어지고 요청이 올 때마다 컨테이너가 스레드 풀의 스레드를 하나 배정해서 같은 서블릿의 service 메서드를 호출하기 때문에, 서블릿 필드에 요청별 값을 저장하면 동시성 문제가 생깁니다. 스프링 MVC는 DispatcherServlet이라는 서블릿 하나가 모든 요청을 받아 알맞은 컨트롤러로 넘겨 주는 구조이고, 스프링 부트는 이 서블릿 컨테이너를 내장 톰캣으로 함께 띄워 줍니다. 스프링 빈을 무상태로 만들라는 것도 같은 이유라고 이해하고 있습니다.",
+    "keywordGroups": [
+      [
+        "서블릿",
+        "servlet"
+      ],
+      [
+        "서블릿 컨테이너",
+        "톰캣",
+        "tomcat"
+      ],
+      [
+        "생명주기",
+        "init",
+        "destroy"
+      ],
+      [
+        "스레드",
+        "thread"
+      ],
+      [
+        "dispatcherservlet"
+      ],
+      [
+        "동시성",
+        "무상태"
+      ]
+    ],
+    "followUps": [
+      "서블릿 필터는 스프링 인터셉터와 실행 위치가 어떻게 다른가요?",
+      "톰캣의 스레드 풀이 모두 사용 중일 때 새 요청은 어떻게 되나요?"
+    ],
+    "source": "웹 조사: ksundong backend-interview-question (Spring은 Servlet을 어떻게 구성해서 구현했을까요?) (https://github.com/ksundong/backend-interview-question) / Do-Hee tech-interview (Servlet과 JSP) (https://github.com/Do-Hee/tech-interview)"
+  },
+  {
+    "code": "WEB-035",
+    "category": "WEB",
+    "topic": "리다이렉트 상태 코드 301·302·307·308",
+    "difficulty": 2,
+    "interviewerQuestion": "도메인을 옮기거나 HTTP를 HTTPS로 넘길 때 리다이렉트를 쓰는데요, 301, 302, 307, 308이 각각 어떻게 다르고 어떤 상황에 무엇을 쓰시는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "301·308은 영구, 302·307은 임시 이동이며, 307·308은 원래 메서드와 본문을 유지하고 301·302는 POST가 GET으로 바뀔 수 있다",
+        "correct": true
+      },
+      {
+        "text": "301과 302는 둘 다 영구 이동이고 307과 308은 둘 다 임시 이동이며, 브라우저는 네 가지 모두 원래 요청의 메서드를 그대로 유지한다",
+        "correct": false
+      },
+      {
+        "text": "302로 리다이렉트하면 브라우저와 검색 엔진이 새 주소를 영구적으로 기억하므로, 이벤트 페이지처럼 잠깐 옮길 때는 301을 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "리다이렉트 상태 코드는 서버 로그 구분용일 뿐 브라우저 동작에는 영향이 없어서, 어떤 코드를 쓰든 결과는 항상 같다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "영구(301, 308)와 임시(302, 307), 그리고 메서드 유지 여부(307, 308은 유지)라는 두 축으로 구분합니다. 301·302는 역사적으로 브라우저가 POST를 GET으로 바꿔 다시 요청할 수 있어서, 메서드를 보장하려고 307·308이 정의되었습니다. 영구 리다이렉트는 브라우저가 캐시할 수 있어 잘못 걸면 되돌리기 어렵습니다.",
+    "modelAnswer": "리다이렉트 코드는 영구인지 임시인지, 그리고 원래 요청의 메서드를 유지하는지 두 가지로 나눠 기억하면 됩니다. 301과 308은 영구 이동이라 브라우저가 캐시하고 검색 엔진도 새 주소를 대표로 삼고, 302와 307은 임시 이동이라 원래 주소를 유지합니다. 301과 302는 브라우저가 POST 요청을 GET으로 바꿔 다시 요청하는 경우가 있어서, 메서드와 본문을 그대로 유지해야 하면 307이나 308을 씁니다. 그래서 도메인 이전이나 HTTP에서 HTTPS로의 이동은 301이나 308, 점검 중 임시 안내 페이지는 302나 307, 폼 POST를 다른 경로로 넘겨야 하면 307·308을 고릅니다. 영구 리다이렉트는 브라우저에 캐시되어 잘못 설정하면 사용자 쪽에서 되돌리기 어려우니, 처음엔 임시로 테스트하고 확정 후 영구로 바꾸는 편입니다.",
+    "keywordGroups": [
+      [
+        "301"
+      ],
+      [
+        "302"
+      ],
+      [
+        "307",
+        "308"
+      ],
+      [
+        "영구",
+        "permanent"
+      ],
+      [
+        "임시",
+        "temporary"
+      ],
+      [
+        "메서드",
+        "method",
+        "post"
+      ]
+    ],
+    "followUps": [
+      "로그인 후 원래 보던 페이지로 돌려보낼 때 redirect 파라미터를 그대로 쓰면 어떤 보안 문제가 생길 수 있나요?",
+      "POST 후에 303 See Other로 응답하는 PRG 패턴은 어떤 문제를 해결하나요?"
+    ],
+    "source": "웹 조사: SEOjobs 면접 질문 301과 302 리다이렉트 차이 (https://www.seojobs.com/interview-questions/difference-between-301-and-302-redirect/) / redirect.pizza HTTP Redirect Status Codes 301·302·307·308 (https://redirect.pizza/resources/redirects/http-redirect-status-codes)"
+  },
+  {
+    "code": "WEB-036",
+    "category": "WEB",
+    "topic": "네이티브 앱·웹 앱·하이브리드 앱",
+    "difficulty": 1,
+    "interviewerQuestion": "모바일 서비스를 만들 때 네이티브 앱, 웹 앱, 하이브리드 앱 중에서 고르게 되는데요, 각각 어떻게 다르고, 어떤 기준으로 선택하시겠어요?",
+    "choices": [
+      {
+        "text": "네이티브는 성능과 기기 기능 접근이 좋고, 웹 앱은 설치·심사 없이 배포가 쉬우며, 하이브리드는 웹뷰로 둘의 장점을 섞는다",
+        "correct": true
+      },
+      {
+        "text": "하이브리드 앱은 iOS와 Android 코드를 각각 따로 작성한 뒤 하나로 합친 앱이라, 네이티브 앱보다 항상 성능이 더 좋다",
+        "correct": false
+      },
+      {
+        "text": "웹 앱은 앱 스토어 심사를 반드시 거쳐야 배포할 수 있고, 업데이트할 때마다 사용자가 직접 새 버전을 설치해야 한다",
+        "correct": false
+      },
+      {
+        "text": "네이티브 앱은 HTML과 자바스크립트로만 만들 수 있으므로, 카메라나 푸시 알림 같은 기기 기능에는 접근할 수 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "네이티브 앱은 Swift/Kotlin 등 플랫폼 언어로 만들어 성능과 기기 API 접근이 가장 좋지만 플랫폼별 개발과 스토어 심사가 필요합니다. 웹 앱은 브라우저에서 동작해 설치와 심사 없이 즉시 배포되지만 기기 기능 접근에 제약이 있습니다. 하이브리드 앱은 네이티브 껍데기 안의 웹뷰로 웹 화면을 띄우는 방식이라, 성능은 보통 네이티브보다 불리합니다.",
+    "modelAnswer": "네이티브 앱은 Swift나 Kotlin처럼 각 플랫폼 언어로 만들어서 성능이 가장 좋고 카메라, 푸시, 생체 인증 같은 기기 기능을 자유롭게 쓰지만, iOS와 Android를 따로 개발해야 하고 업데이트마다 스토어 심사를 거쳐야 합니다. 웹 앱은 브라우저에서 동작하는 웹사이트라 설치 없이 URL로 바로 쓰고, 배포하면 모든 사용자에게 즉시 반영되지만 기기 기능 접근과 오프라인 동작에 제약이 있습니다. 하이브리드 앱은 네이티브 껍데기 안에 웹뷰를 두고 웹 화면을 띄우는 방식이라, 스토어에 올리면서도 화면 대부분은 웹 배포만으로 바로 고칠 수 있습니다. 대신 웹뷰라 복잡한 애니메이션이나 무거운 화면은 네이티브보다 느리고, 웹과 네이티브 사이 브리지 코드도 관리해야 합니다. 그래서 자주 바뀌는 이벤트나 공지 화면은 웹뷰로, 결제나 카메라처럼 성능과 기기 기능이 중요한 화면은 네이티브로 나누는 식으로 섞어서 쓰는 경우가 많다고 알고 있습니다.",
+    "keywordGroups": [
+      [
+        "네이티브",
+        "native"
+      ],
+      [
+        "웹 앱",
+        "web app",
+        "브라우저"
+      ],
+      [
+        "하이브리드",
+        "hybrid"
+      ],
+      [
+        "웹뷰",
+        "webview"
+      ],
+      [
+        "스토어",
+        "심사"
+      ],
+      [
+        "성능"
+      ]
+    ],
+    "followUps": [
+      "웹뷰 화면에서 로그인 상태를 네이티브 영역과 어떻게 공유하시겠어요?",
+      "PWA는 이 셋 중 어디에 가깝고, 어떤 한계가 있나요?"
+    ],
+    "source": "웹 조사: gyoogle tech-interview-for-developer (네이티브 앱 & 웹 앱 & 하이브리드 앱) (https://github.com/gyoogle/tech-interview-for-developer)"
+  },
+  {
+    "code": "WEB-037",
+    "category": "WEB",
+    "topic": "프록시 뒤 웹소켓 연결 끊김 트러블슈팅",
+    "difficulty": 3,
+    "interviewerQuestion": "채팅 기능을 WebSocket으로 만들었는데, 로컬에서는 잘 되다가 운영에서는 ALB와 Nginx 뒤에서 아무 메시지도 없으면 정확히 60초 뒤에 연결이 끊긴다는 제보가 왔다고 해 볼게요. 원인이 무엇이고 어떻게 해결하시겠어요?",
+    "choices": [
+      {
+        "text": "ALB와 Nginx의 유휴 타임아웃 기본값이 60초라 데이터가 없는 연결을 닫는 것이므로, 타임아웃을 늘리는 것과 함께 주기적인 ping·heartbeat와 끊겼을 때의 재연결을 구현한다",
+        "correct": true
+      },
+      {
+        "text": "WebSocket은 HTTP와 달리 연결 시간 제한이 없는 프로토콜이라, 60초에 끊기는 것은 서버 메모리 부족 때문이므로 서버 메모리를 늘리면 해결된다",
+        "correct": false
+      },
+      {
+        "text": "브라우저가 보안상 60초마다 WebSocket을 강제로 끊도록 정해져 있어서, 서버나 프록시 설정으로는 해결할 수 없고 폴링으로 바꿔야 한다",
+        "correct": false
+      },
+      {
+        "text": "Nginx가 WebSocket을 지원하지 않기 때문에 생기는 문제라서, 프록시를 모두 없애고 클라이언트가 서버에 직접 붙도록 바꾸는 것만이 해결책이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "정확히 일정 시간 후 끊긴다면 중간 장비의 idle timeout을 먼저 의심합니다. ALB의 기본 유휴 타임아웃과 Nginx의 proxy_read_timeout 기본값이 60초라 데이터가 흐르지 않는 연결을 닫습니다. Nginx는 Upgrade/Connection 헤더와 HTTP/1.1 설정으로 WebSocket을 프록시할 수 있고, 근본적으로는 heartbeat와 재연결로 대비합니다.",
+    "modelAnswer": "정확히 60초라는 게 힌트인데, ALB의 유휴 타임아웃과 Nginx의 proxy_read_timeout 기본값이 60초라서 그 시간 동안 데이터가 한 번도 오가지 않으면 중간 장비가 연결을 닫아 버리는 것으로 보입니다. 로컬에서는 이런 프록시가 없으니 재현이 안 됐던 거고요. 먼저 Nginx에는 proxy_http_version 1.1과 Upgrade, Connection 헤더 설정이 제대로 되어 있는지 확인하고, 채팅 특성에 맞게 proxy_read_timeout과 ALB idle timeout을 늘립니다. 하지만 타임아웃을 무한정 늘리는 것보다는 클라이언트와 서버가 20~30초마다 ping이나 STOMP heartbeat를 주고받게 해서 연결이 유휴 상태로 보이지 않게 하는 게 근본적인 대응입니다. 그래도 네트워크 전환 등으로 끊길 수 있으니, 클라이언트에 지수 백오프로 재연결하고 끊긴 동안 놓친 메시지를 다시 받아오는 로직까지 넣겠습니다.",
+    "keywordGroups": [
+      [
+        "유휴 타임아웃",
+        "idle timeout",
+        "proxy_read_timeout"
+      ],
+      [
+        "alb",
+        "nginx",
+        "로드밸런서"
+      ],
+      [
+        "heartbeat",
+        "ping",
+        "하트비트"
+      ],
+      [
+        "재연결",
+        "reconnect"
+      ],
+      [
+        "upgrade"
+      ]
+    ],
+    "followUps": [
+      "서버를 여러 대로 늘리면 WebSocket 연결과 메시지 전달에서 무엇을 추가로 고려해야 하나요?",
+      "SSE를 썼다면 같은 문제가 생길까요? 어떻게 다를까요?"
+    ],
+    "source": "웹 조사: websocket.org WebSocket Timeout 트러블슈팅 가이드 (https://websocket.org/guides/troubleshooting/timeout/) / AWS re:Post ALB idle timeout과 WebSocket (https://repost.aws/questions/QUj--eltTjSV2pedcb_rwPpQ/can-t-check-websocket-message-in-alb-idle-timeout)"
   }
 ]

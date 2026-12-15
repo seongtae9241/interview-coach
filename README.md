@@ -10,7 +10,7 @@ PC·모바일 브라우저 어디서나 같은 계정으로 이어서 공부할 
 | <img src="docs/screenshots/3-question.png" width="230"> | <img src="docs/screenshots/4-result.png" width="230"> | <img src="docs/screenshots/7-report.png" width="230"> |
 
 ## 주요 기능
-- **면접관 말투의 질문 513개**: Java · Spring · JPA · DB · 네트워크 · OS · 자료구조 · OOP · 웹 · 보안 · JS/TS · React · 인프라 · 경험/인성 · **AI 활용 · 프로젝트/트레이드오프**
+- **면접관 말투의 질문 832개**: Java · Spring · JPA · DB · 네트워크 · OS · 자료구조 · OOP · 웹 · 보안 · HTML·CSS · JavaScript · TypeScript · React · 인프라 · 경험/인성 · **AI 활용 · 프로젝트/트레이드오프**
 - **객관식 → 주관식 승격 + 간격 반복**: 객관식을 맞히면 같은 질문이 주관식으로 바뀌고, 주관식 점수에 따라 1·3·7·14·30일 뒤 다시 출제 (못 답하면 10분 뒤)
 - **즉시 채점**: 객관식 해설 / 주관식은 핵심 키워드(동의어·부정어 처리) 기반 점수, 모범답안, **면접관 꼬리질문**
 - **AI 면접관 첨삭 (Claude)**: 점수, 잘한 점·고칠 점·빠진 개념, 더 나은 답변, 다음 꼬리질문을 구조화된 형태로 제공

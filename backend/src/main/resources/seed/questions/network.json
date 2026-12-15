@@ -1812,5 +1812,787 @@
       "도메인 IP를 바꿨는데 일부 사용자만 예전 서버로 접속한다면 원인이 뭘까요?"
     ],
     "source": "웹 조사: Red Hat 블로그 리눅스 네트워크 트러블슈팅 입문 / wikidocs 10.5 실전 시나리오 (https://www.redhat.com/ko/blog/beginners-guide-network-troubleshooting-linux)"
+  },
+  {
+    "code": "NETWORK-030",
+    "category": "NETWORK",
+    "topic": "HTTP 무상태성과 비연결성",
+    "difficulty": 1,
+    "interviewerQuestion": "HTTP의 특징으로 무상태성과 비연결성을 많이 이야기하는데요, 각각 무슨 뜻인지, 그리고 이런 특징 때문에 실무에서 어떤 문제가 생기고 어떻게 보완하는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "서버가 요청 사이 상태를 기억하지 않는 것과 응답 후 연결을 끊는 것으로, 상태는 쿠키·세션·토큰으로, 연결 비용은 keep-alive로 보완한다",
+        "correct": true
+      },
+      {
+        "text": "무상태성은 TCP 연결을 끊는 성질이고 비연결성은 서버가 로그인 정보를 저장하지 않는 성질을 말하며, 둘 다 HTTP/2부터는 사라진 특징이다",
+        "correct": false
+      },
+      {
+        "text": "무상태성 때문에 서버는 요청을 처리하면서 DB도 조회할 수 없으므로, 필요한 데이터는 모두 클라이언트가 요청 본문에 담아 보내야 한다",
+        "correct": false
+      },
+      {
+        "text": "비연결성 때문에 HTTP/1.1에서도 요청마다 반드시 새 TCP 연결을 맺어야 하고, 연결을 재사용하는 방법은 HTTP 표준에 정의되어 있지 않다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "무상태는 '서버가 요청 사이의 상태를 보관하지 않는다', 비연결은 '응답 후 연결을 끊는다'는 뜻이라 두 용어를 바꿔 말하면 틀립니다. 무상태라도 서버는 DB를 조회할 수 있고, 다만 '누가 보냈는지' 같은 맥락을 요청마다 실어 보내야 합니다. HTTP/1.1은 기본이 지속 연결(keep-alive)이라 연결을 재사용합니다.",
+    "modelAnswer": "무상태성은 서버가 이전 요청의 상태를 기억하지 않아서 각 요청을 독립적으로 처리한다는 뜻이고, 비연결성은 요청과 응답이 끝나면 연결을 유지하지 않는다는 뜻입니다. 무상태 덕분에 어느 서버가 요청을 받아도 처리할 수 있어 서버를 늘리는 수평 확장이 쉬워집니다. 대신 로그인처럼 상태가 필요한 기능은 쿠키에 세션 ID를 담거나 JWT 같은 토큰을 매 요청에 실어 보내는 방식으로 보완합니다. 비연결성은 요청마다 TCP 핸드셰이크를 다시 해야 하는 비용이 있어서, HTTP/1.1부터는 keep-alive로 연결을 재사용하는 게 기본입니다. 실무에서는 세션을 서버 메모리에 두면 무상태의 장점이 깨지니, 서버가 여러 대일 땐 Redis 같은 외부 저장소로 세션을 빼거나 토큰 방식을 씁니다.",
+    "keywordGroups": [
+      [
+        "무상태",
+        "stateless"
+      ],
+      [
+        "비연결",
+        "connectionless"
+      ],
+      [
+        "쿠키",
+        "세션",
+        "토큰",
+        "jwt"
+      ],
+      [
+        "keep-alive",
+        "지속 연결",
+        "재사용"
+      ],
+      [
+        "수평 확장",
+        "스케일 아웃",
+        "확장"
+      ]
+    ],
+    "followUps": [
+      "무상태 서버를 만들려면 세션을 어디에 두어야 하나요?",
+      "HTTP/1.1의 keep-alive가 있는데도 HTTP를 비연결성이라고 부르는 게 맞을까요?"
+    ],
+    "source": "웹 조사: velog HTTP 비연결성·Stateless 정리 (https://velog.io/@frank_kim/HTTP-비연결성-Stateless-Stateful) / velog React 기술면접 3-2 HTTP 프로토콜 (https://velog.io/@yjcoyjco/React-기술면접-3-2.-HTTP-프로토콜)"
+  },
+  {
+    "code": "NETWORK-031",
+    "category": "NETWORK",
+    "topic": "DNS가 UDP를 쓰는 이유와 TCP 전환",
+    "difficulty": 2,
+    "interviewerQuestion": "DNS는 보통 UDP 53번 포트를 쓴다고 하는데요, 왜 TCP가 아니라 UDP를 쓰는지, 그리고 DNS가 TCP를 쓰는 경우는 언제인지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "질의·응답이 작아 핸드셰이크 없는 UDP가 빠르기 때문이고, 응답이 잘리거나(TC) 영역 전송처럼 큰 데이터는 TCP 53을 쓴다",
+        "correct": true
+      },
+      {
+        "text": "DNS는 위변조를 막아야 해서 항상 TCP만 쓰고, UDP 53번 포트는 DHCP가 사용하는 포트라서 DNS와는 아무 관계가 없다",
+        "correct": false
+      },
+      {
+        "text": "UDP는 패킷이 유실되면 운영체제가 알아서 재전송해 주므로, DNS가 TCP를 써야 하는 상황은 존재하지 않는다고 보면 된다",
+        "correct": false
+      },
+      {
+        "text": "DNS는 응답 크기와 관계없이 UDP만 쓰며, 응답이 크면 여러 UDP 패킷으로 나눠 보내고 클라이언트가 순서대로 조립한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "DNS는 작고 빈번한 질의를 핸드셰이크 없이 처리하려고 UDP를 기본으로 씁니다. UDP는 재전송을 보장하지 않으므로 유실 시 리졸버가 타임아웃 후 다시 질의합니다. 응답이 UDP 한도(전통적으로 512바이트, EDNS0로 확장 가능)를 넘으면 TC 플래그로 잘렸음을 알리고 클라이언트가 TCP로 재질의하며, 영역 전송(zone transfer)도 TCP를 씁니다.",
+    "modelAnswer": "DNS는 기본적으로 UDP 53번을 쓰는데, 질의와 응답이 대부분 작아서 패킷 하나로 끝나고, TCP처럼 3-way 핸드셰이크를 하면 이름 하나 찾는 데 왕복이 더 늘기 때문입니다. UDP는 유실을 책임지지 않으니 응답이 안 오면 리졸버가 타임아웃 후 다시 질의하는 식으로 보완합니다. 응답이 UDP로 보낼 수 있는 크기를 넘으면 서버가 TC 플래그로 잘렸다고 알려 주고, 클라이언트가 TCP 53으로 다시 물어봅니다. 또 primary와 secondary 네임서버 사이의 영역 전송처럼 큰 데이터를 신뢰성 있게 옮길 때도 TCP를 씁니다. 그래서 방화벽이나 보안 그룹에서 DNS를 허용할 때 UDP만 열면 큰 응답에서 간헐적으로 실패할 수 있어, TCP 53도 같이 열어 둬야 합니다.",
+    "keywordGroups": [
+      [
+        "udp"
+      ],
+      [
+        "tcp"
+      ],
+      [
+        "핸드셰이크",
+        "handshake",
+        "연결 설정"
+      ],
+      [
+        "tc 플래그",
+        "잘렸",
+        "truncat"
+      ],
+      [
+        "영역 전송",
+        "zone transfer"
+      ]
+    ],
+    "followUps": [
+      "UDP 응답 크기 제한이 512바이트라는 말은 지금도 맞나요? EDNS0는 무엇인가요?",
+      "DNS 질의 결과가 캐시되는 곳은 어디어디인가요?"
+    ],
+    "source": "웹 조사: wikidocs 네트워크 면접 빈출 질문 (https://wikidocs.net/279948) / Microsoft Learn DNS works on TCP and UDP (https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dns-works-on-tcp-and-udp)"
+  },
+  {
+    "code": "NETWORK-032",
+    "category": "NETWORK",
+    "topic": "로드밸런싱 알고리즘과 헬스 체크",
+    "difficulty": 2,
+    "interviewerQuestion": "로드밸런서가 요청을 여러 서버에 나눠 줄 때 어떤 기준으로 서버를 고르는지 알고 계신 알고리즘들을 설명해 주시겠어요? 그리고 서버 한 대가 죽었을 때 로드밸런서는 이걸 어떻게 알아채나요?",
+    "choices": [
+      {
+        "text": "라운드 로빈·가중치·최소 연결·IP 해시 등으로 대상을 고르고, 주기적인 헬스 체크에서 실패한 서버는 대상에서 뺀다",
+        "correct": true
+      },
+      {
+        "text": "로드밸런서는 항상 CPU 사용률이 가장 낮은 서버를 실시간으로 조회해 보내므로, 운영자가 알고리즘을 따로 고를 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "IP 해시는 요청마다 서버를 무작위로 바꿔 부하를 고르게 퍼뜨리는 방식이라, 같은 사용자를 같은 서버로 보내는 데는 쓸 수 없다",
+        "correct": false
+      },
+      {
+        "text": "서버가 죽으면 클라이언트가 에러를 받은 뒤 다른 서버 주소로 직접 재요청해야 하고, 로드밸런서는 서버 상태를 확인하지 않는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "대표 알고리즘은 라운드 로빈, 가중치 라운드 로빈, 최소 연결, IP 해시이고 상황에 따라 고릅니다. IP 해시는 같은 클라이언트를 같은 서버로 보내 세션 고정에 쓰이지만 NAT 뒤 사용자가 많으면 쏠릴 수 있습니다. 로드밸런서는 주기적인 헬스 체크로 비정상 서버를 대상에서 빼므로 클라이언트가 직접 서버를 바꿀 필요가 없습니다.",
+    "modelAnswer": "가장 단순한 라운드 로빈은 서버를 순서대로 돌아가며 보내서, 서버 사양이 같고 요청 처리 시간이 비슷할 때 잘 맞습니다. 서버 성능이 다르면 가중치 라운드 로빈으로 비율을 다르게 주고, 요청마다 처리 시간이 들쭉날쭉하거나 웹소켓처럼 연결이 오래 가면 현재 연결 수가 가장 적은 서버로 보내는 최소 연결 방식이 낫습니다. IP 해시는 클라이언트 IP로 서버를 정해서 같은 사용자를 같은 서버로 보내는데, 회사처럼 NAT 뒤에 많은 사용자가 있으면 한 서버로 쏠릴 수 있습니다. 서버 장애는 로드밸런서가 /actuator/health 같은 경로로 주기적으로 헬스 체크를 해서, 연속으로 실패하면 대상에서 빼고 다시 성공하면 넣는 방식으로 처리합니다. 그래서 헬스 체크 경로는 가볍게 두되, DB까지 확인할지 말지는 장애가 연쇄로 번지지 않게 신중히 정합니다.",
+    "keywordGroups": [
+      [
+        "라운드 로빈",
+        "round robin"
+      ],
+      [
+        "가중치",
+        "weighted"
+      ],
+      [
+        "최소 연결",
+        "least connection"
+      ],
+      [
+        "ip 해시",
+        "ip hash"
+      ],
+      [
+        "헬스 체크",
+        "health check"
+      ]
+    ],
+    "followUps": [
+      "헬스 체크에서 DB 연결까지 확인하면 어떤 문제가 생길 수 있나요?",
+      "스티키 세션을 쓰지 않고도 로그인 상태를 유지하려면 어떻게 하나요?"
+    ],
+    "source": "웹 조사: gyoogle tech-interview-for-developer 로드 밸런싱 (https://github.com/gyoogle/tech-interview-for-developer) / chained-tech-interview-questions 로드 밸런싱 (https://chained-tech-interview-questions.gitbook.io/ctiq/network/load-balancing)"
+  },
+  {
+    "code": "NETWORK-033",
+    "category": "NETWORK",
+    "topic": "3-way handshake가 3번인 이유와 ISN",
+    "difficulty": 3,
+    "interviewerQuestion": "TCP 연결을 맺을 때 왜 2번이 아니라 꼭 3번을 주고받아야 할까요? 그리고 처음 주고받는 시퀀스 번호를 0부터 시작하지 않고 무작위로 정하는 이유도 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "양쪽이 각자의 ISN을 상대가 받았는지 확인하고 옛 SYN에 의한 오연결을 막으려면 3번이 필요하며, ISN은 혼동과 추측 공격을 막으려고 무작위로 정한다",
+        "correct": true
+      },
+      {
+        "text": "서버가 클라이언트의 SYN만 받으면 양방향 통신이 모두 확인되므로 2번으로도 충분하지만, 관례상 ACK를 한 번 더 보낼 뿐이다",
+        "correct": false
+      },
+      {
+        "text": "세 번째 ACK는 서버가 보낸 데이터가 정상 도착했는지 확인하는 용도라서, 데이터를 아직 보내지 않은 연결에서는 생략해도 된다",
+        "correct": false
+      },
+      {
+        "text": "ISN을 무작위로 정하는 이유는 시퀀스 번호가 32비트 범위를 넘어 오버플로되는 것을 막기 위해서이며 보안과는 관계가 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "TCP는 양방향이라 클라이언트와 서버가 각자 ISN을 정하고 상대가 그 값을 받았다는 확인(ACK)을 받아야 합니다. 2-way로는 서버의 ISN이 클라이언트에 제대로 전달됐는지 서버가 확인할 수 없고, 네트워크에 남아 있던 옛 SYN으로 연결이 열리는 문제도 막기 어렵습니다. ISN을 예측 불가하게 정하는 것은 이전 연결의 지연 패킷과의 혼동과 시퀀스 번호 추측 공격을 막기 위해서이며 오버플로와는 관계없습니다.",
+    "modelAnswer": "TCP는 양쪽이 모두 데이터를 보내는 양방향 통신이라, 클라이언트와 서버가 각자 초기 시퀀스 번호인 ISN을 정하고 상대가 그 번호를 받았다는 확인을 받아야 합니다. 클라이언트가 SYN으로 자기 ISN을 보내면 서버는 SYN-ACK로 그걸 확인하면서 자기 ISN을 보내고, 마지막 ACK로 클라이언트가 서버의 ISN을 확인해 줘야 양쪽 모두 확인이 끝납니다. 2번만 하면 서버는 자기 ISN이 전달됐는지 모르고, 네트워크에 떠돌던 옛날 SYN 하나에 서버가 연결을 열어 버리는 문제도 생길 수 있습니다. ISN을 무작위로 정하는 건 같은 포트 조합으로 다시 연결했을 때 이전 연결의 늦게 도착한 패킷이 새 연결 데이터로 섞이지 않게 하고, 공격자가 시퀀스 번호를 추측해 패킷을 끼워 넣는 것을 어렵게 하려는 목적입니다. 참고로 실제로는 SYN-ACK처럼 서버의 SYN과 ACK가 한 패킷에 실리기 때문에 4번이 아니라 3번이 됩니다.",
+    "keywordGroups": [
+      [
+        "isn",
+        "초기 시퀀스 번호",
+        "시퀀스 번호"
+      ],
+      [
+        "양방향"
+      ],
+      [
+        "syn"
+      ],
+      [
+        "ack"
+      ],
+      [
+        "무작위",
+        "랜덤",
+        "random",
+        "추측"
+      ]
+    ],
+    "followUps": [
+      "연결을 끊을 때는 왜 3번이 아니라 4번인가요?",
+      "SYN Flood 공격은 handshake의 어떤 점을 노린 건가요?"
+    ],
+    "source": "웹 조사: CS-Study 3-way handshake 정리 (https://jmxx219.gitbook.io/cs/network/3-way-handshake) / An Introduction to Computer Networks - TCP Issues (https://intronetworks.cs.luc.edu/current/html/tcpB.html)"
+  },
+  {
+    "code": "NETWORK-034",
+    "category": "NETWORK",
+    "topic": "유니캐스트·브로드캐스트·멀티캐스트·애니캐스트",
+    "difficulty": 1,
+    "interviewerQuestion": "네트워크에서 데이터를 보내는 방식으로 유니캐스트, 브로드캐스트, 멀티캐스트, 애니캐스트가 있는데요, 각각 어떻게 다르고 실제로 어디에 쓰이는지 예를 들어 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "1:1, 네트워크 전체, 가입한 그룹, 같은 주소 중 가장 가까운 한 곳으로 보내는 방식이며 ARP는 브로드캐스트, CDN은 애니캐스트를 쓴다",
+        "correct": true
+      },
+      {
+        "text": "브로드캐스트는 인터넷 전체의 모든 호스트에게 패킷을 보내는 방식이라, 라우터를 넘어 전 세계의 네트워크까지 그대로 전달된다",
+        "correct": false
+      },
+      {
+        "text": "멀티캐스트는 같은 패킷을 수신자 수만큼 복사해 각각 유니캐스트로 보내는 방식이라, 유니캐스트와 비교해 효율 차이가 없다",
+        "correct": false
+      },
+      {
+        "text": "애니캐스트는 같은 주소를 가진 모든 서버에 패킷을 동시에 보내고, 그중 가장 먼저 도착한 응답만 골라 사용하는 방식이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "브로드캐스트는 같은 브로드캐스트 도메인(보통 같은 서브넷) 안에서만 퍼지고 라우터가 막습니다. 멀티캐스트는 그룹 주소로 한 번 보내면 네트워크 장비가 필요한 곳에서 복제하는 방식이라 수신자마다 따로 보내는 것보다 효율적입니다. 애니캐스트는 여러 곳이 같은 주소를 쓰되 라우팅상 가장 가까운 한 곳으로만 전달됩니다.",
+    "modelAnswer": "유니캐스트는 송신자와 수신자가 1:1인 방식으로, 브라우저가 서버에 HTTP 요청을 보내는 것처럼 대부분의 인터넷 통신이 여기에 해당합니다. 브로드캐스트는 같은 네트워크 안의 모든 호스트에게 보내는 방식이라, IP에 해당하는 MAC 주소를 묻는 ARP 요청이나 IP를 받기 전 DHCP 서버를 찾는 메시지에 쓰이고, 라우터를 넘어가지 않습니다. 멀티캐스트는 특정 그룹에 가입한 호스트들에게만 보내는 방식으로, IPTV처럼 같은 데이터를 여러 명이 받을 때 송신자가 한 번만 보내면 돼서 효율적입니다. 애니캐스트는 여러 서버가 같은 IP를 갖고, 그중 라우팅상 가장 가까운 한 곳이 응답하는 방식이라 DNS 루트 서버나 CDN이 지연을 줄이고 트래픽을 분산하는 데 씁니다. 브로드캐스트가 많아지면 모든 호스트가 패킷을 처리해야 해서 부담이 커지니, 네트워크를 서브넷이나 VLAN으로 나눠 범위를 줄입니다.",
+    "keywordGroups": [
+      [
+        "유니캐스트",
+        "unicast"
+      ],
+      [
+        "브로드캐스트",
+        "broadcast"
+      ],
+      [
+        "멀티캐스트",
+        "multicast"
+      ],
+      [
+        "애니캐스트",
+        "anycast"
+      ],
+      [
+        "arp",
+        "dhcp"
+      ]
+    ],
+    "followUps": [
+      "브로드캐스트 도메인을 나눈다는 건 무슨 뜻이고 왜 나누나요?",
+      "CDN이 애니캐스트를 쓰면 사용자 입장에서 무엇이 좋아지나요?"
+    ],
+    "source": "웹 조사: 티스토리 네트워크 전송모드 유니캐스트·브로드캐스트·멀티캐스트 (https://dev-with-wish.tistory.com/entry/네트워크-전송모드-유니캐스트-브로드캐스트-멀티캐스트의-이해) / Juniper 멀티캐스트 개요 (https://www.juniper.net/documentation/kr/ko/software/junos/multicast/topics/concept/multicast-ip-overview.html)"
+  },
+  {
+    "code": "NETWORK-035",
+    "category": "NETWORK",
+    "topic": "DHCP 동작 과정",
+    "difficulty": 1,
+    "interviewerQuestion": "노트북을 카페 와이파이에 연결하면 IP 주소를 따로 설정하지 않아도 인터넷이 되잖아요. 이때 IP를 받아 오는 DHCP가 어떤 과정으로 동작하는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "Discover 브로드캐스트 → Offer → Request → ACK 순으로 IP를 임대받고, 서브넷 마스크·게이트웨이·DNS 주소도 함께 받는다",
+        "correct": true
+      },
+      {
+        "text": "노트북이 처음 받은 IP는 그 기기에 영구적으로 고정되므로, 나중에 다른 와이파이에 연결해도 항상 같은 IP 주소를 사용한다",
+        "correct": false
+      },
+      {
+        "text": "DHCP는 TCP 연결을 맺은 뒤에 동작하므로, 클라이언트는 미리 DHCP 서버의 IP 주소를 알고 있어야 주소를 받을 수 있다",
+        "correct": false
+      },
+      {
+        "text": "DHCP는 IP 주소만 알려 주는 프로토콜이라, 게이트웨이와 DNS 서버 주소는 사용자가 운영체제에서 직접 입력해 줘야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "DHCP는 Discover→Offer→Request→ACK(DORA) 4단계로 동작합니다. 클라이언트는 아직 IP가 없고 서버 주소도 모르기 때문에 UDP 브로드캐스트로 시작합니다. 주소는 영구 할당이 아니라 임대(lease)이며, 서브넷 마스크·기본 게이트웨이·DNS 서버 같은 설정도 함께 내려 줍니다.",
+    "modelAnswer": "DHCP는 네트워크에 들어온 기기에 IP 주소와 네트워크 설정을 자동으로 나눠 주는 프로토콜이고, 흔히 DORA라고 부르는 4단계로 동작합니다. 먼저 클라이언트는 아직 IP도 없고 서버 주소도 모르니 Discover 메시지를 브로드캐스트로 뿌리고, 이를 받은 DHCP 서버가 쓸 수 있는 IP를 Offer로 제안합니다. 클라이언트가 그 주소를 쓰겠다고 Request를 보내면 서버가 ACK로 확정하는데, 이때 IP뿐 아니라 서브넷 마스크, 기본 게이트웨이, DNS 서버 주소도 함께 받습니다. 주소는 영구 할당이 아니라 임대 기간이 있어서, 기간이 끝나기 전에 갱신하지 않으면 회수되고 다른 기기에 줄 수 있습니다. 전송은 UDP로 하며, 서버는 67번, 클라이언트는 68번 포트를 씁니다.",
+    "keywordGroups": [
+      [
+        "discover"
+      ],
+      [
+        "offer"
+      ],
+      [
+        "request"
+      ],
+      [
+        "ack"
+      ],
+      [
+        "임대",
+        "lease"
+      ],
+      [
+        "브로드캐스트",
+        "broadcast"
+      ]
+    ],
+    "followUps": [
+      "같은 네트워크에 DHCP 서버가 두 대 있으면 어떤 일이 생길 수 있나요?",
+      "서버처럼 IP가 바뀌면 안 되는 기기는 어떻게 하나요?"
+    ],
+    "source": "웹 조사: Red Hat RHEL 문서 DHCP 트랜잭션 단계 (https://docs.redhat.com/ko/documentation/red_hat_enterprise_linux/9/html/managing_networking_infrastructure_services/dhcp-transaction-phases_providing-dhcp-services) / Glassdoor 면접 질문 DHCP DORA Process (https://www.glassdoor.fr/Entretien/DHCP-DORA-Process-QTN_2502826.htm)"
+  },
+  {
+    "code": "NETWORK-036",
+    "category": "NETWORK",
+    "topic": "허브·스위치·라우터와 게이트웨이",
+    "difficulty": 1,
+    "interviewerQuestion": "네트워크 장비 중 허브, 스위치, 라우터가 각각 어떤 계층에서 무엇을 보고 패킷을 전달하는지 설명해 주시겠어요? 그리고 PC 설정에 있는 기본 게이트웨이는 무슨 역할인지도 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "허브는 모든 포트로 신호를 뿌리고, 스위치는 MAC 주소로, 라우터는 IP와 라우팅 테이블로 전달하며, 게이트웨이는 밖으로 나가는 첫 라우터다",
+        "correct": true
+      },
+      {
+        "text": "스위치는 IP 주소를 보고 서로 다른 네트워크 사이의 경로를 찾고, 라우터는 MAC 주소만 보고 같은 네트워크 안에서 전달한다",
+        "correct": false
+      },
+      {
+        "text": "허브는 MAC 주소를 학습해 목적지 포트로만 데이터를 보내기 때문에, 스위치보다 충돌이 적고 보안 측면에서도 더 유리하다",
+        "correct": false
+      },
+      {
+        "text": "기본 게이트웨이는 도메인 이름을 IP로 바꿔 주는 서버 주소라서, 설정이 틀리면 IP 주소로 직접 접속하는 것만 가능해진다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "허브는 1계층 장비라 주소를 보지 않고 모든 포트로 신호를 보냅니다. L2 스위치는 MAC 주소, 라우터(와 L3 스위치)는 IP 주소를 기준으로 전달하므로 둘의 기준이 바뀐 보기는 틀립니다. 도메인을 IP로 바꾸는 것은 DNS 서버의 역할이고, 기본 게이트웨이는 다른 네트워크로 나가는 첫 라우터입니다.",
+    "modelAnswer": "허브는 물리 계층 장비라 주소를 보지 않고 들어온 신호를 연결된 모든 포트로 그대로 뿌려서, 충돌도 많고 다른 사람 트래픽이 다 보이는 문제가 있습니다. L2 스위치는 데이터 링크 계층에서 프레임의 출발지 MAC 주소를 학습해 MAC 주소 테이블을 만들고, 목적지 MAC이 연결된 포트로만 보내서 같은 네트워크 안의 통신을 효율적으로 합니다. 라우터는 네트워크 계층에서 IP 주소를 보고 라우팅 테이블에 따라 다른 네트워크로 가는 다음 경로를 골라 주는 장비입니다. PC는 목적지 IP가 자기 서브넷 밖이면 패킷을 기본 게이트웨이, 즉 밖으로 나가는 첫 번째 라우터에 보내기 때문에, 게이트웨이 설정이 틀리면 같은 네트워크끼리는 통신이 되는데 인터넷은 안 되는 증상이 납니다. AWS로 치면 서브넷의 라우팅 테이블에 인터넷 게이트웨이나 NAT 게이트웨이를 연결해 주는 것이 같은 개념입니다.",
+    "keywordGroups": [
+      [
+        "허브",
+        "hub"
+      ],
+      [
+        "스위치",
+        "switch"
+      ],
+      [
+        "mac 주소",
+        "mac"
+      ],
+      [
+        "라우터",
+        "router"
+      ],
+      [
+        "라우팅 테이블",
+        "routing table"
+      ],
+      [
+        "게이트웨이",
+        "gateway"
+      ]
+    ],
+    "followUps": [
+      "L3 스위치와 라우터는 무엇이 다른가요?",
+      "같은 서브넷에 있는 PC끼리 통신할 때도 게이트웨이를 거치나요?"
+    ],
+    "source": "웹 조사: CS-Study 라우터 정리 (https://jmxx219.gitbook.io/cs/network/undefined) / ksundong backend-interview-question (URL 입력 시 스위칭 허브·라우터 경유 설명) (https://github.com/ksundong/backend-interview-question)"
+  },
+  {
+    "code": "NETWORK-037",
+    "category": "NETWORK",
+    "topic": "TCP 신뢰성: 시퀀스 번호·ACK·재전송",
+    "difficulty": 2,
+    "interviewerQuestion": "TCP는 신뢰성 있는 전송을 보장한다고 하는데요, 패킷이 중간에 유실되거나 순서가 뒤바뀌어 도착해도 어떻게 데이터를 빠짐없이, 순서대로 받을 수 있는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "시퀀스 번호와 ACK로 받은 위치를 확인하고, 타임아웃이나 중복 ACK 때 재전송하며, 수신 버퍼에서 번호 순으로 재조립한다",
+        "correct": true
+      },
+      {
+        "text": "IP 계층이 유실된 패킷을 감지해 라우터에 재전송을 요청하므로, TCP는 도착한 순서대로 애플리케이션에 넘기기만 하면 된다",
+        "correct": false
+      },
+      {
+        "text": "수신자는 패킷 하나마다 ACK를 하나씩 보내고, 송신자는 그 ACK를 받기 전에는 다음 패킷을 절대 보내지 않는 방식으로만 동작한다",
+        "correct": false
+      },
+      {
+        "text": "TCP는 체크섬으로 손상된 패킷의 내용을 스스로 복구할 수 있어서, 패킷이 통째로 유실된 경우가 아니면 재전송이 필요 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "TCP는 바이트 단위 시퀀스 번호와 누적 ACK, 타임아웃·중복 ACK 기반 재전송, 수신 버퍼 재조립으로 신뢰성을 만듭니다. IP는 비신뢰 프로토콜이라 재전송을 하지 않습니다. 윈도우 안에서는 ACK를 기다리지 않고 여러 세그먼트를 이어 보내며, 체크섬은 오류를 '검출'할 뿐 복구하지 못해 손상된 세그먼트는 버려지고 재전송됩니다.",
+    "modelAnswer": "TCP는 보내는 데이터의 바이트마다 시퀀스 번호를 붙이고, 받는 쪽은 '여기까지 잘 받았으니 다음은 몇 번을 보내 달라'는 의미로 다음에 기대하는 번호를 ACK로 돌려줍니다. 송신자는 보낸 세그먼트마다 타이머를 두고, 정해진 시간 안에 ACK가 안 오면 유실로 보고 재전송합니다. 타임아웃까지 기다리면 느리니, 같은 번호의 중복 ACK가 세 번 오면 중간 세그먼트가 빠졌다고 보고 바로 다시 보내는 빠른 재전송도 있습니다. 순서가 뒤바뀌어 도착한 데이터는 수신 버퍼에 잠시 담아 두었다가 빈 구간이 채워지면 시퀀스 번호 순서대로 애플리케이션에 넘기고, 체크섬으로 손상이 검출된 세그먼트는 버려서 결국 재전송되게 합니다. 그래서 애플리케이션 입장에서는 유실이나 순서 문제를 신경 쓰지 않고 바이트 스트림을 그대로 읽을 수 있습니다.",
+    "keywordGroups": [
+      [
+        "시퀀스 번호",
+        "sequence number",
+        "순서 번호"
+      ],
+      [
+        "ack"
+      ],
+      [
+        "재전송",
+        "retransmission"
+      ],
+      [
+        "타임아웃",
+        "timeout",
+        "타이머"
+      ],
+      [
+        "중복 ack",
+        "빠른 재전송",
+        "fast retransmit"
+      ],
+      [
+        "버퍼",
+        "buffer",
+        "재조립"
+      ]
+    ],
+    "followUps": [
+      "중복 ACK를 한 번이 아니라 세 번 받았을 때 재전송하는 이유는 무엇인가요?",
+      "재전송 타임아웃 값은 고정인가요, 아니면 어떻게 정해지나요?"
+    ],
+    "source": "웹 조사: velog TCP에서 신뢰성을 보장하는 방법 (https://velog.io/@narcoker/네트워크-TCP-에서-신뢰성을-보장하는-방법) / velog 면접 정리 (https://velog.io/@ghi00345/면접-정리)"
+  },
+  {
+    "code": "NETWORK-038",
+    "category": "NETWORK",
+    "topic": "IPv4와 IPv6",
+    "difficulty": 1,
+    "interviewerQuestion": "IPv4 주소가 고갈됐다는 이야기를 들어 보셨을 텐데요, IPv4와 IPv6가 어떻게 다른지, 그리고 IPv4가 부족한데도 지금까지 인터넷이 잘 돌아가는 이유는 무엇인지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "IPv4는 32비트, IPv6는 128비트 주소이고, IPv4 부족은 사설 IP와 NAT로 버텨 왔으며, 둘은 호환되지 않아 듀얼 스택 등으로 공존한다",
+        "correct": true
+      },
+      {
+        "text": "IPv6는 IPv4 주소 뒤에 숫자를 덧붙여 늘린 형식이라 기존 IPv4 장비와 그대로 호환되고, 별도의 전환 기술은 필요하지 않다",
+        "correct": false
+      },
+      {
+        "text": "IPv4를 아직 많이 쓰는 이유는 IPv4가 IPv6보다 보안 기능이 강하기 때문이며, IPv6는 암호화 관련 기능을 지원하지 않는다",
+        "correct": false
+      },
+      {
+        "text": "IPv4 주소가 부족해진 이후로는 공인 IP 하나를 여러 기기가 나눠 쓰는 방식이 프로토콜 차원에서 금지되어 사용할 수 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "IPv4는 32비트(약 43억 개), IPv6는 128비트 주소 체계이고 헤더 형식이 달라 서로 직접 호환되지 않습니다. 그래서 듀얼 스택, 터널링, NAT64 같은 전환 기술을 씁니다. IPv4 고갈은 사설 IP와 NAT로 공인 IP 하나를 여러 기기가 나눠 쓰는 방식으로 완화되어 왔습니다.",
+    "modelAnswer": "IPv4는 32비트 주소라 이론상 약 43억 개밖에 만들 수 없어서 기기가 늘면서 고갈됐고, IPv6는 128비트 주소라 사실상 모든 기기에 공인 주소를 줄 수 있습니다. IPv6는 헤더 구조를 단순하게 정리했고, 주소 자동 구성 같은 기능도 기본으로 갖고 있습니다. 그런데도 IPv4가 계속 쓰일 수 있었던 건 집이나 회사 내부는 사설 IP를 쓰고, 밖으로 나갈 때 NAT가 공인 IP 하나로 바꿔 주는 방식으로 주소를 아껴 왔기 때문입니다. 두 버전은 헤더 형식이 달라 서로 직접 통신이 안 돼서, 장비에 둘 다 설정하는 듀얼 스택이나 NAT64 같은 전환 기술로 공존하고 있습니다. 실무에서는 서버나 로드밸런서에 IPv6를 켰을 때 방화벽 규칙과 로그의 IP 파싱이 IPv6 형식을 처리하는지 같이 확인해야 합니다.",
+    "keywordGroups": [
+      [
+        "32비트",
+        "32bit",
+        "43억"
+      ],
+      [
+        "128비트",
+        "128bit"
+      ],
+      [
+        "nat"
+      ],
+      [
+        "사설 ip",
+        "사설"
+      ],
+      [
+        "듀얼 스택",
+        "dual stack",
+        "nat64",
+        "호환"
+      ]
+    ],
+    "followUps": [
+      "NAT 때문에 생기는 단점에는 어떤 것이 있나요?",
+      "애플리케이션에서 클라이언트 IP를 저장하는 컬럼은 길이를 얼마로 잡아야 할까요?"
+    ],
+    "source": "웹 조사: velog IPv4와 IPv6의 차이점은 무엇인가요? (https://velog.io/@ouk/IPv4와-IPv6의-차이점은-무엇인가요) / AWS IPv4와 IPv6의 차이 (https://aws.amazon.com/ko/compare/the-difference-between-ipv4-and-ipv6/)"
+  },
+  {
+    "code": "NETWORK-039",
+    "category": "NETWORK",
+    "topic": "지연 시간·대역폭·처리량",
+    "difficulty": 2,
+    "interviewerQuestion": "해외 리전에 있는 서버를 쓰는데 회선 대역폭은 충분한데도 API 응답이 느리다는 이야기가 나왔다고 해 볼게요. 지연 시간, 대역폭, 처리량이 각각 무엇인지 구분해서 설명해 주시고, 이 상황을 어떻게 이해하고 개선하시겠어요?",
+    "choices": [
+      {
+        "text": "지연은 오가는 시간, 대역폭은 최대 용량, 처리량은 실제 전달량이며, 먼 리전은 RTT가 커서 왕복 횟수를 줄이거나 가까이 두어야 빨라진다",
+        "correct": true
+      },
+      {
+        "text": "대역폭이 충분하면 지연 시간도 자동으로 줄어들기 때문에, 대역폭이 넉넉한데 응답이 느리다면 원인은 서버 CPU 성능뿐이다",
+        "correct": false
+      },
+      {
+        "text": "처리량은 회선 계약서에 적힌 최대 속도와 항상 같은 값이므로, 처리량이 낮다면 회선 증설을 요청하는 것이 유일한 해결책이다",
+        "correct": false
+      },
+      {
+        "text": "RTT는 한 방향 전송 시간을 뜻하는 값이라 서울과 미국 사이의 물리적 거리와는 관계가 없고, 패킷 크기에만 비례해서 늘어난다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "대역폭은 '파이프 굵기', 지연 시간은 '파이프 길이'에 가깝고 처리량은 실제로 흐른 양이라 셋은 다릅니다. 물리적 거리로 생기는 RTT는 대역폭을 늘려도 줄지 않으며, 작은 요청이 많은 API는 왕복 횟수만큼 RTT가 누적됩니다. 처리량은 지연, 손실, TCP 윈도우, 서버 처리 등 영향으로 대역폭보다 낮을 수 있습니다.",
+    "modelAnswer": "지연 시간은 데이터가 출발해서 도착하기까지 걸리는 시간이고, 요청을 보내고 응답이 돌아오기까지의 왕복 시간을 RTT라고 부릅니다. 대역폭은 회선이 단위 시간에 실어 나를 수 있는 최대량이고, 처리량은 지연이나 패킷 손실, 서버 처리 속도 때문에 실제로 전달되는 양이라 보통 대역폭보다 작습니다. 해외 리전은 물리적 거리 때문에 RTT 자체가 크고, 이건 대역폭을 늘려도 줄지 않아서 TCP·TLS 핸드셰이크와 여러 번의 API 호출처럼 왕복이 많을수록 체감이 나빠집니다. 그래서 커넥션을 재사용해 핸드셰이크를 줄이고, 화면 하나에 필요한 데이터를 여러 번 나눠 부르지 않게 API를 묶거나, 정적 리소스는 CDN에 두고, 사용자가 주로 한국에 있다면 서버를 가까운 리전으로 옮기는 걸 검토하겠습니다. 실제로 원인을 나누려면 브라우저 개발자 도구의 타이밍에서 연결 시간과 서버 대기 시간을 따로 보면 네트워크 문제인지 서버 처리 문제인지 구분할 수 있습니다.",
+    "keywordGroups": [
+      [
+        "지연 시간",
+        "latency",
+        "레이턴시"
+      ],
+      [
+        "대역폭",
+        "bandwidth"
+      ],
+      [
+        "처리량",
+        "throughput"
+      ],
+      [
+        "rtt",
+        "왕복"
+      ],
+      [
+        "cdn",
+        "리전",
+        "커넥션을 재사용"
+      ]
+    ],
+    "followUps": [
+      "대역폭-지연 곱(BDP)이 크면 TCP에서 어떤 문제가 생기나요?",
+      "API 응답 시간 중 네트워크 시간과 서버 처리 시간을 어떻게 나눠서 측정하시겠어요?"
+    ],
+    "source": "웹 조사: AlgoMaster Latency vs Throughput vs Bandwidth (https://algomaster.io/learn/computer-networks/latency-vs-throughput-vs-bandwidth) / AWS 처리량과 지연 시간의 차이 (https://aws.amazon.com/compare/the-difference-between-throughput-and-latency/)"
+  },
+  {
+    "code": "NETWORK-040",
+    "category": "NETWORK",
+    "topic": "URI·URL·URN",
+    "difficulty": 1,
+    "interviewerQuestion": "URI와 URL을 섞어서 쓰는 경우가 많은데요, URI, URL, URN이 각각 무엇이고 어떤 관계인지 설명해 주시겠어요? REST API 문서에서는 왜 URI라는 표현을 많이 쓰는지도 궁금합니다.",
+    "choices": [
+      {
+        "text": "URI는 자원 식별자 전체를 뜻하는 상위 개념이고, URL은 위치로, URN은 고유 이름으로 식별하는 URI의 한 종류다",
+        "correct": true
+      },
+      {
+        "text": "URL이 가장 넓은 개념이고 URI와 URN은 URL의 하위 개념이며, URI는 쿼리 스트링을 뺀 경로 부분만을 따로 부르는 이름이다",
+        "correct": false
+      },
+      {
+        "text": "URI는 HTTP에서만 쓰는 주소이고 URN은 FTP에서 쓰는 주소라서, 사용하는 프로토콜에 따라 이름만 다를 뿐 같은 개념이다",
+        "correct": false
+      },
+      {
+        "text": "URN은 서버 내부의 파일 경로를 뜻하고 URL은 외부에 공개된 주소를 뜻하므로, 두 식별자는 같은 자원을 가리킬 수 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "URI(Uniform Resource Identifier)가 상위 개념이고 그 안에 위치 기반 식별자인 URL과 이름 기반 식별자인 URN이 있습니다. 예를 들어 https://example.com/books/1은 URL이고, urn:isbn:9780141036144는 URN입니다. 프로토콜 종류나 쿼리 포함 여부로 구분하는 개념이 아닙니다.",
+    "modelAnswer": "URI는 자원을 식별하는 문자열을 통틀어 부르는 상위 개념이고, URL과 URN은 그 안에 포함되는 두 가지 방식입니다. URL은 https://example.com/books/1처럼 프로토콜과 호스트, 경로로 자원이 어디에 있는지 위치를 알려 주는 방식이고, URN은 urn:isbn:9780141036144처럼 위치와 상관없이 자원에 붙은 고유한 이름으로 식별하는 방식입니다. URL은 자원이 다른 곳으로 옮겨지면 더는 찾을 수 없다는 한계가 있어서 이름 기반의 URN이 나왔지만, 실제 웹에서는 거의 URL을 씁니다. REST에서는 /members/1/orders처럼 경로가 위치라기보다 '회원 1의 주문'이라는 자원을 식별한다는 의미가 중요해서 URI라는 표현을 많이 씁니다. 실무에서 쓰는 주소는 대부분 URL이면서 동시에 URI라고 보면 됩니다.",
+    "keywordGroups": [
+      [
+        "uri"
+      ],
+      [
+        "url"
+      ],
+      [
+        "urn"
+      ],
+      [
+        "식별",
+        "identifier"
+      ],
+      [
+        "위치",
+        "location"
+      ],
+      [
+        "이름",
+        "name"
+      ]
+    ],
+    "followUps": [
+      "URL에서 스킴, 호스트, 포트, 경로, 쿼리, 프래그먼트는 각각 무엇인가요?",
+      "URL에 한글이나 공백이 들어가면 어떻게 처리되나요?"
+    ],
+    "source": "웹 조사: baeharam Must-Know-About-Frontend (URL과 URN을 포함하는 URI) (https://github.com/baeharam/Must-Know-About-Frontend) / MDN 웹 리소스 식별 (https://developer.mozilla.org/ko/docs/Web/HTTP/Basics_of_HTTP/Identifying_resources_on_the_Web)"
+  },
+  {
+    "code": "NETWORK-041",
+    "category": "NETWORK",
+    "topic": "SYN Flood 공격과 방어",
+    "difficulty": 3,
+    "interviewerQuestion": "TCP 3-way handshake를 악용하는 SYN Flood 공격이 있는데요, 이 공격이 서버의 어떤 점을 노리는지, 그리고 SYN 쿠키 같은 방어 기법이 어떻게 동작하는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "ACK 없는 SYN을 대량으로 보내 반쯤 열린 연결로 SYN 큐를 고갈시키는 공격이고, SYN 쿠키는 상태 대신 서명된 시퀀스 번호로 검증한다",
+        "correct": true
+      },
+      {
+        "text": "이미 맺어진 연결에 FIN 패킷을 대량으로 보내 서버의 정상 연결을 강제로 끊게 만드는 공격이며, 방화벽에서 FIN만 막으면 된다",
+        "correct": false
+      },
+      {
+        "text": "SYN 패킷의 크기를 매우 크게 만들어 서버 대역폭을 가득 채우는 공격이라, 서버 메모리나 연결 대기 큐와는 관계가 없다",
+        "correct": false
+      },
+      {
+        "text": "SYN 쿠키는 브라우저 쿠키에 연결 정보를 저장해 두었다가, 같은 사용자가 재접속할 때 핸드셰이크를 생략하게 해 주는 기법이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "SYN Flood는 핸드셰이크를 끝내지 않은 반개방(half-open) 연결로 서버의 SYN 큐를 고갈시켜 정상 사용자의 연결을 막습니다. 출발지 IP를 위조하면 SYN-ACK가 엉뚱한 곳으로 가서 ACK가 영영 오지 않습니다. SYN 쿠키는 브라우저 쿠키와 무관하며, 서버가 상태를 저장하지 않고 초기 시퀀스 번호에 서명된 정보를 담는 기법입니다.",
+    "modelAnswer": "SYN Flood는 TCP 서버가 SYN을 받으면 SYN-ACK를 보내고 마지막 ACK를 기다리는 동안 그 연결 정보를 SYN 백로그 큐에 보관한다는 점을 노린 서비스 거부 공격입니다. 공격자가 출발지 IP를 위조한 SYN을 대량으로 보내면 ACK가 끝내 오지 않는 반쯤 열린 연결이 큐를 가득 채우고, 그러면 정상 사용자의 SYN은 받아 줄 자리가 없어 접속이 안 됩니다. SYN 쿠키는 큐가 찼을 때 서버가 연결 정보를 저장하지 않고, 연결 정보와 서버만 아는 비밀값으로 만든 값을 SYN-ACK의 초기 시퀀스 번호에 담아 보내는 방식입니다. 정상 클라이언트라면 그 번호에 1을 더한 ACK를 돌려보내니, 서버는 그 값을 검증해서 맞을 때만 연결을 만들어 상태 저장 없이 버틸 수 있습니다. 실무에서는 리눅스 커널 설정과 백로그 크기 조정에 더해, 앞단의 로드밸런서나 클라우드의 DDoS 방어 서비스가 이런 공격을 먼저 흡수하도록 구성하는 경우가 많습니다.",
+    "keywordGroups": [
+      [
+        "syn flood",
+        "syn 플러드"
+      ],
+      [
+        "백로그",
+        "backlog",
+        "큐"
+      ],
+      [
+        "반쯤 열린",
+        "half-open",
+        "반개방"
+      ],
+      [
+        "syn 쿠키",
+        "syn cookie"
+      ],
+      [
+        "시퀀스 번호",
+        "sequence"
+      ]
+    ],
+    "followUps": [
+      "SYN 쿠키를 쓰면 어떤 TCP 기능이 제한될 수 있나요?",
+      "애플리케이션 계층(L7)을 노린 DDoS는 SYN Flood와 어떻게 다르고 어떻게 막나요?"
+    ],
+    "source": "웹 조사: CS-Study 3-way handshake 꼬리질문 (https://jmxx219.gitbook.io/cs/network/3-way-handshake) / arXiv Me Love (SYN-)Cookies: SYN Flood Mitigation (https://arxiv.org/pdf/2003.03221)"
+  },
+  {
+    "code": "NETWORK-042",
+    "category": "NETWORK",
+    "topic": "SSL/TLS 종료(오프로딩)",
+    "difficulty": 2,
+    "interviewerQuestion": "HTTPS 인증서를 스프링 서버에 직접 붙이지 않고 로드밸런서나 Nginx에서 처리하는 구성을 많이 쓰는데요, 이렇게 TLS를 앞단에서 종료하면 어떤 장점이 있고, 무엇을 주의해야 하는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "인증서 관리와 암복호화를 앞단으로 모아 서버를 단순하게 하지만, 내부 구간이 평문이 되고 서버가 원래 스킴을 헤더로 알아야 한다",
+        "correct": true
+      },
+      {
+        "text": "TLS를 앞단에서 종료하면 사용자 브라우저와 로드밸런서 사이도 평문 HTTP가 되므로, 보안이 중요한 서비스에서는 쓸 수 없다",
+        "correct": false
+      },
+      {
+        "text": "앞단에서 TLS를 종료하면 서버까지의 구간도 자동으로 다시 암호화되므로, 뒤쪽 서버는 프록시 뒤에 있다는 걸 신경 쓸 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "TLS 종료는 인증서 비용을 아끼는 목적일 뿐 성능이나 운영상 이점은 없어서, 서버마다 인증서를 따로 두는 것과 차이가 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "TLS 종료(SSL 오프로딩)는 클라이언트와 앞단 사이는 HTTPS를 유지하면서 복호화를 앞단에서 처리하는 구성입니다. 앞단과 백엔드 사이가 평문이 되는 것이 핵심 트레이드오프라 규정이나 보안 요구에 따라 재암호화(SSL 브리징)나 종단 간 암호화를 고릅니다. 서버는 프록시 헤더로 원래 스킴과 클라이언트 IP를 알아야 리다이렉트나 보안 설정이 올바르게 동작합니다.",
+    "modelAnswer": "TLS 종료는 클라이언트와의 HTTPS 연결을 로드밸런서나 Nginx 같은 앞단에서 끝내고, 복호화한 요청을 뒤쪽 서버로 넘기는 구성입니다. 장점은 인증서 발급과 갱신을 한곳에서만 관리하면 되고, 핸드셰이크와 암복호화 같은 연산을 앞단이 맡아 애플리케이션 서버가 비즈니스 로직에만 집중할 수 있다는 점입니다. 대신 앞단과 서버 사이 구간은 평문이 되기 때문에, 그 구간이 외부에 노출되지 않는 사설 네트워크인지 확인하고, 금융처럼 내부 구간도 암호화가 필요하면 다시 암호화해서 보내는 방식을 씁니다. 또 서버 입장에서는 요청이 HTTP로 들어온 것처럼 보여서 리다이렉트 URL이 http로 만들어지거나 Secure 쿠키 판단이 틀릴 수 있으니, X-Forwarded-Proto와 X-Forwarded-For를 신뢰하는 프록시에서만 받아 처리하도록 설정합니다. 저는 AWS에서 ALB에 인증서를 붙이고 EC2는 프라이빗 서브넷에 두어 내부 구간 노출을 줄이는 식으로 구성했습니다.",
+    "keywordGroups": [
+      [
+        "tls 종료",
+        "ssl 종료",
+        "termination",
+        "오프로딩"
+      ],
+      [
+        "인증서",
+        "certificate"
+      ],
+      [
+        "평문"
+      ],
+      [
+        "x-forwarded-proto",
+        "x-forwarded-for",
+        "프록시 헤더"
+      ],
+      [
+        "암호화"
+      ]
+    ],
+    "followUps": [
+      "앞단에서 복호화한 뒤 다시 암호화해서 보내는 방식은 언제 쓰나요?",
+      "L4 로드밸런서에서도 TLS 종료를 할 수 있나요?"
+    ],
+    "source": "웹 조사: AWS Well-Architected PERF05-BP04 로드 밸런싱 및 암호화 오프로딩 (https://docs.aws.amazon.com/ko_kr/wellarchitected/2023-04-10/framework/perf_select_network_encryption_offload.html) / F5 SSL Termination 용어집 (https://www.f5.com/glossary/ssl-termination.html)"
+  },
+  {
+    "code": "NETWORK-043",
+    "category": "NETWORK",
+    "topic": "HTTP 메시지 구조와 Content-Type",
+    "difficulty": 1,
+    "interviewerQuestion": "HTTP 요청과 응답 메시지가 실제로 어떤 구조로 되어 있는지 설명해 주시겠어요? 그리고 프론트에서 JSON을 보냈는데 서버가 415 에러를 돌려줬다면 무엇부터 의심하시겠어요?",
+    "choices": [
+      {
+        "text": "시작 줄·헤더·빈 줄·본문 순서로 구성되며, 415는 본문 형식을 지원하지 않는다는 뜻이라 Content-Type부터 확인한다",
+        "correct": true
+      },
+      {
+        "text": "HTTP 메시지는 본문이 먼저 오고 헤더가 뒤에 붙으며, 415는 요청 본문이 허용 크기를 넘었다는 뜻이라 본문 크기를 줄여야 한다",
+        "correct": false
+      },
+      {
+        "text": "헤더와 본문은 JSON 객체 하나로 묶여 전송되고, 415는 인증 토큰이 만료됐다는 뜻이라 사용자가 다시 로그인해야 해결된다",
+        "correct": false
+      },
+      {
+        "text": "Content-Type은 클라이언트가 받고 싶은 응답 형식을 알리는 헤더라서, 415가 나면 요청 쪽은 그대로 두고 응답 형식만 바꾸면 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "HTTP/1.1 메시지는 시작 줄, 헤더들, 빈 줄(CRLF), 선택적 본문 순서입니다. Content-Type은 이 메시지 본문의 형식을, Accept는 클라이언트가 받고 싶은 응답 형식을 나타냅니다. 415 Unsupported Media Type은 본문 형식 문제이고, 본문이 너무 크면 413, 인증 문제면 401입니다.",
+    "modelAnswer": "HTTP 메시지는 시작 줄, 헤더, 빈 줄, 본문 순서로 되어 있습니다. 요청의 시작 줄에는 POST /orders HTTP/1.1처럼 메서드와 요청 대상, 버전이 들어가고, 응답의 시작 줄에는 HTTP/1.1 201 Created처럼 버전과 상태 코드가 들어갑니다. 그 뒤에 Host, Content-Type, Authorization 같은 헤더가 한 줄씩 오고, 빈 줄로 헤더가 끝났음을 알린 다음 본문이 옵니다. 415는 서버가 이 본문의 미디어 타입을 처리하지 못한다는 뜻이라, 스프링에서 @RequestBody로 JSON을 받는데 요청의 Content-Type이 application/json이 아니라 text/plain이나 form 형식으로 왔는지부터 개발자 도구에서 확인하겠습니다. 비슷하게 헷갈리는 Accept 헤더는 클라이언트가 받고 싶은 응답 형식을 말하는 것이고, 서버가 그 형식을 못 주면 406이 납니다.",
+    "keywordGroups": [
+      [
+        "시작 줄",
+        "start line",
+        "시작 라인"
+      ],
+      [
+        "헤더",
+        "header"
+      ],
+      [
+        "본문",
+        "body",
+        "바디"
+      ],
+      [
+        "content-type"
+      ],
+      [
+        "415"
+      ],
+      [
+        "accept"
+      ]
+    ],
+    "followUps": [
+      "multipart/form-data는 언제 쓰고 JSON과 무엇이 다른가요?",
+      "HTTP/2에서는 이 메시지 구조가 어떻게 바뀌나요?"
+    ],
+    "source": "웹 조사: velog HTTP 메시지, HTTP 기본 정리 (https://velog.io/@minti12/HTTP-메시지-HTTP-기본-정리) / ckck803 네트워크 HTTP 메시지 구조 (https://ckck803.github.io/2021/12/27/computer-science/network/http/http-message)"
   }
 ]

@@ -1839,5 +1839,1416 @@
       "운영 DB에 영향을 주지 않으면서 현실적인 부하 테스트를 하려면 어떻게 하시겠어요?"
     ],
     "source": "웹 조사: AWS 기술 블로그 부하 테스트 / velog SKT강화 AWS 부하 테스트 & private subnet (https://aws.amazon.com/ko/blogs/tech/wonderwall-perform-load-testing)"
+  },
+  {
+    "code": "INFRA-031",
+    "category": "INFRA",
+    "topic": "설계: URL 단축 서비스",
+    "difficulty": 2,
+    "interviewerQuestion": "간단한 설계 문제를 하나 드려 볼게요. bit.ly 같은 URL 단축 서비스를 만든다면 짧은 키는 어떻게 만들고, 리디렉션은 어떻게 처리하시겠어요?",
+    "choices": [
+      {
+        "text": "고유 번호를 Base62로 인코딩해 키를 만들고, 읽기가 압도적이라 매핑을 캐시하며, 클릭 통계가 필요하면 302, 부하를 줄이려면 301을 쓴다",
+        "correct": true
+      },
+      {
+        "text": "원본 URL을 MD5로 해시한 값의 앞 7자리를 쓰면 서로 다른 URL끼리는 절대 겹치지 않으므로, 충돌 확인 없이 바로 저장하면 된다",
+        "correct": false
+      },
+      {
+        "text": "301 리디렉션은 브라우저가 캐시하지 않아 매 클릭이 서버를 거치므로 통계 수집에 가장 유리하고, 반대로 302는 브라우저가 영구히 캐시한다",
+        "correct": false
+      },
+      {
+        "text": "쓰기가 읽기보다 훨씬 많은 서비스라 캐시는 효과가 없고, 짧은 키는 매번 랜덤 문자열을 만든 뒤 DB 전체를 조회해 중복을 확인하는 것이 가장 효율적이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "해시를 잘라 쓰면 충돌이 생길 수 있어 유니크 제약과 재시도가 필요하다. 301은 영구 이동이라 브라우저가 캐시해 이후 클릭이 서버를 거치지 않을 수 있고, 302는 매번 서버를 거쳐 통계에 유리하다. 이 서비스는 대표적인 읽기 중심 서비스라 캐시 효과가 크다.",
+    "modelAnswer": "먼저 하루 생성 건수와 조회 비율 같은 요구사항을 확인하겠지만, 보통 이 서비스는 생성보다 리디렉션 조회가 압도적으로 많은 읽기 중심 서비스입니다. 짧은 키는 DB의 자동 증가 ID나 별도 ID 생성기로 고유 번호를 만든 뒤 숫자와 대소문자 62개 문자로 Base62 인코딩하면 충돌 없이 짧게 만들 수 있고, 7자리면 3조 개가 넘는 조합이 나옵니다. 원본 URL을 해시해서 앞부분만 자르는 방식은 충돌이 생길 수 있어 유니크 제약과 재시도가 필요하고, 순차 ID는 다음 키를 추측할 수 있다는 단점이 있어 필요하면 번호를 섞는 처리를 더합니다. 리디렉션은 키로 원본 URL을 찾아 응답하는데, 301은 브라우저가 캐시해서 서버 부하가 줄지만 이후 클릭을 셀 수 없고, 302는 매번 서버를 거쳐 클릭 통계를 낼 수 있습니다. 조회가 많으니 키와 원본 URL 매핑은 Redis 같은 캐시에 올려 두겠습니다.",
+    "keywordGroups": [
+      [
+        "읽기",
+        "조회"
+      ],
+      [
+        "base62"
+      ],
+      [
+        "충돌"
+      ],
+      [
+        "301"
+      ],
+      [
+        "302"
+      ],
+      [
+        "캐시"
+      ]
+    ],
+    "followUps": [
+      "서버가 여러 대일 때 고유 번호는 어떻게 겹치지 않게 만드시겠어요?",
+      "같은 원본 URL로 단축 요청이 여러 번 오면 같은 키를 돌려줘야 할까요?",
+      "만료된 링크나 악성 URL은 어떻게 처리하시겠어요?"
+    ],
+    "source": "웹 조사: seunggwan gitbook '가상 면접 사례로 배우는 대규모 시스템 설계 기초 - 8. URL 단축기 설계' (https://seunggwan.gitbook.io/blog/book/system-design-interview-1/8) / 웹 조사: maily devpill URL 단축 설계 면접 (https://maily.so/devpill/posts/g1o4512lrve)"
+  },
+  {
+    "code": "INFRA-032",
+    "category": "INFRA",
+    "topic": "설계: 조회수 집계",
+    "difficulty": 2,
+    "interviewerQuestion": "게시글 조회수를 매 요청마다 UPDATE post SET view_count = view_count + 1로 올리고 있는데, 인기 글에 트래픽이 몰리면서 DB가 버거워졌다고 해 볼게요. 어떻게 개선하시겠어요?",
+    "choices": [
+      {
+        "text": "Redis INCR로 원자적으로 누적했다가 주기적으로 DB에 모아 반영하되, 읽기와 초기화를 원자적으로 묶어 유실을 막고 중복 조회는 TTL 키로 거른다",
+        "correct": true
+      },
+      {
+        "text": "SELECT로 현재 값을 먼저 읽고 애플리케이션에서 1을 더해 UPDATE하면 락 잡는 시간이 짧아지므로, 동시 요청에서도 정확하고 DB 부하도 줄어든다",
+        "correct": false
+      },
+      {
+        "text": "조회수 컬럼에 인덱스를 하나 추가하면 UPDATE 속도가 빨라지므로, 지금 구조는 그대로 두고 인덱스만 추가해도 문제는 해결된다",
+        "correct": false
+      },
+      {
+        "text": "Redis에 누적한 값을 DB에 반영할 때는 GET으로 읽은 뒤 별도로 DEL하면 되고, 그 사이에 들어온 조회는 다음 주기에 자연스럽게 반영된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "조회수처럼 쓰기가 몰리는 카운터는 모아서 반영하는 쓰기 지연 방식이 효과적이다. SELECT 후 UPDATE는 갱신 손실을 만들고, 인덱스는 오히려 UPDATE 비용을 늘린다. GET과 DEL을 따로 하면 그 사이에 들어온 증가분이 DEL로 함께 지워진다.",
+    "modelAnswer": "조회수는 몇 분 늦게 반영돼도 괜찮은 데이터라서, 매 요청마다 DB의 같은 행을 갱신하지 않고 모아서 쓰는 쪽으로 바꾸겠습니다. 조회가 오면 Redis에 INCR로 글별 카운트를 올리는데, INCR은 단일 명령이라 동시에 요청이 와도 원자적으로 증가합니다. 그리고 스케줄러가 몇 분마다 쌓인 값을 DB에 한 번에 반영하는데, 이때 GET과 DEL을 따로 하면 그 사이에 들어온 증가분이 사라지므로 GETDEL이나 Lua 스크립트로 읽기와 초기화를 원자적으로 처리합니다. 새로고침으로 조회수를 부풀리는 걸 막으려면 사용자나 IP와 글 ID로 만든 키를 TTL과 함께 SET NX로 걸어, 일정 시간 안의 중복 조회는 세지 않습니다. Redis 장애 시 반영 전 값이 일부 유실될 수 있다는 점은 조회수라서 감수할 수 있는 트레이드오프라고 말씀드리겠습니다.",
+    "keywordGroups": [
+      [
+        "incr"
+      ],
+      [
+        "원자"
+      ],
+      [
+        "스케줄러"
+      ],
+      [
+        "getdel",
+        "lua"
+      ],
+      [
+        "중복 조회",
+        "set nx"
+      ],
+      [
+        "유실",
+        "트레이드오프"
+      ]
+    ],
+    "followUps": [
+      "DB 반영 주기를 1분과 10분 중 고른다면 무엇을 보고 정하시겠어요?",
+      "좋아요 수처럼 사용자가 취소할 수 있는 카운트는 조회수와 무엇이 다를까요?"
+    ],
+    "source": "웹 조사: 기술 블로그 'GET과 DEL 사이, 그 사이 사라진 조회수' (https://imkh817.github.io/posts/GET%EA%B3%BC-DEL-%EC%82%AC%EC%9D%B4,-%EA%B7%B8-%EC%82%AC%EC%9D%B4-%EC%82%AC%EB%9D%BC%EC%A7%84-%EC%A1%B0%ED%9A%8C%EC%88%98) / 웹 조사: velog 'Redis를 활용한 조회수 집계 시스템 구축' (https://velog.io/@dev_hyjang/조회수-수집)"
+  },
+  {
+    "code": "INFRA-033",
+    "category": "INFRA",
+    "topic": "설계: 최근 1시간 실시간 랭킹",
+    "difficulty": 3,
+    "interviewerQuestion": "'최근 1시간 인기 검색어 TOP 10'을 실시간으로 보여 주는 기능을 만든다면 어떻게 설계하시겠어요? 전체 누적 랭킹과는 무엇이 다른지도 궁금합니다.",
+    "choices": [
+      {
+        "text": "분 단위 버킷별 Sorted Set에 ZINCRBY로 쌓고, 최근 버킷을 ZUNIONSTORE로 합친 상위 N개를 짧게 캐시하며 버킷마다 TTL을 둔다",
+        "correct": true
+      },
+      {
+        "text": "검색 로그 테이블에서 요청마다 최근 1시간 데이터를 GROUP BY와 ORDER BY로 집계하면, 인덱스만 있으면 트래픽과 관계없이 충분히 빠르다",
+        "correct": false
+      },
+      {
+        "text": "Sorted Set 하나에 모든 검색어 점수를 계속 누적해 두면 최근 1시간 순위가 자동으로 계산되므로, 시간 구간을 따로 나눌 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "Sorted Set 키에 TTL 1시간을 걸어 두면 1시간이 지난 검색 기록만 멤버별로 하나씩 자동으로 빠지므로, 키 하나로 슬라이딩 윈도우가 구현된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "최근 구간 랭킹은 오래된 점수가 빠져야 해서 단일 누적 키로는 안 되고, 시간 버킷으로 나눠 합치는 방식이 일반적이다. Redis TTL은 키 전체에 걸리며 Sorted Set의 멤버별로 만료되지 않는다. 요청마다 DB에서 집계하면 트래픽이 몰릴 때 버티기 어렵다.",
+    "modelAnswer": "누적 랭킹은 Sorted Set 하나에 점수를 계속 더하면 되지만, 최근 1시간 랭킹은 오래된 점수가 빠져야 한다는 게 핵심 차이입니다. 그래서 검색이 들어오면 분 단위 같은 시간 버킷별 키, 즉 분마다 다른 Sorted Set에 ZINCRBY로 점수를 올리겠습니다. 조회할 때는 최근 60개 버킷을 ZUNIONSTORE로 합쳐 상위 10개를 가져오는데, 요청마다 합치면 비용이 크니 합친 결과를 몇 초에서 1분 정도 캐시해 두고 그걸 보여 주겠습니다. TTL은 키 전체에 걸리고 멤버별로 만료되지 않기 때문에, 버킷 키마다 TTL을 걸어 시간이 지난 버킷이 통째로 사라지게 합니다. 버킷을 작게 나눌수록 정확하지만 합칠 키가 많아지는 트레이드오프가 있고, 같은 사용자의 반복 검색 같은 어뷰징은 사용자별 제한으로 따로 거르겠습니다.",
+    "keywordGroups": [
+      [
+        "버킷"
+      ],
+      [
+        "zincrby"
+      ],
+      [
+        "zunionstore"
+      ],
+      [
+        "캐시"
+      ],
+      [
+        "ttl"
+      ],
+      [
+        "트레이드오프"
+      ]
+    ],
+    "followUps": [
+      "Redis Cluster에서는 여러 버킷 키를 합칠 때 어떤 제약이 있을까요?",
+      "시간이 지날수록 점수를 서서히 낮추는 방식은 어떻게 구현하시겠어요?"
+    ],
+    "source": "웹 조사: velog 'Redis ZSET 기반 실시간 랭킹 시스템' (https://velog.io/@praesentia-ykm/WIL-Redis-ZSET-기반-실시간-랭킹-시스템) / 웹 조사: Redis 공식 문서 ZUNIONSTORE (https://redis.io/docs/latest/commands/zunionstore/)"
+  },
+  {
+    "code": "INFRA-034",
+    "category": "INFRA",
+    "topic": "설계: 대량 트래픽 선착순 쿠폰 (락 없이)",
+    "difficulty": 3,
+    "interviewerQuestion": "선착순 쿠폰 100장을 10시 정각에 여는데 순간적으로 수만 건의 요청이 몰린다고 해 볼게요. 분산 락으로 하나씩 처리하면 너무 느리다는 의견이 나왔는데, 락 없이 수량과 중복 발급을 어떻게 지키시겠어요?",
+    "choices": [
+      {
+        "text": "SADD로 중복 참여를 거르고 INCR 결과가 100 이하인 요청만 통과시킨 뒤, 통과 건만 큐로 DB에 저장하고 유니크 제약을 최종 방어선으로 둔다",
+        "correct": true
+      },
+      {
+        "text": "DB에서 발급 건수를 COUNT로 조회해 100 미만이면 INSERT하면 되고, 메서드에 트랜잭션만 걸어 두면 동시 요청에서도 정확히 100장만 발급된다",
+        "correct": false
+      },
+      {
+        "text": "Redis에서 GET으로 현재 발급 수를 읽어 100 미만이면 애플리케이션에서 1을 더해 SET으로 저장하면, Redis는 싱글 스레드라서 항상 정확하다",
+        "correct": false
+      },
+      {
+        "text": "요청을 모두 Kafka에 넣어 두고 컨슈머를 최대한 많이 띄워 병렬로 DB에 INSERT하면, 발급 순서와 수량은 Kafka가 자동으로 보장해 준다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "COUNT 후 INSERT나 GET 후 SET은 확인과 갱신 사이에 다른 요청이 끼어들 수 있어 초과 발급이 생긴다. Redis가 명령을 하나씩 처리해도 여러 명령 사이의 원자성은 보장되지 않는다. Kafka는 파티션 안의 순서만 보장하며 수량 제한은 해 주지 않는다.",
+    "modelAnswer": "핵심은 수만 건 중 100건만 빠르게 걸러 내고, 무거운 DB 작업은 그 100건에만 하는 겁니다. 먼저 사용자 ID를 Redis Set에 SADD해서 반환값이 0이면 이미 참여한 사용자로 보고 거절합니다. 그다음 INCR로 발급 카운터를 올려 반환값이 100 이하인 요청만 통과시키는데, INCR은 단일 명령이라 원자적이어서 락 없이도 정확히 100명까지만 통과합니다. GET으로 읽고 비교한 뒤 SET하는 식으로 나누면 그 사이에 다른 요청이 끼어들어 초과 발급이 생기므로, 여러 단계를 꼭 묶어야 하면 Lua 스크립트로 처리합니다. 통과한 요청은 Kafka 같은 큐로 넘겨 워커가 DB에 저장하고, 쿠폰-사용자 유니크 제약을 최종 방어선으로 두며, 큐 전송 실패로 Redis와 DB가 어긋나는 경우는 배치로 대조해 보정하겠습니다.",
+    "keywordGroups": [
+      [
+        "sadd"
+      ],
+      [
+        "incr"
+      ],
+      [
+        "원자"
+      ],
+      [
+        "lua"
+      ],
+      [
+        "큐",
+        "kafka"
+      ],
+      [
+        "유니크 제약"
+      ]
+    ],
+    "followUps": [
+      "Redis에서는 통과했는데 DB 저장이 실패하면 사용자에게는 뭐라고 응답하시겠어요?",
+      "Redis 서버가 이벤트 도중에 죽으면 어떻게 되나요?"
+    ],
+    "source": "웹 조사: velog '선착순 문제' (https://velog.io/@paramkim/선착순-문제) / 웹 조사: gitbook '실습으로 배우는 선착순 이벤트 시스템' (https://develop-footprint.gitbook.io/o/system-architecture/first-come-first-served)"
+  },
+  {
+    "code": "INFRA-035",
+    "category": "INFRA",
+    "topic": "설계: Presigned URL 업로드 이후 처리",
+    "difficulty": 2,
+    "interviewerQuestion": "프로필 사진이나 게시글 이미지를 Presigned URL로 클라이언트가 S3에 직접 올리게 했다고 해 볼게요. 서버는 업로드가 정말 끝났는지 어떻게 알고, 썸네일 생성이나 올리기만 하고 버려진 파일은 어떻게 처리하시겠어요?",
+    "choices": [
+      {
+        "text": "발급 시 대기 상태로 기록하고, 완료는 스토리지 이벤트나 객체 확인으로 확정하며, 썸네일은 비동기 워커로, 오래된 대기 파일은 배치로 정리한다",
+        "correct": true
+      },
+      {
+        "text": "Presigned URL을 발급한 순간 업로드가 끝난 것으로 보고 DB에 완료로 저장하면 되고, 실제로 파일이 스토리지에 올라왔는지는 확인할 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "썸네일은 업로드 완료 API 안에서 원본을 내려받아 동기로 만들어야 하며, 비동기로 처리하면 사용자가 업로드한 원본 이미지를 아예 볼 수 없게 된다",
+        "correct": false
+      },
+      {
+        "text": "Presigned URL은 만료 시간 없이 영구히 쓸 수 있으므로, 같은 URL을 여러 사용자에게 재사용하면 발급 비용을 줄이고 서버 부하도 낮출 수 있다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "URL 발급은 업로드 권한을 준 것일 뿐 업로드 완료가 아니며, 클라이언트의 완료 알림은 누락되거나 조작될 수 있다. Presigned URL은 만료 시간이 있고 가진 사람 누구나 쓸 수 있어 짧게 두는 게 권장된다. 썸네일 같은 무거운 작업은 비동기로 분리하는 것이 일반적이다.",
+    "modelAnswer": "Presigned URL을 발급할 때 서버가 UUID로 객체 키를 정하고 DB에 업로드 대기 상태로 먼저 기록해 두겠습니다. 업로드 완료는 클라이언트의 완료 API 호출만 믿으면 호출이 누락되거나 조작될 수 있어서, S3 업로드 이벤트를 받아 확정하거나 완료 요청이 오면 서버가 객체 존재와 크기, 콘텐츠 타입을 직접 확인한 뒤 완료로 바꿉니다. 썸네일 생성처럼 무거운 작업은 업로드 이벤트를 큐로 받아 워커가 비동기로 처리하고, 처리 전까지는 원본이나 기본 이미지를 보여 줍니다. 올리기만 하고 게시글 저장은 안 한 고아 파일은 대기 상태로 일정 시간이 지난 레코드를 배치로 찾아 지우거나, 스토리지의 수명 주기 정책으로 정리하겠습니다. URL 만료 시간은 짧게 두고, 허용 크기와 타입은 업로드 후 검증해서 어긋나면 파일을 지우겠습니다.",
+    "keywordGroups": [
+      [
+        "대기 상태"
+      ],
+      [
+        "완료"
+      ],
+      [
+        "이벤트"
+      ],
+      [
+        "비동기",
+        "워커"
+      ],
+      [
+        "고아 파일"
+      ],
+      [
+        "만료"
+      ]
+    ],
+    "followUps": [
+      "업로드 이벤트가 두 번 들어오면 썸네일 처리는 어떻게 되나요?",
+      "이미지를 내려줄 때는 S3에서 바로 줄까요, CDN을 앞에 둘까요?"
+    ],
+    "source": "웹 조사: 기술 블로그 'Presigned URL + EventBridge 기반 파일 업로드 아키텍처' (https://dj258255.github.io/IT-Oasis/blog/project/orakgarak/presigned-url-eventbridge-upload) / 웹 조사: AWS 한국 블로그 '웹·모바일에서 S3로 직접 업로드하기' (https://aws.amazon.com/ko/blogs/korea/uploading-to-amazon-s3-directly-from-a-web-or-mobile-application)"
+  },
+  {
+    "code": "INFRA-036",
+    "category": "INFRA",
+    "topic": "설계: 처리율 제한 알고리즘 비교와 분산 원자성",
+    "difficulty": 3,
+    "interviewerQuestion": "API에 '사용자당 1분에 100번' 제한을 걸려고 하는데요, 고정 윈도우, 슬라이딩 윈도우, 토큰 버킷이 어떻게 다른지, 그리고 서버가 여러 대일 때 Redis로 구현하면 무엇을 조심해야 하는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "고정 윈도우는 경계에서 한도의 두 배까지 통과할 수 있고, 토큰 버킷은 버스트를 허용하며 평균을 제한하고, Redis에선 확인·갱신을 원자적으로 묶는다",
+        "correct": true
+      },
+      {
+        "text": "고정 윈도우는 매분 카운터를 0으로 초기화하므로, 어떤 순간을 기준으로 잡아도 1분 동안 100번을 넘는 요청이 통과할 수 없는 가장 정확한 방식이다",
+        "correct": false
+      },
+      {
+        "text": "토큰 버킷은 들어온 요청을 큐에 넣어 일정한 속도로만 내보내는 방식이라서, 순간적으로 요청이 몰리는 버스트는 전혀 허용하지 않는다",
+        "correct": false
+      },
+      {
+        "text": "Redis는 싱글 스레드이므로 애플리케이션에서 GET으로 값을 읽고 비교한 다음 INCR을 따로 호출해도, 여러 서버 사이에서 경쟁 상태는 생기지 않는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "고정 윈도우는 구간 경계 양쪽에 요청이 몰리면 짧은 시간에 한도의 최대 두 배가 통과한다. 큐에 담아 일정 속도로 내보내는 것은 리키 버킷이고, 토큰 버킷은 버킷 크기만큼 버스트를 허용한다. Redis가 명령을 하나씩 처리해도 여러 명령 사이에는 다른 요청이 끼어들 수 있다.",
+    "modelAnswer": "고정 윈도우는 1분 단위 카운터를 두는 가장 단순한 방식인데, 0분 59초에 100번, 1분 0초에 100번이 오면 2초 사이에 200번이 통과하는 경계 문제가 있습니다. 슬라이딩 윈도우는 요청 시각 기록이나 직전 구간 카운터를 비율로 섞어 최근 1분을 기준으로 세서 이 문제를 줄이고, 시각을 다 기록하는 로그 방식은 정확하지만 요청 수만큼 메모리를 씁니다. 토큰 버킷은 일정 속도로 토큰을 채우고 요청마다 하나씩 쓰는 방식이라, 버킷 크기만큼 버스트를 허용하면서 평균 속도를 제한합니다. 서버가 여러 대면 카운터를 Redis에 두는데, GET으로 읽고 비교한 뒤 INCR을 따로 보내면 두 서버가 같은 값을 읽고 둘 다 통과시킬 수 있어서, 읽기와 비교와 갱신을 Lua 스크립트로 원자적으로 묶습니다. 그리고 Redis 장애 시 요청을 모두 막을지 통과시킬지 정책도 미리 정해 두겠습니다.",
+    "keywordGroups": [
+      [
+        "고정 윈도우"
+      ],
+      [
+        "경계"
+      ],
+      [
+        "슬라이딩 윈도우"
+      ],
+      [
+        "토큰 버킷"
+      ],
+      [
+        "버스트"
+      ],
+      [
+        "lua",
+        "원자"
+      ]
+    ],
+    "followUps": [
+      "Redis에 장애가 나면 요청을 막는 쪽과 통과시키는 쪽 중 무엇을 고르시겠어요?",
+      "API 게이트웨이에서 제한하는 것과 애플리케이션에서 제한하는 것은 어떻게 다른가요?"
+    ],
+    "source": "웹 조사: gitbook '가상 면접 사례로 배우는 대규모 시스템 설계 기초 - 4. Rate Limiter' (https://wonjoon.gitbook.io/joons-til/books/learning-the-basics-of-large-scale-system-design-through-virtual-interview-cases/4.-rate-limiter) / 웹 조사: Redis 튜토리얼 'Rate limiting' (https://redis.io/tutorials/howtos/ratelimiting/)"
+  },
+  {
+    "code": "INFRA-037",
+    "category": "INFRA",
+    "topic": "설계: 채팅 서버 스케일아웃과 메시지 순서·유실",
+    "difficulty": 3,
+    "interviewerQuestion": "WebSocket으로 만든 채팅 서버를 트래픽 때문에 두 대로 늘렸더니, 같은 채팅방인데 다른 서버에 붙은 사용자에게는 메시지가 안 간다고 해 볼게요. 왜 그렇고, 메시지 유실이나 순서 문제까지 고려하면 어떻게 설계하시겠어요?",
+    "choices": [
+      {
+        "text": "구독 정보가 서버 메모리에만 있어서이므로, 메시지를 DB에 먼저 저장한 뒤 브로커로 모든 서버에 전파하고 순서와 재동기화는 저장된 ID로 한다",
+        "correct": true
+      },
+      {
+        "text": "로드밸런서가 라운드 로빈으로 메시지를 모든 서버에 복제해 주므로, 스티키 세션 설정만 꺼 두면 다른 서버에 붙은 사용자에게도 메시지가 전달된다",
+        "correct": false
+      },
+      {
+        "text": "Redis Pub/Sub은 메시지를 저장해 두고 구독자가 확인 응답을 보낼 때까지 재전송하므로, Pub/Sub만 붙이면 유실과 재접속 문제가 모두 해결된다",
+        "correct": false
+      },
+      {
+        "text": "WebSocket은 TCP 기반이라 서버가 여러 대여도 채팅방 전체의 메시지 순서가 항상 보장되므로, 순서를 위한 별도 ID나 저장소 기준은 필요 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "로드밸런서는 연결을 배분할 뿐 메시지를 복제하지 않는다. Redis Pub/Sub은 저장과 확인 응답이 없어 구독자가 그 순간 없으면 메시지가 사라진다. TCP는 연결 하나 안의 순서만 보장하므로, 여러 서버를 거치는 채팅방 전체 순서는 저장소 기준 ID로 정해야 한다.",
+    "modelAnswer": "WebSocket 연결과 스프링의 SimpleBroker 같은 인메모리 브로커의 구독 정보는 각 서버 메모리에만 있어서, 서버 A로 들어온 메시지는 서버 B에 연결된 사용자를 모르기 때문입니다. 그래서 서버들 사이에 Redis Pub/Sub이나 외부 메시지 브로커를 두고, 메시지를 받은 서버가 채널에 발행하면 모든 서버가 받아 자기에게 연결된 사용자에게만 보내게 하겠습니다. 다만 Redis Pub/Sub은 저장도 재전송도 하지 않아 그 순간 연결이 끊긴 사용자는 메시지를 놓치므로, 메시지는 먼저 DB에 저장하고 나서 전파합니다. 순서는 서버마다 시계가 조금씩 다를 수 있어 저장할 때 방별로 증가하는 메시지 ID를 기준으로 정하고, 클라이언트는 재접속하면 마지막으로 받은 메시지 ID 이후를 API로 조회해 빈 구간을 채웁니다. 읽음 처리도 사용자별 마지막으로 읽은 메시지 ID를 저장해 안 읽은 개수를 계산하겠습니다.",
+    "keywordGroups": [
+      [
+        "메모리"
+      ],
+      [
+        "pub/sub",
+        "브로커"
+      ],
+      [
+        "저장"
+      ],
+      [
+        "메시지 id"
+      ],
+      [
+        "재접속"
+      ],
+      [
+        "읽음"
+      ]
+    ],
+    "followUps": [
+      "사용자가 앱을 닫아 오프라인일 때는 푸시 알림을 어떻게 연결하시겠어요?",
+      "Redis Pub/Sub 대신 Kafka나 Redis Stream을 쓰면 무엇이 달라지나요?"
+    ],
+    "source": "웹 조사: 기술 블로그 '소켓 서버 스케일아웃의 문제점' (https://sehako.github.io/spring/websocket/live-chat-server-with-stomp-05) / 웹 조사: 기술 블로그 '채팅 메시지 순서 보장' (https://dj258255.github.io/IT-Oasis/blog/project/joying/chat-message-ordering)"
+  },
+  {
+    "code": "INFRA-038",
+    "category": "INFRA",
+    "topic": "설계: 뉴스피드 팬아웃 (쓰기 시점 vs 읽기 시점)",
+    "difficulty": 3,
+    "interviewerQuestion": "인스타그램처럼 팔로우한 사람들의 게시글을 모아 보여 주는 피드를 만든다면, 글을 쓸 때 팔로워 피드에 미리 넣어 둘지, 피드를 열 때 모아 올지 어떻게 정하시겠어요? 팔로워가 수백만 명인 계정이 있다면요?",
+    "choices": [
+      {
+        "text": "읽기가 많아 기본은 쓸 때 팔로워 피드에 미리 넣고, 팔로워가 매우 많은 계정의 글만 읽을 때 가져와 합치는 하이브리드로 쓰기 폭증을 피한다",
+        "correct": true
+      },
+      {
+        "text": "피드를 열 때 모으는 방식은 팔로우 수와 관계없이 항상 쿼리 한 번이면 끝나므로, 팔로워가 많은 계정이 있어도 성능 문제는 전혀 생기지 않는다",
+        "correct": false
+      },
+      {
+        "text": "글을 쓸 때 미리 넣는 방식은 게시글을 한 번만 저장하는 구조라서, 팔로워가 수백만 명인 계정이라도 쓰기 비용은 일반 계정과 똑같다",
+        "correct": false
+      },
+      {
+        "text": "피드는 모든 사용자의 게시글을 한 테이블에 넣고 전체를 시간순으로 정렬해 보여 주면 되므로, 팔로우 관계는 설계에서 고려할 필요가 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "쓰기 시점 팬아웃은 팔로워 수만큼 피드 항목을 써야 해서 팔로워가 많은 계정에서 쓰기 폭증이 생기고, 읽기 시점 팬아웃은 팔로우한 계정이 많을수록 읽기 비용이 커진다. 그래서 두 방식을 계정 특성에 따라 섞는 하이브리드가 흔한 답이다.",
+    "modelAnswer": "글을 쓸 때 팔로워들의 피드 목록에 미리 넣어 두는 fan-out on write는 피드를 열 때 이미 만들어진 목록만 읽으면 돼서 빠르지만, 팔로워가 많을수록 글 하나에 쓰기가 그만큼 늘어납니다. 반대로 피드를 열 때 팔로우한 사람들의 최신 글을 모아 정렬하는 fan-out on read는 쓰기는 가볍지만, 팔로우가 많은 사용자일수록 읽을 때마다 비용과 지연이 큽니다. 보통 피드는 쓰기보다 읽기가 훨씬 많아서 기본은 미리 넣는 방식으로 하고, 피드 목록은 Redis 같은 캐시에 게시글 ID만 최근 몇백 개 정도 저장합니다. 다만 팔로워가 수백만 명인 계정은 글 하나에 수백만 번의 쓰기가 생기므로, 일정 기준 이상 계정의 글은 미리 넣지 않고 피드를 읽을 때 따로 가져와 합치는 하이브리드로 처리하겠습니다. 미리 넣는 작업은 글 작성 요청 안에서 하지 않고 큐로 넘겨 비동기로 처리하겠습니다.",
+    "keywordGroups": [
+      [
+        "fan-out on write",
+        "미리 넣"
+      ],
+      [
+        "fan-out on read"
+      ],
+      [
+        "쓰기"
+      ],
+      [
+        "읽기"
+      ],
+      [
+        "하이브리드"
+      ],
+      [
+        "비동기",
+        "큐"
+      ]
+    ],
+    "followUps": [
+      "한동안 접속하지 않은 사용자에게도 피드를 계속 미리 넣어 줘야 할까요?",
+      "팔로우를 끊으면 이미 들어간 피드 항목은 어떻게 처리하시겠어요?"
+    ],
+    "source": "웹 조사: KodeKloud 'News Feed: The Celebrity Problem' (https://notes.kodekloud.com/docs/System-Design-for-Interview-Prep/Fan-Out-One-Event-Many-Readers/News-Feed-The-Celebrity-Problem/page) / 웹 조사: DEV Community 'How a News Feed Works: Fanout on Write vs Fanout on Read' (https://dev.to/roni_das_b1b76c5ee6583027/how-a-news-feed-works-fanout-on-write-vs-fanout-on-read-3lle)"
+  },
+  {
+    "code": "INFRA-039",
+    "category": "INFRA",
+    "topic": "설계: 트래픽 폭주 대비 대기열",
+    "difficulty": 3,
+    "interviewerQuestion": "콘서트 티켓 오픈처럼 순간적으로 수십만 명이 몰리는 서비스에 '현재 대기 순번 1,234번' 같은 대기열을 붙인다면 어떻게 설계하시겠어요?",
+    "choices": [
+      {
+        "text": "진입 시각을 점수로 Sorted Set에 넣어 ZRANK로 순번을 주고, 처리 가능한 인원만 꺼내 TTL 있는 입장 토큰을 발급한다",
+        "correct": true
+      },
+      {
+        "text": "모든 요청을 그대로 예매 API로 보내고 DB 커넥션 풀을 대기열처럼 활용하면, 커넥션을 기다리는 순서가 곧 사용자의 대기 순번이 된다",
+        "correct": false
+      },
+      {
+        "text": "대기 순번은 클라이언트가 접속한 시각을 브라우저에서 계산해 보여 주면 되므로, 서버에서 사용자들의 순서를 따로 관리할 필요는 없다",
+        "correct": false
+      },
+      {
+        "text": "대기열을 통과한 사용자는 입장 기록을 영구 보관해야 하므로, 입장 토큰에는 만료 시간을 두지 않고 예매 기간이 끝날 때까지 계속 유지한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "대기열의 목적은 뒤쪽 시스템이 감당할 만큼만 들여보내는 것이다. 커넥션 풀 대기는 순서를 보여 줄 수 없고 타임아웃과 장애로 이어진다. 순번은 서버가 관리해야 공정하며, 입장 토큰에 만료가 없으면 들어와서 아무것도 안 하는 사용자가 자리를 계속 차지한다.",
+    "modelAnswer": "핵심은 예매 시스템이 감당할 수 있는 인원만 들여보내고 나머지는 가볍게 기다리게 하는 겁니다. 사용자가 들어오면 진입 시각을 점수로 Redis Sorted Set에 ZADD하고, ZRANK로 앞에 몇 명이 있는지 순번을 알려 줍니다. 스케줄러가 몇 초마다 처리 가능한 인원만큼 앞에서 꺼내 TTL이 있는 입장 토큰을 발급하고, 예매 API는 유효한 토큰이 있는 요청만 받습니다. 토큰에 만료를 두는 이유는 들어와 놓고 아무것도 안 하는 사용자가 자리를 계속 차지하지 않게 하기 위해서입니다. 순번 조회를 짧은 주기로 폴링하면 Redis 부하가 커지므로 순번이 멀수록 폴링 간격을 늘리거나 SSE로 알려 주고, 같은 사용자가 여러 탭으로 중복 진입하지 않도록 사용자 ID를 멤버로 쓰겠습니다.",
+    "keywordGroups": [
+      [
+        "sorted set"
+      ],
+      [
+        "zrank"
+      ],
+      [
+        "스케줄러"
+      ],
+      [
+        "입장 토큰"
+      ],
+      [
+        "ttl",
+        "만료"
+      ],
+      [
+        "폴링"
+      ]
+    ],
+    "followUps": [
+      "Redis가 대기열 운영 중간에 죽으면 순번은 어떻게 되나요?",
+      "점수가 같은 사용자들의 순서는 어떻게 정해지나요?"
+    ],
+    "source": "웹 조사: 기술 블로그 'Implementing FCFS with Queues: From Redis Sorted Set to Kafka' (https://rhcwlq89.github.io/en/blog/fcfs-queue-implementation/) / 웹 조사: velog 'Redis Websocket 활용한 대기열 서비스 구현' (https://velog.io/@penrose_15/Redis-Websocket-활용한-대기열-서비스-구현Spring-Boot)"
+  },
+  {
+    "code": "INFRA-040",
+    "category": "INFRA",
+    "topic": "설계: 좌석 임시 선점과 만료",
+    "difficulty": 3,
+    "interviewerQuestion": "공연 좌석 예매에서 사용자가 좌석을 고르면 결제할 때까지 5분 동안 그 좌석을 잡아 두고, 결제를 안 하면 다시 풀어 줘야 한다고 해 볼게요. 같은 좌석을 두 사람이 동시에 잡지 못하게 하면서 이걸 어떻게 구현하시겠어요?",
+    "choices": [
+      {
+        "text": "조건부 UPDATE로 한 요청만 선점하게 하고 만료 시각을 함께 저장해 만료된 좌석은 다시 잡히게 하며, 결제 확정 때 선점을 재확인한다",
+        "correct": true
+      },
+      {
+        "text": "좌석을 고른 사용자의 브라우저에 5분 타이머를 띄우고, 타이머가 끝나면 클라이언트가 해제 API를 호출하게 하면 서버는 만료를 관리할 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "SELECT로 좌석이 비어 있는지 확인한 뒤 UPDATE하면 같은 트랜잭션 안이므로, 별도의 락이나 조건 없이도 두 사람이 동시에 선점할 수는 없다",
+        "correct": false
+      },
+      {
+        "text": "선점 해제는 매일 새벽 배치로 한 번에 처리하면 충분하고, 그 전까지는 결제하지 않은 사용자의 좌석도 계속 잡혀 있는 것이 정상적인 동작이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "클라이언트 타이머는 창을 닫거나 네트워크가 끊기면 해제 호출이 오지 않는다. 기본 격리 수준에서 SELECT 후 UPDATE는 두 트랜잭션이 모두 빈 좌석으로 읽을 수 있어 중복 선점이 생긴다. 만료 시각을 데이터에 함께 두면 배치 정리 주기와 무관하게 정확히 만료를 판단할 수 있다.",
+    "modelAnswer": "좌석 선점은 '비어 있거나 선점이 만료된 좌석일 때만 내 것으로 바꾼다'는 조건부 UPDATE로 처리하겠습니다. 상태가 AVAILABLE이거나 선점 만료 시각이 지난 행만 갱신하게 하고, 영향받은 행 수가 1이면 성공, 0이면 이미 잡힌 좌석으로 응답하면 DB가 한 요청만 성공시켜 줍니다. SELECT로 확인하고 UPDATE를 따로 하면 그 사이에 다른 요청이 끼어들 수 있어서 조건을 UPDATE 문 안에 넣는 게 중요합니다. 만료 시각을 데이터에 함께 저장해 두면 정리 배치가 늦게 돌아도 다음 사용자가 바로 가져갈 수 있고, 배치는 화면 표시용 상태 정리만 맡습니다. 결제 확정 시에도 아직 내 선점이 유효한지 같은 방식으로 다시 확인하고, 만료 직후 결제가 들어온 경우에는 결제를 취소하는 보상 처리를 두겠습니다.",
+    "keywordGroups": [
+      [
+        "조건부 update"
+      ],
+      [
+        "만료 시각"
+      ],
+      [
+        "영향받은 행"
+      ],
+      [
+        "select"
+      ],
+      [
+        "결제 확정"
+      ],
+      [
+        "보상"
+      ]
+    ],
+    "followUps": [
+      "Redis에 TTL 키로 선점을 관리하는 방식과 비교하면 어떤 장단점이 있나요?",
+      "인기 공연이라 같은 좌석에 수천 명이 동시에 몰리면 DB는 괜찮을까요?"
+    ],
+    "source": "웹 조사: velog 'Redis(Redisson) 분산락을 활용한 좌석 선점 개발' (https://velog.io/@zvyg1023/Spring-RedisRedisson-분산락을-활용한-좌석-선점-개발) / 웹 조사: tistory '동시성 제어 접근 방법' (https://hyeseong-dev.tistory.com/157)"
+  },
+  {
+    "code": "INFRA-041",
+    "category": "INFRA",
+    "topic": "카나리 배포와 피처 플래그",
+    "difficulty": 2,
+    "interviewerQuestion": "새 결제 로직을 배포하는데 문제가 생기면 피해가 클 것 같아서, 전체 사용자에게 한 번에 내보내기가 걱정된다고 해 볼게요. 카나리 배포와 피처 플래그가 각각 무엇이고, 어떻게 조합해서 위험을 줄이시겠어요?",
+    "choices": [
+      {
+        "text": "카나리는 일부 트래픽에 새 버전을 먼저 보내 지표를 보며 넓히고, 피처 플래그는 배포와 기능 공개를 분리해 재배포 없이 끌 수 있다",
+        "correct": true
+      },
+      {
+        "text": "카나리 배포는 새 버전을 모든 서버에 동시에 배포한 뒤 문제가 생기면 이전 버전 이미지로 전체를 다시 배포하는 방식을 부르는 이름이다",
+        "correct": false
+      },
+      {
+        "text": "피처 플래그를 쓰면 코드 안에 분기가 생기지만 한 번 만든 플래그는 지울 필요가 없으므로, 기능이 안정된 뒤에도 그대로 두는 것이 안전하다",
+        "correct": false
+      },
+      {
+        "text": "카나리와 피처 플래그를 쓰면 DB 스키마 변경이나 외부 결제 요청처럼 되돌리기 어려운 작업도 언제든 완벽하게 원래대로 되돌릴 수 있다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "카나리는 트래픽 비율로 새 버전 노출을 점진적으로 늘리며 에러율·지연 같은 지표로 진행/중단을 판단합니다. 피처 플래그는 코드는 배포하되 기능을 설정으로 켜고 끄는 방식이라 재배포 없이 끌 수 있지만, 다 쓴 플래그는 기술 부채가 되므로 정리해야 합니다. 스키마 변경이나 이미 발송된 결제·알림처럼 비가역적인 작업은 두 방식으로도 되돌릴 수 없어 별도 설계가 필요합니다.",
+    "modelAnswer": "카나리 배포는 새 버전을 전체가 아니라 예를 들어 트래픽의 5%에만 먼저 보내고, 에러율이나 응답 시간 같은 지표가 기존 버전과 비슷하면 비율을 점점 늘리고 나빠지면 바로 0으로 되돌리는 방식입니다. 피처 플래그는 코드는 배포해 두되 기능을 켤지 말지를 설정값으로 정하는 방식이라, 배포와 기능 공개를 분리할 수 있고 문제가 생기면 재배포 없이 플래그만 꺼서 막을 수 있습니다. 결제 로직이라면 플래그를 꺼 둔 상태로 배포한 뒤 사내 계정이나 일부 사용자에게만 켜서 검증하고, 카나리처럼 비율을 넓혀 가며 결제 성공률과 5xx 비율을 기준으로 자동 중단 조건을 정해 두겠습니다. 다만 DB 스키마 변경이나 이미 나간 결제 요청은 플래그로도 되돌릴 수 없으니, 스키마는 이전 버전과 호환되게 먼저 확장해 두고 결제는 멱등키로 중복을 막는 식으로 따로 대비해야 합니다. 그리고 다 쓴 플래그는 분기 코드가 쌓여 부채가 되니 기능이 안정되면 지우는 작업까지 일정에 넣습니다.",
+    "keywordGroups": [
+      [
+        "카나리",
+        "canary"
+      ],
+      [
+        "피처 플래그",
+        "feature flag",
+        "플래그"
+      ],
+      [
+        "비율",
+        "일부"
+      ],
+      [
+        "지표",
+        "에러율",
+        "성공률"
+      ],
+      [
+        "롤백",
+        "되돌",
+        "중단"
+      ],
+      [
+        "스키마",
+        "되돌릴 수 없"
+      ]
+    ],
+    "followUps": [
+      "카나리 단계에서 새 버전이 더 나쁜지 어떤 기준으로 자동 판단하시겠어요?",
+      "블루-그린 배포와 카나리 배포는 비용과 위험 면에서 어떻게 다른가요?"
+    ],
+    "source": "웹 조사: ksundong backend-interview-question (무정지 배포 방법 Canary) (https://github.com/ksundong/backend-interview-question) / AWS Builders' Library 배포 중 롤백 안전성 보장 (https://aws.amazon.com/ko/builders-library/ensuring-rollback-safety-during-deployments/)"
+  },
+  {
+    "code": "INFRA-042",
+    "category": "INFRA",
+    "topic": "쿠버네티스 requests·limits와 HPA",
+    "difficulty": 2,
+    "interviewerQuestion": "쿠버네티스에 스프링 앱을 올리면서 CPU와 메모리의 requests, limits를 설정하고 HPA로 오토스케일링을 붙이려고 해요. requests와 limits가 각각 무슨 의미인지, HPA는 무엇을 기준으로 Pod 수를 늘리는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "requests는 스케줄링 보장량, limits는 상한이라 메모리 초과 시 OOMKilled되며, HPA는 보통 requests 대비 CPU 사용률로 Pod 수를 조절한다",
+        "correct": true
+      },
+      {
+        "text": "requests는 Pod가 쓸 수 있는 최대 자원이고 limits는 최소 보장 자원이라, limits를 requests보다 작게 설정하는 것이 일반적인 방법이다",
+        "correct": false
+      },
+      {
+        "text": "메모리가 limit을 넘으면 CPU처럼 속도만 느려지고 Pod는 계속 실행되므로, 메모리 limit은 여유 없이 작게 잡아도 문제가 없다",
+        "correct": false
+      },
+      {
+        "text": "HPA는 노드의 디스크 사용량을 기준으로 동작하기 때문에, Pod에 requests를 설정하지 않아도 CPU 사용률 기반 확장이 정확하게 계산된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "requests는 스케줄러가 노드를 고를 때 쓰는 보장량, limits는 컨테이너가 넘을 수 없는 상한입니다. CPU는 압축 가능한 자원이라 limit에서 스로틀링되지만, 메모리는 넘으면 컨테이너가 OOMKilled됩니다. HPA의 CPU 사용률 목표는 requests 대비 비율로 계산되므로 requests가 없으면 제대로 동작하지 않습니다.",
+    "modelAnswer": "requests는 스케줄러가 Pod를 배치할 때 이만큼은 보장해 달라는 값이라 노드에 그만큼 여유가 있어야 Pod가 올라가고, limits는 컨테이너가 넘을 수 없는 상한입니다. CPU는 limit에 닿으면 스로틀링돼서 느려질 뿐이지만, 메모리는 limit을 넘는 순간 컨테이너가 OOMKilled로 죽고 재시작되기 때문에 더 신중하게 잡아야 합니다. 자바 앱이라면 힙뿐 아니라 메타스페이스와 스레드 스택 같은 힙 외 메모리까지 고려해서, 힙은 MaxRAMPercentage 같은 옵션으로 limit의 일정 비율만 쓰게 합니다. HPA는 보통 Pod들의 평균 CPU 사용률이 requests 대비 목표치, 예를 들어 70%를 넘으면 Pod 수를 늘리는데, 그래서 requests를 실제와 동떨어지게 잡으면 확장이 너무 이르거나 늦어집니다. 또 스프링 앱은 뜨는 데 시간이 걸려서 급격한 트래픽에는 HPA만으로 늦을 수 있으니, 최소 Pod 수를 여유 있게 두고 readiness probe로 준비된 Pod만 트래픽을 받게 하겠습니다.",
+    "keywordGroups": [
+      [
+        "requests"
+      ],
+      [
+        "limits",
+        "limit"
+      ],
+      [
+        "스로틀링",
+        "throttl"
+      ],
+      [
+        "oomkilled",
+        "oom"
+      ],
+      [
+        "hpa",
+        "오토스케일링"
+      ],
+      [
+        "사용률",
+        "목표치"
+      ]
+    ],
+    "followUps": [
+      "requests와 limits를 같게 설정하면 어떤 장점과 단점이 있나요?",
+      "CPU 말고 요청 수나 큐 길이처럼 다른 지표로 확장하고 싶다면 어떻게 하시겠어요?"
+    ],
+    "source": "웹 조사: velog [K8s] HPA 설정 트러블슈팅하기 (https://velog.io/@hnnynh/hpa-설정-트러블슈팅하기) / Kubernetes 공식 문서 수평 파드 오토스케일링 (https://kubernetes.io/ko/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)"
+  },
+  {
+    "code": "INFRA-043",
+    "category": "INFRA",
+    "topic": "컨테이너 디버깅과 CrashLoopBackOff",
+    "difficulty": 2,
+    "interviewerQuestion": "배포했더니 Pod 상태가 CrashLoopBackOff로 계속 재시작되고 있다고 해 볼게요. 컨테이너 환경에서는 서버에 직접 들어가 보기도 어려운데, 어떤 순서로 원인을 찾으시겠어요?",
+    "choices": [
+      {
+        "text": "계속 죽어 재시작이 지연되는 상태라, describe로 종료 사유를, logs --previous로 직전 로그를 보고 OOM·설정 누락·probe 실패를 좁힌다",
+        "correct": true
+      },
+      {
+        "text": "CrashLoopBackOff는 쿠버네티스 노드의 네트워크가 끊겼다는 뜻이므로, 애플리케이션 로그는 볼 필요 없이 노드를 재부팅하면 해결된다",
+        "correct": false
+      },
+      {
+        "text": "컨테이너가 재시작되면 이전 로그가 모두 사라지므로 원인을 확인할 방법이 없고, 이미지를 다시 빌드해서 배포해 보는 것이 유일한 방법이다",
+        "correct": false
+      },
+      {
+        "text": "Pod가 계속 재시작된다면 replicas 수가 부족하다는 뜻이므로, Deployment의 replicas를 늘리면 재시작이 멈추고 정상 상태가 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "CrashLoopBackOff 자체는 에러 원인이 아니라 '계속 죽어서 재시작을 미루는 중'이라는 상태입니다. kubectl describe pod로 이벤트·종료 코드·OOMKilled 여부를, kubectl logs --previous로 죽기 직전 컨테이너의 로그를 확인할 수 있습니다. 원인은 앱 설정 누락, 메모리 limit 부족, 너무 이른 liveness probe 실패 등이 흔하며 replicas를 늘려도 해결되지 않습니다.",
+    "modelAnswer": "CrashLoopBackOff는 그 자체가 원인이 아니라, 컨테이너가 시작했다가 죽기를 반복해서 쿠버네티스가 재시작 간격을 점점 늘리고 있다는 상태입니다. 먼저 kubectl describe pod로 이벤트와 마지막 종료 사유, 종료 코드를 보는데, OOMKilled라면 메모리 limit이 부족한 거고, liveness probe 실패라면 앱이 뜨기도 전에 probe가 죽이고 있는 걸 수 있습니다. 그다음 kubectl logs --previous로 죽기 직전 컨테이너의 로그를 보면, 환경변수나 시크릿 누락으로 DB 접속 설정을 못 읽었다든지, 포트 충돌이나 마이그레이션 실패 같은 애플리케이션 에러가 대부분 찍혀 있습니다. 로그가 너무 빨리 사라지는 환경이라면 로그를 표준 출력으로 내보내 중앙 로그 시스템에 모아 두는 게 중요하고, 필요하면 같은 이미지를 로컬에서 같은 환경변수로 띄워 재현합니다. 원인을 고친 뒤에는 시작 시간이 긴 앱이면 startup probe를 두는 식으로 재발을 막겠습니다.",
+    "keywordGroups": [
+      [
+        "crashloopbackoff"
+      ],
+      [
+        "describe"
+      ],
+      [
+        "logs",
+        "로그"
+      ],
+      [
+        "oomkilled",
+        "메모리"
+      ],
+      [
+        "probe",
+        "liveness"
+      ],
+      [
+        "환경변수",
+        "시크릿",
+        "설정"
+      ]
+    ],
+    "followUps": [
+      "ImagePullBackOff와 CrashLoopBackOff는 어떻게 다르고 각각 무엇을 의심하시겠어요?",
+      "실행 중인 컨테이너 안에 들어가서 확인해야 한다면 어떻게 하고, 운영에서 주의할 점은 무엇인가요?"
+    ],
+    "source": "웹 조사: ksundong backend-interview-question (컨테이너 환경에서의 디버깅) (https://github.com/ksundong/backend-interview-question) / 위키독스 K8s CrashLoopBackOff 디버깅 원인별 분석 (https://wikidocs.net/299472)"
+  },
+  {
+    "code": "INFRA-044",
+    "category": "INFRA",
+    "topic": "분산 추적과 Trace ID",
+    "difficulty": 2,
+    "interviewerQuestion": "주문 요청 하나가 API 게이트웨이, 주문 서비스, 결제 서비스, Kafka를 거쳐 처리되는 구조에서 특정 사용자의 주문만 가끔 느리다는 제보가 왔다고 해 볼게요. 여러 서비스에 흩어진 로그에서 그 요청 하나의 흐름을 어떻게 추적하시겠어요?",
+    "choices": [
+      {
+        "text": "진입 시 만든 trace ID를 HTTP·메시지 헤더로 전파하고 서비스마다 span과 로그에 남겨, 한 ID로 전체 경로와 구간별 시간을 본다",
+        "correct": true
+      },
+      {
+        "text": "각 서비스의 로그 파일을 시간순으로 모두 합친 뒤 같은 초에 찍힌 로그끼리 묶으면, 별도의 ID 없이도 요청 하나의 흐름을 정확히 복원할 수 있다",
+        "correct": false
+      },
+      {
+        "text": "trace ID는 서비스마다 새로 만들어야 서로 충돌하지 않으므로, 다른 서비스를 호출할 때 기존 ID를 헤더로 넘기지 않는 것이 원칙이다",
+        "correct": false
+      },
+      {
+        "text": "분산 추적은 HTTP 호출에만 적용되는 기술이라, Kafka 같은 메시지 큐를 거치는 구간은 원리적으로 추적할 수 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "분산 추적은 요청 전체를 하나의 trace ID로 묶고, 서비스별 작업을 부모-자식 span으로 기록합니다. 서비스 간 호출 시 W3C traceparent 같은 헤더로 컨텍스트를 전파하고, 메시지 큐는 메시지 헤더에 실어 이어 붙입니다. 시간순 병합은 동시 요청이 섞여 구분할 수 없습니다.",
+    "modelAnswer": "여러 서비스를 거치는 요청은 각 서비스 로그를 따로 봐서는 이어 붙일 수 없어서, 분산 추적으로 요청 하나에 trace ID를 붙여 끝까지 전파하겠습니다. 게이트웨이에서 trace ID를 만들고 서비스 간 HTTP 호출에는 W3C 표준인 traceparent 헤더로, Kafka 메시지에는 메시지 헤더에 실어 넘기면, 각 서비스는 같은 trace 아래 자기 작업을 span으로 기록합니다. 그러면 Jaeger나 Tempo 같은 추적 도구에서 그 주문 하나가 어느 구간에서 몇 ms를 썼는지 한 화면에 보여서, 결제 서비스의 외부 PG 호출이 느렸는지 Kafka 소비가 밀렸는지 바로 구분할 수 있습니다. 로그에도 MDC로 trace ID를 함께 남겨서, 추적 화면에서 느린 구간을 찾은 뒤 같은 ID로 그 구간의 에러 로그를 검색합니다. 스프링 부트 3에서는 Micrometer Tracing과 OpenTelemetry로 이런 전파를 대부분 자동으로 붙일 수 있고, 모든 요청을 저장하면 비용이 크니 샘플링 비율을 정하되 에러가 난 요청은 남기도록 설정하겠습니다.",
+    "keywordGroups": [
+      [
+        "trace id",
+        "트레이스 id",
+        "traceparent"
+      ],
+      [
+        "span",
+        "스팬"
+      ],
+      [
+        "전파",
+        "propagat"
+      ],
+      [
+        "mdc",
+        "로그"
+      ],
+      [
+        "opentelemetry",
+        "micrometer"
+      ],
+      [
+        "샘플링",
+        "sampling"
+      ]
+    ],
+    "followUps": [
+      "비동기 스레드나 @Async로 넘어가면 trace ID가 끊기는 문제는 어떻게 해결하나요?",
+      "로그, 메트릭, 트레이스는 각각 어떤 질문에 답하는 데 쓰나요?"
+    ],
+    "source": "웹 조사: baekjungho wiki MSA 분산 추적 (https://baekjungho.github.io/wiki/observability/msa-distributed-tracing/) / 위키독스 OpenTelemetry Trace·Span·Context Propagation (https://wikidocs.net/299188)"
+  },
+  {
+    "code": "INFRA-045",
+    "category": "INFRA",
+    "topic": "응답 시간 지표: 평균 vs p99",
+    "difficulty": 2,
+    "interviewerQuestion": "API 응답 시간 모니터링 대시보드에 평균 응답 시간이 80ms로 아주 좋게 나오는데도 일부 사용자는 느리다고 불만을 제기한다고 해 볼게요. 왜 이런 일이 생기고, 어떤 지표를 보고 어디에 알람을 거시겠어요?",
+    "choices": [
+      {
+        "text": "지연 분포는 꼬리가 길어 소수의 매우 느린 요청이 평균에 묻히므로, p95·p99 같은 백분위로 꼬리 지연을 보고 에러율과 함께 SLO 기준으로 알람을 건다",
+        "correct": true
+      },
+      {
+        "text": "평균 응답 시간이 낮으면 모든 요청이 빠르다는 뜻이므로, 일부 사용자의 불만은 사용자 기기 문제로 보고 서버 지표는 그대로 두면 된다",
+        "correct": false
+      },
+      {
+        "text": "p99는 가장 빠른 1% 요청의 응답 시간을 뜻하므로, 서버가 낼 수 있는 최고 성능을 확인하는 데만 쓰고 알람 기준으로는 적합하지 않다",
+        "correct": false
+      },
+      {
+        "text": "서버별 p99 값을 구한 뒤 그 값들의 평균을 내면 전체 서비스의 p99가 정확히 나오므로, 서버가 몇 대든 이 방법으로 계산하면 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "응답 시간 분포는 오른쪽 꼬리가 길어서 소수의 수 초짜리 요청이 평균을 거의 움직이지 못합니다. p99는 '99%의 요청이 이 시간 안에 끝난다'는 뜻으로 느린 1%를 드러냅니다. 백분위수는 평균처럼 합칠 수 없어 히스토그램을 합쳐 계산해야 하고, 트래픽이 적으면 p99가 불안정해 p95나 긴 구간을 함께 봅니다.",
+    "modelAnswer": "응답 시간은 대부분 빠르고 일부만 아주 느린, 꼬리가 긴 분포라서 1,000건 중 10건이 몇 초씩 걸려도 평균은 거의 움직이지 않습니다. 그래서 평균만 보면 괜찮아 보여도 그 느린 1%에 걸린 사용자는 매번 불편을 겪고, 페이지 하나가 API를 여러 번 부르면 그 꼬리에 걸릴 확률은 더 커집니다. 저는 p50으로 평소 상태를, p95와 p99로 꼬리 지연을 보고, 예를 들어 p99가 1초를 5분 이상 넘거나 5xx 에러율이 기준을 넘으면 알람이 오도록 SLO에 맞춰 걸겠습니다. 이때 서버별 p99를 평균 내면 틀린 값이 나오니 Prometheus 히스토그램처럼 분포를 합쳐서 계산해야 하고, 트래픽이 적은 API는 p99가 몇 건에 좌우돼 흔들리니 p95나 더 긴 구간으로 봅니다. 꼬리 지연의 원인은 GC 멈춤, 커넥션 풀 대기, 특정 조건의 느린 쿼리인 경우가 많아서, 느린 요청의 트레이스를 따로 뽑아 공통점을 찾겠습니다.",
+    "keywordGroups": [
+      [
+        "평균",
+        "average"
+      ],
+      [
+        "p99",
+        "p95",
+        "백분위"
+      ],
+      [
+        "꼬리",
+        "tail"
+      ],
+      [
+        "알람",
+        "alert"
+      ],
+      [
+        "slo"
+      ],
+      [
+        "히스토그램",
+        "histogram"
+      ]
+    ],
+    "followUps": [
+      "알람이 너무 자주 울려 다들 무시하게 됐다면 어떻게 개선하시겠어요?",
+      "GC 때문에 생기는 꼬리 지연은 어떻게 확인하고 줄일 수 있나요?"
+    ],
+    "source": "웹 조사: ClickHouse Percentiles vs Averages (https://clickhouse.com/ko/resources/engineering/percentiles-vs-averages) / OpenResty P99 Latency: Why Averages Lie (https://blog.openresty.com/en/p99-latency/)"
+  },
+  {
+    "code": "INFRA-046",
+    "category": "INFRA",
+    "topic": "SLI·SLO·SLA와 에러 버짓",
+    "difficulty": 2,
+    "interviewerQuestion": "서비스의 안정성 목표를 정하자는 이야기가 나와서 SLI, SLO, SLA라는 용어가 오갔다고 해 볼게요. 세 가지가 각각 무엇이고, 에러 버짓은 개발팀이 일하는 방식에 어떤 영향을 주는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "SLI는 측정 지표, SLO는 내부 목표, SLA는 보상이 걸린 고객 약속이며, 에러 버짓이 남으면 배포하고 소진되면 안정화에 집중한다",
+        "correct": true
+      },
+      {
+        "text": "SLA는 개발팀이 내부적으로 정하는 목표치이고 SLO는 고객과 맺는 법적 계약이라, 보통 SLO가 SLA보다 더 느슨한 값으로 정해진다",
+        "correct": false
+      },
+      {
+        "text": "SLO는 100%로 정하는 것이 가장 바람직하며, 에러 버짓이 0이 되도록 운영해야 사용자에게 최고의 경험을 줄 수 있다",
+        "correct": false
+      },
+      {
+        "text": "SLI는 서버의 CPU 사용률처럼 인프라 지표만 가리키는 말이라, 요청 성공률이나 응답 시간처럼 사용자가 체감하는 값은 SLI가 될 수 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "SLI는 '요청 중 성공 비율', 'p99 응답 시간' 같은 측정값이고, SLO는 그 목표(예: 30일간 99.9%), SLA는 이를 고객과 계약해 미달 시 보상하는 약속입니다. 보통 SLA는 SLO보다 느슨하게 잡아 여유를 둡니다. 100%는 비용 대비 불가능한 목표라, 1에서 SLO를 뺀 만큼의 에러 버짓을 두고 배포 속도와 안정성 사이의 균형을 잡습니다.",
+    "modelAnswer": "SLI는 서비스 수준을 재는 지표로, 예를 들어 전체 요청 중 5xx 없이 성공한 비율이나 p99 응답 시간처럼 사용자가 체감하는 값으로 정합니다. SLO는 그 지표의 내부 목표로, '30일 동안 성공률 99.9%' 같은 식이고, SLA는 이걸 고객과 계약으로 약속해서 못 지키면 환불이나 보상이 걸린 것이라 보통 SLO보다 느슨하게 잡습니다. 에러 버짓은 100%에서 SLO를 뺀 만큼, 즉 99.9%라면 한 달에 약 43분 정도의 실패를 허용한다는 개념입니다. 버짓이 남아 있으면 새 기능 배포나 실험을 적극적으로 하고, 장애로 버짓을 다 쓰면 기능 배포를 멈추고 안정화 작업에 집중하자는 식으로, 개발 속도와 안정성 사이의 판단 기준을 숫자로 합의할 수 있다는 게 장점입니다. 100%를 목표로 하면 어떤 변경도 못 하게 되니, 사용자가 실제로 불편을 느끼는 수준에 맞춰 목표를 정하는 게 중요하다고 생각합니다.",
+    "keywordGroups": [
+      [
+        "sli"
+      ],
+      [
+        "slo"
+      ],
+      [
+        "sla"
+      ],
+      [
+        "에러 버짓",
+        "error budget"
+      ],
+      [
+        "99.9",
+        "목표"
+      ],
+      [
+        "배포",
+        "안정화"
+      ]
+    ],
+    "followUps": [
+      "SLI로 서버 CPU 사용률보다 요청 성공률이 더 적합한 이유는 무엇인가요?",
+      "에러 버짓이 빠르게 소진되고 있다는 걸 어떻게 알람으로 감지하시겠어요?"
+    ],
+    "source": "웹 조사: velog SLI, SLO, SLA 정리 (https://velog.io/@dongs52/SLI-SLO-SLA-정리) / New Relic SLO·SLI·SLA란 무엇인가 (https://newrelic.com/kr/blog/best-practices/what-are-slos-slis-slas)"
+  },
+  {
+    "code": "INFRA-047",
+    "category": "INFRA",
+    "topic": "API 게이트웨이의 역할",
+    "difficulty": 2,
+    "interviewerQuestion": "서비스를 여러 개의 마이크로서비스로 나누면서 앞단에 API 게이트웨이를 두자는 의견이 나왔다고 해 볼게요. API 게이트웨이가 어떤 역할을 하는지, Nginx 같은 리버스 프록시와는 무엇이 다른지, 도입할 때 주의할 점도 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "단일 진입점으로 라우팅과 인증·rate limit 같은 공통 관심사를 처리하는 확장된 리버스 프록시로, 이중화하고 비즈니스 로직은 넣지 않는다",
+        "correct": true
+      },
+      {
+        "text": "API 게이트웨이를 두면 각 마이크로서비스가 DB를 하나로 공유하게 되므로, 서비스 간 데이터 정합성 문제가 자동으로 해결된다",
+        "correct": false
+      },
+      {
+        "text": "API 게이트웨이는 리버스 프록시와 달리 요청을 전달하지 않고 클라이언트에게 각 서비스 주소를 알려 주기만 해서, 실제 호출은 클라이언트가 직접 한다",
+        "correct": false
+      },
+      {
+        "text": "공통 기능을 모으는 김에 주문 금액 계산이나 재고 차감 같은 핵심 비즈니스 로직도 게이트웨이에 두면, 서비스 코드가 단순해져 유지보수가 쉬워진다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "API 게이트웨이는 리버스 프록시처럼 요청을 받아 내부 서비스로 전달하면서, 인증·인가, rate limit, 로깅, 응답 변환 같은 공통 기능을 한곳에 모읍니다. 모든 트래픽이 지나가므로 이중화하지 않으면 단일 장애점이 되고, 비즈니스 로직을 넣으면 게이트웨이가 비대해져 성능과 배포 병목이 됩니다. DB 공유와는 무관합니다.",
+    "modelAnswer": "API 게이트웨이는 클라이언트가 여러 마이크로서비스의 주소를 알 필요 없이 하나의 진입점으로 요청하면, 경로 규칙에 따라 알맞은 서비스로 보내 주는 역할을 합니다. 여기에 더해 토큰 검증 같은 인증, rate limit, 요청 로깅과 trace ID 부여, CORS 처리처럼 모든 서비스에 반복되는 공통 관심사를 한곳에서 처리해서 각 서비스의 중복 코드를 줄여 줍니다. 그래서 Nginx 같은 리버스 프록시가 요청 전달과 SSL 종료, 로드밸런싱에 집중한다면, 게이트웨이는 그 위에 API 관리 기능을 얹은 확장판에 가깝다고 이해하고 있습니다. 주의할 점은 모든 트래픽이 게이트웨이를 지나가니 이중화하지 않으면 단일 장애점이 되고, 여기에 서비스 조합이나 비즈니스 로직까지 넣으면 게이트웨이가 비대해져 성능과 배포의 병목이 된다는 점입니다. 실무에서는 Spring Cloud Gateway나 AWS API Gateway 같은 걸 쓰고, 게이트웨이에서 인증을 했더라도 내부 서비스에서 권한 검사는 다시 한다는 원칙을 지키겠습니다.",
+    "keywordGroups": [
+      [
+        "api 게이트웨이",
+        "api gateway",
+        "게이트웨이"
+      ],
+      [
+        "진입점",
+        "라우팅"
+      ],
+      [
+        "인증",
+        "rate limit",
+        "공통 관심사"
+      ],
+      [
+        "리버스 프록시",
+        "reverse proxy",
+        "nginx"
+      ],
+      [
+        "단일 장애점",
+        "spof",
+        "이중화"
+      ],
+      [
+        "비즈니스 로직"
+      ]
+    ],
+    "followUps": [
+      "게이트웨이에서 JWT를 검증했다면 내부 서비스는 사용자 정보를 어떻게 전달받아야 할까요?",
+      "BFF와 API 게이트웨이는 어떻게 역할을 나누면 좋을까요?"
+    ],
+    "source": "웹 조사: 위키독스 MSA의 문지기: API 게이트웨이와 인증/인가 (https://wikidocs.net/298426) / baekjungho wiki MSA API Gateway (https://baekjungho.github.io/wiki/msa/msa-api-gateway/)"
+  },
+  {
+    "code": "INFRA-048",
+    "category": "INFRA",
+    "topic": "클라우드 비용 최적화",
+    "difficulty": 2,
+    "interviewerQuestion": "회사에서 AWS 비용이 매달 늘어서 개발팀에도 비용을 줄일 방법을 찾아 달라는 요청이 왔다고 해 볼게요. 어디부터 보고, 어떤 방법들로 줄여 보시겠어요?",
+    "choices": [
+      {
+        "text": "비용 분석으로 지출처를 먼저 찾고, 과한 사양·유휴 자원을 줄이며, 상시 부하엔 약정 할인, 중단 가능한 작업엔 스팟을 쓴다",
+        "correct": true
+      },
+      {
+        "text": "가장 비싼 서비스부터 무조건 끄는 것이 가장 빠른 방법이므로, 사용량이나 영향 범위를 분석하기 전에 운영 DB부터 사양을 최소로 낮춘다",
+        "correct": false
+      },
+      {
+        "text": "스팟 인스턴스는 언제든 회수될 수 있지만 가격이 가장 싸기 때문에, 결제 API 서버와 운영 DB까지 모두 스팟으로 옮기는 것이 정석이다",
+        "correct": false
+      },
+      {
+        "text": "클라우드 비용은 트래픽에 정비례하므로 코드나 구성으로 줄일 방법은 없고, 사용자 수를 제한하는 것 외에는 줄일 수 있는 비용이 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "비용 최적화는 측정(Cost Explorer, 태그별 비용 배분)에서 시작해야 효과가 큰 곳을 찾을 수 있습니다. 실사용 대비 큰 인스턴스 축소, 꺼지지 않은 개발 환경·미사용 볼륨·스냅샷 정리, 상시 부하에는 예약 인스턴스나 Savings Plans를 씁니다. 스팟은 중단될 수 있어 상태가 없는 배치나 재시도 가능한 작업에 적합하고, 운영 DB나 결제처럼 중단에 민감한 워크로드에는 맞지 않습니다.",
+    "modelAnswer": "먼저 감으로 줄이기보다 Cost Explorer 같은 비용 분석 도구로 어떤 서비스와 어떤 환경에서 돈이 나가는지 보고, 리소스에 팀과 환경 태그를 붙여 비용을 나눠 보겠습니다. 그다음 CPU 사용률이 늘 10%대인 인스턴스처럼 사양이 과한 것은 한 단계 낮추고, 주말에도 켜져 있는 개발·스테이징 환경은 업무 시간에만 켜지게 하며, 연결이 끊긴 볼륨이나 오래된 스냅샷, 안 쓰는 로드밸런서 같은 유휴 자원을 정리합니다. 항상 일정하게 쓰는 운영 서버는 예약 인스턴스나 Savings Plans로 할인받고, 배치나 CI 러너처럼 중간에 중단돼도 다시 돌리면 되는 작업은 스팟 인스턴스로 돌리겠습니다. 의외로 로그 저장량과 NAT 게이트웨이를 통한 데이터 전송 비용이 큰 경우가 많아서, 로그 보존 기간과 레벨을 조정하고 S3 같은 서비스는 VPC 엔드포인트를 쓰는 것도 확인합니다. 마지막으로 예산 알림을 걸어 비용이 튀면 바로 알 수 있게 하겠습니다.",
+    "keywordGroups": [
+      [
+        "cost explorer",
+        "비용 분석",
+        "태그"
+      ],
+      [
+        "사양",
+        "rightsizing",
+        "과한"
+      ],
+      [
+        "유휴",
+        "정리"
+      ],
+      [
+        "예약 인스턴스",
+        "savings plans",
+        "절감형"
+      ],
+      [
+        "스팟",
+        "spot"
+      ],
+      [
+        "예산 알림",
+        "알림",
+        "budgets"
+      ]
+    ],
+    "followUps": [
+      "스팟 인스턴스가 회수될 때 서비스가 영향을 받지 않게 하려면 어떻게 설계해야 하나요?",
+      "비용을 줄이려다 안정성이 떨어지는 경우는 어떻게 판단하시겠어요?"
+    ],
+    "source": "웹 조사: AWS 한국 블로그 스타트업이 AWS 비용을 줄이는 6가지 방법 (https://aws.amazon.com/ko/blogs/korea/startups-six-ways-to-reduce-your-aws-bill) / AWS Startups 초기 스타트업을 위한 빠른 비용 최적화 전략 (https://aws.amazon.com/startups/learn/quick-cost-optimization-strategies-for-early-stage-startups?lang=ko)"
+  },
+  {
+    "code": "INFRA-049",
+    "category": "INFRA",
+    "topic": "단일 장애점 제거와 RTO·RPO",
+    "difficulty": 2,
+    "interviewerQuestion": "서비스가 EC2 한 대와 RDS 한 대로 운영되고 있는데, 어느 날 그 가용 영역에 장애가 나서 몇 시간 동안 서비스가 멈췄다고 해 볼게요. 이런 일을 줄이려면 구조를 어떻게 바꾸시겠어요? RTO와 RPO라는 개념과 연결해서 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "서버를 여러 AZ에 두고 LB로 묶고 DB는 Multi-AZ로 장애 조치하며, 복구 허용 시간(RTO)과 데이터 손실 허용 범위(RPO)로 수준을 정한다",
+        "correct": true
+      },
+      {
+        "text": "같은 가용 영역 안에서 EC2 사양을 두 배로 올리면 그 영역 전체에 장애가 나더라도 서버가 버틸 수 있으므로, 다른 영역에 둘 필요는 없다",
+        "correct": false
+      },
+      {
+        "text": "RDS Multi-AZ를 켜면 대기 DB가 읽기 요청을 나눠 받기 때문에, 장애 대비와 함께 조회 성능도 두 배로 좋아지는 효과가 있다",
+        "correct": false
+      },
+      {
+        "text": "RTO는 마지막 백업 이후 잃어도 되는 데이터의 양이고, RPO는 서비스가 다시 정상화되기까지 걸리는 시간이라 둘은 같은 개념의 다른 이름이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "단일 장애점은 그 하나가 죽으면 전체가 멈추는 구성요소라, 여러 AZ에 중복 배치하고 장애 조치를 자동화해 제거합니다. RDS Multi-AZ의 대기 인스턴스는 장애 조치용이라 읽기 분산에는 쓰이지 않으며(읽기는 Read Replica), 비용은 늘어납니다. RTO는 복구 시간 목표, RPO는 허용 가능한 데이터 손실 시점 범위로 서로 다른 개념입니다.",
+    "modelAnswer": "지금 구조는 EC2와 RDS가 각각 한 대씩이라 둘 다 단일 장애점이고, 가용 영역 하나가 죽으면 전체가 멈춥니다. 그래서 애플리케이션 서버는 최소 두 개 이상의 가용 영역에 나눠 띄우고 로드밸런서로 묶어서, 한 영역이 죽어도 헬스 체크로 빠지고 나머지가 받게 하며, 오토스케일링 그룹으로 죽은 인스턴스를 자동으로 다시 띄우겠습니다. DB는 RDS Multi-AZ를 켜서 다른 영역에 동기 복제되는 대기 DB를 두면 장애 시 자동으로 넘어가는데, 이건 장애 대비용이지 읽기 성능을 올려 주는 건 아니고 비용도 늘어난다는 점을 감안해야 합니다. 어느 수준까지 투자할지는 RTO와 RPO로 정하는데, RTO는 장애 후 서비스 복구까지 허용되는 시간이고 RPO는 장애 시점 기준으로 얼마 전까지의 데이터를 잃어도 되는지입니다. 결제처럼 데이터 손실이 안 되는 서비스는 RPO를 0에 가깝게 잡아 동기 복제를, 내부 통계처럼 덜 중요한 데이터는 주기적 백업으로 충분하다고 판단하는 식으로 비용과 맞춥니다.",
+    "keywordGroups": [
+      [
+        "단일 장애점",
+        "spof"
+      ],
+      [
+        "가용 영역",
+        "az"
+      ],
+      [
+        "로드밸런서",
+        "헬스 체크"
+      ],
+      [
+        "multi-az",
+        "장애 조치",
+        "failover"
+      ],
+      [
+        "rto"
+      ],
+      [
+        "rpo"
+      ]
+    ],
+    "followUps": [
+      "리전 전체가 장애 나는 경우까지 대비하려면 무엇이 더 필요하고, 그 비용은 정당화될까요?",
+      "장애 조치 구성이 실제로 동작하는지는 어떻게 검증하시겠어요?"
+    ],
+    "source": "웹 조사: ksundong backend-interview-question (Fault-tolerant 무정지 시스템) (https://github.com/ksundong/backend-interview-question) / velog 대규모 시스템의 SPOF 제거 (https://velog.io/@sleekydevzero86/eliminating-spof-in-large-scale-systems)"
+  },
+  {
+    "code": "INFRA-050",
+    "category": "INFRA",
+    "topic": "디스크 용량 가득 참 트러블슈팅",
+    "difficulty": 2,
+    "interviewerQuestion": "운영 서버에서 갑자기 No space left on device 에러가 나면서 애플리케이션이 로그를 못 쓰고 요청이 실패하기 시작했다고 해 볼게요. 어떤 명령어로 어떤 순서로 원인을 찾고, 재발은 어떻게 막으시겠어요?",
+    "choices": [
+      {
+        "text": "df -h·df -i로 파티션과 inode를, du로 큰 디렉터리를 보고, 둘이 다르면 lsof로 삭제됐지만 열린 파일을 찾으며 로그 로테이션으로 막는다",
+        "correct": true
+      },
+      {
+        "text": "디스크가 가득 차면 가장 큰 파일을 rm으로 지우는 즉시 용량이 확보되므로, 그 파일을 어떤 프로세스가 쓰고 있는지는 확인할 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "df -h에서 여유 공간이 남아 있다면 디스크 문제는 아니므로, inode나 다른 원인은 볼 필요 없이 애플리케이션 버그로 판단하면 된다",
+        "correct": false
+      },
+      {
+        "text": "디스크 부족은 메모리 부족과 같은 문제라서, JVM 힙 크기를 늘려 주면 로그를 메모리에 저장하게 되어 에러가 사라진다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "df는 파일시스템 블록 사용량, du는 디렉터리를 따라 합산한 크기라서, 삭제됐지만 프로세스가 아직 열고 있는 파일은 du에는 안 보이고 df에는 남습니다. 이런 파일은 lsof +L1 등으로 찾고 해당 프로세스를 재시작하거나 정상 절차로 닫아야 공간이 풀립니다. 작은 파일이 너무 많으면 용량이 남아도 inode가 고갈될 수 있어 df -i도 확인합니다.",
+    "modelAnswer": "먼저 df -h로 어느 파티션이 가득 찼는지 보고, 용량이 남아 있는데도 에러가 난다면 df -i로 작은 파일이 너무 많아 inode가 고갈됐는지 확인합니다. 그다음 du -xh로 해당 파티션에서 큰 디렉터리를 따라 내려가면 보통 로그 디렉터리나 덤프 파일, 쌓인 업로드 임시 파일이 나옵니다. 그런데 df로는 가득 찼는데 du 합계가 훨씬 작다면, 이미 지웠지만 프로세스가 아직 열고 있는 파일이 공간을 잡고 있는 경우라서 lsof +L1로 찾아 해당 프로세스를 재시작하거나 로그를 다시 열게 합니다. 급하면 쓰고 있는 로그는 rm 대신 내용을 비우는 식으로 공간을 확보하되, 삭제 전에 장애 분석에 필요한 파일인지 확인합니다. 재발 방지로는 logback의 롤링 정책이나 logrotate로 크기와 보관 기간을 제한하고, 디스크 사용률 80% 같은 기준으로 알람을 걸며, 가능하면 로그는 파일 대신 중앙 로그 시스템으로 보내겠습니다.",
+    "keywordGroups": [
+      [
+        "df"
+      ],
+      [
+        "du"
+      ],
+      [
+        "inode"
+      ],
+      [
+        "lsof",
+        "열린 파일",
+        "삭제된"
+      ],
+      [
+        "로그 로테이션",
+        "logrotate",
+        "롤링"
+      ],
+      [
+        "알람",
+        "모니터링"
+      ]
+    ],
+    "followUps": [
+      "로그 파일을 rm으로 지웠는데도 용량이 안 줄어드는 이유는 무엇인가요?",
+      "도커 컨테이너를 오래 운영하면 디스크가 차는 경우가 있는데, 어디를 확인하시겠어요?"
+    ],
+    "source": "웹 조사: braindetox 로그 로테이션이 조용히 실패하는 자리 (https://braindetox.kr/posts/log_rotation_pitfalls.html) / Red Hat 리눅스 디스크 사용량 진단 (https://www.redhat.com/ko/blog/linux-disk-usage-diagnostics)"
+  },
+  {
+    "code": "INFRA-051",
+    "category": "INFRA",
+    "topic": "서버리스(Lambda)와 컨테이너 비교",
+    "difficulty": 2,
+    "interviewerQuestion": "이미지 썸네일을 만드는 기능을 AWS Lambda 같은 서버리스로 만들지, 기존 스프링 서버 컨테이너에 넣을지 고민 중이라고 해 볼게요. 서버리스의 장단점을 설명해 주시고, 어떤 기준으로 선택하시겠어요?",
+    "choices": [
+      {
+        "text": "실행만큼 과금되고 자동 확장되지만 콜드 스타트·실행 시간 제한·무상태 제약이 있어, 간헐적이고 짧은 이벤트 작업에 맞다",
+        "correct": true
+      },
+      {
+        "text": "서버리스는 서버가 전혀 없는 구조라 콜드 스타트나 실행 시간 제한이 존재하지 않으므로, 몇 시간 걸리는 배치 작업에도 가장 적합하다",
+        "correct": false
+      },
+      {
+        "text": "서버리스 함수는 요청 사이에 메모리 상태를 항상 유지해 주므로, 로그인 세션이나 캐시를 함수 안의 전역 변수에 저장해도 안전하다",
+        "correct": false
+      },
+      {
+        "text": "서버리스는 트래픽과 관계없이 항상 정액 요금이 나가므로, 요청이 거의 없는 기능일수록 컨테이너보다 비용이 크게 늘어나는 구조다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "서버리스는 요청·실행 시간 기반 과금과 자동 확장이 장점이지만, 콜드 스타트, 최대 실행 시간(Lambda는 15분), 메모리·디스크 제한, 무상태 제약이 있습니다. 인스턴스는 재사용될 수도, 사라질 수도 있어 상태는 외부 저장소에 둬야 합니다. 요청이 드문 기능일수록 비용상 유리하고, 꾸준한 고부하는 상시 실행 컨테이너가 더 저렴할 수 있습니다.",
+    "modelAnswer": "서버리스는 서버를 직접 관리하지 않고 함수 단위로 코드를 올리면, 이벤트가 올 때만 실행되고 실행 시간과 호출 수만큼만 비용을 내며, 요청이 없으면 0까지 줄었다가 몰리면 자동으로 늘어나는 게 장점입니다. 대신 한동안 호출이 없다가 처음 실행될 때 환경을 띄우는 콜드 스타트 지연이 있고, 특히 스프링 같은 무거운 자바 앱은 이게 길어서 SnapStart나 프로비저닝된 동시성 같은 대책이 필요합니다. 또 Lambda는 실행 시간이 최대 15분으로 제한되고 메모리와 디스크에도 상한이 있으며, 실행 환경이 언제든 사라질 수 있어 상태는 DB나 S3 같은 외부에 둬야 합니다. 썸네일 생성은 S3 업로드 이벤트로 시작되고 짧게 끝나며 트래픽이 들쭉날쭉한 작업이라 서버리스에 잘 맞아서, 메인 API 서버의 자원을 빼앗지 않도록 Lambda로 분리하겠습니다. 반대로 하루 종일 꾸준히 많은 요청을 받는 API는 상시 실행하는 컨테이너가 비용과 지연 면에서 더 유리하다고 봅니다.",
+    "keywordGroups": [
+      [
+        "서버리스",
+        "serverless",
+        "lambda"
+      ],
+      [
+        "콜드 스타트",
+        "cold start"
+      ],
+      [
+        "15분",
+        "실행 시간"
+      ],
+      [
+        "과금",
+        "비용"
+      ],
+      [
+        "상태",
+        "무상태",
+        "외부"
+      ],
+      [
+        "컨테이너",
+        "container"
+      ]
+    ],
+    "followUps": [
+      "Lambda가 동시에 수천 개 실행되면서 DB 커넥션이 고갈된다면 어떻게 해결하시겠어요?",
+      "같은 S3 이벤트가 두 번 전달되면 썸네일 작업은 어떻게 안전하게 처리하시겠어요?"
+    ],
+    "source": "웹 조사: 위키독스 Serverless의 장점과 명확한 한계 (콜드 스타트, 상태 관리) (https://wikidocs.net/299448) / AWS Lambda란 무엇인가요? (https://docs.aws.amazon.com/ko_kr/lambda/latest/dg/welcome.html)"
+  },
+  {
+    "code": "INFRA-052",
+    "category": "INFRA",
+    "topic": "이미지 태그 전략과 불변 아티팩트",
+    "difficulty": 2,
+    "interviewerQuestion": "CI에서 Docker 이미지를 만들 때 항상 latest 태그로 푸시하고, 운영 서버도 latest를 받아서 띄우고 있다고 해 볼게요. 이 방식에 어떤 문제가 있고, 이미지 태그와 배포 아티팩트를 어떻게 관리하시겠어요?",
+    "choices": [
+      {
+        "text": "latest는 시점마다 다른 이미지를 가리켜 추적·롤백이 어려우니, 커밋 SHA 태그나 digest로 배포하고 한 번 빌드한 이미지를 승격한다",
+        "correct": true
+      },
+      {
+        "text": "latest 태그는 레지스트리가 항상 가장 높은 버전 번호의 이미지에 자동으로 붙여 주므로, 운영에서 latest를 쓰면 언제나 최신 안정 버전이 배포된다",
+        "correct": false
+      },
+      {
+        "text": "환경마다 설정이 다르므로 개발·스테이징·운영 이미지를 각각 따로 빌드하는 것이 안전하며, 같은 이미지를 여러 환경에 쓰면 오히려 위험하다",
+        "correct": false
+      },
+      {
+        "text": "이미지 태그는 한 번 푸시하면 레지스트리에서 절대 다른 이미지로 덮어쓸 수 없으므로, 어떤 태그를 쓰든 같은 태그는 항상 같은 이미지를 가리킨다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "latest는 태그 없이 푸시된 가장 최근 이미지에 붙는 관례일 뿐 '최신 버전'을 보장하지 않고, 태그는 덮어쓸 수 있어 같은 이름이 다른 이미지를 가리킬 수 있습니다. digest(sha256)는 내용 기반이라 항상 같은 이미지를 가리킵니다. 환경별로 다시 빌드하면 테스트한 것과 다른 아티팩트가 운영에 올라갈 수 있어, 한 번 빌드하고 설정은 외부에서 주입합니다.",
+    "modelAnswer": "latest는 마지막으로 푸시된 이미지에 붙는 관례적인 태그일 뿐이라, 서버마다 받은 시점이 다르면 같은 latest라도 서로 다른 이미지가 떠 있을 수 있고, 지금 운영에 어떤 코드가 있는지도 알기 어렵습니다. 문제가 생겨 롤백하려 해도 이전 latest가 무엇이었는지 남아 있지 않아 되돌릴 대상이 불분명해집니다. 그래서 CI에서 이미지를 만들 때 git 커밋 SHA나 버전 번호처럼 바뀌지 않는 태그를 붙이고, 배포 설정에는 그 태그나 sha256 digest를 명시해서 정확히 어떤 이미지를 띄우는지 고정하겠습니다. 또 개발, 스테이징, 운영마다 이미지를 다시 빌드하지 않고, 테스트를 통과한 같은 이미지를 그대로 승격시키면서 DB 주소 같은 차이는 환경변수나 시크릿으로 주입합니다. 이렇게 하면 스테이징에서 검증한 바로 그 아티팩트가 운영에 올라가고, 롤백도 이전 태그로 바꾸기만 하면 됩니다.",
+    "keywordGroups": [
+      [
+        "latest"
+      ],
+      [
+        "커밋 sha",
+        "sha",
+        "버전"
+      ],
+      [
+        "digest",
+        "다이제스트"
+      ],
+      [
+        "롤백",
+        "rollback"
+      ],
+      [
+        "한 번 빌드",
+        "같은 이미지",
+        "승격"
+      ],
+      [
+        "환경변수",
+        "시크릿",
+        "주입"
+      ]
+    ],
+    "followUps": [
+      "레지스트리에 이미지가 계속 쌓이면 어떻게 정리하시겠어요?",
+      "베이스 이미지를 FROM openjdk:latest처럼 쓰는 것도 같은 문제가 있을까요?"
+    ],
+    "source": "웹 조사: Docker 공식 블로그 Docker Best Practices: Using Tags and Labels (https://www.docker.com/blog/docker-best-practices-using-tags-and-labels-to-manage-docker-image-sprawl/) / vsupalov What's Wrong With The Docker :latest Tag? (https://vsupalov.com/docker-latest-tag/)"
+  },
+  {
+    "code": "INFRA-053",
+    "category": "INFRA",
+    "topic": "DevOps란 무엇인가",
+    "difficulty": 1,
+    "interviewerQuestion": "DevOps라는 말을 많이 쓰는데요, DevOps가 무엇이라고 생각하시는지, 그리고 개발자로서 DevOps 문화를 실천한다는 게 구체적으로 어떤 모습인지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "개발과 운영의 경계를 줄여 자주·안전하게 배포하고 운영 피드백을 빠르게 반영하는 문화와 실천으로, 자동화된 CI/CD, 인프라 코드화, 모니터링, 장애 회고를 개발팀이 함께 맡는 모습이다",
+        "correct": true
+      },
+      {
+        "text": "DevOps는 운영 업무를 전담하는 새로운 직군의 이름일 뿐이라, 개발자는 코드만 작성하고 배포와 장애 대응은 모두 DevOps 엔지니어에게 넘기면 된다",
+        "correct": false
+      },
+      {
+        "text": "DevOps는 Jenkins나 Kubernetes 같은 특정 도구를 도입하는 것을 뜻하므로, 도구를 설치하기만 하면 팀의 일하는 방식은 바꾸지 않아도 된다",
+        "correct": false
+      },
+      {
+        "text": "DevOps의 목표는 배포 횟수를 최대한 줄여 장애 가능성을 낮추는 것이라, 변경 사항을 모아 분기에 한 번 크게 배포하는 방식을 권장한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "DevOps는 특정 직군이나 도구가 아니라, 개발과 운영 사이의 벽을 낮춰 작은 변경을 자주·안전하게 내보내고 운영에서 얻은 피드백을 빠르게 반영하는 문화와 실천입니다. CI/CD, IaC, 모니터링, 비난 없는 회고 같은 실천이 이를 뒷받침하며, 배포를 드물고 크게 하는 것은 오히려 위험을 키웁니다.",
+    "modelAnswer": "DevOps는 개발과 운영이 따로 떨어져 '개발은 넘기고 운영은 받는' 구조에서 생기는 느린 배포와 책임 공방을 줄이려는 문화이자 일하는 방식이라고 생각합니다. 핵심은 작은 변경을 자주, 안전하게 배포하고, 운영에서 나온 지표와 장애를 빠르게 개발로 되돌려 개선하는 순환을 만드는 것입니다. 이를 위해 테스트와 배포를 CI/CD로 자동화하고, 서버 구성도 IaC로 코드처럼 리뷰하고 관리하며, 모니터링과 알람으로 문제를 먼저 발견합니다. 개발자로서는 내가 만든 기능이 운영에서 어떻게 동작하는지 로그와 지표를 직접 보고, 장애가 나면 함께 대응한 뒤 사람을 탓하지 않는 회고로 재발 방지책을 만드는 것이 실천이라고 봅니다. 저도 프로젝트에서 GitHub Actions로 테스트와 배포를 자동화하고, 배포 후 에러 알림을 직접 받아 확인하는 식으로 이런 방식을 경험해 봤습니다.",
+    "keywordGroups": [
+      [
+        "devops",
+        "데브옵스"
+      ],
+      [
+        "개발과 운영",
+        "운영"
+      ],
+      [
+        "ci/cd",
+        "자동화"
+      ],
+      [
+        "iac",
+        "코드"
+      ],
+      [
+        "모니터링",
+        "알람"
+      ],
+      [
+        "회고",
+        "피드백"
+      ]
+    ],
+    "followUps": [
+      "배포를 자주 하면 오히려 장애가 늘지 않을까요? 어떻게 생각하시나요?",
+      "DevOps와 SRE는 어떤 관계라고 이해하고 계신가요?"
+    ],
+    "source": "웹 조사: ksundong backend-interview-question (DevOps가 무엇인지 설명해주세요) (https://github.com/ksundong/backend-interview-question)"
+  },
+  {
+    "code": "INFRA-054",
+    "category": "INFRA",
+    "topic": "검색 기능: LIKE 검색과 Elasticsearch",
+    "difficulty": 2,
+    "interviewerQuestion": "상품 검색을 MySQL에서 WHERE name LIKE '%키워드%'로 구현했더니 데이터가 늘면서 느려지고, 띄어쓰기나 비슷한 단어도 잘 못 찾는다는 문제가 생겼다고 해 볼게요. 왜 그런지, Elasticsearch 같은 검색 엔진은 어떻게 다른지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "앞에 %가 붙은 LIKE는 B-Tree 인덱스를 쓰지 못해 전체를 훑고 형태소 처리도 없지만, 검색 엔진은 텍스트를 분석해 단어별 문서 목록인 역색인을 만들어 빠르게 찾고 관련도 순으로 정렬한다",
+        "correct": true
+      },
+      {
+        "text": "LIKE 검색이 느린 이유는 MySQL이 문자열 비교를 지원하지 않기 때문이며, name 컬럼에 일반 B-Tree 인덱스만 추가하면 '%키워드%' 검색도 빨라진다",
+        "correct": false
+      },
+      {
+        "text": "Elasticsearch는 관계형 DB처럼 트랜잭션과 정합성을 완벽히 보장하므로, 주문이나 결제 원본 데이터를 저장하는 주 데이터베이스로 쓰는 것이 일반적이다",
+        "correct": false
+      },
+      {
+        "text": "검색 엔진은 모든 문서를 메모리에서 한 글자씩 순서대로 비교하는 방식이라, LIKE와 원리는 같고 서버 사양이 더 좋아서 빠를 뿐이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "B-Tree 인덱스는 왼쪽부터 정렬된 값을 찾는 구조라 '%키워드%'처럼 앞이 열린 패턴에는 쓸 수 없어 풀 스캔이 됩니다. 검색 엔진은 분석기로 텍스트를 토큰으로 나누고 단어→문서 목록의 역색인을 만들어 조회하며, 관련도 점수로 정렬합니다. 대신 준실시간 반영과 별도 동기화가 필요해 원본 저장소는 보통 RDB로 두고 검색용으로 씁니다.",
+    "modelAnswer": "B-Tree 인덱스는 값의 앞부분부터 정렬해 찾는 구조라서, LIKE '키워드%'는 인덱스를 탈 수 있지만 앞에 %가 붙으면 인덱스를 쓰지 못하고 테이블을 처음부터 끝까지 훑게 돼 데이터가 늘수록 느려집니다. 또 LIKE는 글자 그대로만 비교하니 '운동화'와 '운동 화', 또는 형태가 바뀐 단어를 같은 것으로 보지 못합니다. Elasticsearch 같은 검색 엔진은 저장할 때 분석기로 텍스트를 형태소나 토큰으로 나누고, 단어마다 그 단어가 들어 있는 문서 목록을 미리 만들어 두는 역색인을 쓰기 때문에, 검색어도 같은 방식으로 나눠 목록만 찾으면 돼서 빠르고, 관련도 점수로 정렬까지 해 줍니다. 다만 원본 데이터는 여전히 MySQL에 두고 변경 사항을 검색 엔진에 동기화해야 해서, 반영에 약간의 지연이 생기고 운영할 시스템이 하나 늘어납니다. 데이터가 아주 많지 않다면 MySQL의 전문 검색 인덱스로 먼저 해결해 보고, 검색 품질과 규모가 중요해지면 검색 엔진 도입을 검토하겠습니다.",
+    "keywordGroups": [
+      [
+        "like"
+      ],
+      [
+        "b-tree",
+        "인덱스"
+      ],
+      [
+        "역색인",
+        "inverted index"
+      ],
+      [
+        "형태소",
+        "분석기",
+        "토큰"
+      ],
+      [
+        "관련도",
+        "점수"
+      ],
+      [
+        "동기화",
+        "지연"
+      ]
+    ],
+    "followUps": [
+      "MySQL 데이터를 Elasticsearch로 동기화할 때 누락이나 순서 문제는 어떻게 막으시겠어요?",
+      "한국어 검색에서 형태소 분석과 n-gram 방식은 각각 어떤 장단점이 있나요?"
+    ],
+    "source": "웹 조사: ksundong backend-interview-question (Elastic Search의 인덱스 구조와 RDBMS 인덱스 구조의 차이, 키워드 검색과 LIKE 검색의 차이) (https://github.com/ksundong/backend-interview-question)"
+  },
+  {
+    "code": "INFRA-055",
+    "category": "INFRA",
+    "topic": "Redis vs Memcached",
+    "difficulty": 2,
+    "interviewerQuestion": "캐시 서버로 Redis와 Memcached를 놓고 고민 중이라고 해 볼게요. 둘 다 인메모리 키-값 저장소인데 어떤 차이가 있고, 어떤 기준으로 고르시겠어요?",
+    "choices": [
+      {
+        "text": "Memcached는 단순 문자열 캐시에 특화된 멀티스레드 저장소이고, Redis는 다양한 자료구조와 영속화·복제를 지원해 캐시 외 용도에도 쓴다",
+        "correct": true
+      },
+      {
+        "text": "Redis와 Memcached는 둘 다 디스크에 데이터를 저장하는 데이터베이스라서, 서버를 재시작해도 데이터가 항상 그대로 남는다는 점에서 차이가 없다",
+        "correct": false
+      },
+      {
+        "text": "Memcached는 List, Sorted Set 같은 다양한 자료구조를 지원하지만 Redis는 문자열 하나만 저장할 수 있어서, 랭킹 기능에는 Memcached를 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "Redis는 멀티스레드로 명령을 동시에 실행하기 때문에 여러 명령 사이의 원자성이 보장되지 않고, Memcached만 단일 스레드라 원자적으로 동작한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Memcached는 단순 키-값(문자열) 캐시와 멀티스레드 구조로 가볍고 수평 확장이 쉽지만 영속화·복제가 없습니다. Redis는 String, Hash, List, Set, Sorted Set 같은 자료구조와 RDB/AOF 영속화, 복제, Pub/Sub, Lua 스크립트를 지원하고, 명령은 기본적으로 단일 스레드 이벤트 루프로 실행되어 명령 단위 원자성이 있습니다.",
+    "modelAnswer": "Memcached는 문자열 값을 키로 저장하는 단순한 캐시에 집중한 저장소라, 멀티스레드로 동작해서 단순한 get, set을 많이 처리하는 데 효율적이지만 데이터는 메모리에만 있고 복제나 영속화 기능은 없습니다. Redis도 인메모리지만 String 외에 Hash, List, Set, Sorted Set 같은 자료구조를 지원해서 랭킹이나 카운터, 분산 락, 세션 저장소처럼 캐시 이상의 용도로 쓸 수 있습니다. 또 RDB와 AOF로 디스크에 영속화할 수 있고, 복제와 Sentinel, Cluster로 고가용성을 구성할 수 있으며, 명령은 기본적으로 단일 스레드로 실행돼 명령 하나하나가 원자적입니다. 그래서 DB 조회 결과를 잠깐 저장하는 정도의 단순 캐시라면 둘 다 충분하지만, 세션 공유나 랭킹, 만료 이벤트처럼 자료구조와 기능이 필요하거나 팀이 이미 Redis를 운영하고 있다면 Redis를 고르겠습니다. 실제로 요즘은 클라우드 관리형 서비스도 Redis 계열이 많아서 운영 경험을 쌓기에도 Redis가 유리하다고 봅니다.",
+    "keywordGroups": [
+      [
+        "memcached"
+      ],
+      [
+        "redis"
+      ],
+      [
+        "자료구조",
+        "sorted set",
+        "hash"
+      ],
+      [
+        "영속화",
+        "rdb",
+        "aof"
+      ],
+      [
+        "멀티스레드",
+        "단일 스레드"
+      ],
+      [
+        "복제",
+        "replication",
+        "cluster"
+      ]
+    ],
+    "followUps": [
+      "Redis를 캐시로만 쓴다면 영속화 설정은 켜 두시겠어요, 끄시겠어요?",
+      "캐시 서버가 죽었을 때 DB로 트래픽이 몰리는 걸 어떻게 막으시겠어요?"
+    ],
+    "source": "웹 조사: ksundong backend-interview-question (Redis와 Memcached의 차이에 대해서 설명해주세요) (https://github.com/ksundong/backend-interview-question)"
   }
 ]

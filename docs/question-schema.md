@@ -28,7 +28,7 @@
 
 규칙
 - `code`: `<CATEGORY>-<3자리 번호>`, 파일 안에서 유일.
-- `category`: JAVA, SPRING, JPA, DATABASE, NETWORK, OS, DATA_STRUCTURE, DESIGN_PATTERN, WEB, JAVASCRIPT, REACT, SECURITY, INFRA, EXPERIENCE, AI_USAGE, PROJECT 중 하나.
+- `category`: JAVA, SPRING, JPA, DATABASE, NETWORK, OS, DATA_STRUCTURE, DESIGN_PATTERN, WEB, HTML_CSS, JAVASCRIPT, TYPESCRIPT, REACT, SECURITY, INFRA, EXPERIENCE, AI_USAGE, PROJECT 중 하나.
 - `difficulty`: 1(기본) · 2(1~3년차 필수) · 3(심화/꼬리질문 수준).
 - `interviewerQuestion`: 면접관이 면접자에게 말하듯 존댓말 구어체. "~에 대해 설명해 주시겠어요?", "~해 보신 적 있으세요? 있다면…" 등. 질문만 던지는 문제집 말투 금지.
 - `choices`: 정확히 4개, `correct: true`는 정확히 1개. 오답은 실제로 헷갈리는 흔한 오해로 만든다. 정답 위치는 서버가 섞으므로 신경 쓰지 않아도 된다.

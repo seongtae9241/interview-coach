@@ -1851,5 +1851,706 @@
       "Docker 베이스 이미지의 취약점은 어떻게 점검하시나요?"
     ],
     "source": "웹 조사: OWASP Seoul Chapter OWASP Top 10 2025 자료 (https://owasp.org/www-chapter-seoul/assets/files/2025%20Dec%20OWASP%20Top%2010%202025.pdf)"
+  },
+  {
+    "code": "SECURITY-030",
+    "category": "SECURITY",
+    "topic": "기능 수준 인가 누락과 수직 권한 상승 (BFLA)",
+    "difficulty": 2,
+    "interviewerQuestion": "관리자 화면에서만 호출하는 회원 강제 탈퇴 API가 있는데, 일반 사용자가 개발자 도구로 그 URL을 알아내 자기 토큰으로 호출했더니 실제로 처리됐다고 해 볼게요. 어떤 취약점이고, 어떻게 막으시겠어요?",
+    "choices": [
+      {
+        "text": "관리 기능에 역할 검사가 빠진 BFLA라서, 서버에서 경로·메서드별 역할을 기본 거부 방식으로 검사하고 테스트로 확인한다",
+        "correct": true
+      },
+      {
+        "text": "관리자 API의 URL을 추측하기 어려운 긴 문자열로 바꾸고 프론트 메뉴에서 숨기면, 일반 사용자는 호출할 방법이 없으므로 서버 검사는 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "로그인한 사용자만 호출할 수 있도록 인증 필터가 걸려 있다면, 관리자 기능도 이미 보호된 것이므로 별도의 역할 검사는 중복이다",
+        "correct": false
+      },
+      {
+        "text": "이 문제는 다른 사람의 데이터를 조회하는 IDOR와 같은 취약점이므로, 조회 쿼리에 로그인 사용자 ID 조건만 추가하면 해결된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "인증(로그인)과 기능별 권한(인가)은 별개라서, 관리 기능은 역할을 서버에서 검사해야 합니다. URL 숨기기는 보안 수단이 아니며 결국 노출됩니다. IDOR(BOLA)는 '남의 객체'에 접근하는 수평 문제이고, 이 사례는 '권한 없는 기능'을 호출하는 수직 권한 상승(BFLA)이라 소유자 조건만으로는 막을 수 없습니다.",
+    "modelAnswer": "이건 OWASP API 보안 Top 10의 BFLA, 즉 기능 수준 인가 누락으로, 일반 사용자가 관리자 기능을 실행하는 수직 권한 상승입니다. 다른 사람의 주문을 보는 IDOR가 같은 기능 안에서 남의 객체에 접근하는 문제라면, 이건 아예 권한이 없는 기능을 호출한 문제라서 소유자 조건만으로는 막을 수 없습니다. 원인은 로그인 여부만 확인하고 역할은 화면에서 메뉴를 숨기는 걸로 대신한 데 있으니, 스프링 시큐리티에서 /admin/** 경로를 ADMIN 역할로 묶고 @PreAuthorize로 메서드 단위에도 한 번 더 걸겠습니다. 이때 새 API가 생겨도 실수로 열리지 않도록 명시적으로 허용한 경로 외에는 기본 거부하는 방식으로 설정하고, 같은 경로라도 GET은 허용하고 DELETE는 막아야 하는 경우처럼 HTTP 메서드별 권한도 챙깁니다. 마지막으로 일반 사용자 토큰으로 관리자 API를 호출하면 403이 나는지 확인하는 테스트를 넣어 회귀를 막겠습니다.",
+    "keywordGroups": [
+      [
+        "bfla",
+        "기능 수준"
+      ],
+      [
+        "수직 권한 상승",
+        "권한 상승"
+      ],
+      [
+        "역할",
+        "role",
+        "admin"
+      ],
+      [
+        "preauthorize",
+        "메서드 보안"
+      ],
+      [
+        "기본 거부",
+        "deny"
+      ],
+      [
+        "403"
+      ]
+    ],
+    "followUps": [
+      "역할(Role)과 권한(Authority)은 어떻게 다르게 설계하시겠어요?",
+      "관리자 기능을 별도 서버나 내부망으로 분리하는 방식은 어떤 장단점이 있나요?"
+    ],
+    "source": "웹 조사: OWASP WSTG API Broken Function Level Authorization (https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/04-API_Broken_Function_Level_Authorization) / Akamai What is BFLA (https://www.akamai.com/glossary/what-is-broken-function-level-authorization)"
+  },
+  {
+    "code": "SECURITY-031",
+    "category": "SECURITY",
+    "topic": "PKCE (Proof Key for Code Exchange)",
+    "difficulty": 3,
+    "interviewerQuestion": "React SPA나 모바일 앱에서 OAuth Authorization Code 흐름을 쓰려고 하는데, 이런 클라이언트는 client secret을 안전하게 숨길 수 없잖아요. 이때 PKCE가 무엇이고 어떤 공격을 막아 주는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "매번 만든 code_verifier의 해시를 인가 요청에 보내고 토큰 교환 때 원본을 내게 해, 코드를 가로챈 쪽이 토큰을 못 받게 한다",
+        "correct": true
+      },
+      {
+        "text": "PKCE는 액세스 토큰을 암호화해 브라우저 localStorage에 안전하게 저장하는 방식이라, 토큰이 XSS로 탈취되는 문제를 근본적으로 막아 준다",
+        "correct": false
+      },
+      {
+        "text": "PKCE는 client secret을 자바스크립트 번들 안에 난독화해서 넣는 기법이므로, 공개 클라이언트도 기존 방식 그대로 secret을 쓸 수 있게 해 준다",
+        "correct": false
+      },
+      {
+        "text": "PKCE를 쓰면 state 파라미터가 하는 콜백 CSRF 방어까지 모두 대신하므로, state 값은 더 이상 생성하거나 검증할 필요가 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "PKCE는 secret을 숨길 수 없는 공개 클라이언트를 위해 만들어진 확장으로, 요청마다 만든 일회용 비밀(code_verifier)로 '코드를 요청한 바로 그 클라이언트'임을 증명합니다. code_challenge는 보통 S256(SHA-256) 해시를 쓰므로 가로채도 verifier를 역산할 수 없습니다. 토큰 저장 위치 문제나 콜백 CSRF 방어(state)와는 별개의 장치입니다.",
+    "modelAnswer": "PKCE는 SPA나 모바일 앱처럼 client secret을 숨길 수 없는 공개 클라이언트가 Authorization Code 흐름을 안전하게 쓰도록 만든 확장입니다. 클라이언트는 로그인할 때마다 무작위 문자열인 code_verifier를 만들고, 이를 SHA-256으로 해시한 code_challenge만 인가 요청에 실어 보냅니다. 나중에 인가 코드를 토큰으로 바꿀 때 원본 code_verifier를 함께 보내면 인가 서버가 해시해서 처음 받은 challenge와 비교하므로, 리다이렉트 과정에서 악성 앱이나 로그로 인가 코드가 새어 나가도 verifier가 없는 쪽은 토큰을 받을 수 없습니다. 콜백에서 CSRF를 막는 state와는 막는 공격이 달라서 둘 다 씁니다. OAuth 2.1 초안에서는 비밀을 가진 서버 사이드 클라이언트에도 PKCE를 권장하는 방향이라, 새로 구현한다면 기본으로 켜 두겠습니다.",
+    "keywordGroups": [
+      [
+        "pkce"
+      ],
+      [
+        "code_verifier",
+        "verifier"
+      ],
+      [
+        "code_challenge",
+        "challenge"
+      ],
+      [
+        "sha-256",
+        "s256",
+        "해시"
+      ],
+      [
+        "인가 코드",
+        "authorization code"
+      ],
+      [
+        "state"
+      ]
+    ],
+    "followUps": [
+      "code_challenge_method를 plain으로 쓰면 왜 효과가 거의 없나요?",
+      "SPA에서 받은 액세스 토큰은 어디에 두는 게 좋고, BFF 방식은 어떤 점이 다른가요?"
+    ],
+    "source": "웹 조사: daleseo PKCE로 Authorization Code 흐름 안전하게 보호하기 (https://daleseo.com/oauth-pkce/) / Auth0 Authorization Code Flow with PKCE (https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow-with-pkce)"
+  },
+  {
+    "code": "SECURITY-032",
+    "category": "SECURITY",
+    "topic": "크리덴셜 스터핑과 로그인 공격 대응",
+    "difficulty": 2,
+    "interviewerQuestion": "다른 사이트에서 유출된 아이디와 비밀번호 목록으로 우리 서비스에 대량 로그인을 시도하는 크리덴셜 스터핑 공격이 들어오고 있다고 해 볼게요. IP당 요청 제한만으로 충분할까요? 어떻게 대응하시겠어요?",
+    "choices": [
+      {
+        "text": "IP가 분산돼 IP 제한만으론 부족하므로, 계정별 실패 제한·지연, 이상 징후 시 CAPTCHA·MFA, 실패율 모니터링을 겹친다",
+        "correct": true
+      },
+      {
+        "text": "IP당 분당 요청 수만 제한하면 봇이 보내는 대량 로그인은 모두 차단되므로, 계정 단위의 제한이나 추가 인증은 사용자 불편만 키운다",
+        "correct": false
+      },
+      {
+        "text": "비밀번호를 BCrypt로 저장하고 있다면 크리덴셜 스터핑은 성공할 수 없으므로, 로그인 시도 자체를 제한할 필요는 없다",
+        "correct": false
+      },
+      {
+        "text": "로그인에 5번 실패하면 계정을 영구적으로 잠그는 것이 가장 안전하며, 이렇게 하면 정상 사용자에게도 아무 부작용이 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "크리덴셜 스터핑은 다른 곳에서 유출된 '맞는' 비밀번호를 쓰므로 해시 방식과 관계없이 성공할 수 있고, 봇넷·프록시로 IP를 분산합니다. 그래서 IP 제한에 계정 단위 제한, 위험 기반 CAPTCHA·MFA, 모니터링을 겹쳐야 합니다. 영구 잠금은 공격자가 일부러 남의 계정을 잠그는 서비스 거부로 악용될 수 있어 일시 잠금이나 지연이 낫습니다.",
+    "modelAnswer": "크리덴셜 스터핑은 다른 사이트에서 유출된 진짜 아이디와 비밀번호를 쓰기 때문에, 우리가 BCrypt로 잘 저장했더라도 사용자가 비밀번호를 재사용했다면 로그인에 성공합니다. 공격자는 봇넷과 프록시로 IP를 계속 바꾸기 때문에 IP당 제한만으로는 부족하고, 계정 단위로도 실패 횟수를 세서 일정 횟수가 넘으면 점점 대기 시간을 늘리거나 일시적으로 잠급니다. 영구 잠금은 공격자가 남의 계정을 일부러 잠가 버리는 데 악용될 수 있어서 피하고, 새로운 기기나 위치, 짧은 시간의 실패 급증 같은 이상 징후가 있을 때만 CAPTCHA나 MFA를 요구해 정상 사용자의 불편을 줄입니다. 또 로그인 성공과 실패를 모두 로그로 남겨 실패율이 갑자기 오르면 알림이 오게 하고, 가입이나 비밀번호 변경 때는 유출된 비밀번호 목록과 대조해 막는 것도 고려하겠습니다.",
+    "keywordGroups": [
+      [
+        "크리덴셜 스터핑",
+        "credential stuffing"
+      ],
+      [
+        "계정 단위",
+        "계정별",
+        "계정 단위로"
+      ],
+      [
+        "captcha"
+      ],
+      [
+        "mfa",
+        "다중 인증",
+        "2단계"
+      ],
+      [
+        "모니터링",
+        "알림",
+        "로그"
+      ],
+      [
+        "잠금",
+        "lock"
+      ]
+    ],
+    "followUps": [
+      "로그인 실패 시 '아이디가 없습니다'와 '비밀번호가 틀렸습니다'를 구분해서 알려 주면 어떤 문제가 있나요?",
+      "실패 횟수는 어디에 저장하시겠어요? 서버가 여러 대라면요?"
+    ],
+    "source": "웹 조사: OWASP Credential Stuffing Prevention Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html) / CIO Korea 거의 모든 보안 사고의 시작, 크리덴셜 스터핑 (https://www.cio.com/article/3533177/)"
+  },
+  {
+    "code": "SECURITY-033",
+    "category": "SECURITY",
+    "topic": "MFA와 TOTP, SMS 인증의 한계",
+    "difficulty": 2,
+    "interviewerQuestion": "서비스에 2단계 인증을 붙이려고 하는데요, Google Authenticator 같은 OTP 앱이 어떤 원리로 서버와 통신 없이도 같은 6자리 코드를 만드는지, 그리고 SMS 인증과 비교하면 어떤 차이가 있는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "등록 때 공유한 비밀 키와 현재 시각으로 양쪽이 같은 코드를 계산하는 TOTP이고, SMS는 유심 스와핑 등으로 더 약하다",
+        "correct": true
+      },
+      {
+        "text": "OTP 앱은 백그라운드에서 서버에 접속해 매번 새 코드를 내려받기 때문에, 휴대폰이 인터넷에 연결되어 있지 않으면 코드를 만들 수 없다",
+        "correct": false
+      },
+      {
+        "text": "OTP 앱의 6자리 코드는 사용자 비밀번호를 해시한 값이므로, 비밀번호를 바꾸면 OTP 앱을 다시 등록하지 않아도 코드가 자동으로 바뀐다",
+        "correct": false
+      },
+      {
+        "text": "SMS 인증은 통신사가 본인 확인을 마친 번호로만 오기 때문에 가로채거나 다른 사람이 받을 방법이 없어 OTP 앱보다 안전하다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "TOTP(RFC 6238)는 등록 시 QR로 공유한 시드와 현재 시각(보통 30초 단위)으로 HMAC 기반 코드를 계산하므로 인증 앱이 오프라인이어도 됩니다. 서버는 해시가 아닌 시드 원본이 필요하므로 암호화해 보관하고, 시도 횟수 제한도 걸어야 합니다. SMS OTP는 유심 스와핑, 메시지 가로채기 위험 때문에 상대적으로 약한 수단으로 분류됩니다.",
+    "modelAnswer": "OTP 앱은 TOTP 방식인데, 등록할 때 서버가 만든 비밀 키를 QR 코드로 앱에 공유해 두고, 이후에는 앱과 서버가 각자 그 비밀 키와 현재 시각을 30초 단위로 나눈 값을 HMAC에 넣어 같은 6자리 코드를 계산합니다. 그래서 휴대폰이 오프라인이어도 코드가 만들어지고, 서버는 시계 오차를 고려해 앞뒤 한 구간 정도까지 허용해서 검증합니다. 비밀 키는 비밀번호처럼 해시할 수 없고 원본이 있어야 코드를 계산할 수 있어서, DB에 암호화해 저장하고 코드 입력에도 시도 횟수 제한을 걸어야 6자리 무차별 대입을 막을 수 있습니다. SMS 인증은 쓰기 편하지만 유심 스와핑이나 문자 가로채기 같은 공격이 가능하고 발송 비용도 들어서, 보안이 중요한 기능은 OTP 앱이나 패스키를 우선 권하고 SMS는 대체 수단으로 두는 편이 좋다고 생각합니다. 기기를 잃어버렸을 때를 대비해 일회용 복구 코드도 함께 발급하겠습니다.",
+    "keywordGroups": [
+      [
+        "totp",
+        "otp"
+      ],
+      [
+        "비밀 키",
+        "시드",
+        "secret"
+      ],
+      [
+        "시각",
+        "시간",
+        "30초"
+      ],
+      [
+        "hmac"
+      ],
+      [
+        "sms",
+        "유심 스와핑"
+      ],
+      [
+        "시도 횟수",
+        "무차별 대입",
+        "복구 코드"
+      ]
+    ],
+    "followUps": [
+      "TOTP 검증에서 같은 코드를 30초 안에 두 번 쓰는 재사용은 어떻게 막으시겠어요?",
+      "MFA를 켠 사용자가 휴대폰을 잃어버렸다면 계정 복구는 어떻게 설계하시겠어요?"
+    ],
+    "source": "웹 조사: OWASP Multifactor Authentication Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html) / velog Spring Boot로 구축한 OTP 2단계 인증 시스템 (https://velog.io/@sleekydevzero86/springboot-otp-2fa-security)"
+  },
+  {
+    "code": "SECURITY-034",
+    "category": "SECURITY",
+    "topic": "경로 조작 (Path Traversal)",
+    "difficulty": 2,
+    "interviewerQuestion": "첨부 파일 다운로드 API를 /files?name=report.pdf처럼 파일명을 받아 서버 디스크에서 읽어 주도록 만들었다고 해 볼게요. 여기에 어떤 취약점이 생길 수 있고, 자바 코드에서는 어떻게 막으시겠어요?",
+    "choices": [
+      {
+        "text": "../로 폴더 밖 파일을 읽는 경로 조작이 가능하므로, 파일 ID로 경로를 찾거나 정규화 후 기준 디렉터리 안인지 검사한다",
+        "correct": true
+      },
+      {
+        "text": "파일명에서 \"../\" 문자열을 replace로 한 번 지워 주면 모든 변형 공격이 막히므로, 경로 정규화나 기준 디렉터리 검사는 따로 필요하지 않다",
+        "correct": false
+      },
+      {
+        "text": "다운로드 API는 파일을 읽기만 하고 서버에 쓰지 않으므로 보안 위험이 없고, 확장자가 pdf인지만 확인하면 충분히 안전하다",
+        "correct": false
+      },
+      {
+        "text": "파일을 HTTPS로 전송하면 요청 경로가 암호화되기 때문에, 공격자가 name 파라미터에 상위 경로를 넣어도 서버까지 전달되지 않는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "사용자 입력이 파일 경로에 들어가면 ../ 같은 상위 경로나 절대 경로, 인코딩된 변형으로 기준 폴더 밖 파일을 읽을 수 있습니다(CWE-22). 문자열 치환은 ....// 같은 변형으로 우회되므로, 정규화 후 기준 디렉터리 경계 검사를 하거나 아예 경로를 입력받지 않는 설계가 안전합니다. HTTPS는 전송 구간만 보호할 뿐 서버 쪽 입력 검증과는 무관합니다.",
+    "modelAnswer": "파일명을 그대로 경로에 붙이면 공격자가 name에 ../../application.yml 같은 값을 넣어 업로드 폴더 밖의 설정 파일이나 시스템 파일을 읽어 가는 경로 조작 공격이 가능합니다. 가장 안전한 건 사용자에게 경로를 받지 않는 설계라서, 업로드할 때 파일을 UUID 같은 서버가 만든 이름으로 저장하고 DB에 원본 파일명과 소유자를 기록한 뒤, 다운로드는 파일 ID로 받아 권한을 확인하고 DB에서 경로를 찾게 하겠습니다. 어쩔 수 없이 파일명을 받아야 한다면 기준 디렉터리에 resolve한 뒤 normalize로 정규화하고, 결과 경로가 기준 디렉터리로 시작하는지 startsWith로 검사해서 벗어나면 거부합니다. replace로 ../만 지우는 방식은 인코딩이나 ....// 같은 변형으로 쉽게 우회되니 쓰지 않고, 심볼릭 링크까지 고려하면 toRealPath로 실제 경로를 비교합니다. 다운로드 응답에는 Content-Disposition으로 파일명을 지정해 브라우저가 실행하지 않고 내려받게 합니다.",
+    "keywordGroups": [
+      [
+        "경로 조작",
+        "path traversal",
+        "디렉터리 트래버설"
+      ],
+      [
+        "../",
+        "상위 경로"
+      ],
+      [
+        "normalize",
+        "정규화"
+      ],
+      [
+        "startswith",
+        "기준 디렉터리"
+      ],
+      [
+        "uuid",
+        "파일 id"
+      ]
+    ],
+    "followUps": [
+      "업로드 쪽에서는 같은 문제를 막기 위해 무엇을 하시겠어요?",
+      "S3 같은 오브젝트 스토리지를 쓰면 이 문제가 완전히 사라질까요?"
+    ],
+    "source": "웹 조사: velog [Java] Directory Traversal 방어 코드 (https://velog.io/@dailylifecoding/directory-traversal-defense-code) / SEI CERT Java 경로 정규화 후 검증 규칙 (https://wiki.sei.cmu.edu/confluence/x/JYAEEg)"
+  },
+  {
+    "code": "SECURITY-035",
+    "category": "SECURITY",
+    "topic": "오픈 리다이렉트",
+    "difficulty": 2,
+    "interviewerQuestion": "로그인 페이지에서 /login?redirect=/mypage처럼 파라미터를 받아 로그인 후 원래 페이지로 보내 주는 기능을 만들었다고 해 볼게요. 이 기능에서 어떤 보안 문제가 생길 수 있고, 어떻게 막으시겠어요?",
+    "choices": [
+      {
+        "text": "redirect에 외부 피싱 사이트 주소를 넣은 링크로 사용자를 속이는 오픈 리다이렉트가 생기므로, 상대 경로만 허용하거나 파싱한 호스트를 허용 목록과 정확히 비교한다",
+        "correct": true
+      },
+      {
+        "text": "redirect 파라미터는 로그인 후에만 쓰이므로 이미 인증된 사용자에게만 영향이 있고, 외부 주소로 이동해도 보안상 문제가 되지 않는다",
+        "correct": false
+      },
+      {
+        "text": "redirect 값에 우리 도메인 문자열이 포함되어 있는지만 contains로 확인하면, 외부 사이트로 보내는 공격은 모두 막을 수 있다",
+        "correct": false
+      },
+      {
+        "text": "리다이렉트는 브라우저가 처리하는 동작이므로 서버에서 검증할 방법이 없고, 프론트엔드에서 경고 팝업을 띄우는 것이 유일한 대응이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "오픈 리다이렉트(CWE-601)는 신뢰할 수 있는 우리 도메인 링크를 거쳐 악성 사이트로 보내기 때문에 피싱에 악용되고, OAuth redirect_uri와 엮이면 토큰·코드 유출로 이어질 수 있습니다. contains 같은 부분 문자열 검사는 evil-example.com 같은 주소로 우회됩니다. 서버가 목적지를 결정하거나, 상대 경로·정확한 호스트 허용 목록으로 검증해야 합니다.",
+    "modelAnswer": "redirect 값을 검증 없이 그대로 쓰면 공격자가 /login?redirect=https://evil.com 같은 링크를 퍼뜨려서, 사용자는 진짜 우리 도메인에서 로그인했는데 곧바로 똑같이 생긴 피싱 사이트로 넘어가 다시 비밀번호를 입력하게 되는 오픈 리다이렉트 문제가 생깁니다. OAuth의 redirect_uri에서 같은 실수가 있으면 인가 코드나 토큰이 공격자 서버로 넘어갈 수도 있습니다. 그래서 redirect는 /로 시작하는 상대 경로만 허용하되 //evil.com처럼 프로토콜 상대 주소는 막고, 외부 도메인이 꼭 필요하면 URL을 파싱해 호스트를 허용 목록과 정확히 일치하는지 비교하겠습니다. contains나 startsWith 같은 문자열 검사는 evil-example.com 같은 주소로 쉽게 우회되니 쓰지 않습니다. 가능하면 사용자 입력 대신 서버 세션에 원래 요청 경로를 저장했다가 돌려보내는 방식이 가장 안전하고, 스프링 시큐리티의 저장된 요청 기능이 이런 방식입니다.",
+    "keywordGroups": [
+      [
+        "오픈 리다이렉트",
+        "open redirect"
+      ],
+      [
+        "피싱",
+        "phishing"
+      ],
+      [
+        "상대 경로"
+      ],
+      [
+        "허용 목록",
+        "화이트리스트",
+        "allowlist"
+      ],
+      [
+        "redirect_uri",
+        "oauth"
+      ],
+      [
+        "호스트",
+        "host"
+      ]
+    ],
+    "followUps": [
+      "OAuth 인가 서버에서는 redirect_uri를 어떻게 검증해야 하나요?",
+      "프론트엔드 라우터에서 redirect 파라미터를 처리할 때도 같은 문제가 생길까요?"
+    ],
+    "source": "웹 조사: OWASP Unvalidated Redirects and Forwards Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) / Microsoft Learn ASP.NET Core 오픈 리디렉션 공격 방지 (https://learn.microsoft.com/aspnet/core/security/preventing-open-redirects)"
+  },
+  {
+    "code": "SECURITY-036",
+    "category": "SECURITY",
+    "topic": "애플리케이션 계층(L7) DoS 대응",
+    "difficulty": 2,
+    "interviewerQuestion": "누군가 검색 API에 무거운 조건으로 요청을 대량으로 보내서 DB CPU가 100%가 되고 서비스 전체가 느려졌다고 해 볼게요. 네트워크 대역폭을 채우는 공격과 무엇이 다르고, 애플리케이션 개발자로서 어떻게 대비하시겠어요?",
+    "choices": [
+      {
+        "text": "적은 요청으로 비싼 연산을 일으키는 L7 공격이라, 앞단 rate limit과 함께 조회 조건 상한·쿼리 타임아웃·캐시·격리를 둔다",
+        "correct": true
+      },
+      {
+        "text": "모든 DoS 공격은 네트워크 대역폭을 가득 채우는 방식이므로, 회선 대역폭을 늘리거나 CDN만 붙이면 애플리케이션 쪽은 대비할 것이 없다",
+        "correct": false
+      },
+      {
+        "text": "서버 대수를 오토스케일링으로 무한히 늘리면 어떤 공격도 견딜 수 있으므로, 요청 크기나 조건을 제한할 필요는 전혀 없다",
+        "correct": false
+      },
+      {
+        "text": "DoS는 인프라팀의 영역이라 애플리케이션 코드와는 관계가 없고, 개발자가 할 수 있는 일은 공격이 끝날 때까지 서버를 재시작하는 것뿐이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "L3/L4 공격은 대역폭·연결 자원을 소모시키는 반면, L7 공격은 정상처럼 보이는 요청으로 DB 쿼리·파일 처리 같은 비싼 작업을 반복시켜 적은 트래픽으로도 서비스를 멈춥니다. 오토스케일링은 비용만 폭증시키거나 DB 같은 공유 자원 병목은 해결하지 못합니다. 그래서 앞단 방어와 함께 애플리케이션이 요청당 비용 상한을 두는 설계가 필요합니다.",
+    "modelAnswer": "대역폭을 채우는 L3·L4 공격은 엄청난 트래픽 양으로 회선이나 연결 자원을 고갈시키는데, 이 경우는 정상 요청처럼 보이는 검색 요청으로 비싼 DB 연산을 반복시키는 애플리케이션 계층, 즉 L7 공격이라 트래픽이 크지 않아도 서비스가 멈춥니다. 그래서 앞단에서는 WAF나 API 게이트웨이로 IP·사용자별 rate limit을 걸고, 코드에서는 요청 하나가 쓸 수 있는 비용에 상한을 두겠습니다. 예를 들어 페이지 크기 최댓값을 강제하고, 앞에 %가 붙는 LIKE 검색이나 너무 긴 기간 조회 같은 비싼 조건은 막거나 인덱스를 타는 형태로 바꾸며, DB 쿼리 타임아웃과 커넥션 풀 대기 시간을 짧게 둡니다. 자주 오는 동일 검색은 캐시로 돌리고, 검색처럼 무거운 기능은 별도 스레드 풀이나 읽기 전용 DB로 분리해 로그인이나 결제 같은 핵심 기능까지 같이 죽지 않게 하겠습니다. 오토스케일링은 도움이 되지만 DB가 병목이면 소용없고 비용만 늘 수 있어서 근본 대책은 아니라고 봅니다.",
+    "keywordGroups": [
+      [
+        "l7",
+        "애플리케이션 계층"
+      ],
+      [
+        "rate limit",
+        "요청 제한"
+      ],
+      [
+        "waf"
+      ],
+      [
+        "페이지 크기",
+        "상한",
+        "타임아웃"
+      ],
+      [
+        "캐시",
+        "cache"
+      ],
+      [
+        "분리",
+        "격리"
+      ]
+    ],
+    "followUps": [
+      "정상 사용자와 공격 트래픽을 어떤 기준으로 구분하시겠어요?",
+      "파일 업로드나 이미지 변환 API는 어떤 방식으로 자원 고갈 공격을 받을 수 있나요?"
+    ],
+    "source": "웹 조사: OWASP Denial of Service Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html)"
+  },
+  {
+    "code": "SECURITY-037",
+    "category": "SECURITY",
+    "topic": "개인정보 암호화 저장 기준과 로그 마스킹",
+    "difficulty": 2,
+    "interviewerQuestion": "회원의 비밀번호, 주민등록번호, 휴대폰 번호를 다루는 서비스를 만든다고 해 볼게요. 국내 개인정보 보호 기준에서는 각각 어떻게 저장하라고 하는지, 그리고 로그에 개인정보가 남지 않게 하려면 어떻게 하시겠어요?",
+    "choices": [
+      {
+        "text": "비밀번호는 일방향 해시, 주민등록번호 같은 고유식별정보는 안전한 알고리즘으로 암호화하고, 로그는 공통으로 마스킹한다",
+        "correct": true
+      },
+      {
+        "text": "주민등록번호도 비밀번호처럼 일방향 해시로만 저장해야 하며, 본인 확인 등 업무에 원문이 필요해지면 고객에게 다시 입력받으면 된다",
+        "correct": false
+      },
+      {
+        "text": "DB 서버가 사내망에 있으면 외부에서 접근할 수 없으므로, 개인정보는 평문으로 저장해도 법적으로나 보안상으로나 문제가 없다",
+        "correct": false
+      },
+      {
+        "text": "로그는 개발자만 보는 내부 자료라 개인정보 보호 대상이 아니므로, 장애 분석을 위해 요청 본문 전체를 그대로 남기는 것이 바람직하다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "개인정보의 안전성 확보조치 기준은 비밀번호를 일방향 암호화하고, 고유식별정보·바이오정보 등은 안전한 암호 알고리즘으로 암호화하도록 요구합니다. 주민등록번호는 업무상 원문이 필요할 수 있어 보통 복호화 가능한 암호화(키 관리 포함)를 씁니다. 내부망이라도 유출·내부자 위험이 있고, 로그도 개인정보 유출 경로가 되므로 마스킹이 필요합니다.",
+    "modelAnswer": "국내 개인정보의 안전성 확보조치 기준에 따르면 비밀번호는 복호화가 불가능한 일방향 암호화로 저장해야 해서, 저는 BCrypt처럼 솔트가 들어간 느린 해시를 씁니다. 주민등록번호, 여권번호 같은 고유식별정보는 암호화 저장 대상인데, 업무상 원문이 필요할 수 있으니 AES 같은 안전한 알고리즘으로 암호화하고 키는 코드나 DB와 분리해 KMS 같은 곳에 둡니다. 휴대폰 번호는 기준상 필수 암호화 대상은 아니더라도 조회 권한을 최소화하고 화면에는 가운데를 가려 보여 줍니다. 로그는 생각보다 자주 유출 경로가 되니, 요청 본문을 통째로 찍지 않고, 로깅 필터나 DTO의 toString에서 비밀번호와 토큰은 아예 빼고 전화번호나 이메일은 마스킹하도록 공통으로 처리하겠습니다. 그리고 누가 언제 개인정보를 조회했는지는 별도의 접근 기록으로 남겨 추적할 수 있게 합니다.",
+    "keywordGroups": [
+      [
+        "일방향",
+        "해시",
+        "bcrypt"
+      ],
+      [
+        "고유식별정보",
+        "주민등록번호"
+      ],
+      [
+        "암호화",
+        "aes"
+      ],
+      [
+        "마스킹",
+        "masking"
+      ],
+      [
+        "로그",
+        "log"
+      ],
+      [
+        "kms",
+        "키"
+      ]
+    ],
+    "followUps": [
+      "암호화된 주민등록번호 컬럼으로 검색하거나 중복 가입을 확인해야 한다면 어떻게 하시겠어요?",
+      "개인정보 접근 기록에는 어떤 항목을 남겨야 할까요?"
+    ],
+    "source": "웹 조사: 위키독스 개인정보의 안전성 확보조치 기준 (https://wikidocs.net/264634) / 보안뉴스 개인정보위 안전성 확보조치 기준 안내서 공개 (https://m.boannews.com/html/detail.html?idx=133982)"
+  },
+  {
+    "code": "SECURITY-038",
+    "category": "SECURITY",
+    "topic": "암호화 키 관리와 봉투 암호화",
+    "difficulty": 3,
+    "interviewerQuestion": "DB의 민감한 컬럼을 AES로 암호화하기로 했는데, 그 암호화 키를 application.yml에 넣어 두자는 의견이 나왔다고 해 볼게요. 이 방식의 문제는 무엇이고, 키는 어떻게 관리하시겠어요?",
+    "choices": [
+      {
+        "text": "키가 코드·설정과 함께 유출되면 암호화가 무의미하므로, KMS가 관리하는 키 암호화 키(KEK)로 데이터 키(DEK)를 감싸는 봉투 암호화를 쓰고, 키 교체와 접근 권한·감사를 관리한다",
+        "correct": true
+      },
+      {
+        "text": "AES는 키가 노출돼도 암호문을 풀 수 없는 알고리즘이므로, 키를 설정 파일에 두더라도 암호화된 데이터는 안전하게 보호된다",
+        "correct": false
+      },
+      {
+        "text": "키를 Base64로 인코딩해 application.yml에 넣으면 사람이 읽을 수 없는 형태가 되므로, 키를 따로 분리해 보관하는 것과 같은 효과가 있다",
+        "correct": false
+      },
+      {
+        "text": "암호화 키는 한 번 정하면 절대 바꾸면 안 되며, 키를 교체하면 기존 데이터는 복호화할 수 없으므로 교체 계획은 세우지 않는 것이 맞다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "대칭키 암호화의 안전성은 키 보호에 달려 있어, 키가 설정 파일·저장소에 함께 있으면 데이터와 함께 유출됩니다. Base64는 인코딩일 뿐 보호가 아닙니다. 봉투 암호화는 데이터를 DEK로 암호화하고 DEK를 KMS·HSM에 있는 KEK로 암호화해 함께 저장하므로, KEK 교체 시 DEK만 다시 감싸면 되어 키 교체가 수월합니다.",
+    "modelAnswer": "AES 같은 대칭키 암호화는 알고리즘이 아니라 키가 비밀의 전부라서, 키를 application.yml에 넣으면 저장소 접근 권한이 있거나 설정 파일이 새는 순간 암호화된 데이터도 함께 풀립니다. 그래서 키는 AWS KMS 같은 키 관리 서비스에 두고, 실제 데이터는 데이터 키인 DEK로 암호화한 뒤 그 DEK를 KMS 안의 키 암호화 키, KEK로 다시 암호화해서 암호문 옆에 저장하는 봉투 암호화를 쓰겠습니다. 이렇게 하면 KEK는 KMS 밖으로 나오지 않고, 애플리케이션은 필요할 때 KMS에 DEK 복호화를 요청하므로 IAM 권한과 감사 로그로 누가 키를 썼는지 통제할 수 있습니다. 키를 정기적으로 교체할 때도 데이터 전체를 다시 암호화하지 않고 DEK만 새 KEK로 다시 감싸면 됩니다. 알고리즘은 무결성까지 확인되는 AES-GCM을 쓰고, 같은 키로 IV를 재사용하지 않도록 매번 새로 만들어 함께 저장합니다.",
+    "keywordGroups": [
+      [
+        "kms",
+        "키 관리"
+      ],
+      [
+        "봉투 암호화",
+        "envelope"
+      ],
+      [
+        "dek",
+        "데이터 키"
+      ],
+      [
+        "kek",
+        "키 암호화 키"
+      ],
+      [
+        "교체",
+        "rotation"
+      ],
+      [
+        "aes-gcm",
+        "iv"
+      ]
+    ],
+    "followUps": [
+      "AES-GCM에서 같은 키로 IV를 재사용하면 왜 위험한가요?",
+      "KMS 호출이 너무 많아져 비용과 지연이 생긴다면 어떻게 하시겠어요?"
+    ],
+    "source": "웹 조사: OWASP Cryptographic Storage Cheat Sheet (Encrypting Stored Keys: DEK·KEK) (https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html) / OWASP Key Management Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html)"
+  },
+  {
+    "code": "SECURITY-039",
+    "category": "SECURITY",
+    "topic": "보안 설정 오류: Actuator·에러 정보 노출",
+    "difficulty": 2,
+    "interviewerQuestion": "스프링 부트 서비스를 운영에 배포했는데, 보안 점검에서 /actuator/heapdump가 인증 없이 열려 있고 에러 응답에 스택 트레이스와 SQL이 그대로 보인다는 지적을 받았다고 해 볼게요. 각각 왜 위험하고 어떻게 조치하시겠어요?",
+    "choices": [
+      {
+        "text": "힙 덤프엔 메모리 속 비밀값이, 스택 트레이스엔 내부 구조가 담기므로 노출 범위를 줄여 인증을 걸고 에러 상세는 로그에만 둔다",
+        "correct": true
+      },
+      {
+        "text": "힙 덤프는 JVM 메모리 사용량 그래프만 담고 있어 민감 정보가 없으므로, 모니터링 편의를 위해 인증 없이 열어 두는 것이 일반적인 운영 방식이다",
+        "correct": false
+      },
+      {
+        "text": "스택 트레이스를 사용자에게 보여 주면 문제 재현이 쉬워지므로, 운영 환경에서도 개발 환경과 똑같이 상세 에러를 응답에 넣는 것이 좋다",
+        "correct": false
+      },
+      {
+        "text": "actuator 경로 이름만 /admin-api/actuator처럼 바꿔 두면 스캐너가 찾지 못하므로, 인증이나 노출 범위 설정은 따로 하지 않아도 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "힙 덤프에는 메모리에 올라온 DB 비밀번호, 토큰, 개인정보가 그대로 담길 수 있고, 실제로 /actuator/heapdump를 노리는 스캔이 꾸준히 관측됩니다. 경로 변경은 스캐너가 변형 경로도 시도하므로 보호 수단이 아닙니다. 스택 트레이스와 SQL은 프레임워크 버전, 테이블 구조를 알려 줘 공격을 돕기 때문에 운영 응답에서는 숨기고 서버 로그와 추적 ID로 연결합니다.",
+    "modelAnswer": "/actuator/heapdump는 JVM 메모리를 통째로 내려받는 엔드포인트라, 메모리에 올라와 있던 DB 비밀번호나 JWT 서명 키, 사용자 토큰과 개인정보가 그대로 담길 수 있어서 인증 없이 열려 있으면 사실상 서버 키를 넘겨주는 것과 같습니다. 에러 응답의 스택 트레이스와 SQL도 프레임워크 버전, 패키지 구조, 테이블과 컬럼 이름을 알려 줘서 공격자가 다음 공격을 고르기 쉬워집니다. 조치로는 management.endpoints.web.exposure.include에 health와 info처럼 필요한 것만 남기고, heapdump나 env는 끄거나 관리망과 관리자 인증 뒤로 옮깁니다. 직접 SecurityFilterChain을 만들면 부트의 기본 보호가 빠지니 actuator 경로 규칙을 명시하고, 노출됐던 동안 메모리에 있던 비밀값은 모두 교체하겠습니다. 에러는 @RestControllerAdvice에서 사용자에게는 에러 코드와 추적 ID만 담은 공통 응답을 주고, 상세 스택 트레이스는 서버 로그에만 남겨 추적 ID로 찾아보게 하겠습니다.",
+    "keywordGroups": [
+      [
+        "actuator",
+        "heapdump",
+        "힙 덤프"
+      ],
+      [
+        "스택 트레이스",
+        "stack trace"
+      ],
+      [
+        "노출",
+        "exposure"
+      ],
+      [
+        "인증"
+      ],
+      [
+        "비밀값",
+        "교체",
+        "비밀번호"
+      ],
+      [
+        "추적 id",
+        "공통 응답",
+        "restcontrolleradvice"
+      ]
+    ],
+    "followUps": [
+      "운영에서 health 엔드포인트는 어디까지 정보를 보여 주는 게 적절할까요?",
+      "OWASP Top 10에서 이런 문제는 어느 항목에 해당하고, 배포 전에 어떻게 자동으로 점검할 수 있을까요?"
+    ],
+    "source": "웹 조사: Wiz Spring Boot Actuator Misconfigurations (https://www.wiz.io/blog/spring-boot-actuator-misconfigurations) / SANS ISC Java Spring Boot heapdump scans (https://isc.sans.edu/diary/Java+Spring+Boot+heapdump+scans/33188) / OWASP Error Handling Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html)"
+  },
+  {
+    "code": "SECURITY-040",
+    "category": "SECURITY",
+    "topic": "패스키 (WebAuthn)",
+    "difficulty": 3,
+    "interviewerQuestion": "최근 여러 서비스가 비밀번호 대신 패스키 로그인을 도입하고 있는데요, 패스키가 어떤 원리로 동작하는지, 그리고 왜 피싱에 강하다고 하는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "기기가 만든 개인키로 서버 챌린지에 서명하고 서버는 공개키로 검증하며, 키가 도메인에 묶여 가짜 사이트에선 쓸 수 없다",
+        "correct": true
+      },
+      {
+        "text": "패스키는 비밀번호를 기기에 암호화해 저장해 두었다가 자동으로 입력해 주는 비밀번호 관리자 기능이라, 서버는 기존처럼 비밀번호 해시를 검증한다",
+        "correct": false
+      },
+      {
+        "text": "패스키는 지문이나 얼굴 같은 생체 정보를 서버로 보내 서버가 원본 생체 정보와 비교하는 방식이라, 서버가 생체 정보를 안전하게 보관해야 한다",
+        "correct": false
+      },
+      {
+        "text": "패스키는 SMS로 받은 일회용 번호를 대신 입력해 주는 기술이라, 휴대폰 번호만 있으면 어떤 사이트에서든 같은 키로 로그인할 수 있다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "패스키는 FIDO2/WebAuthn 기반으로, 개인키는 기기(또는 동기화된 키 저장소)에만 있고 서버는 공개키만 저장합니다. 생체 인증은 기기 안에서 개인키 사용을 허락하는 로컬 확인일 뿐 생체 정보가 서버로 가지 않습니다. 자격 증명이 등록한 도메인(RP ID)에 묶여 있어 다른 도메인의 피싱 사이트에서는 서명을 얻을 수 없고, 서버가 유출돼도 공개키만 새어 나갑니다.",
+    "modelAnswer": "패스키는 FIDO2와 WebAuthn 표준을 쓰는 로그인 방식으로, 가입할 때 사용자 기기가 그 사이트 전용 공개키와 개인키 쌍을 만들고 서버에는 공개키만 등록합니다. 로그인할 때는 서버가 매번 새로운 챌린지 값을 보내고, 기기가 지문이나 얼굴, PIN으로 사용자를 확인한 뒤 개인키로 그 챌린지에 서명하면, 서버는 저장해 둔 공개키로 서명을 검증합니다. 생체 정보는 기기 안에서 개인키 사용을 허락하는 데만 쓰이고 서버로 가지 않으며, 서버가 해킹당해도 새어 나가는 건 공개키뿐이라 비밀번호 유출 같은 피해가 없습니다. 피싱에 강한 이유는 자격 증명이 등록한 도메인에 묶여 있어서, 브라우저가 example.com의 패스키를 비슷하게 생긴 가짜 도메인에서는 아예 쓰지 않기 때문입니다. 구현할 때는 서명 검증을 직접 짜기보다 검증된 WebAuthn 라이브러리를 쓰고, 기기를 잃어버렸을 때를 위한 다른 로그인 수단이나 복구 절차도 함께 설계하겠습니다.",
+    "keywordGroups": [
+      [
+        "패스키",
+        "passkey"
+      ],
+      [
+        "webauthn",
+        "fido2"
+      ],
+      [
+        "공개키",
+        "public key"
+      ],
+      [
+        "개인키",
+        "private key"
+      ],
+      [
+        "챌린지",
+        "challenge"
+      ],
+      [
+        "도메인",
+        "피싱"
+      ]
+    ],
+    "followUps": [
+      "챌린지 값을 매번 새로 만들지 않으면 어떤 공격이 가능해지나요?",
+      "패스키를 도입해도 비밀번호 로그인을 당장 없애기 어려운 이유는 무엇일까요?"
+    ],
+    "source": "웹 조사: FIDO Alliance FIDO2 웹 인증 WebAuthn (https://fidoalliance.org/fido2-2/fido2-web-authentication-webauthn/?lang=ko) / WorkOS Cryptographic Origin Binding (https://workos.com/blog/cryptographic-origin-binding)"
+  },
+  {
+    "code": "SECURITY-041",
+    "category": "SECURITY",
+    "topic": "비밀번호 재설정 기능 설계",
+    "difficulty": 2,
+    "interviewerQuestion": "비밀번호 찾기 기능을 이메일로 재설정 링크를 보내는 방식으로 만든다고 해 볼게요. 보안상 어떤 점들을 신경 써서 설계하시겠어요?",
+    "choices": [
+      {
+        "text": "가입 여부와 관계없이 같은 응답을 줘 계정 존재를 숨기고, 추측 불가한 일회용 토큰을 짧게 만료시키며, 재설정 후에는 기존 세션과 리프레시 토큰을 무효화한다",
+        "correct": true
+      },
+      {
+        "text": "사용자 편의를 위해 임시 비밀번호를 만들어 이메일 본문에 평문으로 보내고, DB에도 나중에 다시 알려 줄 수 있도록 원문을 함께 저장한다",
+        "correct": false
+      },
+      {
+        "text": "재설정 링크에는 회원 ID를 그대로 넣어 /reset?userId=10처럼 만들면 충분하며, 링크는 사용자가 언제든 다시 쓸 수 있도록 만료시키지 않는다",
+        "correct": false
+      },
+      {
+        "text": "존재하지 않는 이메일을 입력하면 '가입되지 않은 이메일입니다'라고 정확히 알려 주는 것이 사용자 경험에도 보안에도 가장 좋은 방식이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "OWASP는 계정 존재 여부와 상관없이 같은 메시지·비슷한 응답 시간을 주라고 권합니다(사용자 열거 방지). 토큰은 충분히 무작위이고 일회용이며 짧게 만료되어야 하고, 회원 ID 같은 추측 가능한 값으로 링크를 만들면 누구나 남의 비밀번호를 바꿀 수 있습니다. 비밀번호를 평문으로 보내거나 저장해서는 안 됩니다.",
+    "modelAnswer": "먼저 이메일을 입력받으면 가입 여부와 상관없이 '가입된 이메일이라면 메일을 보냈습니다' 같은 같은 메시지를 주고 응답 시간도 비슷하게 맞춰서, 공격자가 어떤 이메일이 가입돼 있는지 알아내는 사용자 열거를 막겠습니다. 재설정 링크에는 회원 ID가 아니라 SecureRandom으로 만든 충분히 긴 토큰을 넣고, DB에는 토큰의 해시만 저장해서 DB가 유출돼도 토큰을 쓸 수 없게 합니다. 토큰은 15분에서 30분 정도로 짧게 만료시키고 한 번 쓰면 바로 폐기하며, 재설정 요청 API에는 rate limit을 걸어 메일 폭탄이나 무차별 대입을 막습니다. 비밀번호를 바꾸고 나면 기존 세션과 리프레시 토큰을 모두 무효화하고, 사용자에게 비밀번호가 변경됐다는 알림 메일을 보내 본인이 아닌 경우 바로 알 수 있게 하겠습니다. 임시 비밀번호를 메일로 보내는 방식은 평문이 메일함에 남기 때문에 쓰지 않습니다.",
+    "keywordGroups": [
+      [
+        "사용자 열거",
+        "가입 여부",
+        "같은 메시지"
+      ],
+      [
+        "토큰",
+        "token"
+      ],
+      [
+        "만료",
+        "expire"
+      ],
+      [
+        "일회용",
+        "한 번",
+        "폐기"
+      ],
+      [
+        "해시",
+        "hash"
+      ],
+      [
+        "세션",
+        "무효화"
+      ]
+    ],
+    "followUps": [
+      "재설정 링크가 담긴 페이지에서 외부 리소스를 불러오면 Referer로 토큰이 새는 문제는 어떻게 막으시겠어요?",
+      "이메일 대신 휴대폰 인증으로 재설정한다면 무엇이 달라지나요?"
+    ],
+    "source": "웹 조사: OWASP Forgot Password Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) / OWASP WSTG 계정 열거 테스트 (https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/03-Identity_Management_Testing/04-Testing_for_Account_Enumeration_and_Guessable_User_Account.html)"
   }
 ]

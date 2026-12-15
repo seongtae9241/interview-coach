@@ -1663,5 +1663,1016 @@
       "단위 테스트, 통합 테스트, E2E 테스트의 비중은 어떻게 가져가시나요?"
     ],
     "source": "웹 조사: velog React Testing Library 라는 도구에 대해 알아보자 (https://velog.io/@jeong_lululala/React-Testing-Library-라는-도구에-대해-알아보자) / velog dongha1992 React Testing (https://velog.io/@dongha1992/React-Testing)"
+  },
+  {
+    "code": "REACT-030",
+    "category": "REACT",
+    "topic": "Next.js Pages Router vs App Router",
+    "difficulty": 2,
+    "interviewerQuestion": "Next.js를 써 보셨다면 Pages Router와 App Router 중 어떤 걸 쓰셨나요? 두 라우터의 구조적 차이와 데이터를 가져오는 방식이 어떻게 달라졌는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "Pages는 getServerSideProps 같은 페이지 함수로, App은 중첩 layout과 서버 컴포넌트에서 직접 가져온다",
+        "correct": true
+      },
+      {
+        "text": "App Router에서도 페이지마다 getServerSideProps를 export해야 서버에서 데이터를 가져와 컴포넌트에 넘길 수 있다",
+        "correct": false
+      },
+      {
+        "text": "App Router의 컴포넌트는 기본이 클라이언트 컴포넌트라서 서버 컴포넌트를 쓰려면 파일마다 'use server'를 붙여야 한다",
+        "correct": false
+      },
+      {
+        "text": "Pages Router와 App Router는 한 프로젝트에 공존할 수 없어서 마이그레이션할 때는 전체 페이지를 한 번에 옮겨야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Pages Router는 pages 폴더와 getServerSideProps·getStaticProps 같은 페이지 단위 데이터 함수를 쓰고, App Router는 app 폴더의 파일 규칙과 중첩 레이아웃, 기본 서버 컴포넌트를 씁니다. 'use server'는 Server Action 표시용이고, 두 라우터는 한 프로젝트에서 함께 쓸 수 있어 점진적 이전이 가능합니다.",
+    "modelAnswer": "Pages Router는 pages 폴더의 파일이 곧 라우트이고, 데이터는 getServerSideProps나 getStaticProps 같은 페이지 단위 함수에서 가져와 props로 넘기는 구조이며, 공통 레이아웃은 _app이나 _document에서 처리했습니다. App Router는 app 폴더 안의 page, layout, loading, error 같은 파일 규칙으로 라우트를 구성하고, layout을 중첩할 수 있어서 페이지를 이동해도 공통 레이아웃의 상태가 유지됩니다. 가장 큰 차이는 컴포넌트가 기본적으로 서버 컴포넌트라서, 컴포넌트 안에서 바로 async/await로 데이터를 가져올 수 있고 상호작용이 필요한 부분만 'use client'로 분리한다는 점입니다. 덕분에 데이터를 쓰는 컴포넌트 가까이에서 데이터를 가져오고, 서버에서만 쓰는 라이브러리는 클라이언트 번들에 포함되지 않습니다. 두 라우터는 한 프로젝트에 공존할 수 있어서, 기존 프로젝트는 페이지 단위로 점진적으로 옮기는 방식이 일반적입니다.",
+    "keywordGroups": [
+      [
+        "pages router",
+        "getserversideprops"
+      ],
+      [
+        "app router"
+      ],
+      [
+        "layout",
+        "레이아웃"
+      ],
+      [
+        "서버 컴포넌트"
+      ],
+      [
+        "use client"
+      ],
+      [
+        "점진적"
+      ]
+    ],
+    "followUps": [
+      "App Router에서는 getStaticPaths의 역할을 무엇이 대신하나요?",
+      "레이아웃의 상태가 페이지 이동 후에도 유지되는 것이 오히려 문제가 되는 경우는 없을까요?"
+    ],
+    "source": "웹 조사: junh0328 prepare_frontend_interview (https://github.com/junh0328/prepare_frontend_interview) (Next를 쓴 이유·사전 렌더링 함수 문항) / velog tkdgk1996 Next -> AppRouter vs PageRouter (https://velog.io/@tkdgk1996/Next-AppRouter-vs-PageRouter)"
+  },
+  {
+    "code": "REACT-031",
+    "category": "REACT",
+    "topic": "ISR과 on-demand revalidation",
+    "difficulty": 2,
+    "interviewerQuestion": "상품 상세 페이지처럼 대부분은 그대로인데 가격이 가끔 바뀌는 페이지가 있다면, Next.js에서 어떤 렌더링 방식을 쓰시겠어요? ISR과 on-demand revalidation을 중심으로 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "캐시한 정적 페이지를 주기마다 백그라운드에서 재생성하는 ISR에, 수정 시 revalidateTag로 즉시 무효화한다",
+        "correct": true
+      },
+      {
+        "text": "ISR은 요청이 올 때마다 서버에서 페이지를 새로 렌더링하는 방식이라 SSR과 동작이 같고 캐시는 전혀 사용하지 않는다",
+        "correct": false
+      },
+      {
+        "text": "revalidate 시간이 지나면 그 순간 서버가 모든 페이지를 자동으로 다시 빌드하므로 첫 요청부터 항상 최신 페이지가 나간다",
+        "correct": false
+      },
+      {
+        "text": "ISR로 생성한 페이지는 다음 배포 전까지 갱신할 수 없으므로 가격이 바뀌면 다시 빌드해서 배포하는 수밖에 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "ISR은 정적으로 생성한 페이지를 캐시해 빠르게 주면서, 유효 시간이 지난 뒤의 요청에는 기존 페이지를 응답하고 백그라운드에서 재생성하는 stale-while-revalidate 방식입니다. 주기만으로는 수정 직후 옛 내용이 보일 수 있어 on-demand revalidation으로 즉시 무효화합니다.",
+    "modelAnswer": "이런 페이지는 ISR이 잘 맞습니다. 빌드나 첫 요청 때 정적으로 만든 페이지를 캐시해서 빠르게 주고, 설정한 revalidate 시간이 지난 뒤 요청이 오면 일단 기존 페이지를 응답하면서 백그라운드에서 새로 생성해 다음 요청부터 갱신된 페이지를 줍니다. 즉 stale-while-revalidate 방식이라 주기만으로는 수정 직후 잠깐 옛 가격이 보일 수 있습니다. 그래서 관리자가 상품을 수정하면 Server Action이나 웹훅을 받는 Route Handler에서 revalidatePath로 해당 경로를, 또는 fetch에 붙인 태그를 revalidateTag로 무효화하는 on-demand revalidation을 같이 씁니다. 다만 재고처럼 실시간 정확도가 중요한 값은 페이지 캐시에 넣지 않고 클라이언트에서 따로 조회하거나 동적으로 렌더링합니다.",
+    "keywordGroups": [
+      [
+        "isr"
+      ],
+      [
+        "revalidate"
+      ],
+      [
+        "백그라운드",
+        "stale-while-revalidate"
+      ],
+      [
+        "revalidatepath",
+        "revalidatetag"
+      ],
+      [
+        "on-demand"
+      ],
+      [
+        "재고",
+        "실시간"
+      ]
+    ],
+    "followUps": [
+      "revalidatePath와 revalidateTag는 각각 어떤 상황에 쓰시나요?",
+      "SSG, ISR, SSR 중 로그인한 사용자의 마이페이지에는 무엇을 고르시겠어요?"
+    ],
+    "source": "웹 조사: Next.js Interview Questions (learning-zone) (https://learning-zone.github.io/react-basics/next-interview-questions.html) / Next.js 공식 문서 Incremental Static Regeneration (https://nextjs.org/docs/app/guides/incremental-static-regeneration)"
+  },
+  {
+    "code": "REACT-032",
+    "category": "REACT",
+    "topic": "'use client' 경계와 서버·클라이언트 컴포넌트 조합",
+    "difficulty": 3,
+    "interviewerQuestion": "App Router에서 'use client'를 어디에 붙일지 정하는 기준이 있으신가요? 클라이언트 컴포넌트 안에 서버 컴포넌트를 넣어야 할 때는 어떻게 하시는지도 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "import 대상까지 클라이언트 번들이 되는 경계라 말단에만 붙이고, 서버 컴포넌트는 children으로 넘긴다",
+        "correct": true
+      },
+      {
+        "text": "'use client'를 붙인 컴포넌트는 서버에서 전혀 렌더링되지 않고 브라우저에서만 처음부터 그려지므로 초기 HTML에 없다",
+        "correct": false
+      },
+      {
+        "text": "클라이언트 컴포넌트 파일 안에서 서버 컴포넌트를 import해도 그 컴포넌트는 계속 서버에서만 실행되므로 문제가 없다",
+        "correct": false
+      },
+      {
+        "text": "'use client'는 컴포넌트 함수 단위 지시어라서 한 파일에 컴포넌트가 여러 개 있으면 각 함수마다 따로 선언해야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "'use client'는 모듈 경계를 선언하는 것이라 그 파일이 import하는 모듈도 클라이언트 번들에 포함됩니다. 클라이언트 컴포넌트도 서버에서 미리 렌더링된 뒤 하이드레이션되며, 서버 컴포넌트를 그 안에 넣으려면 import가 아니라 children·props로 전달해야 합니다.",
+    "modelAnswer": "'use client'는 서버와 클라이언트의 경계를 선언하는 지시어라서, 이걸 붙인 파일과 그 파일이 import하는 모듈은 모두 클라이언트 번들에 포함됩니다. 그래서 페이지 최상단에 붙이면 사실상 전체가 클라이언트 컴포넌트가 되어 번들이 커지기 때문에, useState나 이벤트 핸들러, 브라우저 API가 필요한 버튼이나 폼 같은 말단 컴포넌트에만 붙입니다. 참고로 클라이언트 컴포넌트도 첫 요청 때 서버에서 HTML로 미리 렌더링되고 브라우저에서 하이드레이션되기 때문에 CSR만 한다는 뜻은 아닙니다. 클라이언트 컴포넌트 안에 서버 컴포넌트를 넣고 싶을 때는 import하지 않고, 부모 서버 컴포넌트에서 children이나 props로 넘겨 주면 서버에서 렌더링된 결과가 그 자리에 들어갑니다. 서버에서 클라이언트로 넘기는 props는 직렬화할 수 있어야 해서 일반 함수나 클래스 인스턴스는 넘길 수 없다는 점도 주의합니다.",
+    "keywordGroups": [
+      [
+        "use client"
+      ],
+      [
+        "경계"
+      ],
+      [
+        "번들"
+      ],
+      [
+        "children"
+      ],
+      [
+        "직렬화"
+      ],
+      [
+        "하이드레이션"
+      ]
+    ],
+    "followUps": [
+      "Context Provider는 서버 컴포넌트 트리에서 어떻게 사용하시나요?",
+      "서버 전용 코드가 실수로 클라이언트 번들에 들어가는 걸 어떻게 막으시나요?"
+    ],
+    "source": "웹 조사: velog ehdgus8054 Server and Client Components (https://velog.io/@ehdgus8054/Server-and-Client-Components-kftl82ee) / velog yj_y Server Component vs Client Component (https://velog.io/@yj_y/Server-Component-vs-Client-Component)"
+  },
+  {
+    "code": "REACT-033",
+    "category": "REACT",
+    "topic": "Next.js App Router의 fetch 캐싱과 버전별 변화",
+    "difficulty": 3,
+    "interviewerQuestion": "Next.js App Router에서 fetch로 데이터를 가져오면 캐싱이 어떻게 동작하는지 아시나요? 버전에 따라 기본 동작이 바뀌었다고 하는데, 수정한 데이터가 화면에 반영되지 않는 문제를 겪으면 어떻게 확인하시겠어요?",
+    "choices": [
+      {
+        "text": "14까지는 기본 캐시, 15부터는 기본 비캐시라서 버전·캐시 옵션·정적 여부·무효화 호출을 확인한다",
+        "correct": true
+      },
+      {
+        "text": "App Router의 fetch 캐싱은 브라우저 HTTP 캐시만 사용하므로 서버 쪽 Next.js 설정이나 버전과는 아무 관계가 없다",
+        "correct": false
+      },
+      {
+        "text": "App Router의 fetch는 모든 버전에서 항상 요청마다 새로 호출되므로 캐시 때문에 데이터가 오래될 일은 생기지 않는다",
+        "correct": false
+      },
+      {
+        "text": "fetch에 cache: 'no-store'를 주면 그 데이터는 빌드 시점에 한 번만 가져와 다음 배포 전까지 계속 재사용된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Next.js는 서버 측 fetch를 확장해 데이터 캐시를 제공하는데, 14까지는 기본으로 캐시되었고 15부터는 명시적으로 캐시를 켜야 합니다. no-store는 캐시하지 않는다는 뜻이며, 갱신 문제는 버전별 기본값과 라우트의 정적 생성 여부, revalidate 호출을 함께 봐야 합니다.",
+    "modelAnswer": "App Router에서 Next.js는 서버에서 호출하는 fetch를 확장해서 결과를 데이터 캐시에 저장할 수 있게 했는데, 이 기본값이 버전마다 달라서 주의해야 합니다. Next.js 14까지는 fetch가 기본으로 캐시돼서 데이터가 안 바뀐다는 문제가 자주 있었고, 15부터는 기본이 캐시하지 않는 쪽으로 바뀌어 필요한 곳에 cache: 'force-cache'나 next: { revalidate: 60 } 같은 옵션을 명시해야 합니다. 그래서 데이터가 갱신되지 않으면 먼저 프로젝트의 Next.js 버전과 해당 fetch의 캐시 옵션을 확인하고, 그다음 그 라우트가 빌드 때 정적으로 생성됐는지 빌드 로그에서 보고, 데이터를 수정한 뒤 revalidatePath나 revalidateTag로 무효화를 하고 있는지 확인합니다. 최신 버전에서는 'use cache' 같은 명시적인 캐시 방식도 도입되고 있어서, 캐시 동작은 기억에 의존하지 않고 쓰고 있는 버전의 공식 문서로 확인하는 습관을 들이고 있습니다.",
+    "keywordGroups": [
+      [
+        "fetch"
+      ],
+      [
+        "캐시",
+        "cache"
+      ],
+      [
+        "force-cache"
+      ],
+      [
+        "revalidate"
+      ],
+      [
+        "정적"
+      ],
+      [
+        "버전"
+      ]
+    ],
+    "followUps": [
+      "fetch를 쓰지 않고 ORM으로 DB를 직접 조회할 때는 캐싱을 어떻게 제어하나요?",
+      "한 번 렌더링하는 동안 여러 컴포넌트가 같은 데이터를 요청하면 중복 요청이 생기나요?"
+    ],
+    "source": "웹 조사: velog pbs1014 Next.js App router의 렌더링 개념 (https://velog.io/@pbs1014/Next.js-App-router의-렌더링-개념) / Next.js 15 공식 문서 Caching (https://nextjs.org/docs/15/app/guides/caching)"
+  },
+  {
+    "code": "REACT-034",
+    "category": "REACT",
+    "topic": "Server Action의 인증·인가와 보안",
+    "difficulty": 3,
+    "interviewerQuestion": "Next.js의 Server Action으로 게시글 삭제 기능을 만든다고 해 볼게요. 삭제 버튼은 로그인한 작성자에게만 보이게 했는데, 이것만으로 충분할까요? 어떻게 보호하시겠어요?",
+    "choices": [
+      {
+        "text": "외부에서 직접 호출 가능한 공개 엔드포인트라, 액션 안에서 인증·소유권 인가·입력 검증을 한다",
+        "correct": true
+      },
+      {
+        "text": "Server Action의 ID는 암호화되어 있어서 외부에서는 절대 호출할 수 없으므로 버튼만 숨겨도 충분히 안전하다",
+        "correct": false
+      },
+      {
+        "text": "페이지 컴포넌트에서 로그인 여부를 이미 확인했다면 그 페이지가 사용하는 Server Action에도 같은 인증이 자동 적용된다",
+        "correct": false
+      },
+      {
+        "text": "Server Action은 서버에서 실행되는 함수이므로 클라이언트가 보낸 인자는 조작될 수 없어 별도의 검증이 필요 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "공식 문서와 OWASP 모두 Server Action을 공개 HTTP 엔드포인트처럼 다루라고 안내합니다. 페이지 수준의 인증은 액션까지 이어지지 않으며, 인자는 신뢰할 수 없는 입력이라 액션 내부에서 인증, 리소스 단위 인가, 검증을 모두 해야 합니다.",
+    "modelAnswer": "충분하지 않습니다. Server Action은 서버에서 실행되는 함수지만 실제로는 클라이언트가 POST 요청으로 호출하는 공개 엔드포인트처럼 동작하기 때문에, 버튼을 숨겨도 누군가 요청을 직접 만들어 보낼 수 있습니다. 그래서 액션 안에서 매번 세션을 확인해 인증하고, 삭제하려는 게시글의 작성자가 현재 사용자인지 소유권을 확인해 인가하고, 인자로 받은 postId 같은 값은 Zod 같은 스키마로 검증합니다. 페이지나 레이아웃에서 로그인 체크를 했다고 그 페이지의 액션까지 보호되는 게 아니고, 미들웨어만 믿는 것도 위험해서 최종 검사는 데이터에 접근하는 지점에서 해야 한다고 봅니다. 실무에서는 이런 검사를 데이터 접근 계층 함수에 모아서, 어떤 액션에서 호출하든 권한 검사를 거치게 만듭니다.",
+    "keywordGroups": [
+      [
+        "server action"
+      ],
+      [
+        "공개 엔드포인트",
+        "엔드포인트"
+      ],
+      [
+        "인증",
+        "세션"
+      ],
+      [
+        "인가",
+        "소유권"
+      ],
+      [
+        "검증",
+        "zod"
+      ],
+      [
+        "데이터 접근 계층"
+      ]
+    ],
+    "followUps": [
+      "이 문제는 IDOR 취약점과 어떤 관련이 있나요?",
+      "Server Action에서 검증에 실패하면 사용자에게 에러를 어떻게 보여 주시나요?"
+    ],
+    "source": "웹 조사: Next.js 공식 문서 How to think about data security (https://nextjs.org/docs/15/app/guides/data-security) / OWASP Next.js Security Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Nextjs_Security_Cheat_Sheet.html)"
+  },
+  {
+    "code": "REACT-035",
+    "category": "REACT",
+    "topic": "next/image가 해 주는 것과 주의할 점",
+    "difficulty": 2,
+    "interviewerQuestion": "Next.js에서는 img 태그 대신 next/image의 Image 컴포넌트를 쓰라고 하잖아요. Image 컴포넌트가 일반 img와 비교해 무엇을 자동으로 해 주는지, 그리고 쓰면서 겪을 수 있는 함정은 무엇인지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "요청 시 리사이즈·포맷 변환과 지연 로딩을 해 주지만, 외부 도메인 허용과 LCP 이미지는 직접 챙긴다",
+        "correct": true
+      },
+      {
+        "text": "Image 컴포넌트는 빌드 시점에 모든 이미지를 미리 변환해 두므로 사용자가 올린 외부 이미지도 설정 없이 자동으로 최적화된다",
+        "correct": false
+      },
+      {
+        "text": "Image 컴포넌트를 쓰면 width와 height를 지정하지 않아도 레이아웃 이동이 생기지 않으므로 크기 정보는 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "페이지의 모든 이미지에 우선 로딩 옵션을 주면 브라우저가 전부 먼저 받으므로 LCP가 항상 가장 좋아진다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "next/image는 요청이 올 때 이미지를 리사이즈·변환해 캐시하는 방식이라, 외부 이미지는 remotePatterns 같은 허용 설정이 필요합니다. 크기 정보나 fill+부모 크기로 공간을 확보해야 CLS가 생기지 않고, 우선 로딩은 LCP 이미지 한두 개에만 써야 합니다.",
+    "modelAnswer": "Image 컴포넌트는 이미지 요청이 오면 Next.js 서버나 이미지 최적화 기능이 기기 크기에 맞게 리사이즈하고 WebP 같은 가벼운 포맷으로 변환해서 캐시해 주고, 뷰포트 밖의 이미지는 기본으로 지연 로딩합니다. 또 width와 height, 또는 정적 import한 이미지의 크기 정보로 자리를 미리 잡아 줘서 레이아웃이 밀리는 문제를 줄여 줍니다. 함정도 있는데, 외부 도메인 이미지는 next.config의 remotePatterns에 등록하지 않으면 에러가 나고, fill을 쓸 때 부모 요소에 크기를 주지 않으면 이미지가 보이지 않거나 레이아웃이 깨집니다. 히어로 배너처럼 LCP 요소가 되는 이미지는 지연 로딩되면 오히려 느려져서 priority 같은 우선 로딩 옵션을 한두 개에만 주고, 화면 너비에 따라 크기가 바뀌는 이미지는 sizes를 정확히 줘야 불필요하게 큰 이미지를 받지 않습니다. 그리고 최적화가 서버 자원을 쓰기 때문에, 배포 환경의 이미지 최적화 비용이나 사용량 제한도 미리 확인해 둡니다.",
+    "keywordGroups": [
+      [
+        "리사이즈",
+        "webp"
+      ],
+      [
+        "지연 로딩"
+      ],
+      [
+        "remotepatterns"
+      ],
+      [
+        "lcp",
+        "priority"
+      ],
+      [
+        "sizes"
+      ],
+      [
+        "비용",
+        "사용량"
+      ]
+    ],
+    "followUps": [
+      "Lighthouse에서 LCP 요소가 이미지가 아니라 텍스트로 나온다면 무엇을 확인하시겠어요?",
+      "정적 export로 배포하는 프로젝트에서는 next/image를 어떻게 다뤄야 하나요?"
+    ],
+    "source": "웹 조사: junh0328 prepare_frontend_interview (https://github.com/junh0328/prepare_frontend_interview) (이미지가 클 때 렌더링 속도 개선 방법 문항) / Next.js 15 공식 문서 Image Component (https://nextjs.org/docs/15/app/api-reference/components/image)"
+  },
+  {
+    "code": "REACT-036",
+    "category": "REACT",
+    "topic": "loading.js와 스트리밍, 데이터 워터폴",
+    "difficulty": 3,
+    "interviewerQuestion": "App Router에서 loading.js 파일을 만들면 로딩 화면이 자동으로 나오는데요, 이게 어떤 원리로 동작하는지, 그리고 느린 데이터 하나 때문에 페이지 전체가 늦게 뜨는 문제를 어떻게 줄이시는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "page를 감싼 Suspense의 fallback으로 먼저 스트리밍하고, 느린 영역은 따로 감싸 요청은 병렬로 시작한다",
+        "correct": true
+      },
+      {
+        "text": "loading.js는 클라이언트에서 setTimeout으로 일정 시간 로딩 화면을 보여 주는 기능이라 서버 렌더링과는 관계가 없다",
+        "correct": false
+      },
+      {
+        "text": "스트리밍을 쓰면 검색 엔진 봇은 항상 fallback 화면만 받게 되어 실제 본문 내용은 색인되지 않는다",
+        "correct": false
+      },
+      {
+        "text": "서버 컴포넌트에서 await를 여러 번 순서대로 써도 Next.js가 자동으로 병렬 실행으로 바꿔 주므로 신경 쓸 필요가 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "loading.js는 해당 세그먼트의 page를 Suspense 경계로 감싸는 파일 규칙이라, 서버가 레이아웃과 fallback을 먼저 보내고 나머지를 이어서 스트리밍합니다. 순차 await는 그대로 워터폴이 되므로 Promise.all이나 컴포넌트 단위 Suspense로 직접 나눠야 합니다.",
+    "modelAnswer": "loading.js를 두면 Next.js가 그 라우트 세그먼트의 page를 Suspense 경계로 감싸고 loading 컴포넌트를 fallback으로 씁니다. 그래서 서버는 레이아웃과 로딩 UI를 먼저 HTML로 스트리밍해서 사용자가 바로 화면을 보게 하고, 데이터가 준비되면 나머지 내용을 이어서 보내 그 자리를 채웁니다. 다만 loading.js 하나로는 페이지 전체가 한 덩어리로 기다리게 되니, 추천 상품처럼 느린 영역만 컴포넌트 단위 Suspense로 따로 감싸서 빠른 영역은 먼저 보이게 합니다. 또 서버 컴포넌트에서 서로 독립적인 요청을 await로 하나씩 기다리면 워터폴이 생기기 때문에, Promise.all로 병렬로 시작하거나 각 컴포넌트가 자기 데이터를 가져오게 나눕니다. 이렇게 하면 첫 화면이 빨리 보이고, 느린 API 하나가 전체를 붙잡는 상황을 피할 수 있습니다.",
+    "keywordGroups": [
+      [
+        "loading"
+      ],
+      [
+        "suspense"
+      ],
+      [
+        "스트리밍"
+      ],
+      [
+        "워터폴"
+      ],
+      [
+        "promise.all",
+        "병렬"
+      ],
+      [
+        "fallback"
+      ]
+    ],
+    "followUps": [
+      "layout에서 cookies()처럼 요청 정보를 읽으면 loading.js가 기대대로 동작하지 않을 수 있는 이유는 무엇인가요?",
+      "스트리밍 도중에 한 영역에서 에러가 나면 화면은 어떻게 처리되나요?"
+    ],
+    "source": "웹 조사: junh0328 prepare_frontend_interview (https://github.com/junh0328/prepare_frontend_interview) (Suspense 문항) / Next.js 공식 문서 Streaming (https://nextjs.org/docs/app/guides/streaming)"
+  },
+  {
+    "code": "REACT-037",
+    "category": "REACT",
+    "topic": "TanStack Query staleTime vs gcTime",
+    "difficulty": 2,
+    "interviewerQuestion": "TanStack Query를 쓰실 때 staleTime과 gcTime을 설정해 보셨나요? 둘이 각각 무엇을 의미하고, 기본값일 때 어떤 동작이 일어나는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "staleTime은 재요청 없이 신선하게 보는 시간, gcTime은 안 쓰는 캐시 보관 시간이며 기본값은 0과 5분이다",
+        "correct": true
+      },
+      {
+        "text": "staleTime이 지나면 캐시 데이터가 메모리에서 즉시 삭제되고, gcTime은 서버에 데이터를 다시 요청하는 주기를 뜻한다",
+        "correct": false
+      },
+      {
+        "text": "gcTime은 v5에서 처음 생긴 옵션이며, 쿼리가 화면에서 사용 중이어도 시간이 지나면 캐시 데이터를 지워 버린다",
+        "correct": false
+      },
+      {
+        "text": "기본 staleTime이 5분이라서 같은 화면에 다시 들어와도 5분 동안은 어떤 경우에도 서버에 재요청하지 않는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "staleTime은 신선도, 즉 재요청 여부를 정하고 gcTime은 비활성 쿼리의 캐시를 언제 메모리에서 지울지를 정합니다. gcTime은 v4의 cacheTime이 이름만 바뀐 것이고, 쿼리가 사용 중일 때는 동작하지 않으며, 기본값은 staleTime 0, gcTime 5분입니다.",
+    "modelAnswer": "staleTime은 가져온 데이터를 신선하다고 보는 시간이고, 이 시간 안에는 컴포넌트가 다시 마운트되거나 창에 포커스가 돌아와도 네트워크 요청을 보내지 않고 캐시를 씁니다. gcTime은 그 쿼리를 쓰는 컴포넌트가 모두 언마운트되어 비활성 상태가 된 뒤 캐시를 메모리에 얼마나 남겨 둘지를 정하는 값으로, v4의 cacheTime이 이름만 바뀐 것입니다. 기본값은 staleTime 0, gcTime 5분이라서, 데이터는 받자마자 stale로 취급돼 재마운트나 포커스 때 백그라운드 재요청이 일어나지만, 5분 안에 다시 들어오면 캐시를 먼저 보여 주고 갱신합니다. 그래서 카테고리 목록처럼 잘 안 바뀌는 데이터는 staleTime을 길게 줘서 불필요한 요청을 줄이고, 실시간성이 중요한 데이터는 짧게 둡니다. gcTime이 staleTime보다 짧으면 아직 신선한 데이터가 먼저 지워질 수 있어서 보통 gcTime을 더 길게 잡습니다.",
+    "keywordGroups": [
+      [
+        "staletime"
+      ],
+      [
+        "gctime",
+        "cachetime"
+      ],
+      [
+        "stale",
+        "신선"
+      ],
+      [
+        "재요청"
+      ],
+      [
+        "언마운트",
+        "비활성"
+      ],
+      [
+        "기본값"
+      ]
+    ],
+    "followUps": [
+      "refetchOnWindowFocus를 끄는 것과 staleTime을 늘리는 것은 어떻게 다른가요?",
+      "글을 작성한 뒤 목록 화면을 최신으로 만들려면 어떻게 하시나요?"
+    ],
+    "source": "웹 조사: junh0328 prepare_frontend_interview (https://github.com/junh0328/prepare_frontend_interview) (현대 상태 관리 라이브러리·TanStack Query 문항) / TanStack Query 공식 문서 Important Defaults (https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults)"
+  },
+  {
+    "code": "REACT-038",
+    "category": "REACT",
+    "topic": "Flux 패턴과 Redux의 단방향 데이터 흐름",
+    "difficulty": 2,
+    "interviewerQuestion": "Redux를 설명할 때 Flux 아키텍처와 단방향 데이터 흐름이라는 말이 자주 나오는데요, 이게 무엇이고 MVC처럼 모델과 뷰가 서로를 갱신하는 구조와 비교해 어떤 장점이 있는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "액션 디스패치 → 스토어 갱신 → 뷰 재렌더의 한 방향 흐름이라 상태 변경 경로가 모여 추적이 쉽다",
+        "correct": true
+      },
+      {
+        "text": "단방향 데이터 흐름은 부모에서 자식으로만 렌더링한다는 뜻일 뿐이라 전역 상태를 관리하는 방식과는 관계가 없다",
+        "correct": false
+      },
+      {
+        "text": "Redux에서는 컴포넌트가 스토어 객체를 직접 수정한 뒤 그 변경을 다른 컴포넌트에 이벤트로 알리는 구조가 기본이다",
+        "correct": false
+      },
+      {
+        "text": "Flux는 모델과 뷰가 서로를 직접 갱신하는 양방향 바인딩을 쓰기 때문에 MVC보다 코드량이 적고 흐름이 단순하다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Flux는 Action → Dispatcher → Store → View의 한 방향 흐름만 허용해 상태 변경 경로를 하나로 모읍니다. Redux는 단일 스토어, 읽기 전용 상태, 순수 함수 리듀서라는 원칙으로 이를 단순화했으며, 컴포넌트가 스토어를 직접 수정하지 않습니다.",
+    "modelAnswer": "Flux는 페이스북이 제안한 구조로, 뷰에서 사용자 이벤트가 발생하면 액션을 디스패치하고, 그 액션이 스토어의 상태를 바꾸고, 바뀐 상태로 뷰가 다시 그려지는 한 방향 흐름만 허용합니다. MVC에서 모델과 뷰가 서로를 갱신하는 연결이 늘어나면 어떤 변경이 어디서 왔는지 추적하기 어려워지는데, 단방향 흐름은 상태가 바뀌는 경로가 액션 하나로 모이니까 예측하기 쉽습니다. Redux는 이를 단순화해서 단일 스토어, 읽기 전용 상태, 순수 함수인 리듀서로만 상태를 바꾼다는 세 가지 원칙을 둡니다. 덕분에 Redux DevTools로 액션 기록을 보면서 상태 변화를 되짚어 보는 디버깅이 가능합니다. 요즘은 보일러플레이트를 줄인 Redux Toolkit을 쓰거나 규모가 작으면 Zustand처럼 가벼운 도구를 고르는데, 이들도 상태 변경을 정해진 함수로 모은다는 생각은 같습니다.",
+    "keywordGroups": [
+      [
+        "flux"
+      ],
+      [
+        "단방향"
+      ],
+      [
+        "액션"
+      ],
+      [
+        "디스패치"
+      ],
+      [
+        "리듀서"
+      ],
+      [
+        "devtools",
+        "디버깅"
+      ]
+    ],
+    "followUps": [
+      "Redux에서 API 호출 같은 비동기 작업은 어디에서 처리하나요?",
+      "모든 상태를 Redux 스토어에 넣어야 하나요? 기준이 있으신가요?"
+    ],
+    "source": "웹 조사: junh0328 prepare_frontend_interview (https://github.com/junh0328/prepare_frontend_interview) (FLUX에 대해서 아나요?·리덕스 문항) / sudheerj reactjs-interview-questions (https://github.com/sudheerj/reactjs-interview-questions) (What is Flux? / What are the core principles of Redux?)"
+  },
+  {
+    "code": "REACT-039",
+    "category": "REACT",
+    "topic": "StrictMode에서 이펙트가 두 번 실행되는 이유",
+    "difficulty": 2,
+    "interviewerQuestion": "개발 환경에서 useEffect 안의 API 요청이 두 번씩 나가는 걸 보신 적 있으세요? 왜 그런 일이 생기고, 어떻게 대응하시는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "개발 모드 StrictMode가 클린업 누락을 찾으려 이펙트를 한 번 더 실행하는 것이라 클린업을 고친다",
+        "correct": true
+      },
+      {
+        "text": "React 18의 버그라서 운영 빌드에서도 모든 이펙트가 두 번 실행되므로 ref 플래그로 두 번째 실행을 막아야 한다",
+        "correct": false
+      },
+      {
+        "text": "의존성 배열을 빈 배열로 두기만 하면 StrictMode에서도 이펙트가 정확히 한 번만 실행되므로 그걸로 해결된다",
+        "correct": false
+      },
+      {
+        "text": "StrictMode가 컴포넌트를 두 번 렌더링하는 건 성능 측정용이라 이펙트 실행 횟수와는 아무 관련이 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "StrictMode는 개발 모드에서만 동작하며, 마운트 직후 이펙트를 한 번 정리하고 다시 실행해 클린업이 올바른지 확인합니다. 운영 빌드에서는 일어나지 않고, 두 번째 실행을 막기보다 클린업을 올바르게 작성하는 것이 권장됩니다.",
+    "modelAnswer": "React 18부터 개발 모드의 StrictMode는 컴포넌트가 마운트되면 일부러 언마운트했다가 다시 마운트하는 것처럼 이펙트를 setup, cleanup, setup 순서로 한 번 더 실행합니다. 이펙트가 정리 작업을 제대로 하는지 확인하려는 것이라 운영 빌드에서는 일어나지 않습니다. 그래서 ref 플래그로 두 번째 실행을 막거나 StrictMode를 끄는 건 증상만 숨기는 거라 피하고, 클린업을 제대로 작성합니다. 예를 들어 fetch는 AbortController로 클린업에서 이전 요청을 취소하거나 ignore 플래그로 늦게 온 응답을 무시하고, 구독이나 타이머도 클린업에서 해제합니다. 결제나 로그 전송처럼 두 번 나가면 안 되는 요청은 애초에 이펙트가 아니라 사용자 이벤트 핸들러에서 보내는 게 맞다고 생각합니다.",
+    "keywordGroups": [
+      [
+        "strictmode"
+      ],
+      [
+        "개발 모드"
+      ],
+      [
+        "클린업",
+        "cleanup"
+      ],
+      [
+        "abortcontroller",
+        "ignore"
+      ],
+      [
+        "이벤트 핸들러"
+      ]
+    ],
+    "followUps": [
+      "StrictMode에서 컴포넌트 함수 본문이 두 번 호출되는 것은 무엇을 확인하기 위한 건가요?",
+      "TanStack Query 같은 라이브러리를 쓰면 이 중복 요청은 어떻게 처리되나요?"
+    ],
+    "source": "웹 조사: sudheerj reactjs-interview-questions (https://github.com/sudheerj/reactjs-interview-questions) (Why does Strict Mode render twice in React?) / velog sumi-0011 useEffect가 두 번 실행되는 현상 (https://velog.io/@sumi-0011/useEffect-two)"
+  },
+  {
+    "code": "REACT-040",
+    "category": "REACT",
+    "topic": "대용량 리스트 가상화 (windowing)",
+    "difficulty": 2,
+    "interviewerQuestion": "상품 목록처럼 아이템이 만 개 넘는 리스트를 한 번에 렌더링했더니 스크롤이 버벅인다면 어떻게 개선하시겠어요? 리스트 가상화를 중심으로 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "보이는 영역과 여유분만 DOM으로 그리고, 전체 높이는 유지한 채 스크롤에 따라 항목을 교체한다",
+        "correct": true
+      },
+      {
+        "text": "모든 항목을 React.memo로 감싸면 DOM 노드 수가 줄어들기 때문에 가상화를 적용한 것과 똑같은 효과를 얻는다",
+        "correct": false
+      },
+      {
+        "text": "가상화는 데이터를 서버에서 나눠 받는 페이지네이션의 다른 이름이라 전체 데이터를 클라이언트에 둘 수 없다",
+        "correct": false
+      },
+      {
+        "text": "key를 index로 바꾸면 React가 화면에 보이지 않는 항목의 렌더링을 자동으로 건너뛰므로 가상화가 필요 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "memo는 리렌더 횟수를 줄일 뿐 DOM 노드 수는 그대로입니다. 가상화(windowing)는 데이터는 모두 가지고 있되 화면에 보이는 부분만 DOM으로 만들어 렌더링, 메모리, 레이아웃 비용을 줄이는 기법입니다.",
+    "modelAnswer": "아이템이 만 개면 DOM 노드도 그만큼 생겨서 최초 렌더링, 메모리, 스크롤할 때의 레이아웃 계산이 모두 무거워집니다. 그래서 화면에 보이는 영역과 위아래 약간의 여유분만 실제 DOM으로 그리고, 전체 높이는 유지한 채 스크롤 위치에 따라 보여 줄 항목을 바꿔 끼우는 리스트 가상화를 적용합니다. 라이브러리로는 react-window나 TanStack Virtual을 쓰는데, 항목 높이가 일정하면 간단하고 높이가 제각각이면 측정 로직이 필요해 더 까다롭습니다. 무한 스크롤과 함께 쓸 때는 끝에 가까워지면 다음 페이지를 불러오도록 연결하고, 각 행 컴포넌트는 memo로 감싸 불필요한 리렌더를 줄입니다. 다만 가상화하면 화면 밖 항목은 DOM에 없어서 브라우저의 페이지 내 검색이나 접근성 도구에서 보이지 않는 단점이 있어 꼭 필요한 곳에만 씁니다.",
+    "keywordGroups": [
+      [
+        "가상화"
+      ],
+      [
+        "dom"
+      ],
+      [
+        "여유분"
+      ],
+      [
+        "react-window",
+        "tanstack virtual"
+      ],
+      [
+        "높이"
+      ],
+      [
+        "접근성"
+      ]
+    ],
+    "followUps": [
+      "가상화된 리스트에서 특정 항목으로 스크롤을 이동시키려면 어떻게 하나요?",
+      "가상화 대신 CSS의 content-visibility를 쓰는 방법은 어떻게 생각하시나요?"
+    ],
+    "source": "웹 조사: sudheerj reactjs-interview-questions (https://github.com/sudheerj/reactjs-interview-questions) (What is the windowing technique?) / web.dev react-window로 대규모 목록 가상화 (https://web.dev/articles/virtualize-long-lists-react-window?hl=ko)"
+  },
+  {
+    "code": "REACT-041",
+    "category": "REACT",
+    "topic": "Portal과 이벤트 전파",
+    "difficulty": 1,
+    "interviewerQuestion": "모달이나 툴팁을 만들 때 React Portal을 쓰는 경우가 많은데요, Portal이 무엇이고 왜 필요한지, 그리고 Portal 안에서 발생한 이벤트는 어떻게 전파되는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "부모 DOM 밖에 렌더링해 overflow·z-index 문제를 피하며, 이벤트는 React 트리를 따라 버블링된다",
+        "correct": true
+      },
+      {
+        "text": "Portal로 렌더링한 컴포넌트는 React 트리에서도 완전히 분리되기 때문에 부모 컴포넌트의 Context 값을 읽을 수 없다",
+        "correct": false
+      },
+      {
+        "text": "Portal 안에서 발생한 클릭 이벤트는 실제 DOM 위치를 따르므로 React 트리의 부모 컴포넌트 핸들러로는 전파되지 않는다",
+        "correct": false
+      },
+      {
+        "text": "Portal은 컴포넌트를 별도의 iframe 안에 렌더링해서 부모 페이지와 스타일과 스크립트를 완전히 격리하는 기능이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "createPortal은 DOM 위치만 바꿀 뿐 React 트리에서는 원래 자리에 있는 것으로 취급됩니다. 그래서 Context를 그대로 읽고, 합성 이벤트도 DOM 구조가 아닌 React 트리를 따라 부모로 버블링됩니다.",
+    "modelAnswer": "Portal은 createPortal로 자식 컴포넌트를 현재 부모 DOM이 아니라 document.body 아래 같은 다른 DOM 노드에 렌더링하는 기능입니다. 모달을 깊은 곳에서 그대로 렌더링하면 부모의 overflow: hidden에 잘리거나 z-index 쌓임 맥락 때문에 다른 요소 뒤로 숨는 문제가 생기는데, Portal로 body 바로 아래에 그리면 이런 문제를 피할 수 있습니다. 중요한 점은 DOM 위치만 바뀌고 React 트리에서는 원래 자리에 있는 것으로 취급돼서, 부모의 Context도 그대로 읽고 이벤트도 React 트리를 따라 부모 컴포넌트로 버블링된다는 것입니다. 그래서 모달 안의 클릭이 부모의 onClick까지 올라가 의도치 않게 동작하면 stopPropagation으로 막아야 할 때가 있습니다. 모달을 만들 때는 포커스를 모달 안에 가두고 ESC로 닫히게 하는 등 접근성도 같이 챙깁니다.",
+    "keywordGroups": [
+      [
+        "portal",
+        "createportal"
+      ],
+      [
+        "overflow",
+        "z-index"
+      ],
+      [
+        "react 트리"
+      ],
+      [
+        "버블링"
+      ],
+      [
+        "context"
+      ],
+      [
+        "접근성",
+        "포커스"
+      ]
+    ],
+    "followUps": [
+      "SSR 환경에서 Portal을 쓸 때 주의할 점은 무엇인가요?",
+      "HTML의 dialog 요소로 모달을 만드는 것과 비교하면 어떤가요?"
+    ],
+    "source": "웹 조사: sudheerj reactjs-interview-questions (https://github.com/sudheerj/reactjs-interview-questions) (What are portals in React?) / React 공식 문서 createPortal (https://ko.react.dev/reference/react-dom/createPortal)"
+  },
+  {
+    "code": "REACT-042",
+    "category": "REACT",
+    "topic": "HOC·render props와 커스텀 훅",
+    "difficulty": 2,
+    "interviewerQuestion": "커스텀 훅이 나오기 전에는 로직 재사용을 위해 고차 컴포넌트(HOC)나 render props 패턴을 썼다고 하는데요, 각각 어떤 방식이고 훅으로 바뀌면서 무엇이 좋아졌는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "HOC는 감싼 새 컴포넌트, render props는 함수 prop 위임인데 래퍼 중첩 문제로 커스텀 훅이 대체했다",
+        "correct": true
+      },
+      {
+        "text": "HOC는 클래스 컴포넌트에서만 동작하므로 함수 컴포넌트를 감쌀 수 없고, 그래서 지금은 아예 사용할 수 없는 패턴이다",
+        "correct": false
+      },
+      {
+        "text": "커스텀 훅을 쓰면 그 훅을 호출한 컴포넌트들이 같은 state 인스턴스를 공유하게 되므로 전역 상태처럼 동작한다",
+        "correct": false
+      },
+      {
+        "text": "render props는 자식 컴포넌트가 부모 컴포넌트의 state를 직접 수정할 수 있게 하려고 만들어진 패턴이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "HOC와 render props는 로직을 재사용하지만 여러 개를 겹치면 래퍼가 깊어지고 props 출처가 불명확해집니다. 커스텀 훅은 컴포넌트 트리를 바꾸지 않고 상태 로직만 공유하며, 호출한 컴포넌트마다 독립된 state를 가집니다.",
+    "modelAnswer": "고차 컴포넌트는 컴포넌트를 인자로 받아 데이터나 기능을 props로 주입한 새 컴포넌트를 반환하는 함수로, withAuth(Page)처럼 인증 체크를 씌울 때 많이 썼습니다. render props는 무엇을 그릴지를 함수 prop으로 받아서, 컴포넌트가 가진 상태를 그 함수에 넘겨 렌더링을 위임하는 방식입니다. 둘 다 로직은 재사용되지만 여러 개를 겹치면 래퍼 컴포넌트가 깊게 중첩되는 래퍼 지옥이 생기고, HOC는 어떤 props가 어디서 왔는지 알기 어렵고 이름 충돌이 날 수 있었습니다. 커스텀 훅은 컴포넌트 트리를 바꾸지 않고 상태 로직만 함수로 꺼내 쓰기 때문에 이런 문제가 없고 조합도 쉬워서, 지금은 대부분 훅으로 대체합니다. 다만 레이아웃이나 권한 체크처럼 렌더링 자체를 감싸야 하는 경우에는 여전히 HOC나 감싸는 컴포넌트를 쓰기도 합니다.",
+    "keywordGroups": [
+      [
+        "고차 컴포넌트",
+        "hoc"
+      ],
+      [
+        "render props"
+      ],
+      [
+        "래퍼 지옥",
+        "중첩"
+      ],
+      [
+        "커스텀 훅"
+      ],
+      [
+        "재사용"
+      ]
+    ],
+    "followUps": [
+      "Compound Component 패턴은 어떤 문제를 해결하나요?",
+      "HOC로 감쌌을 때 ref가 전달되지 않는 문제는 어떻게 해결하나요?"
+    ],
+    "source": "웹 조사: sudheerj reactjs-interview-questions (https://github.com/sudheerj/reactjs-interview-questions) (What are Higher-Order Components? / Do Hooks replace render props and higher-order components?) / React 공식 문서 커스텀 Hook으로 로직 재사용하기 (https://ko.react.dev/learn/reusing-logic-with-custom-hooks)"
+  },
+  {
+    "code": "REACT-043",
+    "category": "REACT",
+    "topic": "useReducer vs useState",
+    "difficulty": 2,
+    "interviewerQuestion": "상태 업데이트 로직이 복잡해질 때 useState 대신 useReducer를 쓰기도 하는데요, 둘의 차이와 어떤 기준으로 useReducer를 고르시는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "업데이트 규칙을 리듀서에 모으는 방식이라, 여러 값이 함께 바뀌거나 전이가 복잡할 때 고른다",
+        "correct": true
+      },
+      {
+        "text": "useReducer는 상태를 전역 스토어에 저장하기 때문에 Provider 없이도 모든 컴포넌트가 같은 상태를 공유할 수 있다",
+        "correct": false
+      },
+      {
+        "text": "useReducer를 쓰면 dispatch할 때마다 리렌더링이 생략되므로 useState보다 렌더링 횟수가 항상 적어진다",
+        "correct": false
+      },
+      {
+        "text": "리듀서 안에서 API 호출 같은 비동기 작업을 하고 그 결과로 다음 상태를 만들어 반환하는 것이 권장되는 방식이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "useReducer는 컴포넌트 지역 상태를 리듀서로 관리하는 훅이라 공유하려면 Context 등이 필요하고, 상태가 바뀌면 똑같이 리렌더링됩니다. 리듀서는 순수 함수여야 하므로 비동기 작업은 이벤트 핸들러나 이펙트에서 처리합니다.",
+    "modelAnswer": "useState는 값과 setter를 주고 업데이트 방법은 호출하는 쪽에 흩어지는 반면, useReducer는 (state, action) => newState 형태의 리듀서에 업데이트 규칙을 모아 두고, 컴포넌트는 dispatch로 무슨 일이 일어났는지 액션만 알립니다. 그래서 장바구니처럼 추가, 삭제, 수량 변경이 같은 상태를 다양하게 바꾸거나, 로딩·에러·데이터처럼 여러 값이 함께 바뀌어야 할 때 useReducer를 고릅니다. 리듀서는 순수 함수여야 해서 안에서 API를 호출하지 않고 새 객체를 반환해야 하는데, 대신 리듀서만 따로 단위 테스트하기 쉽다는 장점이 있습니다. dispatch 함수는 렌더링 사이에 참조가 바뀌지 않아서 자식에게 넘겨도 불필요한 리렌더를 만들지 않습니다. 반대로 단순한 토글이나 입력값 하나에 useReducer를 쓰면 코드만 길어지기 때문에 그런 곳은 useState를 씁니다.",
+    "keywordGroups": [
+      [
+        "usereducer"
+      ],
+      [
+        "리듀서",
+        "reducer"
+      ],
+      [
+        "dispatch"
+      ],
+      [
+        "액션",
+        "action"
+      ],
+      [
+        "순수 함수"
+      ],
+      [
+        "usestate"
+      ]
+    ],
+    "followUps": [
+      "useReducer와 Context를 함께 쓰면 어떤 구조가 되나요?",
+      "리듀서에서 불변성을 지키기 번거로울 때 Immer를 쓰면 무엇이 달라지나요?"
+    ],
+    "source": "웹 조사: sudheerj reactjs-interview-questions (https://github.com/sudheerj/reactjs-interview-questions) (How do you compare useState and useReducer?) / junh0328 prepare_frontend_interview (https://github.com/junh0328/prepare_frontend_interview) (Hooks의 종류·리듀서 불변성 문항)"
+  },
+  {
+    "code": "REACT-044",
+    "category": "REACT",
+    "topic": "React Compiler와 자동 메모이제이션",
+    "difficulty": 3,
+    "interviewerQuestion": "React Compiler가 정식 버전으로 나오면서 useMemo나 useCallback을 직접 안 써도 된다는 얘기가 있는데요, React Compiler가 무엇을 해 주는지, 그리고 기존 코드에 도입할 때 주의할 점은 무엇인지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "빌드 시 메모이제이션을 자동으로 넣지만, 규칙 위반 코드는 건너뛸 수 있어 린트로 점검하며 도입한다",
+        "correct": true
+      },
+      {
+        "text": "React Compiler는 런타임에 모든 컴포넌트를 Web Worker로 옮겨 실행해서 렌더링을 여러 스레드로 병렬화하는 도구다",
+        "correct": false
+      },
+      {
+        "text": "React Compiler를 켜면 기존의 useMemo와 useCallback이 문법 오류가 되므로 도입 전에 코드에서 모두 제거해야 한다",
+        "correct": false
+      },
+      {
+        "text": "React Compiler는 React 규칙을 어긴 컴포넌트도 자동으로 고쳐서 다른 컴포넌트와 똑같은 수준으로 최적화해 준다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "React Compiler는 빌드 단계에서 데이터 흐름을 분석해 메모이제이션을 자동 삽입하는 도구로, 2025년 10월 1.0이 나왔습니다. 공식 블로그는 기존 useMemo·useCallback을 탈출구로 계속 쓸 수 있다고 하며, 규칙을 어긴 코드는 안전하게 최적화할 수 없어 건너뛸 수 있습니다.",
+    "modelAnswer": "React Compiler는 빌드 단계에서 동작하는 도구로, 컴포넌트와 훅의 데이터 흐름을 분석해서 계산 결과, 콜백 함수, JSX를 자동으로 메모이제이션해 줍니다. 그래서 사람이 의존성 배열을 직접 관리하며 useMemo, useCallback, React.memo를 붙이던 일을 상당 부분 대신해 주고, 2025년 10월에 1.0 안정 버전이 나왔습니다. 다만 렌더링 중에 props나 state를 직접 바꾸는 것처럼 React 규칙을 어긴 코드는 안전하게 최적화할 수 없어서 컴파일러가 그 컴포넌트를 건너뛸 수 있습니다. 그래서 도입할 때는 먼저 eslint-plugin-react-hooks의 관련 규칙으로 위반을 찾고, 일부 디렉터리부터 점진적으로 켠 뒤 React DevTools와 성능 측정으로 효과를 확인합니다. 기존 useMemo, useCallback은 그대로 써도 동작하므로 한꺼번에 지우기보다, 이펙트 의존성처럼 정밀한 제어가 필요한 곳은 남겨 둡니다.",
+    "keywordGroups": [
+      [
+        "react compiler",
+        "컴파일러"
+      ],
+      [
+        "빌드"
+      ],
+      [
+        "메모이제이션"
+      ],
+      [
+        "규칙"
+      ],
+      [
+        "점진적"
+      ],
+      [
+        "usememo",
+        "usecallback"
+      ]
+    ],
+    "followUps": [
+      "React Compiler가 어떤 컴포넌트를 최적화했는지는 어떻게 확인하나요?",
+      "컴파일러를 써도 리렌더링 자체가 사라지는 건 아닌데, 그렇다면 여전히 신경 써야 할 성능 문제는 무엇일까요?"
+    ],
+    "source": "웹 조사: sudheerj reactjs-interview-questions (https://github.com/sudheerj/reactjs-interview-questions) (What is the React Compiler (React Forget)?) / React 공식 블로그 React Compiler v1.0 (https://react.dev/blog/2025/10/07/react-compiler-1)"
+  },
+  {
+    "code": "REACT-045",
+    "category": "REACT",
+    "topic": "Hook 규칙과 호출 순서",
+    "difficulty": 2,
+    "interviewerQuestion": "Hook은 조건문이나 반복문 안에서 호출하면 안 되고 컴포넌트 최상위에서만 호출해야 한다는 규칙이 있잖아요. 왜 이런 규칙이 있는지, React가 Hook 상태를 저장하는 방식과 연결해서 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "React는 Hook을 호출 순서로 구분해 상태를 매칭하므로, 호출이 빠지면 뒤의 Hook이 남의 상태를 읽는다",
+        "correct": true
+      },
+      {
+        "text": "Hook은 내부적으로 변수 이름을 키로 상태를 저장하기 때문에 조건문 안에서 호출해도 이름만 같으면 아무 문제가 없다",
+        "correct": false
+      },
+      {
+        "text": "조건문 안에서 Hook을 호출하면 렌더링 성능이 조금 떨어질 뿐이고 상태가 다른 Hook과 뒤섞이는 일은 일어나지 않는다",
+        "correct": false
+      },
+      {
+        "text": "이 규칙은 클래스 컴포넌트와의 호환을 위한 관례일 뿐이고 React 18부터는 모든 Hook의 조건부 호출이 공식 지원된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "React는 컴포넌트마다 Hook 상태를 호출 순서대로 저장하고, 다음 렌더링에서도 같은 순서를 가정해 값을 돌려줍니다. 호출이 조건에 따라 빠지면 순서가 어긋나 상태가 섞이며, React 19의 use API만 예외적으로 조건부 호출이 허용됩니다.",
+    "modelAnswer": "React는 각 컴포넌트의 Hook 상태를 이름이 아니라 호출 순서대로 목록에 저장해 두고, 다음 렌더링 때도 같은 순서로 호출된다고 가정해서 첫 번째 useState에는 첫 번째 값을, 두 번째에는 두 번째 값을 돌려줍니다. 그래서 조건문 때문에 어떤 렌더링에서 Hook 하나가 건너뛰어지면 그 뒤의 Hook들이 한 칸씩 밀려 다른 Hook의 상태를 읽게 되고, 예상보다 적은 Hook이 렌더링됐다는 에러가 나거나 상태가 엉킵니다. 조건부 로직이 필요하면 Hook은 항상 최상위에서 호출하고 그 안에서 분기하거나, 이펙트 안에서 조건을 검사하는 식으로 바꿉니다. 실무에서는 eslint-plugin-react-hooks의 rules-of-hooks 규칙을 켜서 이런 실수를 빌드 전에 잡습니다. 참고로 React 19의 use API는 예외적으로 조건문 안에서도 호출할 수 있게 설계되어 있습니다.",
+    "keywordGroups": [
+      [
+        "호출 순서"
+      ],
+      [
+        "최상위"
+      ],
+      [
+        "조건문"
+      ],
+      [
+        "rules-of-hooks",
+        "eslint"
+      ],
+      [
+        "usestate"
+      ]
+    ],
+    "followUps": [
+      "early return 뒤에 Hook을 호출하면 어떻게 되나요?",
+      "커스텀 훅의 이름을 반드시 use로 시작해야 하는 이유는 무엇인가요?"
+    ],
+    "source": "웹 조사: React 공식 문서 Rules of Hooks (https://react.dev/reference/rules/rules-of-hooks) / junh0328 prepare_frontend_interview (https://github.com/junh0328/prepare_frontend_interview) (Hooks의 종류 문항)"
+  },
+  {
+    "code": "REACT-046",
+    "category": "REACT",
+    "topic": "useEffect 무한 요청 트러블슈팅",
+    "difficulty": 2,
+    "interviewerQuestion": "useEffect 안에서 API를 호출하고 결과를 setState했더니 요청이 끝없이 반복되는 상황을 만나면, 어떤 원인을 의심하고 어떻게 고치시겠어요?",
+    "choices": [
+      {
+        "text": "이펙트가 바꾸는 state나 매번 새로 만든 객체가 의존성에 있어서이므로, 원시값으로 줄이거나 참조를 고정한다",
+        "correct": true
+      },
+      {
+        "text": "의존성 배열 경고를 eslint-disable로 끄고 빈 배열로 바꾸는 것이 부작용 없이 가장 안전하고 권장되는 해결책이다",
+        "correct": false
+      },
+      {
+        "text": "setState는 비동기라서 이펙트 안에서 호출해도 리렌더링을 일으키지 않으므로 이 경우 원인은 서버 쪽에 있다",
+        "correct": false
+      },
+      {
+        "text": "의존성 배열에 객체를 넣으면 React가 내부 값을 깊은 비교하므로 객체 때문에 무한 반복이 생기지는 않는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "React는 의존성을 Object.is로 얕게 비교하므로 렌더링마다 새로 만든 객체나 함수는 매번 바뀐 값으로 봅니다. 이펙트가 바꾼 state가 다시 이펙트를 부르면 루프가 되며, 린트를 끄는 방식은 오래된 값 참조 버그를 만들 수 있습니다.",
+    "modelAnswer": "무한 요청은 보통 렌더링, 이펙트 실행, setState, 다시 렌더링이 끝없이 이어질 때 생깁니다. 가장 흔한 원인은 이펙트에서 바꾸는 state를 의존성 배열에 넣었거나, 컴포넌트 본문에서 매번 새로 만드는 객체나 함수를 의존성에 넣은 경우입니다. React는 의존성을 Object.is로 얕게 비교하기 때문에 내용이 같아도 새로 만든 객체는 매번 바뀐 것으로 봅니다. 그래서 객체 전체 대신 userId 같은 원시값만 의존성에 넣거나, 이펙트 안에서만 쓰는 함수와 객체는 이펙트 안으로 옮기고, 꼭 바깥에 둬야 하면 useCallback이나 useMemo로 참조를 고정합니다. 이전 값을 기준으로 갱신할 때는 함수형 업데이트를 써서 state를 의존성에서 빼고, 린트 경고를 끄는 방식은 오래된 값을 참조하는 버그를 만들 수 있어 쓰지 않습니다.",
+    "keywordGroups": [
+      [
+        "의존성"
+      ],
+      [
+        "object.is",
+        "얕게 비교"
+      ],
+      [
+        "원시값"
+      ],
+      [
+        "usecallback",
+        "usememo"
+      ],
+      [
+        "함수형 업데이트"
+      ],
+      [
+        "린트"
+      ]
+    ],
+    "followUps": [
+      "서버 데이터를 가져오는 일을 useEffect 대신 라이브러리로 처리하면 어떤 점이 좋아지나요?",
+      "의존성 배열을 아예 생략하면 이펙트는 언제 실행되나요?"
+    ],
+    "source": "웹 조사: React 공식 문서 Effect의 의존성 제거하기 (https://ko.react.dev/learn/removing-effect-dependencies) / freeCodeCamp React.useEffect Hook의 일반적인 문제와 해결 방법 (https://www.freecodecamp.org/korean/news/react-useeffect-hug-hook-ilbanjeogin-munjewa-geu-haegyeol-bangbeob/)"
+  },
+  {
+    "code": "REACT-047",
+    "category": "REACT",
+    "topic": "렌더 단계·커밋 단계와 Fiber",
+    "difficulty": 3,
+    "interviewerQuestion": "React가 화면을 업데이트하는 과정을 렌더 단계와 커밋 단계로 나눠서 설명해 주시겠어요? 그리고 Fiber 구조 덕분에 무엇이 가능해졌는지도 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "렌더 단계는 중단 가능한 계산, 커밋 단계는 DOM에 한 번에 반영하며, Fiber는 작업을 쪼개 우선순위로 처리한다",
+        "correct": true
+      },
+      {
+        "text": "렌더 단계에서 실제 DOM을 바로 수정하고, 커밋 단계에서는 그 변경 내용을 Virtual DOM에 기록만 하는 순서로 진행된다",
+        "correct": false
+      },
+      {
+        "text": "Fiber는 React 컴포넌트를 여러 CPU 코어에서 동시에 실행하기 위해 도입된 멀티스레드 렌더링 엔진이다",
+        "correct": false
+      },
+      {
+        "text": "커밋 단계는 언제든 중단될 수 있어서 화면에 변경 사항의 일부만 반영된 상태가 사용자에게 보일 수 있다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "렌더 단계는 컴포넌트를 호출해 변경점을 계산하는 순수한 단계라 버리고 다시 할 수 있고, 커밋 단계는 DOM 반영과 이펙트 실행을 동기적으로 끝냅니다. Fiber는 메인 스레드 안에서 작업을 단위로 나눠 멈추고 재개할 수 있게 한 재조정 구조이지 멀티스레드가 아닙니다.",
+    "modelAnswer": "렌더 단계는 상태가 바뀐 컴포넌트를 호출해서 새 엘리먼트 트리를 만들고, 이전 트리와 비교해 무엇을 바꿔야 할지 계산하는 단계입니다. 이 단계는 실제 DOM을 건드리지 않는 계산이라 중간에 멈추거나 버리고 다시 시작할 수 있고, 그래서 컴포넌트 본문에서 부수 효과를 일으키면 안 됩니다. 커밋 단계는 계산된 변경 사항을 실제 DOM에 한 번에 반영하고 ref를 연결한 뒤 useLayoutEffect를, 화면을 그린 뒤에는 useEffect를 실행하는 단계로, 화면이 어중간하게 보이지 않도록 중단 없이 진행됩니다. Fiber는 React 16에서 도입된 재조정 구조로, 각 컴포넌트 작업을 Fiber라는 작업 단위로 쪼개서 우선순위를 매기고 렌더링 작업을 잠시 멈췄다가 이어서 할 수 있게 만들었습니다. 이 구조 덕분에 React 18의 startTransition처럼 급한 입력은 먼저 처리하고 덜 급한 렌더링은 뒤로 미루는 동시성 기능이 가능해졌습니다.",
+    "keywordGroups": [
+      [
+        "렌더 단계"
+      ],
+      [
+        "커밋 단계"
+      ],
+      [
+        "fiber"
+      ],
+      [
+        "우선순위"
+      ],
+      [
+        "멈추",
+        "중단"
+      ],
+      [
+        "동시성"
+      ]
+    ],
+    "followUps": [
+      "렌더 단계가 여러 번 실행될 수 있다면, 컴포넌트 본문에 로그 전송 코드를 넣으면 어떤 문제가 생길까요?",
+      "useLayoutEffect와 useEffect는 커밋 단계에서 각각 언제 실행되나요?"
+    ],
+    "source": "웹 조사: junh0328 prepare_frontend_interview (https://github.com/junh0328/prepare_frontend_interview) (리액트 파이버·렌더 단계와 커밋 단계 문항) / sudheerj reactjs-interview-questions (https://github.com/sudheerj/reactjs-interview-questions) (What is React Fiber? / What is the main goal of React Fiber?)"
+  },
+  {
+    "code": "REACT-048",
+    "category": "REACT",
+    "topic": "라이브러리 vs 프레임워크 (React와 Next.js)",
+    "difficulty": 1,
+    "interviewerQuestion": "React는 라이브러리라고 하고 Next.js는 프레임워크라고 하는데요, 라이브러리와 프레임워크의 차이가 무엇인지, 그리고 React를 라이브러리라고 부르는 이유를 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "라이브러리는 내가 호출하고 프레임워크는 내 코드를 호출하며, React는 UI에만 집중해 라이브러리로 본다",
+        "correct": true
+      },
+      {
+        "text": "코드 용량이 작으면 라이브러리, 크면 프레임워크로 구분하는 것이므로 React는 번들 크기가 작아서 라이브러리로 분류된다",
+        "correct": false
+      },
+      {
+        "text": "React는 라우팅, 전역 상태 관리, 빌드 도구까지 공식으로 정해 두었기 때문에 실제로는 프레임워크와 완전히 같다",
+        "correct": false
+      },
+      {
+        "text": "프레임워크는 상용 라이선스로 배포되고 라이브러리는 오픈소스로 배포된다는 점이 둘을 가르는 핵심 차이이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "둘을 가르는 기준은 제어의 흐름, 즉 누가 누구의 코드를 호출하느냐입니다. React는 렌더링에 집중하고 라우팅·데이터 페칭·빌드는 개발자가 고르게 두는 반면, Next.js는 이를 규칙으로 정해 둔 프레임워크입니다.",
+    "modelAnswer": "둘을 가르는 가장 큰 기준은 제어의 흐름을 누가 쥐고 있느냐입니다. 라이브러리는 제 코드가 필요할 때 가져다 호출하는 도구이고, 프레임워크는 정해진 구조와 생명주기가 있어서 프레임워크가 제가 작성한 코드를 적절한 시점에 호출하는데, 이를 제어의 역전이라고 합니다. React는 상태에 따라 UI를 렌더링하는 데 집중하고, 라우팅, 데이터 페칭, 빌드 방식은 React Router나 TanStack Query, Vite처럼 개발자가 골라 조합하게 둬서 라이브러리라고 부릅니다. 반면 Next.js는 파일 기반 라우팅, 렌더링 전략, 빌드와 서버 구성을 정해 두고 그 규칙 안에서 코드를 작성하게 하니 프레임워크입니다. 다만 React도 컴포넌트를 언제 렌더링할지는 React가 결정하니 경계가 완전히 명확하지는 않고, 저는 자유도가 큰 만큼 팀에서 구조와 라이브러리 선택 기준을 정해야 한다는 점이 React의 특징이라고 봅니다.",
+    "keywordGroups": [
+      [
+        "라이브러리"
+      ],
+      [
+        "프레임워크"
+      ],
+      [
+        "제어의 역전",
+        "제어"
+      ],
+      [
+        "라우팅"
+      ],
+      [
+        "next.js"
+      ]
+    ],
+    "followUps": [
+      "React 공식 문서가 새 프로젝트를 시작할 때 프레임워크 사용을 권장하는 이유는 무엇일까요?",
+      "자유도가 높은 React 프로젝트에서 폴더 구조는 어떤 기준으로 정하시나요?"
+    ],
+    "source": "웹 조사: junh0328 prepare_frontend_interview (https://github.com/junh0328/prepare_frontend_interview) (리액트는 라이브러리인가요 프레임워크인가요? 문항) / WeareSoft tech-interview (프레임워크와 라이브러리의 차이) (https://github.com/WeareSoft/tech-interview)"
   }
 ]
