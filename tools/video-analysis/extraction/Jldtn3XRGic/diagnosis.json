@@ -1,0 +1,49 @@
+{
+  "video_id": "Jldtn3XRGic",
+  "url": "https://www.youtube.com/watch?v=Jldtn3XRGic",
+  "title": "개발자로 취업하려면 꼭 알아야 할 기술 면접 CS 지식 총 정리 특강",
+  "collected_at": "2026-12-15T13:53:45+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "취업을 위한 CS 지식 (feat. 강민철 저자님)",
+      "title_check": "mismatch",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 245695,
+        "candidatesTokenCount": 10230,
+        "totalTokenCount": 255925,
+        "cachedContentTokenCount": 241379,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 245532
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 160
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 241219
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "needs_review",
+      "cause": "TITLE_CHECK_MISMATCH_NEEDS_REVIEW"
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (검증 필요: 제목 대조 불일치, gemini_seen_title=취업을 위한 CS 지식 (feat. 강민철 저자님))"
+}

@@ -1,0 +1,38 @@
+{
+  "video_id": "hcne8rjaU7c",
+  "url": "https://www.youtube.com/watch?v=hcne8rjaU7c",
+  "title": "개발자 면접 준비 - 실전편",
+  "collected_at": "2026-12-15T14:27:17+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "비전공자 대기업 가기 [개발자 면접 준비 - 실전편 -]",
+      "title_check": "match",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 95796,
+        "candidatesTokenCount": 4529,
+        "totalTokenCount": 100325,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 95633
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "ok",
+      "cause": null
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=match, gemini_seen_title=비전공자 대기업 가기 [개발자 면접 준비 - 실전편 -])"
+}

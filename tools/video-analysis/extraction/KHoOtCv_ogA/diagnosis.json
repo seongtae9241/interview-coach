@@ -1,0 +1,38 @@
+{
+  "video_id": "KHoOtCv_ogA",
+  "url": "https://www.youtube.com/watch?v=KHoOtCv_ogA",
+  "title": "IT 기술 면접에서 모르는 질문을 만났을 때 어떻게 대답하는 것이 좋을까요?",
+  "collected_at": "2026-12-15T14:34:45+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "기술 면접에서 모르는 질문을 만났을 때 어떻게 대답하는 게 좋을까요?",
+      "title_check": "match",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 13011,
+        "candidatesTokenCount": 719,
+        "totalTokenCount": 13730,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 12848
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "ok",
+      "cause": null
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=match, gemini_seen_title=기술 면접에서 모르는 질문을 만났을 때 어떻게 대답하는 게 좋을까요?)"
+}

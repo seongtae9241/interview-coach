@@ -1,0 +1,63 @@
+{
+  "video_id": "yDWyfDYxYyo",
+  "url": "https://www.youtube.com/watch?v=yDWyfDYxYyo",
+  "title": "개발자 면접자리에서 상식적으로 무조건 받는 질문들",
+  "collected_at": "2026-12-15T14:05:26+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 1,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 2,
+      "seen_title": "VIDEO_",
+      "title_check": "mismatch",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 33656,
+        "candidatesTokenCount": 2936,
+        "totalTokenCount": 36592,
+        "cachedContentTokenCount": 30162,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 33493
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 146
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 30016
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "needs_review",
+      "cause": "TITLE_CHECK_MISMATCH_NEEDS_REVIEW"
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (검증 필요: 제목 대조 불일치, gemini_seen_title=VIDEO_)"
+}

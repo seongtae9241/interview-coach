@@ -1,0 +1,43 @@
+import type { ReactNode } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { AuthProvider, useAuth } from './auth/AuthContext'
+import { Layout } from './components/Layout'
+import { AnswerDetailPage } from './pages/AnswerDetailPage'
+import { DashboardPage } from './pages/DashboardPage'
+import { HistoryPage } from './pages/HistoryPage'
+import { InterviewRoomPage } from './pages/InterviewRoomPage'
+import { InterviewSetupPage } from './pages/InterviewSetupPage'
+import { LoginPage } from './pages/LoginPage'
+import { QuestionBankPage } from './pages/QuestionBankPage'
+import { ReportPage } from './pages/ReportPage'
+import { SessionSummaryPage } from './pages/SessionSummaryPage'
+
+/** 로그인하지 않았으면 로그인 화면으로 보낸다 (실제 권한 검사는 서버가 한다. 여기서는 화면 이동만) */
+function RequireLogin({ children }: { children: ReactNode }) {
+  const { member, checking } = useAuth()
+  if (checking) return <p className="muted page">확인 중…</p>
+  return member ? children : <Navigate to="/login" replace />
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route element={<RequireLogin><Layout /></RequireLogin>}>
+            <Route path="/" element={<DashboardPage />} />
+            <Route path="/interview/new" element={<InterviewSetupPage />} />
+            <Route path="/interview/:sessionId" element={<InterviewRoomPage />} />
+            <Route path="/interview/:sessionId/summary" element={<SessionSummaryPage />} />
+            <Route path="/history" element={<HistoryPage />} />
+            <Route path="/history/:answerRecordId" element={<AnswerDetailPage />} />
+            <Route path="/report" element={<ReportPage />} />
+            <Route path="/questions" element={<QuestionBankPage />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  )
+}

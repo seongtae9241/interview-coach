@@ -1,0 +1,52 @@
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { api } from '../api/client'
+import type { Member } from '../api/types'
+
+/**
+ * 로그인 상태를 앱 전체에 공유한다.
+ * 토큰은 HttpOnly 쿠키에 있어 직접 볼 수 없으므로, /api/auth/me 가 성공하면 "로그인됨"으로 판단한다.
+ */
+interface AuthState {
+  member: Member | null
+  checking: boolean
+  login: (loginId: string, password: string) => Promise<void>
+  signUp: (loginId: string, password: string, nickname: string) => Promise<void>
+  logout: () => Promise<void>
+}
+
+const AuthContext = createContext<AuthState | null>(null)
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [member, setMember] = useState<Member | null>(null)
+  const [checking, setChecking] = useState(true)
+
+  useEffect(() => {
+    api.get<Member>('/api/auth/me')
+      .then(setMember)
+      .catch(() => setMember(null))
+      .finally(() => setChecking(false))
+  }, [])
+
+  const login = useCallback(async (loginId: string, password: string) => {
+    setMember(await api.post<Member>('/api/auth/login', { loginId, password }))
+  }, [])
+
+  const signUp = useCallback(async (loginId: string, password: string, nickname: string) => {
+    setMember(await api.post<Member>('/api/auth/signup', { loginId, password, nickname }))
+  }, [])
+
+  const logout = useCallback(async () => {
+    await api.post<void>('/api/auth/logout')
+    setMember(null)
+  }, [])
+
+  return <AuthContext.Provider value={{ member, checking, login, signUp, logout }}>{children}</AuthContext.Provider>
+}
+
+export function useAuth(): AuthState {
+  const authState = useContext(AuthContext)
+  if (!authState) {
+    throw new Error('useAuth 는 AuthProvider 안에서만 쓸 수 있습니다.')
+  }
+  return authState
+}

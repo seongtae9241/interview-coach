@@ -1,0 +1,38 @@
+{
+  "video_id": "TLMuFed1XK8",
+  "url": "https://www.youtube.com/watch?v=TLMuFed1XK8",
+  "title": "[모의면접 & 팩폭리뷰] 신입 개발자의 첫 면접 도전과 면접관의 팩폭 리뷰까지",
+  "collected_at": "2026-12-15T14:37:12+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "신입 개발자 가상 면접 리뷰 1편",
+      "title_check": "partial",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 56134,
+        "candidatesTokenCount": 3503,
+        "totalTokenCount": 59637,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 55971
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "ok",
+      "cause": null
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=partial, gemini_seen_title=신입 개발자 가상 면접 리뷰 1편)"
+}

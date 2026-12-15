@@ -1,0 +1,12 @@
+# 로컬 개발용: 설치 없이 바로 실행되도록 H2 메모리 DB (PostgreSQL 호환 모드)
+spring:
+  datasource:
+    url: jdbc:h2:mem:interview;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+
+app:
+  jwt:
+    # 로컬 전용 개발 키. 운영에서는 JWT_SECRET 환경변수가 반드시 이 값을 덮어쓴다.
+    secret: ${JWT_SECRET:local-development-only-secret-key-change-me-0123456789}
+    cookie-secure: false

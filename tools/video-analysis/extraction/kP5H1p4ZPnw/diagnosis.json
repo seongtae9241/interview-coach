@@ -1,0 +1,45 @@
+{
+  "video_id": "kP5H1p4ZPnw",
+  "url": "https://www.youtube.com/watch?v=kP5H1p4ZPnw",
+  "title": "수천명 면접보고 깨달았습니다. 뭘 해도 잘 되는 사람들의 공통점 '3가지' (장동철 작가 1부)",
+  "collected_at": "2026-12-15T14:34:40+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 1,
+      "seen_title": "\"학벌, 스펙 아니다\" 현대자동차 임원이 면접 때 가장 중요하게 생각하는 것",
+      "title_check": "mismatch",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 106276,
+        "candidatesTokenCount": 6401,
+        "totalTokenCount": 112677,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 106113
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "needs_review",
+      "cause": "TITLE_CHECK_MISMATCH_NEEDS_REVIEW"
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (검증 필요: 제목 대조 불일치, gemini_seen_title=\"학벌, 스펙 아니다\" 현대자동차 임원이 면접 때 가장 중요하게 생각하는 것)"
+}

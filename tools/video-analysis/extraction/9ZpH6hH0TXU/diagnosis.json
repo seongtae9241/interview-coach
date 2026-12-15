@@ -1,0 +1,45 @@
+{
+  "video_id": "9ZpH6hH0TXU",
+  "url": "https://www.youtube.com/watch?v=9ZpH6hH0TXU",
+  "title": "개발자 면접, 왜 준비한 건 안 나올까?  하는 분들 보세요",
+  "collected_at": "2026-12-15T14:32:58+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 1,
+      "seen_title": "2026년 요즘 백엔드 면접관이 보는 3가지 관점",
+      "title_check": "mismatch",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23474,
+        "candidatesTokenCount": 1711,
+        "totalTokenCount": 25185,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 23311
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "needs_review",
+      "cause": "TITLE_CHECK_MISMATCH_NEEDS_REVIEW"
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (검증 필요: 제목 대조 불일치, gemini_seen_title=2026년 요즘 백엔드 면접관이 보는 3가지 관점)"
+}

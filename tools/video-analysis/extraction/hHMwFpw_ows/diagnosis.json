@@ -1,0 +1,45 @@
+{
+  "video_id": "hHMwFpw_ows",
+  "url": "https://www.youtube.com/watch?v=hHMwFpw_ows",
+  "title": "면접을 불합격으로 만드는 이상한 오해",
+  "collected_at": "2026-12-15T14:35:19+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 1,
+      "seen_title": "1차, 2차 면접 전형별 특징 (feat. 자소서 또 써야 하나요?)",
+      "title_check": "mismatch",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 40745,
+        "candidatesTokenCount": 3084,
+        "totalTokenCount": 43829,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 40582
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "needs_review",
+      "cause": "TITLE_CHECK_MISMATCH_NEEDS_REVIEW"
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (검증 필요: 제목 대조 불일치, gemini_seen_title=1차, 2차 면접 전형별 특징 (feat. 자소서 또 써야 하나요?))"
+}

@@ -1,0 +1,48 @@
+{
+  "video_id": "QVI3kIS_Tek",
+  "url": "https://www.youtube.com/watch?v=QVI3kIS_Tek",
+  "title": "면접 전 이 영상이 떴다면 축하드립니다 알고리즘이 이끌어 준 면접 대비 필수 영상! (꼭 준비할 것, 반드시 피할 것)",
+  "collected_at": "2026-12-15T14:14:36+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 1,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 2,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "method": "gemini:gemini-3.8-flash",
+      "retry": 0,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "method": "gemini:gemini-3.8-flash",
+      "retry": 1,
+      "result": "fail",
+      "cause": "GEMINI_HTTP_502",
+      "error": "upstream request failed"
+    }
+  ],
+  "main_failure_cause": "GEMINI_OVERLOADED",
+  "final_data": "title+channel only"
+}

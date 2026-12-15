@@ -1,0 +1,38 @@
+{
+  "video_id": "zTw-B3LWmzA",
+  "url": "https://www.youtube.com/watch?v=zTw-B3LWmzA",
+  "title": "경력직 면접 준비, 이 영상 하나로 끝냅니다.",
+  "collected_at": "2026-12-15T14:33:57+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "면접관이 '이것' 물어볼 때 당황하지 않는 법 (면접 뼈대 잡기, 역이직, 경력직 면접)",
+      "title_check": "partial",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 98893,
+        "candidatesTokenCount": 4567,
+        "totalTokenCount": 103460,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 98730
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "ok",
+      "cause": null
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=partial, gemini_seen_title=면접관이 '이것' 물어볼 때 당황하지 않는 법 (면접 뼈대 잡기, 역이직, 경력직 면접))"
+}

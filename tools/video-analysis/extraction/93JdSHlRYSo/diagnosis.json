@@ -1,0 +1,45 @@
+{
+  "video_id": "93JdSHlRYSo",
+  "url": "https://www.youtube.com/watch?v=93JdSHlRYSo",
+  "title": "취업했어요 🤓 | 프론트엔드 개발자 면접 | 경력 이직",
+  "collected_at": "2026-12-15T14:36:46+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 1,
+      "seen_title": "빽수 탈출 브이로그 | 개발자 면접 후기 | 프론트엔드 개발자 취업",
+      "title_check": "match",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 44036,
+        "candidatesTokenCount": 2095,
+        "totalTokenCount": 46131,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 43873
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "ok",
+      "cause": null
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=match, gemini_seen_title=빽수 탈출 브이로그 | 개발자 면접 후기 | 프론트엔드 개발자 취업)"
+}

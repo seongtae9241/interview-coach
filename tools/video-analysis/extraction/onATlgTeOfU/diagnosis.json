@@ -1,0 +1,38 @@
+{
+  "video_id": "onATlgTeOfU",
+  "url": "https://www.youtube.com/watch?v=onATlgTeOfU",
+  "title": "개발자 면접 합격하려면 꼭 알아야 할 오해들! #취업 #공감",
+  "collected_at": "2026-12-15T14:31:17+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "신입 개발자 면접에서 가장 많이 하는 오해 TOP 6",
+      "title_check": "partial",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 31925,
+        "candidatesTokenCount": 2073,
+        "totalTokenCount": 33998,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 31762
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "ok",
+      "cause": null
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=partial, gemini_seen_title=신입 개발자 면접에서 가장 많이 하는 오해 TOP 6)"
+}

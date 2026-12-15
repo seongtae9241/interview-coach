@@ -1,0 +1,27 @@
+# Render 블루프린트: GitHub 저장소를 연결하면 이 파일대로 무료 웹 서비스를 만든다.
+# 비밀값(DB 비밀번호, JWT_SECRET, ANTHROPIC_API_KEY)은 sync: false 로 두어 Render 대시보드에서만 입력한다 (저장소에 남지 않음).
+services:
+  - type: web
+    name: interview-coach
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_URL            # 예: jdbc:postgresql://<neon-host>/<db>?sslmode=require
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET        # 32자 이상 랜덤 문자열. Render 가 자동 생성
+        generateValue: true
+      - key: ANTHROPIC_API_KEY # 없으면 AI 첨삭만 꺼지고 나머지는 동작
+        sync: false
+      - key: AI_MODEL
+        value: claude-opus-5-5
+      - key: AI_DAILY_LIMIT
+        value: "30"

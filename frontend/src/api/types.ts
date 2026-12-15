@@ -1,0 +1,182 @@
+// 백엔드 응답 모양을 그대로 옮긴 타입들 (백엔드의 dto 패키지와 1:1 대응)
+
+export type AnswerMode = 'MULTIPLE_CHOICE' | 'SUBJECTIVE'
+
+export interface Member { memberId: number; loginId: string; nickname: string }
+
+export interface Category { category: string; displayName: string; groupName: string; questionCount: number }
+
+export interface ChoiceOption { choiceId: number; content: string }
+
+export interface InterviewQuestion {
+  sequence: number
+  answerMode: AnswerMode
+  questionId: number
+  category: string
+  categoryDisplayName: string
+  topic: string
+  difficulty: number
+  interviewerQuestion: string
+  choices: ChoiceOption[]
+}
+
+export interface AnswerResult {
+  answerRecordId: number
+  answerMode: AnswerMode
+  correct: boolean | null
+  correctChoiceId: number | null
+  choiceExplanation: string
+  keywordScore: number | null
+  matchedKeywords: string[]
+  missingKeywords: string[]
+  modelAnswer: string
+  followUpQuestions: string[]
+  nextAnswerMode: AnswerMode
+  nextReviewAt: string
+}
+
+export interface InterviewSession {
+  sessionId: number
+  status: 'IN_PROGRESS' | 'FINISHED'
+  totalQuestionCount: number
+  currentSequence: number
+  currentQuestion: InterviewQuestion | null
+  currentResult: AnswerResult | null
+}
+
+export interface SessionSummary {
+  sessionId: number
+  status: string
+  startedAt: string
+  finishedAt: string | null
+  totalQuestionCount: number
+  answeredCount: number
+  multipleChoiceCorrectCount: number
+  multipleChoiceCount: number
+  subjectiveAverageScore: number | null
+  items: {
+    sequence: number; questionId: number; topic: string; categoryDisplayName: string; answerMode: AnswerMode
+    answerRecordId: number | null; correct: boolean | null; score: number | null; skipped: boolean
+  }[]
+}
+
+export interface SessionListItem {
+  sessionId: number; status: string; startedAt: string; totalQuestionCount: number; currentSequence: number; categoriesDisplay: string
+}
+
+export interface AnswerHistoryItem {
+  answerRecordId: number
+  questionId: number
+  category: string
+  categoryDisplayName: string
+  topic: string
+  interviewerQuestion: string
+  answerMode: AnswerMode
+  correct: boolean | null
+  keywordScore: number | null
+  aiScore: number | null
+  answerPreview: string
+  answeredAt: string
+}
+
+export interface AnswerDetail {
+  answerRecordId: number
+  questionId: number
+  categoryDisplayName: string
+  topic: string
+  interviewerQuestion: string
+  answerMode: AnswerMode
+  selectedChoiceContent: string | null
+  correct: boolean | null
+  correctChoiceContent: string | null
+  choiceExplanation: string
+  answerText: string | null
+  keywordScore: number | null
+  matchedKeywords: string[]
+  missingKeywords: string[]
+  aiScore: number | null
+  modelAnswer: string
+  followUpQuestions: string[]
+  answeredAt: string
+}
+
+export interface AiFeedback {
+  answerRecordId: number
+  score: number
+  summary: string
+  strengths: string[]
+  improvements: string[]
+  missingConcepts: string[]
+  improvedAnswer: string
+  followUpQuestion: string | null
+  modelName: string
+  createdAt: string
+}
+
+export interface AiStatus { available: boolean; remainingToday: number; dailyLimit: number }
+
+export interface Dashboard {
+  nickname: string
+  totalQuestionCount: number
+  seenQuestionCount: number
+  subjectiveUnlockedCount: number
+  dueReviewCount: number
+  totalAnswerCount: number
+  inProgressInterviewCount: number
+  aiAvailable: boolean
+  aiRemainingToday: number
+}
+
+export interface WeaknessReport {
+  totalQuestionCount: number
+  seenQuestionCount: number
+  subjectiveUnlockedCount: number
+  totalAnswerCount: number
+  multipleChoiceAccuracy: number | null
+  subjectiveAverageScore: number | null
+  dueReviewCount: number
+  categoryStats: {
+    category: string; displayName: string; groupName: string; totalQuestions: number; seenQuestions: number
+    multipleChoiceAttempts: number; multipleChoiceAccuracy: number | null; subjectiveAttempts: number
+    subjectiveAverageScore: number | null; level: string
+  }[]
+  weakQuestions: { questionId: number; topic: string; categoryDisplayName: string; currentMode: AnswerMode; latestScore: number | null; attemptCount: number; nextReviewAt: string }[]
+  frequentlyMissedConcepts: { concept: string; missedCount: number }[]
+  regretfulAnswers: { answerRecordId: number; topic: string; categoryDisplayName: string; answerPreview: string; score: number | null; aiSummary: string | null; answeredAt: string }[]
+}
+
+export interface StudyPlan {
+  plan: {
+    diagnosis: string
+    focusTopics: { topic: string; reason: string; howToStudy: string }[]
+    answerHabitTips: string[]
+    sevenDayPlan: string[]
+  }
+  source: 'AI' | 'RULE'
+  modelName: string | null
+  createdAt: string
+}
+
+export interface QuestionStudy {
+  questionId: number
+  code: string
+  category: string
+  categoryDisplayName: string
+  topic: string
+  difficulty: number
+  interviewerQuestion: string
+  modelAnswer: string
+  keyConcepts: string[]
+  followUpQuestions: string[]
+  source: string | null
+}
+
+/** 스프링 Page 응답 (버전에 따라 page 정보가 최상위 또는 page 객체 안에 온다) */
+export interface PageResponse<T> {
+  content: T[]
+  totalPages?: number
+  number?: number
+  page?: { totalPages: number; number: number }
+}
+
+export interface ApiErrorBody { code: string; message: string }

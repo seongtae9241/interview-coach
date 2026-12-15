@@ -1,0 +1,38 @@
+{
+  "video_id": "DGkLJJXA0oE",
+  "url": "https://www.youtube.com/watch?v=DGkLJJXA0oE",
+  "title": "임원면접 최종면접의 모든 것 | 임원이 뽑고 싶은 사람",
+  "collected_at": "2026-12-15T14:30:33+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "임원면접 합격하려면 이것만 알면 됩니다. [면접왕 이형]",
+      "title_check": "partial",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 76050,
+        "candidatesTokenCount": 6201,
+        "totalTokenCount": 82251,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 75887
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "ok",
+      "cause": null
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=partial, gemini_seen_title=임원면접 합격하려면 이것만 알면 됩니다. [면접왕 이형])"
+}

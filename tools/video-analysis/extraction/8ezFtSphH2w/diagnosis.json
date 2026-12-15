@@ -1,0 +1,38 @@
+{
+  "video_id": "8ezFtSphH2w",
+  "url": "https://www.youtube.com/watch?v=8ezFtSphH2w",
+  "title": "[백엔드 기술 면접 전체 영상] 백엔드 개발자 기술면접 CS 질문 리스트 전체 합본",
+  "collected_at": "2026-12-15T14:28:41+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "신입개발자를 위한 JAVA 기술질문 초급1",
+      "title_check": "mismatch",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 360171,
+        "candidatesTokenCount": 14208,
+        "totalTokenCount": 374379,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 360008
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "needs_review",
+      "cause": "TITLE_CHECK_MISMATCH_NEEDS_REVIEW"
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (검증 필요: 제목 대조 불일치, gemini_seen_title=신입개발자를 위한 JAVA 기술질문 초급1)"
+}

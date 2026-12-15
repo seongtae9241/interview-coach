@@ -1,0 +1,38 @@
+package com.interviewcoach.global.error;
+
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+
+/**
+ * 서비스에서 일부러 던지는 오류의 종류.
+ * 화면에는 message 만 보여 주고, 내부 원인(스택트레이스·SQL·외부 API 응답)은 절대 응답에 싣지 않는다.
+ */
+@Getter
+@RequiredArgsConstructor
+public enum ErrorCode {
+
+    INVALID_INPUT(HttpStatus.BAD_REQUEST, "입력값을 다시 확인해 주세요."),
+    DUPLICATE_LOGIN_ID(HttpStatus.CONFLICT, "이미 사용 중인 아이디입니다."),
+    LOGIN_FAILED(HttpStatus.UNAUTHORIZED, "아이디 또는 비밀번호가 올바르지 않습니다."),
+    AUTHENTICATION_REQUIRED(HttpStatus.UNAUTHORIZED, "로그인이 필요합니다."),
+    ACCESS_DENIED(HttpStatus.FORBIDDEN, "접근 권한이 없습니다."),
+
+    QUESTION_NOT_FOUND(HttpStatus.NOT_FOUND, "질문을 찾을 수 없습니다."),
+    SESSION_NOT_FOUND(HttpStatus.NOT_FOUND, "면접 세션을 찾을 수 없습니다."),
+    SESSION_ALREADY_FINISHED(HttpStatus.CONFLICT, "이미 끝난 면접입니다."),
+    SESSION_ITEM_NOT_CURRENT(HttpStatus.CONFLICT, "지금 진행 중인 질문이 아닙니다."),
+    ALREADY_ANSWERED(HttpStatus.CONFLICT, "이미 답변한 질문입니다."),
+    ANSWER_MODE_MISMATCH(HttpStatus.BAD_REQUEST, "이 질문은 다른 방식(객관식/주관식)으로 답해야 합니다."),
+    NO_QUESTIONS_AVAILABLE(HttpStatus.BAD_REQUEST, "선택한 분야에 출제할 질문이 없습니다."),
+    ANSWER_NOT_FOUND(HttpStatus.NOT_FOUND, "답변 기록을 찾을 수 없습니다."),
+
+    TOO_MANY_REQUESTS(HttpStatus.TOO_MANY_REQUESTS, "요청이 너무 잦습니다. 잠시 후 다시 시도해 주세요."),
+    AI_DAILY_LIMIT_EXCEEDED(HttpStatus.TOO_MANY_REQUESTS, "오늘 사용할 수 있는 AI 첨삭 횟수를 모두 썼습니다. 내일 다시 이용해 주세요."),
+    AI_TEMPORARILY_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "AI 첨삭을 잠시 사용할 수 없습니다. 키워드 기반 분석 결과를 먼저 확인해 주세요."),
+
+    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "일시적인 오류가 발생했습니다.");
+
+    private final HttpStatus httpStatus;
+    private final String message;
+}

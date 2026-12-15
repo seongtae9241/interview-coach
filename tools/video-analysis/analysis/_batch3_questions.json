@@ -1,0 +1,424 @@
+[
+  {
+    "videoId": "hcne8rjaU7c",
+    "category": "EXPERIENCE",
+    "question": "엘라스틱 서치를 적용해 본 경험이 있나요?",
+    "followUps": [
+      "그럼 엘라스틱 서치가 뭔지 한번 말해 주실래요?"
+    ],
+    "context": "포트폴리오 면접에서 경험 없는 기술을 물을 때의 예시. 미적용 이유+개념 학습으로 답하라고 함"
+  },
+  {
+    "videoId": "hcne8rjaU7c",
+    "category": "SPRING",
+    "question": "스프링을 해 본 적 있나요?",
+    "followUps": [],
+    "context": "화자 본인 면접 경험. 미사용 이유를 밝히고 스프링 개념을 안다고 답한 뒤 스프링 질문으로 이어짐(구체 문항 없음)"
+  },
+  {
+    "videoId": "hcne8rjaU7c",
+    "category": "EXPERIENCE",
+    "question": "포트폴리오의 첫 번째 프로젝트에 대해 설명해 주세요.",
+    "followUps": [
+      "자바를 사용하셨네요. 자바의 가비지 컬렉션에 대해 설명해 주세요."
+    ],
+    "context": "서비스 기업에서 프로젝트 질문과 전공 질문이 연결되는 예시"
+  },
+  {
+    "videoId": "hcne8rjaU7c",
+    "category": "JAVA",
+    "question": "가비지 컬렉션(GC)이 뭔가요?",
+    "followUps": [
+      "GC가 구체적으로 어떤 방식으로 일어날까요? (힙 영역, 에덴/올드 영역)"
+    ],
+    "context": "처음엔 개요만 답해 세부 꼬리질문을 유도하라는 '질문 유도' 예시"
+  },
+  {
+    "videoId": "kP5H1p4ZPnw",
+    "category": "인성/경험",
+    "question": "방금 다른 지원자가 답변한 내용에 대해 본인의 의견을 말해 보세요.",
+    "followUps": [],
+    "context": "현대차 인사 임원이 집단 면접에서 경청 여부와 자기 생각을 보려고 하는 엉뚱한 질문"
+  },
+  {
+    "videoId": "kP5H1p4ZPnw",
+    "category": "인성/경험",
+    "question": "기다리느라 고생 많으셨죠? 본인이 생각하는 기다림이란 무엇입니까?",
+    "followUps": [],
+    "context": "마지막 순서 지원자에게 즉흥적으로 던져 철학·태도를 보는 질문"
+  },
+  {
+    "videoId": "kP5H1p4ZPnw",
+    "category": "인성/경험",
+    "question": "본인이 행복하기 위해 필요한 것 세 가지를 단어로만 말해 주세요.",
+    "followUps": [],
+    "context": "마음가짐을 보기 위한 질문. '세상에 대한 시선'이라 답한 지원자를 채용한 사례"
+  },
+  {
+    "videoId": "mN9WvL9-hi8",
+    "category": "EXPERIENCE",
+    "question": "프로젝트를 하면서 겪은 기술적 난관은 무엇이었고 어떻게 해결했나요?",
+    "followUps": [],
+    "context": "면접 전 프로젝트 숙지 체크리스트 항목"
+  },
+  {
+    "videoId": "mN9WvL9-hi8",
+    "category": "인성/경험",
+    "question": "프로젝트 중 팀원 간 갈등이 있었다면 어떻게 해결했나요?",
+    "followUps": [],
+    "context": "프로젝트 숙지 체크리스트 항목"
+  },
+  {
+    "videoId": "mN9WvL9-hi8",
+    "category": "EXPERIENCE",
+    "question": "이 프로젝트를 다시 만든다면 어떻게 만들겠습니까?",
+    "followUps": [],
+    "context": "'개선점과 배운 점도 많이 나온다'고 언급"
+  },
+  {
+    "videoId": "mN9WvL9-hi8",
+    "category": "EXPERIENCE",
+    "question": "프로젝트의 기술 스택을 왜 썼나요?",
+    "followUps": [
+      "MySQL은 왜 썼나요?"
+    ],
+    "context": "기술 선택 근거를 준비하라는 맥락"
+  },
+  {
+    "videoId": "mN9WvL9-hi8",
+    "category": "OS",
+    "question": "프로세스와 스레드의 차이는 무엇인가요?",
+    "followUps": [],
+    "context": "CS 체크리스트 화면 항목(질문 형태로 변환)"
+  },
+  {
+    "videoId": "mN9WvL9-hi8",
+    "category": "NETWORK",
+    "question": "HTTP/HTTPS의 작동 원리를 설명해 주세요.",
+    "followUps": [
+      "HTTP 버전에 따라 무엇이 달라지나요? (허프만 압축, HPACK)"
+    ],
+    "context": "꼬리에 꼬리를 무는 질문 대비 예시"
+  },
+  {
+    "videoId": "mN9WvL9-hi8",
+    "category": "DATABASE",
+    "question": "인덱스를 활용해 본 경험이 있나요?",
+    "followUps": [],
+    "context": "CS 체크리스트 화면 항목, 실제 프로젝트와 연결하라는 맥락"
+  },
+  {
+    "videoId": "mN9WvL9-hi8",
+    "category": "DATABASE",
+    "question": "트랜잭션의 ACID 속성을 실제로 적용해 본 사례가 있나요?",
+    "followUps": [],
+    "context": "CS 체크리스트 화면 항목"
+  },
+  {
+    "videoId": "mN9WvL9-hi8",
+    "category": "DATABASE",
+    "question": "락을 사용해 동시성 문제를 해결한 경험이 있나요?",
+    "followUps": [],
+    "context": "CS 체크리스트 화면 항목"
+  },
+  {
+    "videoId": "mN9WvL9-hi8",
+    "category": "INFRA",
+    "question": "캐시로 성능을 개선한 사례가 있나요?",
+    "followUps": [],
+    "context": "CS 체크리스트 화면 항목"
+  },
+  {
+    "videoId": "mN9WvL9-hi8",
+    "category": "INFRA",
+    "question": "장애가 발생했을 때 모니터링과 복구는 어떻게 하나요?",
+    "followUps": [],
+    "context": "CS 체크리스트 화면 항목"
+  },
+  {
+    "videoId": "mN9WvL9-hi8",
+    "category": "DATA_STRUCTURE",
+    "question": "자료구조를 실무(프로젝트)에 적용한 사례가 있나요?",
+    "followUps": [],
+    "context": "CS 체크리스트 화면 항목"
+  },
+  {
+    "videoId": "mN9WvL9-hi8",
+    "category": "인성/경험",
+    "question": "회사의 비즈니스 모델과 연결해 지원 동기를 말해 주세요.",
+    "followUps": [],
+    "context": "회사 분석(분기 보고서, 최근 이슈)을 지원 동기와 연결하라는 항목에서 도출"
+  },
+  {
+    "videoId": "mN9WvL9-hi8",
+    "category": "인성/경험",
+    "question": "30초(또는 1분) 자기소개를 해 주세요.",
+    "followUps": [],
+    "context": "면접 직전 체크리스트 항목"
+  },
+  {
+    "videoId": "onATlgTeOfU",
+    "category": "EXPERIENCE",
+    "question": "이력서에 이 기술을 할 줄 안다고 적으셨는데, 그 기술에 대해 설명해 주세요.",
+    "followUps": [],
+    "context": "이력서 기술 스택은 검증 대상이며 2~3개 질문이면 들통난다고 함(구체 꼬리질문 없음, 영상 설명에서 도출)"
+  },
+  {
+    "videoId": "onATlgTeOfU",
+    "category": "인성/경험",
+    "question": "지금 당장 답을 모른다면 이 문제를 어떻게 해결해 보겠습니까?",
+    "followUps": [],
+    "context": "모를 때 힌트 요청·해결 접근 제시로 사고 과정과 적극성을 보여 주라는 조언에서 도출"
+  },
+  {
+    "videoId": "rEkeloZV1yc",
+    "category": "DATA_STRUCTURE",
+    "question": "힙이 뭐예요?",
+    "followUps": [],
+    "context": "정의·최소/최대 힙 규칙·삽입/삭제 O(log N)로 답하는 모범 답변 제시"
+  },
+  {
+    "videoId": "rEkeloZV1yc",
+    "category": "DATA_STRUCTURE",
+    "question": "이진 탐색 트리가 뭐예요?",
+    "followUps": [
+      "자가 균형 트리는 뭐예요?"
+    ],
+    "context": "답변 끝에 자가 균형 트리를 언급해 꼬리질문을 자연스럽게 유도"
+  },
+  {
+    "videoId": "rEkeloZV1yc",
+    "category": "DATA_STRUCTURE",
+    "question": "자가 균형 트리가 뭐예요?",
+    "followUps": [],
+    "context": "BST 편향 문제를 해결, AVL·Red-Black 이름 정도만 알면 된다고 함"
+  },
+  {
+    "videoId": "rEkeloZV1yc",
+    "category": "DATA_STRUCTURE",
+    "question": "해시가 뭐예요?",
+    "followUps": [
+      "해시 충돌 회피 기법이 뭐예요?"
+    ],
+    "context": "key-hash function-bucket 구조, O(1) 설명 후 충돌 회피로 이어짐"
+  },
+  {
+    "videoId": "rEkeloZV1yc",
+    "category": "DATA_STRUCTURE",
+    "question": "해시 충돌 회피 기법이 뭐예요?",
+    "followUps": [],
+    "context": "Open Addressing과 Chaining으로 답하는 모범 답변"
+  },
+  {
+    "videoId": "vixYMoSJZfE",
+    "category": "WEB",
+    "question": "백엔드의 3요소가 뭔가요?",
+    "followUps": [
+      "웹 서버, WAS, DB 각각의 예시는?",
+      "사용자가 로그인할 때 요청이 어떤 흐름으로 처리되나요?"
+    ],
+    "context": "화자가 시청자에게 직접 던진 질문, 신입 백엔드 최소 기준 '웹의 흐름'"
+  },
+  {
+    "videoId": "vixYMoSJZfE",
+    "category": "WEB",
+    "question": "사용자가 로그인 요청을 보냈을 때 브라우저부터 웹 서버, WAS, DB까지 요청이 어떻게 흘러가는지 설명해 주세요.",
+    "followUps": [
+      "도메인이 IP 주소로 어떻게 바뀌나요(DNS)?",
+      "사용하는 프레임워크는 이 중 어디에서 동작하나요?"
+    ],
+    "context": "Nginx→uvicorn/FastAPI→DB 예시로 설명된 최소 기준을 질문으로 변환"
+  },
+  {
+    "videoId": "vixYMoSJZfE",
+    "category": "WEB",
+    "question": "REST API를 설계할 때 지켜야 할 규칙은 무엇인가요?",
+    "followUps": [
+      "GET/POST/PUT/PATCH/DELETE의 차이는?",
+      "200, 201, 204 상태 코드는 각각 언제 쓰나요?"
+    ],
+    "context": "게시판 CRUD API 설계 능력이 최소 기준 1번"
+  },
+  {
+    "videoId": "vixYMoSJZfE",
+    "category": "SECURITY",
+    "question": "인증과 인가의 차이는 무엇인가요?",
+    "followUps": [
+      "세션/쿠키 방식과 JWT 방식의 차이는 무엇인가요?"
+    ],
+    "context": "JWT가 더 우수하다는 오해를 지적, 핵심 차이는 서버가 상태를 기억하느냐"
+  },
+  {
+    "videoId": "vixYMoSJZfE",
+    "category": "WEB",
+    "question": "잘못된 요청이나 처리하지 못한 에러가 발생했을 때 어떻게 응답하나요?",
+    "followUps": [],
+    "context": "적절한 HTTP 상태 코드와 메시지 반환이 최소 기준"
+  },
+  {
+    "videoId": "vixYMoSJZfE",
+    "category": "DATABASE",
+    "question": "ERD를 설계하고 테이블 관계(작성자-게시글 1:N, 계정-유저 1:1)를 설명해 보세요.",
+    "followUps": [],
+    "context": "관계형 DB 최소 기준 항목에서 도출"
+  },
+  {
+    "videoId": "vixYMoSJZfE",
+    "category": "JPA",
+    "question": "ORM이 실제로 어떤 SQL을 실행하는지 확인해 본 적 있나요?",
+    "followUps": [],
+    "context": "ORM만 쓰고 SQL을 못 짜는 지원자를 지적하며 raw query 확인을 권함"
+  },
+  {
+    "videoId": "vixYMoSJZfE",
+    "category": "DATABASE",
+    "question": "인덱스는 어디에 걸어야 하나요?",
+    "followUps": [],
+    "context": "아무 데나가 아니라 WHERE 조건을 보고 필요한 곳에 걸어야 한다고 함"
+  },
+  {
+    "videoId": "vixYMoSJZfE",
+    "category": "DATABASE",
+    "question": "MySQL과 PostgreSQL의 차이, RDB와 NoSQL의 차이는 무엇인가요?",
+    "followUps": [],
+    "context": "둘 중 하나를 쓰되 차이·장단점은 알라고 한 부분에서 도출"
+  },
+  {
+    "videoId": "vixYMoSJZfE",
+    "category": "INFRA",
+    "question": "애플리케이션을 클라우드(EC2, RDS)에 배포해 본 경험이 있나요?",
+    "followUps": [
+      "외부에서 EC2 IP로 접근하려면 무엇을 설정해야 하나요(인바운드 규칙)?",
+      "VPC, 프라이빗 서브넷, NAT/인터넷 게이트웨이로 어떻게 구성하나요?"
+    ],
+    "context": "클라우드 배포가 최소 기준 3번, RDS까지 써 본 사람은 적다고 함"
+  },
+  {
+    "videoId": "xkCeakMCKHc",
+    "category": "DATABASE",
+    "question": "DBMS가 뭐예요?",
+    "followUps": [],
+    "context": "질의처리기와 저장 시스템으로 구성된다는 모범 답변"
+  },
+  {
+    "videoId": "xkCeakMCKHc",
+    "category": "DATABASE",
+    "question": "트랜잭션의 특징 네 가지를 말씀해 주세요.",
+    "followUps": [],
+    "context": "'중요하고 잘 물어본다'고 언급, 송금 예시로 설명"
+  },
+  {
+    "videoId": "xkCeakMCKHc",
+    "category": "DATABASE",
+    "question": "NoSQL에 대해 설명해 보세요.",
+    "followUps": [],
+    "context": "스키마 유무와 관계를 SQL과의 핵심 차이로 설명(영상 정의는 단순화되어 검수 필요)"
+  },
+  {
+    "videoId": "xkCeakMCKHc",
+    "category": "DATABASE",
+    "question": "파티셔닝이 뭐예요?",
+    "followUps": [],
+    "context": "영상은 컬럼 단위 분할로 정의하고 장단점(join 비용, 인덱스) 제시. 단순화된 정의라 검수 필요"
+  },
+  {
+    "videoId": "xkCeakMCKHc",
+    "category": "DATABASE",
+    "question": "샤딩이 뭐예요?",
+    "followUps": [],
+    "context": "row 단위 분산, Hash/Dynamic Sharding과 해시 샤딩의 확장 문제"
+  },
+  {
+    "videoId": "yDWyfDYxYyo",
+    "category": "INFRA",
+    "question": "이력서에 레디스를 썼다고 했는데, 캐시 무효화 전략은 어떻게 설계했어요?",
+    "followUps": [],
+    "context": "면접관은 이력서 한 줄 한 줄에서 질문거리를 뽑는다는 예시"
+  },
+  {
+    "videoId": "yDWyfDYxYyo",
+    "category": "EXPERIENCE",
+    "question": "이 프로젝트에서 트래픽을 얼마 정도 감당했어요?",
+    "followUps": [
+      "병목은 어디서 생겼나요?"
+    ],
+    "context": "이력서 기반 검증 질문 예시"
+  },
+  {
+    "videoId": "yDWyfDYxYyo",
+    "category": "EXPERIENCE",
+    "question": "이력서에 대규모 트래픽 처리 경험이라고 썼는데, 대규모가 어느 정도였어요?",
+    "followUps": [],
+    "context": "'100명 정도'라고 답한 사례로 감당 불가능한 이력서를 설명"
+  },
+  {
+    "videoId": "yDWyfDYxYyo",
+    "category": "EXPERIENCE",
+    "question": "API 설계와 에러 핸들링을 맡았다고 했는데, 왜 그렇게 설계했어요?",
+    "followUps": [],
+    "context": "작은 프로젝트라도 솔직히 쓰고 본인 언어로 설명해 합격한 사례"
+  },
+  {
+    "videoId": "yDWyfDYxYyo",
+    "category": "인성/경험",
+    "question": "유저 이탈률이 높은 서비스를 개선해 달라고 하면 어떤 문제를 먼저 풀겠어요?",
+    "followUps": [],
+    "context": "구현형 질문 대신 문제 정의형 질문이 늘었다는 예시. 퍼널·가설·지표 사고를 기대"
+  },
+  {
+    "videoId": "yDWyfDYxYyo",
+    "category": "인성/경험",
+    "question": "이 프로젝트에서 가장 어려웠던 점이 뭐였어요?",
+    "followUps": [],
+    "context": "묻는 말에 답하지 않고 프로젝트 전체를 설명하는 커뮤니케이션 실패 예시"
+  },
+  {
+    "videoId": "yDWyfDYxYyo",
+    "category": "AI활용",
+    "question": "AI 도구를 사용했다면 왜 이 방식을 선택했고, AI가 제안한 코드 중 무엇을 수정했나요?",
+    "followUps": [],
+    "context": "'클로드가 이렇게 짜줬으니까요는 답이 아니다'라는 설명에서 도출(면접관 대사는 아님)"
+  },
+  {
+    "videoId": "zTw-B3LWmzA",
+    "category": "인성/경험",
+    "question": "왜 지원하셨어요?",
+    "followUps": [
+      "각 회사를 옮길 때 어떤 명분으로 옮겼나요?",
+      "왜 지금 회사에 있나요(이직 사유는)?",
+      "이 회사 말고 어떤 회사에 지원하고 있나요?",
+      "5년 후, 10년 후 계획은 무엇인가요?"
+    ],
+    "context": "경력직 면접의 명분 질문. 이직사유-지원동기 하나의 뼈대로 일관되게 대응하라고 함"
+  },
+  {
+    "videoId": "zTw-B3LWmzA",
+    "category": "인성/경험",
+    "question": "우리 회사에 무엇을 주실 수 있으세요?",
+    "followUps": [],
+    "context": "회사의 가장 큰 관심사 두 가지 중 하나(회사 기여 방안)"
+  },
+  {
+    "videoId": "zTw-B3LWmzA",
+    "category": "인성/경험",
+    "question": "여러 경쟁사가 있는데 그중에 왜 우리 회사를 지원하셨어요?",
+    "followUps": [],
+    "context": "어려운 면접에서 나오는 질문, 경쟁사 대비 차별점 파악으로 대비"
+  },
+  {
+    "videoId": "zTw-B3LWmzA",
+    "category": "인성/경험",
+    "question": "자기소개를 해 주세요.",
+    "followUps": [
+      "진짜 본인 소개를 해 보시겠어요?"
+    ],
+    "context": "외운 듯 부자연스러우면 다시 요청받는다고 함. 짧고 자연스럽게"
+  },
+  {
+    "videoId": "zTw-B3LWmzA",
+    "category": "인성/경험",
+    "question": "마지막으로 궁금한 점 있으신가요?",
+    "followUps": [],
+    "context": "회사·직무 질문은 플러스, 본인 이익 질문은 마이너스"
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "video_id": "xewrbGUcxyg",
+  "url": "https://www.youtube.com/watch?v=xewrbGUcxyg",
+  "title": "무조건 떨어지는 확실한 방법 3가지 | 개발자 면접",
+  "collected_at": "2026-12-15T14:34:11+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "면접에서 확실히 떨어지는 방법 3가지",
+      "title_check": "match",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 10710,
+        "candidatesTokenCount": 611,
+        "totalTokenCount": 11321,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 10547
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "ok",
+      "cause": null
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=match, gemini_seen_title=면접에서 확실히 떨어지는 방법 3가지)"
+}

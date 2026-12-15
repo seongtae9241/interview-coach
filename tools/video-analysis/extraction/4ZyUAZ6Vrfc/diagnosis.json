@@ -1,0 +1,45 @@
+{
+  "video_id": "4ZyUAZ6Vrfc",
+  "url": "https://www.youtube.com/watch?v=4ZyUAZ6Vrfc",
+  "title": "개발자 전공 면접 - 1. 운영체제",
+  "collected_at": "2026-12-15T14:18:24+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 1,
+      "seen_title": "비전공자 대기업 가기 2편 (운영체제)",
+      "title_check": "partial",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 160323,
+        "candidatesTokenCount": 7491,
+        "totalTokenCount": 167814,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 160160
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "ok",
+      "cause": null
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=partial, gemini_seen_title=비전공자 대기업 가기 2편 (운영체제))"
+}

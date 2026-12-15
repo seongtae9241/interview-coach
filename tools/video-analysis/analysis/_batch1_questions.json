@@ -1,0 +1,371 @@
+[
+  {
+    "videoId": "AwlLY4C2smU",
+    "category": "인성/경험",
+    "question": "이 프로젝트를 진행하면서 가장 도전적이었던 것은 무엇인가요?",
+    "followUps": [],
+    "context": "화자가 권하는 프로젝트별 질문표 항목. 이력서에 강조한 프로젝트는 반드시 질문이 들어온다고 함"
+  },
+  {
+    "videoId": "AwlLY4C2smU",
+    "category": "인성/경험",
+    "question": "이 프로젝트에서 실수했던 것은 무엇인가요?",
+    "followUps": [],
+    "context": "프로젝트별 질문표 항목"
+  },
+  {
+    "videoId": "AwlLY4C2smU",
+    "category": "인성/경험",
+    "question": "이 프로젝트에서 팀원과 갈등이 있었던 일은 무엇인가요?",
+    "followUps": [],
+    "context": "프로젝트별 질문표 항목"
+  },
+  {
+    "videoId": "AwlLY4C2smU",
+    "category": "EXPERIENCE",
+    "question": "결제 서버를 만들었다면 안전성을 어떻게 보장했나요?",
+    "followUps": [
+      "트랜잭션 격리성 레벨은 어떻게 했나요?",
+      "역정규화할 때 고민했던 것은 무엇인가요?"
+    ],
+    "context": "이력서에 자랑한 프로젝트에 '무조건' 들어오는 꼬리질문 체인 예시(6년차 경력 이직)"
+  },
+  {
+    "videoId": "AwlLY4C2smU",
+    "category": "EXPERIENCE",
+    "question": "왜 그렇게 했나요? 다른 방법은 없었나요?",
+    "followUps": [
+      "이거 말고 저거를 선택할 수는 없었나요?"
+    ],
+    "context": "모든 설계 결정에 대해 선택의 이유와 트레이드오프를 집요하게 묻는다고 설명"
+  },
+  {
+    "videoId": "AwlLY4C2smU",
+    "category": "INFRA",
+    "question": "배송 서버에서 왜 API를 통해 배송사 서버를 호출해야 했나요?",
+    "followUps": [
+      "여기서 DB 대신 Redis를 두려고 했던 이유는 무엇인가요?",
+      "배치 서버에서 Redis를 호출하고 있는데 이것보다 더 나은 선택지는 없었나요?",
+      "Read용 DB, 파티셔닝, 샤딩, 파티셔닝 키는 어떻게 결정했나요?"
+    ],
+    "context": "아키텍처 그림의 구성요소 하나하나에 질문이 끊임없이 들어온다는 예시. 본인이 설계하지 않았어도 설명해야 함"
+  },
+  {
+    "videoId": "DB_4Oq6rZH4",
+    "category": "DATABASE",
+    "question": "인덱스가 뭐야?",
+    "followUps": [],
+    "context": "합격자가 이전 면접에서 받은 질문. 정의·장점·단점을 모두 나열해 면접관도 피곤해했던 실패 사례로 언급"
+  },
+  {
+    "videoId": "DB_4Oq6rZH4",
+    "category": "EXPERIENCE",
+    "question": "이 프로젝트 서버 구조(아키텍처)에 대해서 설명해 봐라.",
+    "followUps": [
+      "(짧게 답하면) 너 더 많이 하지 않았어?"
+    ],
+    "context": "신입 인턴 기술면접 첫 프로젝트 질문. 합격자는 당시 중구난방으로 답한 것을 아쉬워함"
+  },
+  {
+    "videoId": "DB_4Oq6rZH4",
+    "category": "AI활용",
+    "question": "AI가 개발자를 대체할 거라는 것에 대해 어떻게 생각하세요?",
+    "followUps": [],
+    "context": "실제 채용면접 질문이 아니라 영상 속 인터뷰 질문(화자가 '뜬금포 질문'이라 표시)"
+  },
+  {
+    "videoId": "DB_4Oq6rZH4",
+    "category": "AI활용",
+    "question": "자주 사용하는 AI 툴이 있나요? 어떤 식으로 사용하나요?",
+    "followUps": [],
+    "context": "영상 속 인터뷰 질문. 답변에서 Claude Code 활용과 '검증과 배포는 사람이 해야' 한다는 관점이 나옴"
+  },
+  {
+    "videoId": "DGkLJJXA0oE",
+    "category": "인성/경험",
+    "question": "왜 우리 회사에 지원하셨나요?",
+    "followUps": [],
+    "context": "임원/최종면접의 핵심 축인 지원동기(로열티). 영상은 질문 문장보다 검증 항목으로 설명. 개발 직군 특화 영상 아님"
+  },
+  {
+    "videoId": "DGkLJJXA0oE",
+    "category": "인성/경험",
+    "question": "(경력자) 이전 회사를 퇴사한/하려는 이유는 무엇인가요?",
+    "followUps": [],
+    "context": "퇴직 사유는 지원동기와 동전의 양면으로 함께 검증된다고 설명"
+  },
+  {
+    "videoId": "DGkLJJXA0oE",
+    "category": "인성/경험",
+    "question": "가장 성공적이었던 경험과, 그때 어떤 관점과 생각으로 그 일을 했는지 말씀해 주세요.",
+    "followUps": [],
+    "context": "'필살기(성공 경험)'와 그 뒤의 관점을 1·2차 모두 검증한다는 설명을 질문 문장으로 옮긴 것"
+  },
+  {
+    "videoId": "DGkLJJXA0oE",
+    "category": "EXPERIENCE",
+    "question": "그래서 코딩으로 뭐까지 해봤어요?",
+    "followUps": [],
+    "context": "팀장급 면접관이 열정만 말하는 지원자에게 던지는 예시. 구체 경험이 없으면 떨어뜨린다는 맥락"
+  },
+  {
+    "videoId": "F9Pe8tZi0mU",
+    "category": "인성/경험",
+    "question": "자기소개를 해 주세요.",
+    "followUps": [],
+    "context": "iOS 개발자 1차 화상 면접(약 1시간 45분)의 첫 순서"
+  },
+  {
+    "videoId": "F9Pe8tZi0mU",
+    "category": "EXPERIENCE",
+    "question": "(이력서 기반) 다른 회사 인턴 때 했던 일에 대해 설명해 주세요.",
+    "followUps": [],
+    "context": "코드가 공개되지 않은 인턴 경험도 이력서 문구만으로 상세 질문이 들어옴. 구체 문장은 비공개"
+  },
+  {
+    "videoId": "F9Pe8tZi0mU",
+    "category": "EXPERIENCE",
+    "question": "개인 앱 프로젝트에서 어떤 기술적 어려움이 있었나요?",
+    "followUps": [],
+    "context": "개인 프로젝트를 상세 구현보다 어려움 위주로 질문"
+  },
+  {
+    "videoId": "F9Pe8tZi0mU",
+    "category": "인성/경험",
+    "question": "갈등 관리 경험이나, 어떤 어려움이 있었고 어떻게 극복했는지 말씀해 주세요.",
+    "followUps": [],
+    "context": "지원자가 기술적 어려움인지 협업 어려움인지 되물었고 면접관은 '어떤 거라도 좋다'고 답함. 지원자는 두 사례를 각각 답함"
+  },
+  {
+    "videoId": "F9Pe8tZi0mU",
+    "category": "EXPERIENCE",
+    "question": "(블로그 글 기반) 이 글에서 어떤 고민을 했고, 왜 이런 결과가 나오게 되었나요?",
+    "followUps": [
+      "지금 이 상황이 아니라면 어떻게 다르게 수정해 볼 수 있을 것 같나요?"
+    ],
+    "context": "면접관이 지원자의 인턴 과제 문제해결 블로그 글을 읽고 질문"
+  },
+  {
+    "videoId": "F9Pe8tZi0mU",
+    "category": "DESIGN_PATTERN",
+    "question": "(사전 과제 화면 공유) 과제의 구조와 중점적으로 신경 쓴 부분, 전체적인 플로우를 설명해 주세요.",
+    "followUps": [
+      "(설명 중간에 끊고) 이 부분은 어떻게 개선할 수 있을 것 같나요? 개선 방법을 제시해 보세요."
+    ],
+    "context": "코드리뷰 파트. 지원자는 MVC 구조·파일 관계·유스케이스 흐름 순으로 설명, 아쉬운 부분을 스스로 고쳐 좋은 피드백을 받음"
+  },
+  {
+    "videoId": "F9Pe8tZi0mU",
+    "category": "인성/경험",
+    "question": "마지막으로 궁금한 점 있으신가요?",
+    "followUps": [],
+    "context": "1차 면접 Part 3. 지원자는 리뉴얼 전후 앱의 기술적 차이를 질문"
+  },
+  {
+    "videoId": "FI1JcxpWVyI",
+    "category": "NETWORK",
+    "question": "TCP/IP에서 3-way handshaking이 어떻게 일어나나요?",
+    "followUps": [],
+    "context": "신입 면접에서 많이 나오는 단답형 질문 예시로 언급"
+  },
+  {
+    "videoId": "FI1JcxpWVyI",
+    "category": "WEB",
+    "question": "브라우저에서 URL을 입력했을 때 화면이 뜨기까지 어떤 식으로 작동하나요?",
+    "followUps": [],
+    "context": "신입 면접 단답형 질문 예시"
+  },
+  {
+    "videoId": "FI1JcxpWVyI",
+    "category": "EXPERIENCE",
+    "question": "본인이 한 프로젝트에 대해 설명해 보세요. 거기서 어떤 역할을 했나요?",
+    "followUps": [],
+    "context": "경력 면접의 대표 질문 예시"
+  },
+  {
+    "videoId": "FI1JcxpWVyI",
+    "category": "DESIGN_PATTERN",
+    "question": "알고 계신 디자인 패턴을 전부 말해주시고 설명해 주세요.",
+    "followUps": [],
+    "context": "토스 면접 사례. 화자는 '답정너' 질문이라 싫어했고 중요하지 않다고 답해 면접관 반응이 좋지 않았음"
+  },
+  {
+    "videoId": "FI1JcxpWVyI",
+    "category": "EXPERIENCE",
+    "question": "화이트보드에 당신이 구현했던 전체적인 AI 파이프라인을 그리면서 설명해 주세요.",
+    "followUps": [],
+    "context": "AI 스타트업 면접. 화자가 '어떤 사람인지'를 보여줄 수 있는 좋은 질문으로 꼽음"
+  },
+  {
+    "videoId": "FI1JcxpWVyI",
+    "category": "EXPERIENCE",
+    "question": "제출한 사전 과제(서버 API) 코드에 대해 리뷰해 봅시다.",
+    "followUps": [],
+    "context": "사전 과제 후 기술면접에서 코드리뷰로 진행. 질문 문장은 전사본에 없고 진행 형식만 서술됨"
+  },
+  {
+    "videoId": "FI1JcxpWVyI",
+    "category": "INFRA",
+    "question": "어떤 특정 기능을 만들 건데 어떻게 만들면 좋겠습니까?",
+    "followUps": [
+      "그렇게 하면 이런 문제가 발생할 수 있지 않을까요?"
+    ],
+    "context": "현재 회사의 설계 시뮬레이션 면접. 기능·요건 질문 허용, 티키타카로 서비스를 구현해 나가는 회의 형식"
+  },
+  {
+    "videoId": "H2FwDFdD230",
+    "category": "인성/경험",
+    "question": "프로젝트 중 예상치 못한 문제가 발생했을 때, 회사의 규칙과 절차를 따르지 않고 개인적으로 더 효율적인 방법이 있다고 판단되면 어떻게 행동하시겠습니까?",
+    "followUps": [],
+    "context": "컬처핏 예시(가상 지원자: 신입 백엔드, 부트캠프 스프링 프로젝트). 규율 중시 회사는 규칙 준수, 토스 같은 자율 중시 회사는 정보 수집 후 투명한 공유가 정답이라는 설명"
+  },
+  {
+    "videoId": "H2FwDFdD230",
+    "category": "인성/경험",
+    "question": "이전에 경험했던 조직문화 중 가장 잘 맞았던 회사의 문화는 어땠습니까? 반대로 가장 맞지 않았던 회사는 어떤 문화를 가지고 있었습니까?",
+    "followUps": [],
+    "context": "컬처핏 질문 리스트. 일관된 '면접 캐릭터'와 사례로 답하는 예시가 제시됨"
+  },
+  {
+    "videoId": "H2FwDFdD230",
+    "category": "인성/경험",
+    "question": "우리 회사에 입사한다면 조직문화와 일하는 방식 측면에서 가장 기대되는 점은 무엇입니까?",
+    "followUps": [],
+    "context": "컬처핏 질문 리스트"
+  },
+  {
+    "videoId": "H2FwDFdD230",
+    "category": "인성/경험",
+    "question": "주어진 업무 범위와 가이드를 넘어서 공동의 목표를 위해 스스로 주도적으로 기획하고 실행해 본 사례를 말씀해 주세요.",
+    "followUps": [],
+    "context": "컬처핏 질문 리스트(전사본 표기는 '공유의 목표')"
+  },
+  {
+    "videoId": "H2FwDFdD230",
+    "category": "인성/경험",
+    "question": "팀 내·외부 사람들로부터 협업을 원활하게 이끌어내서 성과를 창출한 사례를 말씀해 주세요.",
+    "followUps": [],
+    "context": "컬처핏 질문 리스트"
+  },
+  {
+    "videoId": "H2FwDFdD230",
+    "category": "인성/경험",
+    "question": "어떤 분들과 함께할 때 가장 즐겁고 헌신적으로 일할 수 있습니까?",
+    "followUps": [],
+    "context": "컬처핏 질문 리스트"
+  },
+  {
+    "videoId": "H2FwDFdD230",
+    "category": "인성/경험",
+    "question": "같이 일하고 싶은 개발자는 어떤 사람인가요?",
+    "followUps": [],
+    "context": "컬처핏 질문 리스트"
+  },
+  {
+    "videoId": "H2FwDFdD230",
+    "category": "인성/경험",
+    "question": "입사하게 되면 어떤 일을 하고 싶나요? 우리 회사에 어떤 기여를 할 수 있나요?",
+    "followUps": [],
+    "context": "영상은 컬처핏에서 '답해줘야 하는 것'으로 설명. 회사·직무 조사 후 본인 이력과 연결하라는 맥락"
+  },
+  {
+    "videoId": "H2FwDFdD230",
+    "category": "인성/경험",
+    "question": "지금까지 일할 때 어떤 기준(가치관)을 가지고 일했나요?",
+    "followUps": [],
+    "context": "가치관 없음이 컬처핏 100% 오답이라는 설명에서 나온 질문 취지. 가치관 주장에는 사례가 반드시 필요하다고 함"
+  },
+  {
+    "videoId": "JDBatJ8Dlgw",
+    "category": "DESIGN_PATTERN",
+    "question": "디자인 패턴이 뭐예요?",
+    "followUps": [],
+    "context": "디자인 패턴 예상질문 강의. 모범답안: 설계 노하우를 패턴으로 정리, 장점 2개, 생성/구조/행동 분류"
+  },
+  {
+    "videoId": "JDBatJ8Dlgw",
+    "category": "DESIGN_PATTERN",
+    "question": "싱글톤 패턴이 뭐예요?",
+    "followUps": [],
+    "context": "모범답안에 사용처(DB 커넥션, 스레드 풀, 스프링 컨테이너)와 생성 방법(이른/게으른/Holder 초기화)을 포함. 면접관 꼬리질문으로 명시되지는 않음"
+  },
+  {
+    "videoId": "JDBatJ8Dlgw",
+    "category": "DESIGN_PATTERN",
+    "question": "팩토리 메서드 패턴이 뭐예요?",
+    "followUps": [],
+    "context": "모범답안: 팩토리 객체로 생성, 결합도를 낮춤. 영상 설명이 DI와 섞여 있어 모범답안 사용 전 검토 필요(분석자 의견)"
+  },
+  {
+    "videoId": "JDBatJ8Dlgw",
+    "category": "DESIGN_PATTERN",
+    "question": "어댑터 패턴이 뭐예요?",
+    "followUps": [],
+    "context": "모범답안: 호환되지 않는 인터페이스를 어댑터로 호환, 인터페이스 변경이 어댑터에 캡슐화됨"
+  },
+  {
+    "videoId": "JDBatJ8Dlgw",
+    "category": "DESIGN_PATTERN",
+    "question": "템플릿 메서드 패턴이 뭐예요?",
+    "followUps": [],
+    "context": "모범답안: 상속으로 부모 기능 확장, 대표 예로 AbstractMap과 HashMap/TreeMap을 듦"
+  },
+  {
+    "videoId": "Jldtn3XRGic",
+    "category": "OS",
+    "question": "프로세스가 뭐예요?",
+    "followUps": [],
+    "context": "맥락 없이 용어 뜻을 묻는 질문의 예. 화자는 실제 기출은 꼬리질문·코드·경험형이 더 많다고 함"
+  },
+  {
+    "videoId": "Jldtn3XRGic",
+    "category": "인성/경험",
+    "question": "이력서 보니까 20살 때 하신 이 활동은 뭔가요?",
+    "followUps": [],
+    "context": "이력서 기반(개별 지식) 질문 예시"
+  },
+  {
+    "videoId": "Jldtn3XRGic",
+    "category": "EXPERIENCE",
+    "question": "이 프로젝트(포트폴리오)에서 어떤 역할을 맡으셨나요?",
+    "followUps": [
+      "그때 뭐가 힘드셨나요?"
+    ],
+    "context": "이력서·직무 전문성 유형 질문 예시"
+  },
+  {
+    "videoId": "Jldtn3XRGic",
+    "category": "DATABASE",
+    "question": "트랜잭션이 보장해야 하는 성질(ACID)에 대해 설명해 주세요.",
+    "followUps": [],
+    "context": "영상은 ACID가 '아주아주아주 많이 출제된 개념'이라고만 말함. 질문 문장은 이를 옮긴 것"
+  },
+  {
+    "videoId": "Jldtn3XRGic",
+    "category": "DATABASE",
+    "question": "간단한 SQL을 작성해 볼 수 있나요?",
+    "followUps": [],
+    "context": "영상은 간단한 SQL 활용 여부가 종종 출제된다고만 말함"
+  },
+  {
+    "videoId": "Jldtn3XRGic",
+    "category": "DATABASE",
+    "question": "데이터를 그냥 파일에 저장하면 되지 왜 굳이 데이터베이스를 사용해야 하나요?",
+    "followUps": [],
+    "context": "면접 질문이 아니라 DB 학습 전에 답할 수 있어야 하는 질문으로 제시됨"
+  },
+  {
+    "videoId": "KHoOtCv_ogA",
+    "category": "JAVA",
+    "question": "자바에서 GC를 아시나요?",
+    "followUps": [],
+    "context": "잘 모를 때 '깊게는 모르지만 아는 만큼 대답해 보겠다'로 답하라는 예시"
+  },
+  {
+    "videoId": "KHoOtCv_ogA",
+    "category": "OS",
+    "question": "스레드 수가 많으면 많을수록 백엔드 애플리케이션의 성능이 좋아질까요?",
+    "followUps": [],
+    "context": "생각해 볼 여지가 있는 질문의 예. 시간을 요청해 추론한 데까지 말하라는 조언. 영상은 정답을 제시하지 않음"
+  }
+]

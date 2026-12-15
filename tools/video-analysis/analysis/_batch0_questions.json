@@ -1,0 +1,574 @@
+[
+  {
+    "videoId": "0mjOySRBDy8",
+    "category": "JAVASCRIPT",
+    "question": "자바스크립트의 이벤트 루프와 Task Queue에 대해 설명해 주세요.",
+    "followUps": [
+      "(setTimeout과 Promise가 섞인 코드를 보여주며) 이 코드는 어떤 순서로 출력될까요?",
+      "화면이 멈출 정도로 긴 작업은 어떻게 나누시겠어요?"
+    ],
+    "context": "프론트엔드 면접 책 Q46 예시. 정의 답변 직후 코드 출력 순서와 실무 판단으로 꼬리질문이 이어짐"
+  },
+  {
+    "videoId": "0mjOySRBDy8",
+    "category": "REACT",
+    "question": "useEffect의 동작 원리와 의존성 배열이 왜 중요한지 설명해 주세요.",
+    "followUps": [
+      "useEffect의 의존성 배열을 잘못 설정했을 때 발생하는 문제와 해결 방법은 무엇인가요?"
+    ],
+    "context": "책의 모의면접 예시. 꼬리질문에서 무한 반복·stale closure 설명을 요구"
+  },
+  {
+    "videoId": "0mjOySRBDy8",
+    "category": "WEB",
+    "question": "LLM의 텍스트 응답을 구현할 때 SSE와 WebSocket 중 어떤 것을 선호하나요?",
+    "followUps": [
+      "SSE는 끊기면 브라우저가 자동 재연결을 시도하는데, WebSocket은 연결이 끊겼을 때 어떻게 처리해야 할까요?",
+      "실시간 AI 음성 대화 서비스를 만든다면 SSE와 WebSocket 중 무엇을 선택하시겠어요?"
+    ],
+    "context": "책 Q107. AI 프로젝트 관련 질문으로, 조건을 바꿔 선택 기준을 재확인"
+  },
+  {
+    "videoId": "22uVLiktUiU",
+    "category": "인성/경험",
+    "question": "1분 자기소개 해주세요.",
+    "followUps": [
+      "이 프로젝트가 무엇인가요?"
+    ],
+    "context": "지원자가 대표 프로젝트를 먼저 언급해 면접관이 그 프로젝트를 묻도록 유도하는 전략 (전사 매우 짧음)"
+  },
+  {
+    "videoId": "93JdSHlRYSo",
+    "category": "EXPERIENCE",
+    "question": "해당 프로젝트에서 낸 성과는 무엇인가요?",
+    "followUps": [],
+    "context": "프론트엔드 경력직 이직 면접 후기. 1시간 동안 질문-답변-꼬리질문이 쉼 없이 이어졌고 프로젝트 질문 비중이 큼"
+  },
+  {
+    "videoId": "93JdSHlRYSo",
+    "category": "EXPERIENCE",
+    "question": "이 기술을 도입한 이유는 무엇인가요? 어떻게 구현했나요?",
+    "followUps": [],
+    "context": "프론트엔드 경력직 이직 면접 후기. 1시간 동안 질문-답변-꼬리질문이 쉼 없이 이어졌고 프로젝트 질문 비중이 큼"
+  },
+  {
+    "videoId": "93JdSHlRYSo",
+    "category": "EXPERIENCE",
+    "question": "어떤 방식으로 최적화를 했나요?",
+    "followUps": [],
+    "context": "프론트엔드 경력직 이직 면접 후기. 1시간 동안 질문-답변-꼬리질문이 쉼 없이 이어졌고 프로젝트 질문 비중이 큼"
+  },
+  {
+    "videoId": "93JdSHlRYSo",
+    "category": "EXPERIENCE",
+    "question": "코드 설계는 어떻게 하셨나요?",
+    "followUps": [],
+    "context": "프론트엔드 경력직 이직 면접 후기. 1시간 동안 질문-답변-꼬리질문이 쉼 없이 이어졌고 프로젝트 질문 비중이 큼"
+  },
+  {
+    "videoId": "93JdSHlRYSo",
+    "category": "인성/경험",
+    "question": "프로젝트에서 어려웠던 점과 배운 점은 무엇인가요?",
+    "followUps": [],
+    "context": "프론트엔드 경력직 이직 면접 후기. 1시간 동안 질문-답변-꼬리질문이 쉼 없이 이어졌고 프로젝트 질문 비중이 큼"
+  },
+  {
+    "videoId": "93JdSHlRYSo",
+    "category": "인성/경험",
+    "question": "개발할 때 중요하게 생각하는 것(우선순위)은 무엇인가요?",
+    "followUps": [],
+    "context": "경력직 면접에서 받은 거시적 관점 질문(화면 자막으로 제시)"
+  },
+  {
+    "videoId": "93JdSHlRYSo",
+    "category": "인성/경험",
+    "question": "개발자로서 회고는 어떻게 하시나요?",
+    "followUps": [],
+    "context": "경력직 면접에서 받은 거시적 관점 질문(화면 자막으로 제시). 자막은 '개발자 회고'뿐이라 정확한 문구 불명확"
+  },
+  {
+    "videoId": "93JdSHlRYSo",
+    "category": "인성/경험",
+    "question": "어떤 개발자가 되고 싶으신가요?",
+    "followUps": [],
+    "context": "경력직 면접에서 받은 거시적 관점 질문(화면 자막으로 제시)"
+  },
+  {
+    "videoId": "93JdSHlRYSo",
+    "category": "AI활용",
+    "question": "어떤 AI를 쓰시나요?",
+    "followUps": [],
+    "context": "화자가 면접 본 모든 회사에서 AI 관련 질문이 나왔다고 함(소수 표본)"
+  },
+  {
+    "videoId": "93JdSHlRYSo",
+    "category": "AI활용",
+    "question": "본인만의 AI 활용법이 있나요?",
+    "followUps": [],
+    "context": "화자가 면접 본 모든 회사에서 AI 관련 질문이 나왔다고 함(소수 표본)"
+  },
+  {
+    "videoId": "93JdSHlRYSo",
+    "category": "AI활용",
+    "question": "AI에게 어떤 일을 맡기고, 본인은 어떤 일을 하실 건가요?",
+    "followUps": [],
+    "context": "화자가 면접 본 모든 회사에서 AI 관련 질문이 나왔다고 함(소수 표본)"
+  },
+  {
+    "videoId": "93JdSHlRYSo",
+    "category": "AI활용",
+    "question": "AI 발전에 대해 어떻게 생각하시나요?",
+    "followUps": [],
+    "context": "화자가 면접 본 모든 회사에서 AI 관련 질문이 나왔다고 함(소수 표본)"
+  },
+  {
+    "videoId": "93JdSHlRYSo",
+    "category": "인성/경험",
+    "question": "일정관리 프로세스와 방법을 설명해 주세요.",
+    "followUps": [
+      "일정관리가 안 될 때는 어떻게 해냈나요?",
+      "(피그마를 보여주거나 구두로 설명하며) 이 정도 규모의 프로젝트면 일정을 며칠로 잡으시겠어요?"
+    ],
+    "context": "이력서에 PM 경력을 넣어 받은 질문"
+  },
+  {
+    "videoId": "93JdSHlRYSo",
+    "category": "인성/경험",
+    "question": "개발, PM, 강의 중 본인의 강점은 무엇인가요?",
+    "followUps": [],
+    "context": "이력서의 다양한 경력(개발·PM·강의)을 근거로 한 질문"
+  },
+  {
+    "videoId": "9NpJSoSSsbU",
+    "category": "인성/경험",
+    "question": "왜 우리 회사에 지원하게 되셨나요?",
+    "followUps": [],
+    "context": "면접에서 항상 나오는 질문. 돈 대신 RAMP(관계·자율성·성장·목적)에 연결해 솔직하게 답하라는 조언"
+  },
+  {
+    "videoId": "9NpJSoSSsbU",
+    "category": "인성/경험",
+    "question": "지금 회사를 잘 다니고 계시는 것 같은데 왜 이직을 결심하시게 되셨나요?",
+    "followUps": [],
+    "context": "이직 사유 질문 예시. 자율성(A)에 연결한 답변 예시 제시"
+  },
+  {
+    "videoId": "9NpJSoSSsbU",
+    "category": "인성/경험",
+    "question": "자기소개를 해 주세요.",
+    "followUps": [],
+    "context": "RAMP로 답할 수 있는 상시 질문으로 언급"
+  },
+  {
+    "videoId": "9NpJSoSSsbU",
+    "category": "인성/경험",
+    "question": "5년 뒤 어떤 개발자가 되고 싶으신가요?",
+    "followUps": [],
+    "context": "RAMP로 답할 수 있는 상시 질문으로 언급"
+  },
+  {
+    "videoId": "9NpJSoSSsbU",
+    "category": "인성/경험",
+    "question": "동료들과는 어떤 방식으로 협업하시나요?",
+    "followUps": [],
+    "context": "RAMP로 답할 수 있는 상시 질문으로 언급"
+  },
+  {
+    "videoId": "9NpJSoSSsbU",
+    "category": "인성/경험",
+    "question": "왜 개발자가 되셨나요?",
+    "followUps": [],
+    "context": "RAMP로 답할 수 있는 상시 질문으로 언급"
+  },
+  {
+    "videoId": "9ZpH6hH0TXU",
+    "category": "DATABASE",
+    "question": "(Redis를 사용했다면) Redis의 자료구조는 무엇인가요?",
+    "followUps": [
+      "싱글 스레드 구조의 장단점은요?",
+      "Redis Sentinel과 클러스터링의 차이는요?"
+    ],
+    "context": "관점1 기술 스택 깊이('이거 어디까지 아세요?'). 주니어(1~3년차)에서 비중이 가장 큼"
+  },
+  {
+    "videoId": "9ZpH6hH0TXU",
+    "category": "INFRA",
+    "question": "(Kafka를 사용했다면) Redis도 있고 RabbitMQ도 있는데 왜 Kafka였나요?",
+    "followUps": [],
+    "context": "관점2 의사결정('이거 왜 쓰셨어요?'). 선택 이유·판단 기준·맥락을 확인"
+  },
+  {
+    "videoId": "9ZpH6hH0TXU",
+    "category": "EXPERIENCE",
+    "question": "이 API가 실패하면 어떻게 처리되나요?",
+    "followUps": [
+      "중복 요청이 들어오면 어떻게 되죠?",
+      "재처리는요?",
+      "트랜잭션 보장은요?"
+    ],
+    "context": "관점3 아키텍처·예외 케이스('문제 생기면 어떻게 돼요?'). 장애 대응 설계까지 고민했는지 확인"
+  },
+  {
+    "videoId": "ArnZhfoHLdM",
+    "category": "인성/경험",
+    "question": "왜 이직(또는 퇴직)을 하셨나요?",
+    "followUps": [],
+    "context": "일반 경력직 면접(개발자 전용 아님) 필수 질문. 과거-현재-미래 흐름. 의도는 '문제 있나요?' 확인. 사람 탓 금지, 거짓 경영악화 사유 금지"
+  },
+  {
+    "videoId": "ArnZhfoHLdM",
+    "category": "인성/경험",
+    "question": "현재 담당하고 있는 업무에 대해 설명해 주세요.",
+    "followUps": [
+      "구성원은 어떻게 되었나요?",
+      "몇 명과 같이 하셨나요?",
+      "일하실 때 어떤 어려움이 있으셨나요?"
+    ],
+    "context": "일반 경력직 면접(개발자 전용 아님) 필수 질문. 과거-현재-미래 흐름. 카테고리별 '내용+성과'로 답하고 육하원칙형 꼬리질문 대비"
+  },
+  {
+    "videoId": "ArnZhfoHLdM",
+    "category": "인성/경험",
+    "question": "그 업무 중에서 가장 큰 성과를 낸 과제는 무엇인가요?",
+    "followUps": [],
+    "context": "일반 경력직 면접(개발자 전용 아님) 필수 질문. 과거-현재-미래 흐름. 숫자로 말하면 좋지만 구체적이면 충분"
+  },
+  {
+    "videoId": "ArnZhfoHLdM",
+    "category": "인성/경험",
+    "question": "열심히 노력했음에도 잘 안 된 일은 무엇인가요?",
+    "followUps": [],
+    "context": "일반 경력직 면접(개발자 전용 아님) 필수 질문. 과거-현재-미래 흐름. 원인 파악→다음 적용→개선 흐름으로 진솔하게"
+  },
+  {
+    "videoId": "ArnZhfoHLdM",
+    "category": "인성/경험",
+    "question": "입사 후 어떤 직무적 목표가 있습니까?",
+    "followUps": [],
+    "context": "일반 경력직 면접(개발자 전용 아님) 필수 질문. 과거-현재-미래 흐름. 채용공고 관련 단기 목표 + 중장기 방향성"
+  },
+  {
+    "videoId": "4XNJFAPnZrY",
+    "category": "JAVASCRIPT",
+    "question": "자바스크립트 동작 원리에 대해 아시나요?",
+    "followUps": [],
+    "context": "모르는 질문 대처법을 설명하기 위한 예시로만 등장. 비슷한 개념으로 연결하거나 정답을 되물으라는 조언"
+  },
+  {
+    "videoId": "4XNJFAPnZrY",
+    "category": "인성/경험",
+    "question": "저희 회사에 대해서 궁금한 거 있으세요?",
+    "followUps": [],
+    "context": "면접 막바지에 꼭 나오는 역질문. '없다'는 최악, 못 답한 질문 재설명 요청이나 팀 규모·첫 프로젝트 등을 물으라고 함"
+  },
+  {
+    "videoId": "227BmVM2yY0",
+    "category": "NETWORK",
+    "question": "브라우저에 URL을 치면 어떤 일이 일어나나요?",
+    "followUps": [],
+    "context": "강의형 영상의 정의형 웹 단골 질문과 모범답안. DNS→HTTP 요청→프로토콜 스택→LAN→ISP→서버 방화벽·캐시·웹서버·WAS 순서로 외우라고 권장"
+  },
+  {
+    "videoId": "227BmVM2yY0",
+    "category": "WEB",
+    "question": "쿠키와 세션이 뭐예요?",
+    "followUps": [],
+    "context": "강의형 영상의 정의형 웹 단골 질문과 모범답안. HTTP의 무상태성에서 출발해 저장 위치·보안 차이로 설명"
+  },
+  {
+    "videoId": "227BmVM2yY0",
+    "category": "WEB",
+    "question": "REST API가 뭐예요? RESTful이란 무엇인가요?",
+    "followUps": [],
+    "context": "강의형 영상의 정의형 웹 단골 질문과 모범답안. RESTful하지 않은 예(CRUD를 모두 POST로 처리)를 들라고 함"
+  },
+  {
+    "videoId": "227BmVM2yY0",
+    "category": "WEB",
+    "question": "HTTP 응답 코드에 대해 설명해 주세요.",
+    "followUps": [],
+    "context": "강의형 영상의 정의형 웹 단골 질문과 모범답안. 100~500번대 범주 설명"
+  },
+  {
+    "videoId": "227BmVM2yY0",
+    "category": "SECURITY",
+    "question": "HTTPS가 뭐예요?",
+    "followUps": [],
+    "context": "강의형 영상의 정의형 웹 단골 질문과 모범답안. HTTP의 세 문제(도청·위장·변조)를 먼저 말하고 SSL/TLS로 보완한다고 설명"
+  },
+  {
+    "videoId": "4ZyUAZ6Vrfc",
+    "category": "OS",
+    "question": "운영체제가 무엇인가요?",
+    "followUps": [],
+    "context": "강의형 영상의 OS 단골 질문 6개와 모범답안. 자주 묻지는 않지만 간단히 준비 권장"
+  },
+  {
+    "videoId": "4ZyUAZ6Vrfc",
+    "category": "OS",
+    "question": "메모리 구조에 대해서 설명해 보세요.",
+    "followUps": [],
+    "context": "강의형 영상의 OS 단골 질문 6개와 모범답안. 코드·데이터·힙·스택 네 영역"
+  },
+  {
+    "videoId": "4ZyUAZ6Vrfc",
+    "category": "OS",
+    "question": "프로세스와 스레드에 대해서 설명해 주세요.",
+    "followUps": [],
+    "context": "강의형 영상의 OS 단골 질문 6개와 모범답안. 스레드 간 공유 영역(코드·데이터·힙)과 비공유(스택) 설명"
+  },
+  {
+    "videoId": "4ZyUAZ6Vrfc",
+    "category": "OS",
+    "question": "CPU 스케줄러가 뭐예요?",
+    "followUps": [
+      "FCFS, SJF 등 각 스케줄링 방식은 무엇인가요?"
+    ],
+    "context": "강의형 영상의 OS 단골 질문 6개와 모범답안. 정의 후 각 방식 설명을 묻는 꼬리질문이 온다고 언급"
+  },
+  {
+    "videoId": "4ZyUAZ6Vrfc",
+    "category": "OS",
+    "question": "가상 메모리가 뭔가요?",
+    "followUps": [],
+    "context": "강의형 영상의 OS 단골 질문 6개와 모범답안. 사용하는 부분만 메모리에 올리고 나머지는 디스크에 보관, 페이지 테이블"
+  },
+  {
+    "videoId": "4ZyUAZ6Vrfc",
+    "category": "OS",
+    "question": "데드락이 뭔가요?",
+    "followUps": [
+      "데드락의 발생 조건은 무엇인가요?"
+    ],
+    "context": "강의형 영상의 OS 단골 질문 6개와 모범답안. '면접관들이 꼭 물어보는' 네 가지 발생 조건"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "자바의 컴파일 과정을 말해 주세요.",
+    "followUps": [
+      "컴파일러와 인터프리터의 차이점은 무엇인가요?"
+    ],
+    "context": "기초를 아는지 확인. 꼬리질문은 화자가 카카오 계열사 면접에서 실제 받은 질문"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "String, StringBuilder, StringBuffer의 차이는 무엇인가요?",
+    "followUps": [
+      "Thread safe라는 단어를 아시나요?",
+      "String은 왜 불변 객체인가요?",
+      "왜 동기화가 걸려 있으면 느린 것일까요?",
+      "싱글 스레드로 접근한다는 가정하에 StringBuilder와 StringBuffer의 성능 차이는 어떨까요?"
+    ],
+    "context": "화자가 신입·이직 때 가장 많이 받은 질문 중 하나. 의도는 Thread safe 여부 이해 확인"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "자바의 접근 제어자의 종류와 특징을 말해 주세요.",
+    "followUps": [],
+    "context": "당연하지만 자주 묻는 기초 질문"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "객체 지향(OOP)의 4가지 특징은 무엇인가요?",
+    "followUps": [
+      "캡슐화와 은닉화의 차이는 무엇인가요?"
+    ],
+    "context": "기초인데 대답 못 하는 지원자가 많았다고 함"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "DESIGN_PATTERN",
+    "question": "객체 지향의 5대 원칙(SOLID)은 무엇인가요?",
+    "followUps": [],
+    "context": "화자가 처음에 답하지 못한 질문. 스프링 구현·디자인 패턴과 연결된다고 강조"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "JVM 메모리 구조를 설명해 주세요.",
+    "followUps": [],
+    "context": "화자가 약 다섯 군데 면접에서 받은 질문. 힙 영역은 GC와 연결"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "클래스, 객체, 인스턴스의 차이점은 무엇인가요?",
+    "followUps": [],
+    "context": "자주 나오는 기초 질문으로 언급만 함"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "인터페이스와 추상 클래스의 차이점은 무엇인가요?",
+    "followUps": [],
+    "context": "의도는 확장(인터페이스) vs 공통 부분 추상화(추상 클래스) 이해. 사용 경험을 붙이면 좋은 답변"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "예외 처리에 대해 아시나요?",
+    "followUps": [
+      "Checked Exception과 Unchecked Exception의 차이는 무엇인가요?"
+    ],
+    "context": "'안다'고 답하면 바로 차이를 묻는 꼬리질문"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "Call by Reference와 Call by Value의 차이점은 무엇인가요?",
+    "followUps": [
+      "자바는 이 두 가지 중 어디에 해당하나요?",
+      "(Call by Value라고 답하면) 아닐 텐데요?"
+    ],
+    "context": "빈도가 매우 높은 질문. 정답 후에도 면접관이 페이크를 넣어 설득력을 확인하기도 함"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "오버로딩과 오버라이딩의 차이점은 무엇인가요?",
+    "followUps": [],
+    "context": "OOP 특징 중 다형성과 연결해 답하면 더 좋음"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "HashMap, HashTable, ConcurrentHashMap의 차이는 무엇인가요?",
+    "followUps": [
+      "HashTable과 ConcurrentHashMap의 차이점은 무엇인가요?"
+    ],
+    "context": "2~3년차용. 의도는 Thread safe와 구현 방식(락 범위) 차이"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "불변 객체란 무엇인가요?",
+    "followUps": [
+      "자바에서 대표적인 불변 객체는 무엇이 있을까요?",
+      "String은 왜 불변 객체일까요?"
+    ],
+    "context": "장단점까지 정리 권장"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "new String()과 리터럴(\"\") 방식의 차이점은 무엇인가요?",
+    "followUps": [],
+    "context": "힙 객체 생성 vs String Constant Pool 재사용"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "리플렉션과 자바 다이내믹 프록시는 무엇인가요?",
+    "followUps": [],
+    "context": "스프링 구현의 핵심 기술이라 자바 스프링 개발자라면 물어볼 수 있다고 함"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "자바의 GC는 어떻게 동작하나요?",
+    "followUps": [
+      "자바 GC 알고리즘은 어떤 것이 있는지 알고 있나요?"
+    ],
+    "context": "본인 서비스에 어떤 GC를 왜 적용했는지 먼저 말하면 좋다고 함"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "제네릭이란 무엇이고 왜 사용하나요?",
+    "followUps": [],
+    "context": "형변환 실수를 컴파일 시점에 잡을 수 있다는 점"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "DATABASE",
+    "question": "인덱스란 무엇인가요?",
+    "followUps": [
+      "인덱스의 자료구조는 무엇인가요?",
+      "B-Tree의 특징은 무엇인가요?",
+      "인덱스를 생성하면 안 되는 경우는 어떤 경우인가요?",
+      "수정이 자주 일어나는 칼럼에 인덱스를 걸지 말라는 이유는 무엇인가요?"
+    ],
+    "context": "탑티어 서비스 회사 신입/주니어 DB 질문. 인덱스 특징을 B-Tree와 엮어 이해하는 것이 핵심"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "SPRING",
+    "question": "스프링 프레임워크는 왜 생긴 것인가요?",
+    "followUps": [],
+    "context": "탑티어 서비스 회사 신입/주니어 스프링 질문. EJB의 무거움 개선, 비즈니스 로직 집중"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "SPRING",
+    "question": "스프링 DI란 무엇인가요?",
+    "followUps": [
+      "객체 주입 방식에는 어떤 것들이 있나요?",
+      "생성자 주입 방식의 이점은 무엇인가요?",
+      "@Autowired, @Resource, @Inject의 차이점은 무엇인가요?"
+    ],
+    "context": "DI 정의에서 주입 방식, 생성자 주입 이점, 어노테이션 차이로 꼬리질문이 이어짐"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "SPRING",
+    "question": "스프링 MVC 라이프 사이클을 설명해 주세요.",
+    "followUps": [
+      "필터와 인터셉터의 차이점은 무엇인가요?",
+      "인터셉터와 AOP의 차이점은 무엇인가요?"
+    ],
+    "context": "사이클 설명 후 자주 나오는 꼬리질문"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "WEB",
+    "question": "REST API란 무엇인가요?",
+    "followUps": [
+      "API 개발을 하면서 주의하거나 신경 쓰는 부분은 무엇인가요?"
+    ],
+    "context": "규약(Self-descriptive, HATEOAS, 디자인 가이드) 중 지킨 부분을 예시로 말하라고 함"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "WEB",
+    "question": "HTTP 메소드에는 어떤 것들이 있나요?",
+    "followUps": [
+      "PUT과 PATCH의 차이점은 무엇인가요?",
+      "PATCH 방식에 대해 알고 있나요? JSON Patch와 JSON Merge Patch의 차이점을 아시나요?"
+    ],
+    "context": "꼬리물기식 추가 질문 가능성이 높다고 함. 실제 사용 사례를 붙이면 좋음"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "WEB",
+    "question": "HTTP 상태 코드에 대해 설명해 주세요.",
+    "followUps": [],
+    "context": "급히 외우기보다 개발하며 자주 접한 코드의 의미를 알아 두라고 함"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "SECURITY",
+    "question": "HTTPS란 무엇인가요?",
+    "followUps": [
+      "SSL 계층이란 무엇인가요?"
+    ],
+    "context": "정의보다 왜 필요한지(HTTP의 도청·위장·변조 약점)를 같이 말하는 것이 포인트"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "실무에서 System.out.println을 쓰지 말라고 하는 이유는 무엇일까요?",
+    "followUps": [],
+    "context": "F-Lab 자바 백엔드 질문 리뷰. 키워드: 성능, 블로킹 IO, synchronized (이후 일부 구간 전사 누락)"
+  },
+  {
+    "videoId": "8ezFtSphH2w",
+    "category": "JAVA",
+    "question": "자바에서 동시성과 관련된 키워드를 말씀해 주세요.",
+    "followUps": [],
+    "context": "F-Lab 자료 리뷰. 화자는 synchronized, volatile, atomic을 제시"
+  }
+]

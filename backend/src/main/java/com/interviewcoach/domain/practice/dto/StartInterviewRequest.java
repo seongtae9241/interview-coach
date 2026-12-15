@@ -1,0 +1,21 @@
+package com.interviewcoach.domain.practice.dto;
+
+import com.interviewcoach.domain.question.domain.QuestionCategory;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+
+import java.util.List;
+
+/**
+ * 면접 시작 요청.
+ *
+ * @param categories    분야 목록 (비우면 전체)
+ * @param questionCount 질문 수 3~20
+ */
+public record StartInterviewRequest(
+        List<QuestionCategory> categories,
+        @Min(value = 3, message = "질문은 3개 이상이어야 합니다.")
+        @Max(value = 20, message = "질문은 20개 이하로 골라 주세요.")
+        int questionCount
+) {
+}

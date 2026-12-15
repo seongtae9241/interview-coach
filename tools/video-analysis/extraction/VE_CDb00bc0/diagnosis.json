@@ -1,0 +1,37 @@
+{
+  "video_id": "VE_CDb00bc0",
+  "url": "https://www.youtube.com/watch?v=VE_CDb00bc0",
+  "title": "개발자 전공 면접 - 5. 자바",
+  "collected_at": "2026-12-15T14:25:09+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "",
+      "title_check": "mismatch",
+      "finish_reason": "RECITATION",
+      "usage": {
+        "promptTokenCount": 116930,
+        "totalTokenCount": 116930,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 116767
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "fail",
+      "cause": "GEMINI_CANNOT_ACCESS_VIDEO"
+    }
+  ],
+  "main_failure_cause": "GEMINI_CANNOT_ACCESS_VIDEO",
+  "final_data": "title+channel only"
+}

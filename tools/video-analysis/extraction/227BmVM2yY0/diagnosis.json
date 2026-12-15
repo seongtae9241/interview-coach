@@ -1,0 +1,45 @@
+{
+  "video_id": "227BmVM2yY0",
+  "url": "https://www.youtube.com/watch?v=227BmVM2yY0",
+  "title": "개발자 기술 면접 - 7. 웹",
+  "collected_at": "2026-12-15T14:26:46+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 1,
+      "seen_title": "비전공자 대기업 가기 [기술 면접 - WEB]",
+      "title_check": "partial",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 113466,
+        "candidatesTokenCount": 5442,
+        "totalTokenCount": 118908,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 113303
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "ok",
+      "cause": null
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=partial, gemini_seen_title=비전공자 대기업 가기 [기술 면접 - WEB])"
+}

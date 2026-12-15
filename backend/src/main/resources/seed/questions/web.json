@@ -1,0 +1,308 @@
+[
+  {
+    "code": "WEB-001",
+    "category": "WEB",
+    "topic": "REST API URI 설계",
+    "difficulty": 1,
+    "interviewerQuestion": "REST API를 설계하실 때 URI는 어떤 원칙으로 만드시나요? 예를 들어 특정 회원의 주문 목록을 조회하고, 주문을 하나 생성하는 API를 설계한다면 어떻게 하시겠어요?",
+    "choices": [
+      { "text": "URI는 자원을 명사(복수형)로 표현하고 행위는 HTTP 메서드로 나타낸다. 예: GET /members/{id}/orders, POST /orders", "correct": true },
+      { "text": "행위를 명확히 하려고 URI에 동사를 넣는다. 예: GET /getOrderList, POST /createOrder", "correct": false },
+      { "text": "모든 요청을 POST /api 하나로 받고 바디의 action 필드로 구분하는 것이 REST 원칙이다", "correct": false },
+      { "text": "조회도 바디에 조건을 담아야 하므로 GET 대신 항상 POST를 써야 RESTful하다", "correct": false }
+    ],
+    "choiceExplanation": "REST에서 URI는 자원을 식별하고 행위는 GET·POST·PUT·PATCH·DELETE 같은 메서드가 표현합니다. URI에 동사를 넣거나 단일 엔드포인트에 action으로 구분하는 것은 RPC 스타일입니다. 조회 조건은 보통 쿼리 파라미터로 전달합니다.",
+    "modelAnswer": "URI는 자원을 나타내는 명사로, 보통 복수형으로 쓰고, 무엇을 할지는 HTTP 메서드로 표현합니다. 그래서 특정 회원의 주문 목록은 GET /members/{memberId}/orders, 주문 생성은 POST /orders로 만들고, 생성이 성공하면 201 Created와 함께 Location 헤더에 새 주문 URI를 줍니다. 필터나 정렬 같은 조건은 GET /orders?status=PAID&sort=createdAt,desc처럼 쿼리 파라미터로 받습니다. 다만 결제 승인처럼 CRUD로 딱 떨어지지 않는 행위는 POST /orders/{id}/cancel처럼 하위 리소스로 표현하는 정도는 실무에서 타협해서 씁니다.",
+    "keywordGroups": [["자원", "리소스", "resource"], ["명사", "복수형", "noun"], ["http 메서드", "메서드", "method"], ["쿼리 파라미터", "query parameter", "쿼리스트링", "query string"], ["201", "location"]],
+    "followUps": ["URI에 대문자나 언더스코어를 쓰지 말라고 하는 이유가 있을까요?", "REST의 HATEOAS까지 지켜야 진짜 REST라고 하는데, 실무에서는 어떻게 생각하시나요?"],
+    "source": "자주 나오는 질문 (REST API 설계)"
+  },
+  {
+    "code": "WEB-002",
+    "category": "WEB",
+    "topic": "HTTP 메서드와 멱등성",
+    "difficulty": 2,
+    "interviewerQuestion": "HTTP 메서드의 멱등성이 무엇인지 설명해 주시고, GET, POST, PUT, PATCH, DELETE가 각각 멱등한지 말씀해 주시겠어요? 그게 실무에서 왜 중요한지도 궁금합니다.",
+    "choices": [
+      { "text": "같은 요청을 여러 번 보내도 서버 상태가 한 번 보낸 것과 같으면 멱등하다. GET·PUT·DELETE는 멱등, POST는 멱등하지 않고, PATCH는 구현에 따라 다르다. 네트워크 오류 시 재시도해도 안전한지를 판단하는 기준이 된다", "correct": true },
+      { "text": "멱등성은 응답 바디가 매번 똑같아야 한다는 뜻이므로 DELETE는 두 번째 요청에 404가 나니 멱등하지 않다", "correct": false },
+      { "text": "POST도 같은 데이터를 보내면 같은 결과가 나오므로 항상 멱등하다", "correct": false },
+      { "text": "PUT은 리소스를 부분 수정하므로 멱등하지 않고, PATCH는 전체를 교체하므로 항상 멱등하다", "correct": false }
+    ],
+    "choiceExplanation": "멱등성은 응답 코드가 아니라 서버 상태 기준입니다. DELETE를 두 번 해서 두 번째가 404여도 상태는 삭제된 그대로라 멱등합니다. PUT은 전체 교체라 멱등하고, PATCH는 증가 연산처럼 구현하면 멱등하지 않을 수 있습니다. POST는 호출마다 새 리소스가 생길 수 있어 멱등하지 않습니다.",
+    "modelAnswer": "멱등성은 같은 요청을 한 번 보내든 여러 번 보내든 서버 상태가 똑같은 성질입니다. GET, PUT, DELETE는 멱등하고, POST는 보낼 때마다 새 리소스가 생길 수 있어 멱등하지 않으며, PATCH는 값을 지정하느냐 증가시키느냐에 따라 달라서 보장되지 않습니다. DELETE는 두 번째 요청이 404를 줘도 상태는 똑같이 삭제된 상태라 멱등합니다. 실무에서 중요한 건 타임아웃이 났을 때 재시도해도 되느냐인데, 예를 들어 결제 생성 POST를 재시도하면 이중 결제가 될 수 있어서 클라이언트가 Idempotency-Key 헤더를 보내고 서버가 같은 키 요청은 처음 결과를 돌려주도록 처리합니다.",
+    "keywordGroups": [["멱등", "idempotent", "idempotency"], ["여러 번", "같은 결과", "상태가 같"], ["post"], ["put", "delete"], ["재시도", "retry"], ["idempotency-key", "멱등 키", "중복 요청", "중복 결제", "이중 결제"]],
+    "followUps": ["안전한(safe) 메서드와 멱등한 메서드는 어떻게 다른가요?", "버튼 연타로 주문이 두 번 생성되는 문제를 서버에서 어떻게 막으시겠어요?"],
+    "source": "RFC 9110 (HTTP Semantics) / 자주 나오는 질문"
+  },
+  {
+    "code": "WEB-003",
+    "category": "WEB",
+    "topic": "HTTP 상태 코드",
+    "difficulty": 1,
+    "interviewerQuestion": "API에서 자주 쓰는 HTTP 상태 코드를 몇 가지 설명해 주시겠어요? 특히 401과 403은 어떻게 구분해서 쓰시는지 궁금합니다.",
+    "choices": [
+      { "text": "401은 인증이 안 됐거나 토큰이 유효하지 않을 때, 403은 인증은 됐지만 해당 자원에 접근할 권한이 없을 때 쓴다. 그 외 200 성공, 201 생성, 204 바디 없음, 400 잘못된 요청, 404 없음, 409 충돌, 500 서버 오류 등이 있다", "correct": true },
+      { "text": "401은 권한 부족, 403은 로그인하지 않은 경우로, 이름 그대로 Unauthorized는 인가 실패를 뜻한다", "correct": false },
+      { "text": "모든 에러는 200으로 응답하고 바디에 에러 코드를 넣는 것이 HTTP 표준 권장 방식이다", "correct": false },
+      { "text": "입력값 검증 실패는 서버가 처리하지 못한 것이므로 500으로 응답해야 한다", "correct": false }
+    ],
+    "choiceExplanation": "401 Unauthorized는 이름과 달리 인증 실패를 의미하고, 403 Forbidden이 인가 실패입니다. 에러를 200으로 감싸면 캐시, 모니터링, 클라이언트 처리가 모두 어려워집니다. 클라이언트 입력 오류는 4xx(보통 400)이며 5xx는 서버 측 문제입니다.",
+    "modelAnswer": "2xx는 성공으로 200 OK, 생성되면 201 Created, 응답 바디가 없으면 204를 씁니다. 4xx는 클라이언트 잘못으로 400은 검증 실패 같은 잘못된 요청, 404는 리소스 없음, 409는 이미 가입된 이메일처럼 상태 충돌일 때 쓰고, 5xx는 서버 쪽 오류입니다. 401과 403은 헷갈리는데, 401은 이름은 Unauthorized지만 실제 의미는 인증 실패라서 토큰이 없거나 만료됐을 때 쓰고, 403은 로그인은 했지만 다른 사람 게시글을 수정하려는 것처럼 권한이 없을 때 씁니다. 스프링 시큐리티에서도 AuthenticationEntryPoint가 401을, AccessDeniedHandler가 403을 처리하게 나눠서 설정했고, 프론트는 401이면 토큰 재발급을 시도하도록 했습니다.",
+    "keywordGroups": [["401", "unauthorized"], ["403", "forbidden"], ["인증", "authentication"], ["권한", "인가", "authorization"], ["400", "404", "409", "500"], ["authenticationentrypoint", "accessdeniedhandler", "entrypoint"]],
+    "followUps": ["다른 사용자의 리소스에 접근할 때 403 대신 404를 주는 경우도 있는데, 왜 그럴까요?", "스프링에서 예외를 상태 코드로 일관되게 변환하려면 어떻게 하시나요?"],
+    "source": "RFC 9110 / 자주 나오는 질문"
+  },
+  {
+    "code": "WEB-004",
+    "category": "WEB",
+    "topic": "API 버저닝",
+    "difficulty": 2,
+    "interviewerQuestion": "이미 앱이나 프론트에서 쓰고 있는 API의 응답 형식을 바꿔야 할 때가 있잖아요. API 버저닝을 어떤 방식으로 하실 수 있고, 각각 장단점이 무엇인지 말씀해 주시겠어요?",
+    "choices": [
+      { "text": "URI 경로(/v1/orders), 쿼리 파라미터, 커스텀 헤더, Accept 헤더 미디어 타입 방식이 있다. URI 방식은 명확하고 캐시·라우팅이 쉬워 가장 흔하며, 헤더 방식은 URI가 깔끔하지만 테스트와 디버깅이 번거롭다", "correct": true },
+      { "text": "API 버전은 서버 배포 버전과 같으므로 배포할 때마다 v1, v2, v3로 올려야 한다", "correct": false },
+      { "text": "하위 호환을 깨는 변경이 있어도 기존 클라이언트가 자동으로 적응하므로 버전 관리는 필요 없다", "correct": false },
+      { "text": "필드를 하나 추가하는 것도 반드시 새 메이저 버전을 만들어야 하는 호환성 깨짐이다", "correct": false }
+    ],
+    "choiceExplanation": "버저닝은 하위 호환이 깨지는 변경(필드 삭제·타입 변경·의미 변경)이 있을 때 필요하며, 배포마다 올리는 것은 아닙니다. 응답에 필드를 추가하는 것은 클라이언트가 모르는 필드를 무시한다면 보통 호환되는 변경으로 봅니다.",
+    "modelAnswer": "방식은 크게 /v1/orders처럼 URI 경로에 넣는 방법, 쿼리 파라미터, X-API-Version 같은 커스텀 헤더, 그리고 Accept 헤더의 미디어 타입에 버전을 넣는 방법이 있습니다. URI 방식은 눈에 잘 보이고 Nginx 라우팅이나 캐시 키로 쓰기 쉬워서 가장 많이 쓰고, 헤더 방식은 URI가 리소스만 표현해서 깔끔하지만 브라우저에서 바로 테스트하기 어렵습니다. 중요한 건 필드 추가처럼 하위 호환되는 변경은 버전을 안 올리고, 필드 삭제나 타입 변경처럼 깨지는 변경만 새 버전으로 내는 겁니다. 저는 URI 버전을 쓰고, 구 버전은 사용량을 모니터링하면서 Deprecation 공지 후 일정 기간 뒤에 내렸습니다.",
+    "keywordGroups": [["uri", "경로", "path", "/v1"], ["헤더", "header", "accept"], ["하위 호환", "backward compatib", "호환"], ["깨지는", "breaking", "필드 삭제", "타입 변경"], ["deprecat", "폐기", "지원 종료"]],
+    "followUps": ["모바일 앱처럼 강제 업데이트가 어려운 클라이언트가 있다면 구 버전은 언제 내리시겠어요?", "스프링에서 두 버전의 컨트롤러 코드 중복은 어떻게 관리하시겠어요?"],
+    "source": "자주 나오는 질문 (API 설계)"
+  },
+  {
+    "code": "WEB-005",
+    "category": "WEB",
+    "topic": "페이지네이션 (오프셋 vs 커서)",
+    "difficulty": 2,
+    "interviewerQuestion": "게시글 목록처럼 데이터가 많은 API에 페이지네이션을 구현할 때, 오프셋 방식과 커서 방식이 어떻게 다른지, 각각 어떤 문제가 있는지 설명해 주시겠어요?",
+    "choices": [
+      { "text": "오프셋 방식(LIMIT/OFFSET)은 페이지 번호 이동이 쉽지만 뒤 페이지로 갈수록 앞 행을 건너뛰느라 느려지고 중간에 데이터가 추가되면 중복·누락이 생긴다. 커서 방식은 마지막 항목의 정렬 키 이후를 조회해 인덱스로 빠르고 일관되지만 임의 페이지 점프가 어렵다", "correct": true },
+      { "text": "OFFSET은 DB가 해당 위치로 바로 점프하기 때문에 몇 번째 페이지든 조회 속도가 같다", "correct": false },
+      { "text": "커서 방식은 DB 커서(CURSOR) 객체를 서버 세션에 열어 두고 계속 읽는 방식이다", "correct": false },
+      { "text": "커서 방식은 정렬 키가 유일하지 않아도 항상 정확하게 동작한다", "correct": false }
+    ],
+    "choiceExplanation": "OFFSET N은 앞의 N행을 실제로 읽고 버리기 때문에 깊은 페이지일수록 느립니다. API의 커서 페이지네이션은 DB 커서가 아니라 마지막 값(예: id, createdAt)을 기준으로 WHERE 조건을 거는 방식(키셋 페이지네이션)이며, 정렬 키가 유일하지 않으면 id 같은 보조 키를 함께 써야 합니다.",
+    "modelAnswer": "오프셋 방식은 LIMIT 20 OFFSET 1000처럼 페이지 번호로 계산하는 방식이라 구현이 쉽고 특정 페이지로 바로 이동할 수 있지만, DB가 앞의 1000개를 실제로 읽고 버리기 때문에 뒤로 갈수록 느려지고, 그 사이에 새 글이 들어오면 다음 페이지에서 같은 글이 또 보이는 문제가 있습니다. 커서 방식은 클라이언트가 마지막으로 받은 항목의 id나 작성 시각을 넘기면 WHERE id < :lastId ORDER BY id DESC LIMIT 20처럼 조회해서, 인덱스를 타고 바로 시작 지점을 찾기 때문에 깊이와 상관없이 빠르고 중복도 없습니다. 대신 임의 페이지 점프가 어렵고 정렬 키가 유일하지 않으면 id를 보조 키로 붙여야 합니다. 그래서 관리자 화면처럼 페이지 번호가 필요한 곳은 오프셋, 무한 스크롤 피드는 커서 방식을 씁니다.",
+    "keywordGroups": [["offset", "오프셋"], ["커서", "cursor", "키셋", "keyset", "no offset"], ["느려", "성능", "건너뛰", "스캔"], ["중복", "누락"], ["인덱스", "index"], ["무한 스크롤", "infinite scroll", "페이지 번호"]],
+    "followUps": ["스프링 데이터 JPA의 Page와 Slice는 어떤 차이가 있나요?", "전체 개수(count) 쿼리가 느릴 때는 어떻게 하시겠어요?"],
+    "source": "자주 나오는 질문 (API 설계 / DB 성능)"
+  },
+  {
+    "code": "WEB-006",
+    "category": "WEB",
+    "topic": "CSR vs SSR vs SSG",
+    "difficulty": 2,
+    "interviewerQuestion": "React로 Vite 프로젝트를 만드셨다고 했는데요, CSR, SSR, SSG의 차이를 설명해 주시고, 지금 프로젝트가 어떤 방식인지와 그 장단점을 말씀해 주시겠어요?",
+    "choices": [
+      { "text": "CSR은 빈 HTML과 JS를 받아 브라우저에서 렌더링하고, SSR은 요청마다 서버가 HTML을 만들어 보내며, SSG는 빌드 시점에 HTML을 미리 생성한다. Vite 기본 React 앱은 CSR이라 초기 로딩과 SEO가 약하지만 서버가 단순하고 페이지 전환이 빠르다", "correct": true },
+      { "text": "Vite로 빌드하면 자동으로 SSR이 되므로 검색 엔진 최적화가 기본으로 된다", "correct": false },
+      { "text": "SSR을 쓰면 브라우저에서 JavaScript가 전혀 실행되지 않으므로 상호작용이 불가능하다", "correct": false },
+      { "text": "SSG는 요청이 올 때마다 데이터베이스를 조회해 HTML을 새로 만드는 방식이다", "correct": false }
+    ],
+    "choiceExplanation": "Vite + React 기본 템플릿은 SPA(CSR)이며, SSR은 별도 설정이나 Next.js·React Router 프레임워크 모드 같은 도구가 필요합니다. SSR도 HTML 전송 후 하이드레이션으로 JS가 이벤트를 연결합니다. 요청마다 HTML을 만드는 것은 SSR이고 SSG는 빌드 시점 생성입니다.",
+    "modelAnswer": "CSR은 서버가 거의 빈 HTML과 JS 번들을 주고 브라우저에서 데이터를 받아 화면을 그리는 방식이고, SSR은 요청이 올 때마다 서버가 데이터를 채운 HTML을 만들어 보내고 브라우저에서 하이드레이션으로 이벤트를 붙이는 방식입니다. SSG는 빌드할 때 HTML을 미리 만들어 두는 방식이라 블로그나 문서처럼 잘 안 바뀌는 페이지에 좋습니다. 제 프로젝트는 Vite 기반 React라 CSR이고, 정적 파일만 배포하면 돼서 인프라가 단순하고 페이지 전환이 빠르지만, 첫 화면이 JS 로딩 전까지 비어 있고 SEO에 약합니다. 로그인 후 쓰는 서비스라 SEO가 크게 중요하지 않아서 CSR을 택했고, 대신 코드 스플리팅으로 초기 번들을 줄였습니다.",
+    "keywordGroups": [["csr", "클라이언트 사이드", "client-side"], ["ssr", "서버 사이드", "server-side"], ["ssg", "정적 생성", "static site", "빌드 시점"], ["seo", "검색 엔진"], ["초기 로딩", "첫 화면", "fcp", "번들"], ["하이드레이션", "hydration"]],
+    "followUps": ["CSR 앱에서 새로고침하면 404가 나는 문제를 겪어 보셨나요? 왜 생기고 어떻게 해결하나요?", "CSR 앱의 초기 로딩을 개선하는 방법에는 무엇이 있나요?"],
+    "source": "자주 나오는 질문 (프론트엔드 렌더링 방식 / Vite 공식 문서)"
+  },
+  {
+    "code": "WEB-007",
+    "category": "WEB",
+    "topic": "쿠키 보안 속성",
+    "difficulty": 2,
+    "interviewerQuestion": "쿠키에 Refresh Token이나 세션 ID를 담을 때 HttpOnly, Secure, SameSite 같은 속성을 설정하잖아요. 각각 무엇을 막아 주는지 설명해 주시겠어요?",
+    "choices": [
+      { "text": "HttpOnly는 JavaScript에서 document.cookie로 읽지 못하게 해 XSS로 인한 탈취를 줄이고, Secure는 HTTPS로만 전송하게 하며, SameSite는 다른 사이트에서 시작된 요청에 쿠키를 보낼지 제어해 CSRF를 완화한다", "correct": true },
+      { "text": "HttpOnly를 설정하면 쿠키가 HTTP 요청에 실리지 않으므로 서버도 쿠키를 받을 수 없다", "correct": false },
+      { "text": "SameSite=None은 가장 엄격한 설정이라 어떤 교차 사이트 요청에도 쿠키가 전송되지 않는다", "correct": false },
+      { "text": "Secure 속성은 쿠키 값을 브라우저가 자동으로 암호화해 저장한다는 의미다", "correct": false }
+    ],
+    "choiceExplanation": "HttpOnly는 스크립트 접근만 막을 뿐 HTTP 요청에는 정상적으로 실립니다. SameSite는 Strict가 가장 엄격하고 None은 교차 사이트에도 보내며, None을 쓰려면 Secure가 필수입니다. Secure는 전송 채널을 HTTPS로 제한하는 것이지 값을 암호화하지 않습니다.",
+    "modelAnswer": "HttpOnly는 자바스크립트에서 document.cookie로 쿠키를 읽지 못하게 해서, XSS가 터져도 토큰을 바로 빼 가기 어렵게 만듭니다. Secure는 HTTPS 연결에서만 쿠키를 보내게 해서 평문 전송 중 탈취를 막습니다. SameSite는 다른 사이트에서 시작된 요청에 쿠키를 보낼지 정하는 건데, Strict는 아예 안 보내고, Lax는 링크 클릭 같은 최상위 GET 이동에만 보내고, None은 다 보내되 Secure가 꼭 필요하고, 이걸로 CSRF를 완화합니다. 크롬은 SameSite를 안 쓰면 Lax로 취급합니다. 저는 Refresh Token을 HttpOnly, Secure, SameSite=Lax 쿠키에 Path를 재발급 경로로 좁혀서 담았고, 프론트와 API 도메인이 달라서 SameSite 설정과 CORS credentials 설정을 같이 맞춰야 했습니다.",
+    "keywordGroups": [["httponly"], ["secure", "https"], ["samesite"], ["xss", "자바스크립트", "javascript", "document.cookie"], ["csrf", "교차 사이트", "cross-site"], ["lax", "strict", "none"]],
+    "followUps": ["SameSite에서 말하는 같은 사이트와 CORS에서 말하는 같은 출처는 어떻게 다른가요?", "프론트와 API 서버 도메인이 다를 때 쿠키 인증을 하려면 무엇을 설정해야 하나요?", "Domain과 Path 속성은 어떻게 설정하는 게 안전할까요?"],
+    "source": "MDN Set-Cookie / OWASP Session Management Cheat Sheet"
+  },
+  {
+    "code": "WEB-008",
+    "category": "WEB",
+    "topic": "웹 스토리지와 쿠키",
+    "difficulty": 1,
+    "interviewerQuestion": "브라우저에 데이터를 저장하는 방법으로 쿠키, localStorage, sessionStorage가 있는데요, 차이점을 설명해 주시고 Access Token을 어디에 저장하실지도 말씀해 주시겠어요?",
+    "choices": [
+      { "text": "쿠키는 요청마다 서버로 자동 전송되고 용량이 작으며 HttpOnly로 JS 접근을 막을 수 있다. localStorage는 탭을 닫아도 유지, sessionStorage는 탭 단위로 탭을 닫으면 삭제되며 둘 다 자동 전송되지 않지만 JS로 읽을 수 있어 XSS에 노출된다", "correct": true },
+      { "text": "localStorage에 저장한 값은 브라우저가 암호화하므로 XSS가 발생해도 읽을 수 없다", "correct": false },
+      { "text": "sessionStorage는 서버의 HTTP 세션과 연동되어 요청마다 서버로 함께 전송된다", "correct": false },
+      { "text": "localStorage 값은 같은 브라우저라면 모든 도메인이 서로 공유한다", "correct": false }
+    ],
+    "choiceExplanation": "웹 스토리지는 출처(origin) 단위로 분리되고 평문으로 저장되며 같은 출처의 스크립트는 모두 읽을 수 있습니다. sessionStorage는 서버 세션과 무관한 탭 단위 클라이언트 저장소이며 자동 전송되지 않습니다.",
+    "modelAnswer": "쿠키는 4KB 정도로 작고 요청마다 브라우저가 자동으로 서버에 보내며, HttpOnly를 걸면 자바스크립트에서 못 읽게 할 수 있습니다. localStorage와 sessionStorage는 출처별로 수 MB 정도 저장할 수 있고 자동 전송은 안 되는데, localStorage는 브라우저를 닫아도 남고 sessionStorage는 탭을 닫으면 사라집니다. 둘 다 자바스크립트로 그대로 읽히기 때문에 XSS가 나면 토큰이 그대로 탈취됩니다. 그래서 저는 수명이 짧은 Access Token은 메모리(상태 관리)에 두고, Refresh Token은 HttpOnly, Secure 쿠키에 담아서 새로고침 시 재발급받는 구조를 썼습니다. 쿠키를 쓰면 CSRF를 고려해야 해서 SameSite 설정도 같이 했습니다.",
+    "keywordGroups": [["쿠키", "cookie"], ["localstorage", "로컬 스토리지"], ["sessionstorage", "세션 스토리지"], ["자동 전송", "자동으로", "요청마다"], ["xss"], ["httponly", "메모리"]],
+    "followUps": ["Access Token을 메모리에만 두면 새로고침했을 때 어떻게 로그인 상태를 유지하나요?", "localStorage를 써도 괜찮은 데이터는 어떤 것일까요?"],
+    "source": "MDN Web Storage API / OWASP HTML5 Security Cheat Sheet"
+  },
+  {
+    "code": "WEB-009",
+    "category": "WEB",
+    "topic": "HTTP 캐시 헤더",
+    "difficulty": 2,
+    "interviewerQuestion": "HTTP 캐시가 어떻게 동작하는지 Cache-Control이나 ETag 같은 헤더를 중심으로 설명해 주시겠어요? 그리고 Vite로 빌드한 정적 파일은 캐시를 어떻게 설정하시겠어요?",
+    "choices": [
+      { "text": "Cache-Control max-age로 유효 기간 동안은 서버 요청 없이 캐시를 쓰고, 만료 후에는 ETag/If-None-Match로 재검증해 변경이 없으면 304를 받는다. no-cache는 저장하되 매번 재검증, no-store는 아예 저장 금지다. 해시가 붙은 번들은 길게 immutable, index.html은 no-cache로 둔다", "correct": true },
+      { "text": "no-cache는 캐시에 저장하지 말라는 뜻이고 no-store는 저장은 하되 매번 확인하라는 뜻이다", "correct": false },
+      { "text": "304 Not Modified는 서버가 새 리소스를 바디에 담아 보내는 응답이다", "correct": false },
+      { "text": "index.html을 1년 동안 캐시해야 새 배포 버전이 가장 빨리 반영된다", "correct": false }
+    ],
+    "choiceExplanation": "no-cache와 no-store의 의미가 자주 반대로 오해됩니다. 304는 바디 없이 캐시를 계속 쓰라는 응답입니다. index.html을 오래 캐시하면 새 번들 파일명을 참조하지 못해 배포가 반영되지 않으므로, 진입 HTML은 재검증하고 해시된 자산만 장기 캐시합니다.",
+    "modelAnswer": "서버가 Cache-Control: max-age=3600처럼 주면 브라우저는 그 시간 동안 서버에 묻지 않고 캐시를 그대로 씁니다. 만료되면 받아 둔 ETag를 If-None-Match에 실어 서버에 물어보고, 안 바뀌었으면 서버가 바디 없이 304를 줘서 전송량을 줄입니다. 헷갈리기 쉬운 게 no-cache는 저장은 하되 쓸 때마다 재검증하라는 뜻이고, 아예 저장하지 말라는 건 no-store입니다. Vite 빌드 결과물은 파일명에 콘텐츠 해시가 붙으니까 assets는 max-age=31536000, immutable로 길게 두고, index.html은 no-cache로 해서 배포하면 바로 새 번들을 받게 했습니다. 개인정보가 담긴 API 응답은 no-store로 둡니다.",
+    "keywordGroups": [["cache-control", "max-age"], ["etag", "if-none-match", "last-modified"], ["304", "not modified", "재검증", "revalidat"], ["no-cache"], ["no-store"], ["해시", "hash", "immutable", "index.html"]],
+    "followUps": ["Cache-Control의 private와 public은 어떻게 다른가요?", "로그인 사용자별 응답이 CDN에 캐시되면 어떤 사고가 날 수 있을까요?"],
+    "source": "RFC 9111 (HTTP Caching) / MDN HTTP caching"
+  },
+  {
+    "code": "WEB-010",
+    "category": "WEB",
+    "topic": "CDN",
+    "difficulty": 2,
+    "interviewerQuestion": "CDN이 무엇이고 왜 쓰는지 설명해 주시겠어요? 프론트엔드 정적 파일과 API 응답에 CDN을 적용할 때 주의할 점도 같이 말씀해 주세요.",
+    "choices": [
+      { "text": "사용자와 가까운 엣지 서버에 콘텐츠를 캐시해 지연 시간과 원본 서버 부하를 줄이는 분산 네트워크다. 정적 파일은 캐시하기 좋지만, 사용자별 API 응답은 캐시 키와 Cache-Control(private/no-store)을 잘못 설정하면 다른 사용자에게 노출될 수 있다", "correct": true },
+      { "text": "CDN은 원본 서버의 데이터베이스를 복제해 쓰기 요청까지 처리하는 분산 DB다", "correct": false },
+      { "text": "CDN을 쓰면 원본 서버의 캐시 헤더와 무관하게 모든 응답이 안전하게 캐시된다", "correct": false },
+      { "text": "배포 후 파일 내용을 바꿔도 CDN은 항상 즉시 원본에서 새 파일을 가져오므로 무효화는 필요 없다", "correct": false }
+    ],
+    "choiceExplanation": "CDN은 읽기 콘텐츠를 엣지에 캐시하는 네트워크이지 DB 복제가 아닙니다. CDN은 Cache-Control 등 원본 헤더와 자체 정책에 따라 캐시하므로 설정 실수 시 개인화 응답이 공유될 수 있습니다. 같은 URL의 내용을 바꾸면 TTL 동안 옛 버전이 남으므로 무효화(purge)나 파일명 해시가 필요합니다.",
+    "modelAnswer": "CDN은 전 세계 여러 엣지 서버에 콘텐츠를 캐시해 두고 사용자와 가장 가까운 곳에서 응답하게 해서, 지연 시간을 줄이고 원본 서버 트래픽을 덜어 주는 네트워크입니다. JS, CSS, 이미지 같은 정적 파일은 CDN에 올리기 가장 좋고, 파일명에 해시를 붙이면 캐시 무효화 걱정 없이 오래 캐시할 수 있습니다. API 응답은 조심해야 하는데, 로그인 사용자별 데이터에 Cache-Control: private이나 no-store를 안 주면 CDN이 한 사람 응답을 다른 사람에게 줄 수 있습니다. 같은 URL의 내용을 바꾸면 TTL 동안 옛 파일이 나가기 때문에 배포 후 purge를 하거나 해시 파일명을 씁니다.",
+    "keywordGroups": [["엣지", "edge", "가까운"], ["지연", "latency", "속도"], ["원본", "origin", "부하"], ["정적", "static"], ["private", "no-store", "개인화", "사용자별"], ["무효화", "purge", "invalidat", "ttl"]],
+    "followUps": ["CDN이 DDoS 방어에도 도움이 되는 이유는 무엇일까요?", "Render 같은 PaaS에서 정적 사이트를 배포하면 CDN은 어떻게 적용되나요?"],
+    "source": "자주 나오는 질문 (웹 인프라)"
+  },
+  {
+    "code": "WEB-011",
+    "category": "WEB",
+    "topic": "웹 서버 vs WAS",
+    "difficulty": 1,
+    "interviewerQuestion": "웹 서버와 WAS의 차이를 설명해 주시겠어요? 스프링 부트 애플리케이션은 어디에 해당하는지도 말씀해 주세요.",
+    "choices": [
+      { "text": "웹 서버(Nginx, Apache)는 정적 리소스 제공과 리버스 프록시에 강하고, WAS(Tomcat 등)는 애플리케이션 코드를 실행해 동적 응답을 만든다. 스프링 부트는 내장 톰캣을 포함한 WAS로 동작한다", "correct": true },
+      { "text": "WAS는 정적 파일을 전혀 제공할 수 없고 오직 DB 조회만 담당한다", "correct": false },
+      { "text": "웹 서버와 WAS는 이름만 다를 뿐 역할이 완전히 같아서 구분할 필요가 없다", "correct": false },
+      { "text": "스프링 부트는 내장 서버가 없어 반드시 외부 Apache 웹 서버에 배포해야 실행된다", "correct": false }
+    ],
+    "choiceExplanation": "WAS도 정적 파일을 서빙할 수 있지만 동적 처리에 자원을 써야 하므로 정적 처리·SSL·로드밸런싱은 웹 서버에 맡기는 구성이 흔합니다. 스프링 부트는 기본적으로 내장 Tomcat으로 실행 가능한 jar를 만듭니다.",
+    "modelAnswer": "웹 서버는 Nginx나 Apache처럼 HTML, 이미지 같은 정적 파일을 빠르게 주고, 요청을 뒤쪽 서버로 넘기는 리버스 프록시 역할을 주로 합니다. WAS는 톰캣처럼 서블릿 컨테이너를 가지고 애플리케이션 코드를 실행해서 DB 조회 결과 같은 동적 응답을 만드는 서버입니다. WAS도 정적 파일을 줄 수는 있지만 비싼 애플리케이션 스레드를 정적 파일에 쓰는 건 비효율이라, 보통 앞단에 웹 서버를 두고 정적 처리, SSL 종료, 로드밸런싱을 맡깁니다. 스프링 부트는 내장 톰캣을 포함해 jar 하나로 실행되는 WAS이고, 제 경우 Render에 배포할 때는 플랫폼의 로드밸런서가 HTTPS를 처리하고 앱은 HTTP로 받는 구조였습니다.",
+    "keywordGroups": [["웹 서버", "web server", "nginx", "apache"], ["was", "애플리케이션 서버", "application server", "tomcat", "톰캣"], ["정적", "static"], ["동적", "dynamic"], ["리버스 프록시", "reverse proxy", "로드밸런싱", "load balanc"], ["내장", "embedded"]],
+    "followUps": ["WAS만 단독으로 운영하면 어떤 문제가 생길 수 있을까요?", "서블릿 컨테이너가 하는 일을 조금 더 설명해 주시겠어요?"],
+    "source": "자주 나오는 질문 (웹 기본)"
+  },
+  {
+    "code": "WEB-012",
+    "category": "WEB",
+    "topic": "Nginx 리버스 프록시",
+    "difficulty": 2,
+    "interviewerQuestion": "스프링 애플리케이션 앞에 Nginx를 두는 구성을 많이 하는데요, Nginx가 맡는 역할들을 설명해 주시고, 프록시 뒤에 있을 때 애플리케이션에서 신경 써야 할 점이 있다면 말씀해 주시겠어요?",
+    "choices": [
+      { "text": "리버스 프록시, SSL/TLS 종료, 로드밸런싱, 정적 파일 서빙, 압축·캐시·요청 크기 제한 등을 맡는다. 앱은 클라이언트 실제 IP와 원래 프로토콜을 X-Forwarded-For/X-Forwarded-Proto 헤더로 받아야 하므로 신뢰할 프록시 설정이 필요하다", "correct": true },
+      { "text": "Nginx를 앞에 두면 애플리케이션의 request.getRemoteAddr()가 자동으로 실제 사용자 IP를 반환하므로 아무 설정도 필요 없다", "correct": false },
+      { "text": "Nginx는 자바 코드를 직접 실행하는 WAS라서 톰캣을 대체한다", "correct": false },
+      { "text": "Nginx는 요청마다 프로세스를 새로 만드는 구조라 동시 접속 처리에 약해 실서비스에는 쓰지 않는다", "correct": false }
+    ],
+    "choiceExplanation": "프록시 뒤에서는 앱이 보는 원격 주소가 프록시 IP가 되므로 X-Forwarded-* 헤더를 신뢰 범위 안에서 처리해야 합니다(스프링 부트 server.forward-headers-strategy). Nginx는 이벤트 기반 비동기 구조라 많은 동시 연결에 강하며 자바 코드를 실행하지 않습니다.",
+    "modelAnswer": "Nginx는 클라이언트 요청을 받아서 뒤의 스프링 서버로 넘기는 리버스 프록시로, HTTPS 인증서를 처리하는 SSL 종료, 여러 인스턴스로 나누는 로드밸런싱, 정적 파일 서빙, gzip 압축, 업로드 크기 제한 같은 걸 맡습니다. 이벤트 기반 구조라 동시 연결을 적은 자원으로 많이 처리할 수 있습니다. 프록시 뒤에 있으면 앱 입장에서는 요청이 Nginx에서 온 걸로 보여서 사용자 IP가 프록시 IP로 찍히고, HTTPS로 들어왔는데 HTTP로 인식해서 리다이렉트 URL이 http로 만들어지는 문제가 생깁니다. 그래서 X-Forwarded-For, X-Forwarded-Proto 헤더를 넘기고 스프링 부트에서 server.forward-headers-strategy를 설정하는데, 아무 클라이언트나 이 헤더를 조작할 수 있으니 신뢰하는 프록시에서 온 값만 믿어야 합니다. Rate limit을 IP 기준으로 걸 때 특히 중요했습니다.",
+    "keywordGroups": [["리버스 프록시", "reverse proxy", "프록시"], ["ssl", "tls", "https", "인증서"], ["로드밸런싱", "load balanc", "부하 분산"], ["정적", "static", "gzip", "압축"], ["x-forwarded-for", "x-forwarded-proto", "forwarded", "실제 ip"], ["이벤트 기반", "event-driven", "비동기", "동시 연결"]],
+    "followUps": ["Nginx에서 client_max_body_size를 설정하지 않으면 파일 업로드에서 어떤 일이 생기나요?", "로드밸런싱 알고리즘에는 어떤 것들이 있나요?"],
+    "source": "Nginx 공식 문서 / Spring Boot 문서 (Running Behind a Front-end Proxy Server)"
+  },
+  {
+    "code": "WEB-013",
+    "category": "WEB",
+    "topic": "톰캣 스레드 모델과 동시 요청",
+    "difficulty": 3,
+    "interviewerQuestion": "스프링 부트 서버에 동시에 요청이 많이 들어오면 내부적으로 어떻게 처리되나요? 톰캣 스레드 풀 관점에서 설명해 주시고, 요청이 몰려 응답이 느려질 때 무엇을 확인하실지도 말씀해 주시겠어요?",
+    "choices": [
+      { "text": "톰캣은 요청 하나당 스레드 풀의 워커 스레드 하나를 할당하는 thread-per-request 모델로, 기본 최대 스레드는 200개이고 넘치면 연결이 대기열에 쌓인다. 느려지면 스레드 고갈 원인(느린 외부 API, DB 커넥션 풀 대기)을 먼저 확인한다", "correct": true },
+      { "text": "스프링 부트는 기본적으로 모든 요청을 단일 스레드 이벤트 루프로 처리하므로 스레드 풀 개념이 없다", "correct": false },
+      { "text": "요청이 많아지면 톰캣이 제한 없이 스레드를 계속 생성하므로 스레드 고갈은 발생하지 않는다", "correct": false },
+      { "text": "스레드 수를 늘리면 DB 커넥션 풀 크기와 무관하게 처리량이 항상 비례해서 늘어난다", "correct": false }
+    ],
+    "choiceExplanation": "스프링 MVC + 톰캣은 요청당 스레드 모델이며 server.tomcat.threads.max 기본값은 200입니다. 이벤트 루프는 WebFlux(Netty) 모델입니다. 스레드를 늘려도 HikariCP 기본 10개 같은 커넥션 풀이나 외부 API가 병목이면 대기만 늘어납니다. Spring Boot 3.2+와 Java 21에서는 spring.threads.virtual.enabled로 가상 스레드를 쓸 수 있습니다.",
+    "modelAnswer": "스프링 MVC에서 톰캣은 요청이 들어오면 스레드 풀에서 워커 스레드를 하나 꺼내 그 요청을 끝까지 처리하는 thread-per-request 모델이고, 기본 최대 스레드는 200개입니다. 스레드가 다 차면 새 연결은 accept-count 대기열에 쌓이고, 그것마저 넘치면 연결이 거절됩니다. 응답이 느려지면 대부분 스레드가 일을 하는 게 아니라 외부 AI API 응답이나 DB 커넥션을 기다리며 막혀 있는 경우라, 스레드 덤프와 HikariCP의 커넥션 대기 지표를 먼저 봅니다. 그래서 외부 API에는 타임아웃을 꼭 걸고, 자바 21을 쓰고 있어서 I/O 대기가 많은 경우 spring.threads.virtual.enabled로 가상 스레드를 켜는 것도 검토했습니다. 다만 가상 스레드를 써도 DB 커넥션 수는 그대로라 풀이 병목이면 효과가 제한적입니다.",
+    "keywordGroups": [["스레드 풀", "thread pool", "워커 스레드"], ["요청당", "thread-per-request", "요청 하나"], ["200", "maxthreads", "threads.max"], ["대기열", "accept-count", "queue"], ["커넥션 풀", "connection pool", "hikari", "히카리"], ["가상 스레드", "virtual thread", "타임아웃", "timeout"]],
+    "followUps": ["가상 스레드를 쓸 때 synchronized 블록이나 ThreadLocal 사용에서 주의할 점이 있을까요?", "외부 API가 30초씩 응답을 안 주면 서버 전체에 어떤 일이 생기나요?", "WebFlux로 바꾸는 것과 가상 스레드를 쓰는 것은 어떻게 다른가요?"],
+    "source": "Spring Boot 공식 문서 (server.tomcat.threads.max, spring.threads.virtual.enabled)"
+  },
+  {
+    "code": "WEB-014",
+    "category": "WEB",
+    "topic": "파일 업로드",
+    "difficulty": 2,
+    "interviewerQuestion": "사용자가 이미지나 파일을 업로드하는 기능을 구현해 보셨나요? 스프링에서 어떻게 받으셨는지, 그리고 대용량 파일이나 보안 측면에서 고려하신 점을 말씀해 주시겠어요?",
+    "choices": [
+      { "text": "multipart/form-data로 받아 MultipartFile로 처리하며, 스프링 부트 기본 크기 제한(파일 1MB, 요청 10MB)을 조정하고, 확장자뿐 아니라 실제 콘텐츠 타입·크기를 검증하고 저장 파일명은 서버에서 새로 만든다. 대용량은 Presigned URL로 클라이언트가 스토리지에 직접 올리게 한다", "correct": true },
+      { "text": "파일을 Base64 문자열로 바꿔 JSON 바디에 넣는 것이 용량 면에서 가장 효율적이다", "correct": false },
+      { "text": "업로드된 원본 파일명을 그대로 서버 경로에 저장해야 사용자가 찾기 쉬우므로 가장 안전하다", "correct": false },
+      { "text": "클라이언트에서 확장자를 검사했다면 서버에서는 추가 검증이 필요 없다", "correct": false }
+    ],
+    "choiceExplanation": "Base64는 크기가 약 33% 커집니다. 원본 파일명을 그대로 쓰면 경로 조작(../)과 덮어쓰기 위험이 있고, 클라이언트 검증은 우회 가능하므로 서버 검증이 필수입니다. spring.servlet.multipart.max-file-size 기본값은 1MB, max-request-size는 10MB입니다.",
+    "modelAnswer": "프론트에서 multipart/form-data로 보내고 스프링에서는 @RequestPart로 MultipartFile을 받았습니다. 스프링 부트는 기본으로 파일 하나 1MB, 요청 전체 10MB 제한이 있어서 spring.servlet.multipart 설정으로 늘렸고, 앞단 프록시의 바디 크기 제한도 같이 맞춰야 했습니다. 보안상으로는 클라이언트 검증은 믿지 않고 서버에서 크기, 확장자 화이트리스트, 실제 파일 시그니처를 검사하고, 저장할 때는 원본 이름 대신 UUID로 새 이름을 만들어 경로 조작을 막았습니다. 파일 자체는 서버 디스크가 아니라 S3 같은 오브젝트 스토리지에 두는 게 좋고, 대용량이면 서버가 Presigned URL만 발급해서 클라이언트가 스토리지에 직접 올리게 하면 서버 메모리와 스레드를 아낄 수 있습니다.",
+    "keywordGroups": [["multipart", "multipartfile", "form-data"], ["크기 제한", "max-file-size", "용량 제한", "1mb"], ["검증", "확장자", "content-type", "시그니처", "매직 넘버"], ["uuid", "파일명", "경로 조작", "path traversal"], ["presigned", "pre-signed", "오브젝트 스토리지", "s3"]],
+    "followUps": ["Render 같은 PaaS에서 서버 로컬 디스크에 파일을 저장하면 어떤 문제가 생길까요?", "업로드한 이미지를 원본 그대로 다시 내려줄 때 XSS 위험이 있을 수 있는데, 어떤 경우일까요?"],
+    "source": "Spring Boot 공식 문서 (Multipart) / OWASP File Upload Cheat Sheet"
+  },
+  {
+    "code": "WEB-015",
+    "category": "WEB",
+    "topic": "웹소켓과 SSE, 폴링",
+    "difficulty": 2,
+    "interviewerQuestion": "실시간 기능을 만들 때 웹소켓을 많이 떠올리는데요, 웹소켓은 어떻게 연결되고 언제 쓰는 게 적합한지, 그리고 SSE나 폴링과 비교해서 설명해 주시겠어요? AI 응답을 글자 단위로 스트리밍하는 기능이라면 무엇을 쓰시겠어요?",
+    "choices": [
+      { "text": "웹소켓은 HTTP Upgrade 핸드셰이크(101) 후 하나의 연결로 양방향 통신을 하므로 채팅·협업 편집에 적합하다. 서버에서 클라이언트로 한 방향 스트리밍만 필요하면 HTTP 기반 SSE가 더 단순해 AI 응답 스트리밍에 많이 쓴다", "correct": true },
+      { "text": "웹소켓은 요청마다 새 TCP 연결을 맺는 HTTP/1.0 방식이라 실시간성이 낮다", "correct": false },
+      { "text": "SSE는 클라이언트와 서버가 모두 자유롭게 메시지를 보내는 양방향 프로토콜이다", "correct": false },
+      { "text": "실시간 기능은 항상 웹소켓만 써야 하며, 서버를 여러 대로 늘려도 별도 고려가 필요 없다", "correct": false }
+    ],
+    "choiceExplanation": "웹소켓은 Upgrade 요청에 101 Switching Protocols로 응답한 뒤 지속 연결로 전이중 통신합니다. SSE(text/event-stream)는 서버→클라이언트 단방향입니다. 웹소켓·SSE 모두 연결 상태를 가진 서버가 여러 대면 메시지 브로커나 Redis Pub/Sub 등으로 브로드캐스트를 맞춰야 합니다.",
+    "modelAnswer": "웹소켓은 처음에 HTTP로 Upgrade 요청을 보내고 서버가 101 Switching Protocols로 응답하면, 그 연결을 계속 유지하면서 서버와 클라이언트가 양방향으로 메시지를 주고받는 프로토콜입니다. 그래서 채팅이나 실시간 협업처럼 양쪽이 자주 메시지를 보내는 기능에 맞습니다. 서버에서 클라이언트로만 흘려보내면 되는 경우는 SSE가 그냥 HTTP 응답을 text/event-stream으로 열어 두는 방식이라 더 단순하고 재연결도 브라우저가 해 줍니다. AI 응답 스트리밍은 클라이언트가 질문을 한 번 보내고 서버가 토큰을 계속 내려주는 단방향이라 SSE를 쓰겠고, 실제로 OpenAI 같은 API도 SSE 형식으로 스트리밍합니다. 업데이트 빈도가 낮으면 그냥 주기적 폴링이 운영상 가장 단순할 때도 있습니다.",
+    "keywordGroups": [["양방향", "full-duplex", "전이중", "bidirectional"], ["upgrade", "101", "핸드셰이크", "handshake"], ["sse", "server-sent", "event-stream"], ["단방향", "한 방향", "one-way"], ["폴링", "polling", "long polling"], ["채팅", "chat", "스트리밍", "streaming"]],
+    "followUps": ["서버가 여러 대일 때 웹소켓 메시지를 다른 서버에 연결된 사용자에게 보내려면 어떻게 하나요?", "SSE 연결이 많아지면 톰캣 스레드 관점에서 어떤 문제가 있을까요?", "프록시나 로드밸런서가 웹소켓 연결을 끊는 문제는 어떻게 대응하나요?"],
+    "source": "RFC 6455 (WebSocket) / MDN Server-sent events"
+  },
+  {
+    "code": "WEB-016",
+    "category": "WEB",
+    "topic": "인증 vs 인가",
+    "difficulty": 1,
+    "interviewerQuestion": "인증과 인가의 차이를 설명해 주시겠어요? 스프링 시큐리티에서는 각각이 어디서 처리되는지도 말씀해 주시면 좋겠습니다.",
+    "choices": [
+      { "text": "인증은 사용자가 누구인지 확인하는 것이고, 인가는 인증된 사용자가 특정 자원이나 행위에 접근할 권한이 있는지 확인하는 것이다. 스프링 시큐리티에서는 인증 필터·AuthenticationManager가 인증을, AuthorizationFilter와 @PreAuthorize 등이 인가를 담당한다", "correct": true },
+      { "text": "인가가 먼저 일어나고 그 결과로 사용자가 누구인지 인증한다", "correct": false },
+      { "text": "인증과 인가는 같은 말이며 로그인에 성공하면 모든 API 접근이 허용되는 것이 정상이다", "correct": false },
+      { "text": "JWT를 쓰면 토큰에 권한이 들어 있으므로 다른 사용자 리소스인지 확인하는 소유권 검사는 필요 없다", "correct": false }
+    ],
+    "choiceExplanation": "인증(Authentication)이 먼저, 인가(Authorization)가 그다음입니다. 로그인했다고 모든 자원에 접근할 수 있는 것이 아니며, 역할 기반 검사만으로는 다른 사용자 데이터에 접근하는 IDOR를 막지 못하므로 리소스 소유권 검사가 별도로 필요합니다.",
+    "modelAnswer": "인증은 이 사용자가 누구인지 확인하는 과정이고, 인가는 확인된 사용자가 이 자원에 접근하거나 이 행동을 할 권한이 있는지 판단하는 과정입니다. 순서는 항상 인증이 먼저고, 실패하면 401, 인증은 됐는데 권한이 없으면 403을 줍니다. 스프링 시큐리티에서는 제가 만든 JWT 인증 필터가 토큰을 검증해서 SecurityContext에 Authentication을 넣는 게 인증이고, authorizeHttpRequests의 hasRole 설정이나 @PreAuthorize가 인가입니다. 그리고 역할 검사만으로는 다른 회원의 주문을 조회하는 걸 못 막아서, 서비스에서 리소스 소유자와 로그인 사용자 ID를 비교하는 검사를 꼭 따로 넣었습니다.",
+    "keywordGroups": [["인증", "authentication", "누구인지", "신원"], ["인가", "authorization", "권한"], ["securitycontext", "authenticationmanager", "인증 필터", "필터"], ["@preauthorize", "preauthorize", "hasrole", "authorizehttprequests"], ["소유", "본인", "idor"]],
+    "followUps": ["스프링 시큐리티의 필터 체인은 어떤 순서로 동작하나요?", "RBAC 말고 리소스 단위 권한은 어떻게 설계하시겠어요?"],
+    "source": "Spring Security 공식 문서 (Architecture) / 자주 나오는 질문"
+  },
+  {
+    "code": "WEB-017",
+    "category": "WEB",
+    "topic": "OAuth2 Authorization Code 흐름",
+    "difficulty": 3,
+    "interviewerQuestion": "구글 로그인 같은 소셜 로그인을 구현할 때 OAuth2를 쓰는데요, Authorization Code 흐름이 어떤 단계로 진행되는지, 그리고 왜 토큰을 바로 주지 않고 코드를 한 번 거치는지 설명해 주시겠어요?",
+    "choices": [
+      { "text": "사용자를 인가 서버로 리다이렉트해 동의를 받으면 인가 코드가 redirect_uri로 전달되고, 백엔드가 그 코드와 client secret(또는 PKCE verifier)으로 토큰 엔드포인트에서 액세스 토큰을 교환한다. 토큰이 브라우저 URL에 노출되지 않게 하기 위함이며 state로 CSRF를 막는다", "correct": true },
+      { "text": "OAuth2는 원래 인증(로그인) 프로토콜이라 액세스 토큰만 있으면 사용자가 누구인지 표준적으로 알 수 있다", "correct": false },
+      { "text": "토큰을 URL 프래그먼트로 바로 받는 Implicit 흐름이 현재 SPA에 가장 권장되는 방식이다", "correct": false },
+      { "text": "client secret을 React 프론트엔드 코드에 넣어 두고 브라우저에서 직접 토큰을 교환하는 것이 표준 방식이다", "correct": false }
+    ],
+    "choiceExplanation": "OAuth2는 권한 위임(인가) 프레임워크이며, 로그인 신원 확인은 그 위의 OpenID Connect(ID 토큰)가 표준입니다. Implicit 흐름은 OAuth 2.0 Security BCP(RFC 9700)에서 사용하지 말 것을 권고하고 Authorization Code + PKCE를 권장합니다. client secret은 공개 클라이언트(브라우저)에 둘 수 없습니다.",
+    "modelAnswer": "먼저 사용자를 구글 같은 인가 서버로 client_id, redirect_uri, scope, state를 붙여 리다이렉트하고, 사용자가 로그인해서 동의하면 인가 서버가 짧은 수명의 인가 코드를 redirect_uri로 돌려줍니다. 그다음 백엔드가 그 코드를 client secret과 함께 토큰 엔드포인트에 보내서 액세스 토큰을 받는데, 이렇게 서버 간 통신으로 교환하면 토큰이 브라우저 주소창이나 히스토리에 남지 않고 코드만 탈취돼서는 쓸 수 없습니다. 공개 클라이언트라 secret을 못 숨기면 PKCE로 code_verifier를 써서 코드 탈취를 막고, state 값은 로그인 CSRF를 막는 용도입니다. 엄밀히 OAuth2는 인가 프레임워크라 로그인 용도로는 OpenID Connect의 ID 토큰으로 사용자를 식별하고, 스프링에서는 spring-boot-starter-oauth2-client로 이 흐름을 처리한 뒤 우리 서비스의 JWT를 발급했습니다.",
+    "keywordGroups": [["인가 코드", "authorization code"], ["redirect_uri", "리다이렉트", "redirect"], ["토큰 엔드포인트", "token endpoint", "교환", "exchange"], ["client secret", "시크릿", "pkce", "code_verifier"], ["state", "csrf"], ["openid connect", "oidc", "id 토큰", "id token"]],
+    "followUps": ["OAuth2와 OpenID Connect는 정확히 어떤 관계인가요?", "소셜 로그인 후 우리 서비스 토큰은 어떻게 발급하고 프론트에 전달하시겠어요?", "redirect_uri를 엄격하게 검증하지 않으면 어떤 공격이 가능할까요?"],
+    "source": "RFC 6749 / RFC 7636 (PKCE) / RFC 9700 (OAuth 2.0 Security BCP)"
+  }
+]

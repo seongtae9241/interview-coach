@@ -1,0 +1,38 @@
+{
+  "video_id": "KRHzCs_Yga0",
+  "url": "https://www.youtube.com/watch?v=KRHzCs_Yga0",
+  "title": "[취업을 위한 CS 지식] 0강. 〈이것이 취업을 위한 컴퓨터 과학이다 with CS 기술 면접〉소개 | 기술 면접과 컴퓨터 과학",
+  "collected_at": "2026-12-15T14:31:54+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "이것이 컴퓨터 과학이다 with CS 기술 면접 | 저자 직강 OT",
+      "title_check": "match",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 36832,
+        "candidatesTokenCount": 1836,
+        "totalTokenCount": 38668,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 36669
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "ok",
+      "cause": null
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=match, gemini_seen_title=이것이 컴퓨터 과학이다 with CS 기술 면접 | 저자 직강 OT)"
+}

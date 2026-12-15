@@ -1,0 +1,38 @@
+{
+  "video_id": "JDBatJ8Dlgw",
+  "url": "https://www.youtube.com/watch?v=JDBatJ8Dlgw",
+  "title": "개발자 기술 면접 - 8. 디자인 패턴",
+  "collected_at": "2026-12-15T14:27:06+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "[비전공자 대기업 가기] 기술 면접 - 디자인 패턴",
+      "title_check": "match",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 133215,
+        "candidatesTokenCount": 6764,
+        "totalTokenCount": 139979,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 133052
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "ok",
+      "cause": null
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=match, gemini_seen_title=[비전공자 대기업 가기] 기술 면접 - 디자인 패턴)"
+}

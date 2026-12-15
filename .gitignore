@@ -1,0 +1,26 @@
+# 빌드 산출물
+backend/target/
+frontend/node_modules/
+frontend/dist/
+backend/src/main/resources/static/
+
+# 비밀값 — 절대 커밋하지 않는다
+.env
+.env.*
+*.pem
+*.key
+*cookies*.txt
+
+# 영상 수집 원본: 타인 저작물(전사문·자막·음성)은 저장소에 올리지 않고, 진단과 우리 분석만 커밋한다
+tools/video-analysis/extraction/*/transcript.txt
+tools/video-analysis/extraction/*/raw/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# 파이썬 캐시
+__pycache__/
+*.pyc

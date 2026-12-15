@@ -1,0 +1,308 @@
+[
+  {
+    "code": "DATA_STRUCTURE-001",
+    "category": "DATA_STRUCTURE",
+    "topic": "배열 vs 연결리스트",
+    "difficulty": 1,
+    "interviewerQuestion": "배열과 연결리스트의 차이를 설명해 주시겠어요? 조회, 삽입, 삭제 관점에서 각각 언제 유리한지도 같이 말씀해 주세요.",
+    "choices": [
+      { "text": "배열은 인덱스로 O(1) 임의 접근이 되지만 중간 삽입·삭제 시 원소 이동으로 O(n)이고, 연결리스트는 탐색이 O(n)이지만 노드 위치를 알고 있다면 삽입·삭제가 O(1)이다", "correct": true },
+      { "text": "연결리스트도 각 노드가 인덱스를 가지고 있어서 배열처럼 O(1)로 임의 접근이 가능하다", "correct": false },
+      { "text": "연결리스트는 어떤 위치든 삽입·삭제가 항상 O(1)이므로 Java에서는 ArrayList보다 LinkedList가 거의 모든 경우에 빠르다", "correct": false },
+      { "text": "배열은 메모리에 흩어져 저장되고 연결리스트는 연속된 메모리에 저장되어 캐시 효율이 더 좋다", "correct": false }
+    ],
+    "choiceExplanation": "배열은 연속 메모리라 주소 계산으로 O(1) 접근이 되고 캐시 지역성도 좋습니다. 연결리스트의 O(1) 삽입·삭제는 노드 위치를 이미 알 때만 성립하고, 위치를 찾는 탐색은 O(n)입니다. 그래서 실무에서는 대부분 ArrayList가 LinkedList보다 빠르며, 메모리 배치 설명은 반대로 되어 있습니다.",
+    "modelAnswer": "배열은 연속된 메모리에 저장돼서 인덱스로 O(1) 임의 접근이 되고, 연결리스트는 노드가 포인터로 이어져 있어서 조회가 O(n)입니다. 대신 배열은 중간에 넣거나 빼면 뒤 원소를 밀거나 당겨야 해서 O(n)이고, 연결리스트는 노드 위치만 알면 링크만 바꾸면 되니까 O(1)입니다. 다만 그 위치를 찾는 데 O(n)이 들고, 노드가 흩어져 있어 캐시 효율도 떨어집니다. 그래서 자바에서는 실무적으로 거의 ArrayList를 쓰고, 양 끝 삽입·삭제가 필요하면 LinkedList보다 ArrayDeque를 쓰는 편입니다.",
+    "keywordGroups": [["연속", "contiguous"], ["임의 접근", "랜덤 액세스", "random access", "인덱스"], ["o(1)"], ["o(n)"], ["포인터", "참조", "노드", "node"], ["캐시", "cache", "지역성", "locality"]],
+    "followUps": ["자바의 ArrayList는 용량이 꽉 차면 어떻게 늘어나나요? add의 시간복잡도는요?", "그럼 LinkedList가 실제로 유리한 상황이 있을까요?", "ArrayList에서 for 루프 중에 remove를 하면 어떤 문제가 생길 수 있나요?"],
+    "source": "자주 나오는 질문 (자료구조 기본)"
+  },
+  {
+    "code": "DATA_STRUCTURE-002",
+    "category": "DATA_STRUCTURE",
+    "topic": "동적 배열과 분할 상환 분석",
+    "difficulty": 2,
+    "interviewerQuestion": "ArrayList는 내부적으로 배열인데 크기가 정해져 있지 않잖아요. 용량이 꽉 찼을 때 어떻게 동작하는지, 그리고 그런데도 add가 O(1)이라고 말하는 이유를 설명해 주시겠어요?",
+    "choices": [
+      { "text": "용량이 차면 더 큰 배열(자바는 약 1.5배)을 새로 만들어 복사하며, 복사는 가끔만 일어나므로 분할 상환(amortized) 기준으로 add는 O(1)이다", "correct": true },
+      { "text": "용량이 차면 기존 배열 뒤에 새 메모리 블록을 연결리스트처럼 붙이므로 복사 비용이 전혀 없다", "correct": false },
+      { "text": "원소를 하나 추가할 때마다 크기가 정확히 1 큰 배열로 복사하지만 System.arraycopy가 빨라서 O(1)이다", "correct": false },
+      { "text": "ArrayList는 처음부터 Integer.MAX_VALUE 크기로 할당되기 때문에 확장이 필요 없다", "correct": false }
+    ],
+    "choiceExplanation": "ArrayList는 용량 초과 시 기존 크기의 약 1.5배 배열을 새로 만들고 Arrays.copyOf로 복사합니다. 한 번의 확장은 O(n)이지만 배수로 늘리기 때문에 n번 add 전체 비용이 O(n)이 되어 평균 O(1)입니다. 1씩 늘리면 전체가 O(n^2)이 되며, 블록을 이어 붙이거나 최대 크기로 미리 할당하지는 않습니다.",
+    "modelAnswer": "ArrayList는 내부 배열이 꽉 차면 약 1.5배 큰 새 배열을 만들고 기존 원소를 복사합니다. 그 한 번은 O(n)이지만 크기를 배수로 늘리기 때문에 확장이 점점 드물게 일어나서, n번 add 전체 비용을 나누면 한 번당 O(1)이 됩니다. 이걸 분할 상환 O(1)이라고 합니다. 실무에서는 대량 데이터를 담을 걸 미리 알면 new ArrayList<>(expectedSize)처럼 초기 용량을 주어서 불필요한 복사를 줄입니다.",
+    "keywordGroups": [["1.5배", "1.5", "배수", "두 배", "2배"], ["복사", "copy", "arraycopy"], ["분할 상환", "amortized", "평균"], ["o(1)"], ["초기 용량", "initial capacity", "capacity", "용량"]],
+    "followUps": ["크기를 2배가 아니라 고정 크기(예: +10)로 늘리면 전체 복잡도가 어떻게 되나요?", "HashMap도 비슷하게 리사이징을 하는데, 언제 일어나나요?"],
+    "source": "자주 나오는 질문 (Java 컬렉션 내부 구조)"
+  },
+  {
+    "code": "DATA_STRUCTURE-003",
+    "category": "DATA_STRUCTURE",
+    "topic": "스택·큐·덱과 자바 구현체",
+    "difficulty": 1,
+    "interviewerQuestion": "스택, 큐, 덱이 각각 어떤 자료구조인지 설명해 주시고요, 자바에서 실제로 쓰실 때는 어떤 클래스를 사용하시는지도 말씀해 주시겠어요?",
+    "choices": [
+      { "text": "스택은 LIFO, 큐는 FIFO, 덱은 양쪽 끝에서 삽입·삭제가 가능한 구조이며, 자바에서는 셋 다 보통 ArrayDeque로 구현한다", "correct": true },
+      { "text": "자바에서 스택은 java.util.Stack 클래스를 쓰는 것이 공식 권장 방식이고 큐는 Queue 클래스를 new로 생성해 쓴다", "correct": false },
+      { "text": "스택은 FIFO, 큐는 LIFO 구조이며 덱은 우선순위 순서로 꺼내는 구조다", "correct": false },
+      { "text": "ArrayDeque는 null을 원소로 넣을 수 있어서 LinkedList보다 범용적이다", "correct": false }
+    ],
+    "choiceExplanation": "스택은 후입선출, 큐는 선입선출, 덱은 양방향 입출력 구조입니다. java.util.Stack은 Vector 기반의 레거시 클래스라 Javadoc에서도 Deque 사용을 권장하고, Queue는 인터페이스라 new로 만들 수 없습니다. ArrayDeque는 null 원소를 허용하지 않습니다.",
+    "modelAnswer": "스택은 마지막에 넣은 게 먼저 나오는 LIFO, 큐는 먼저 넣은 게 먼저 나오는 FIFO, 덱은 앞뒤 양쪽에서 넣고 뺄 수 있는 구조입니다. 스택은 괄호 검사나 DFS, 실행 취소 기능에 쓰고, 큐는 BFS나 작업 대기열에 씁니다. 자바에서는 java.util.Stack이 Vector를 상속한 레거시라 동기화 오버헤드가 있어서, 스택이든 큐든 Deque 인터페이스에 ArrayDeque 구현체를 쓰는 편입니다. 예를 들어 Deque<Integer> stack = new ArrayDeque<>() 하고 push, pop을 쓰고, 큐로는 offer, poll을 씁니다.",
+    "keywordGroups": [["lifo", "후입선출"], ["fifo", "선입선출"], ["양쪽", "양방향", "앞뒤", "double-ended"], ["arraydeque", "deque", "데크"], ["vector", "레거시", "legacy", "동기화"]],
+    "followUps": ["스택 두 개로 큐를 구현하려면 어떻게 하나요?", "BFS에서 큐 대신 스택을 쓰면 탐색 순서가 어떻게 바뀌나요?"],
+    "source": "자주 나오는 질문 (자료구조 기본 / Java Deque Javadoc)"
+  },
+  {
+    "code": "DATA_STRUCTURE-004",
+    "category": "DATA_STRUCTURE",
+    "topic": "해시 테이블과 충돌 해결",
+    "difficulty": 2,
+    "interviewerQuestion": "해시 테이블이 어떻게 평균 O(1)로 조회를 하는지, 그리고 해시 충돌이 나면 어떤 방식들로 해결하는지 설명해 주시겠어요?",
+    "choices": [
+      { "text": "키를 해시 함수로 버킷 인덱스로 바꿔 바로 접근하며, 충돌은 같은 버킷에 리스트로 연결하는 체이닝이나 다른 빈 슬롯을 찾는 개방 주소법으로 해결한다", "correct": true },
+      { "text": "좋은 해시 함수를 쓰면 충돌이 절대 발생하지 않으므로 별도의 충돌 처리는 필요 없다", "correct": false },
+      { "text": "충돌이 나면 기존 값을 새 값으로 덮어쓰는 것이 해시 테이블의 표준 동작이다", "correct": false },
+      { "text": "해시 테이블은 키를 정렬해서 저장하기 때문에 이진 탐색으로 O(1)에 찾는다", "correct": false }
+    ],
+    "choiceExplanation": "해시 테이블은 해시값으로 배열 인덱스를 계산해 바로 접근하므로 평균 O(1)입니다. 키 공간이 버킷 수보다 크기 때문에 충돌은 비둘기집 원리상 반드시 생기고, 체이닝이나 개방 주소법(선형·이차 탐사, 이중 해싱)으로 처리합니다. 서로 다른 키의 값을 덮어쓰면 데이터가 사라지며, 해시 테이블은 정렬을 유지하지 않습니다.",
+    "modelAnswer": "해시 테이블은 키를 해시 함수에 넣어 나온 값으로 배열 인덱스를 계산해서 바로 접근하기 때문에 평균 O(1)입니다. 다만 서로 다른 키가 같은 인덱스로 가는 충돌이 반드시 생기는데, 대표적으로 같은 버킷에 연결리스트로 매다는 체이닝과, 비어 있는 다른 슬롯을 찾아가는 개방 주소법이 있습니다. 자바 HashMap은 체이닝을 쓰고, 한 버킷이 너무 길어지면 레드블랙 트리로 바꿔서 최악을 O(log n)으로 막습니다. 그리고 원소 수가 용량 대비 로드 팩터 0.75를 넘으면 배열을 두 배로 늘려 재배치해서 충돌을 줄입니다.",
+    "keywordGroups": [["해시 함수", "hash function", "hashcode"], ["버킷", "bucket", "인덱스"], ["충돌", "collision"], ["체이닝", "chaining", "separate chaining"], ["개방 주소", "open addressing", "선형 탐사", "linear probing"], ["로드 팩터", "load factor", "리사이징", "resize", "재해싱", "rehash"]],
+    "followUps": ["체이닝과 개방 주소법 중 캐시 효율은 어느 쪽이 더 좋을까요?", "해시 테이블의 최악 시간복잡도는 어떻게 되고, 언제 그렇게 되나요?", "로드 팩터를 낮추면 어떤 트레이드오프가 있나요?"],
+    "source": "자주 나오는 질문 (자료구조 기본)"
+  },
+  {
+    "code": "DATA_STRUCTURE-005",
+    "category": "DATA_STRUCTURE",
+    "topic": "Java HashMap 내부 구조",
+    "difficulty": 3,
+    "interviewerQuestion": "자바 8 이후 HashMap은 해시 충돌이 심할 때 내부 구조가 바뀐다고 하는데요, 어떻게 바뀌는지 그리고 왜 그렇게 설계했는지 설명해 주시겠어요?",
+    "choices": [
+      { "text": "한 버킷의 노드가 8개 이상이고 테이블 크기가 64 이상이면 연결리스트를 레드블랙 트리로 바꿔 최악 조회를 O(n)에서 O(log n)으로 줄인다", "correct": true },
+      { "text": "충돌이 심해지면 개방 주소법으로 전환해서 옆 버킷에 저장한다", "correct": false },
+      { "text": "버킷이 8개 이상 충돌하면 즉시 ConcurrentHashMap으로 자동 변환된다", "correct": false },
+      { "text": "충돌이 일어난 버킷은 항상 처음부터 TreeMap으로 저장하므로 HashMap은 모든 연산이 O(log n)이다", "correct": false }
+    ],
+    "choiceExplanation": "Java 8 HashMap은 버킷 내 노드가 TREEIFY_THRESHOLD(8) 이상이고 테이블 용량이 MIN_TREEIFY_CAPACITY(64) 이상일 때 트리화하고, 64 미만이면 대신 리사이즈합니다. 노드가 6 이하로 줄면 다시 리스트로 돌아갑니다. 개방 주소법이나 ConcurrentHashMap으로 바뀌지 않으며, 평상시에는 평균 O(1)입니다.",
+    "modelAnswer": "자바 8부터 HashMap은 기본적으로 체이닝인데, 한 버킷의 노드가 8개 이상으로 길어지고 테이블 크기가 64 이상이면 그 버킷을 레드블랙 트리로 바꿉니다. 테이블이 64보다 작으면 트리화 대신 리사이즈를 먼저 하고, 노드가 6개 이하로 줄면 다시 연결리스트로 돌아갑니다. 이렇게 한 이유는 해시코드가 나쁘게 구현됐거나 의도적으로 충돌을 유발하는 공격이 들어와도 최악 조회를 O(n)이 아니라 O(log n)으로 막기 위해서입니다. 그래서 실무에서는 키 객체의 hashCode를 고르게 분포되게 구현하는 것이 중요하고, 롬복이나 레코드가 만들어 주는 구현을 쓰는 편입니다.",
+    "keywordGroups": [["레드블랙", "red-black", "트리", "tree", "treeify"], ["8개", "8 이상", "treeify_threshold"], ["64 이상", "크기 64", "용량 64", "min_treeify_capacity"],["o(log n)", "log n", "logn"], ["최악", "worst", "해시 공격", "hash flooding", "dos"]],
+    "followUps": ["트리화를 하려면 키가 Comparable이어야 하나요? 아니면 어떻게 정렬하나요?", "HashMap이 스레드 안전하지 않은데 멀티스레드에서는 무엇을 쓰시나요?", "HashMap의 해시값 계산에서 상위 비트를 XOR하는 이유는 뭘까요?"],
+    "source": "자주 나오는 질문 (OpenJDK HashMap 소스)"
+  },
+  {
+    "code": "DATA_STRUCTURE-006",
+    "category": "DATA_STRUCTURE",
+    "topic": "equals와 hashCode 계약",
+    "difficulty": 2,
+    "interviewerQuestion": "HashMap 키나 HashSet에 직접 만든 객체를 넣을 때 equals와 hashCode를 같이 재정의해야 한다고 하잖아요. 하나만 재정의하면 어떤 문제가 생기는지 설명해 주시겠어요?",
+    "choices": [
+      { "text": "equals만 재정의하면 논리적으로 같은 객체가 서로 다른 해시 버킷에 들어가 HashSet에 중복이 생기거나 get으로 찾지 못한다", "correct": true },
+      { "text": "hashCode만 재정의하면 충분하다. HashMap은 equals를 호출하지 않고 해시값만으로 키를 비교한다", "correct": false },
+      { "text": "equals를 재정의하면 컴파일러가 hashCode를 자동으로 맞춰서 생성해 주므로 문제가 없다", "correct": false },
+      { "text": "hashCode가 같으면 반드시 equals도 true여야 하므로 해시 충돌은 계약 위반이다", "correct": false }
+    ],
+    "choiceExplanation": "HashMap은 hashCode로 버킷을 찾고 그 안에서 equals로 비교합니다. equals가 같으면 hashCode도 같아야 한다는 계약을 어기면 같은 키가 다른 버킷으로 가서 조회가 실패합니다. 반대로 hashCode가 같아도 equals는 다를 수 있고(충돌), 일반 클래스에서는 hashCode가 자동 생성되지 않습니다(record는 예외).",
+    "modelAnswer": "HashMap은 먼저 hashCode로 버킷을 찾고, 그 버킷 안에서 equals로 진짜 같은 키인지 비교합니다. 그래서 equals만 재정의하고 hashCode를 안 하면, 논리적으로 같은 두 객체가 Object의 기본 hashCode 때문에 서로 다른 버킷에 들어가서 Set에 중복이 생기거나 map.get으로 못 찾습니다. 계약은 equals가 true면 hashCode도 같아야 하고, 반대로 hashCode가 같다고 equals가 꼭 true일 필요는 없다는 겁니다. 실무에서는 값 객체를 record로 만들거나 IDE나 롬복으로 같이 생성하고, JPA 엔티티는 프록시 문제 때문에 식별자 기반으로 신중하게 구현합니다.",
+    "keywordGroups": [["equals"], ["hashcode", "해시코드"], ["버킷", "bucket"], ["계약", "contract", "규약"], ["중복", "찾지 못", "조회 실패", "못 찾"]],
+    "followUps": ["HashMap 키로 쓰던 객체의 필드를 넣은 뒤에 바꾸면 어떻게 되나요?", "JPA 엔티티에서 equals/hashCode를 구현할 때 주의할 점은요?"],
+    "source": "Effective Java 아이템 11 / 자주 나오는 질문"
+  },
+  {
+    "code": "DATA_STRUCTURE-007",
+    "category": "DATA_STRUCTURE",
+    "topic": "HashMap vs TreeMap vs LinkedHashMap",
+    "difficulty": 2,
+    "interviewerQuestion": "자바에서 Map 구현체로 HashMap, TreeMap, LinkedHashMap이 있는데요, 각각 내부 자료구조와 언제 어떤 걸 고르시는지 말씀해 주시겠어요?",
+    "choices": [
+      { "text": "HashMap은 해시 테이블로 평균 O(1)·순서 없음, TreeMap은 레드블랙 트리로 O(log n)·키 정렬, LinkedHashMap은 해시 테이블+이중 연결리스트로 삽입(또는 접근) 순서를 유지한다", "correct": true },
+      { "text": "TreeMap은 해시 테이블 기반이라 HashMap보다 빠르고 정렬도 유지된다", "correct": false },
+      { "text": "HashMap은 키를 삽입한 순서대로 순회되는 것이 보장된다", "correct": false },
+      { "text": "LinkedHashMap은 연결리스트만으로 구현되어 조회가 O(n)이다", "correct": false }
+    ],
+    "choiceExplanation": "TreeMap은 레드블랙 트리라 연산이 O(log n)이지만 정렬과 범위 조회(floorKey, subMap 등)를 제공합니다. HashMap의 순회 순서는 보장되지 않습니다. LinkedHashMap은 해시 테이블에 이중 연결리스트를 덧붙인 구조라 조회는 여전히 평균 O(1)입니다.",
+    "modelAnswer": "HashMap은 해시 테이블이라 평균 O(1)로 가장 빠르지만 순회 순서가 보장되지 않아서, 순서가 필요 없는 일반적인 조회에 씁니다. TreeMap은 레드블랙 트리라 O(log n)이지만 키가 정렬돼 있어서 firstKey, floorKey, subMap 같은 범위 조회가 필요할 때 씁니다. LinkedHashMap은 해시 테이블에 이중 연결리스트를 붙여서 삽입 순서를 유지하고, accessOrder 옵션을 켜면 접근 순서도 유지할 수 있습니다. 예를 들어 API 응답에서 입력 순서대로 그룹핑 결과를 내려줘야 할 때 LinkedHashMap을 쓰고, 시간대별 구간 검색에는 TreeMap을 썼습니다.",
+    "keywordGroups": [["해시 테이블", "hash table", "해시"], ["레드블랙", "red-black", "트리"], ["정렬", "sorted", "범위", "range"], ["삽입 순서", "insertion order", "순서 유지"], ["이중 연결리스트", "연결리스트", "linked list"], ["o(log n)", "log n"]],
+    "followUps": ["LinkedHashMap으로 LRU 캐시를 만들려면 어떻게 하나요?", "TreeMap의 키에는 어떤 조건이 필요한가요?"],
+    "source": "자주 나오는 질문 (Java 컬렉션 프레임워크)"
+  },
+  {
+    "code": "DATA_STRUCTURE-008",
+    "category": "DATA_STRUCTURE",
+    "topic": "이진 탐색 트리와 균형 트리",
+    "difficulty": 2,
+    "interviewerQuestion": "이진 탐색 트리가 무엇인지 설명해 주시고, 최악의 경우 어떤 문제가 생기는지, 그걸 어떻게 해결하는지까지 말씀해 주시겠어요?",
+    "choices": [
+      { "text": "왼쪽 서브트리는 작고 오른쪽은 큰 값을 두는 트리로 평균 O(log n)이지만, 정렬된 데이터를 넣으면 한쪽으로 치우쳐 O(n)이 되므로 AVL·레드블랙 트리처럼 회전으로 높이를 맞추는 균형 트리를 쓴다", "correct": true },
+      { "text": "이진 탐색 트리는 어떤 순서로 넣어도 자동으로 균형이 맞춰지기 때문에 항상 O(log n)이 보장된다", "correct": false },
+      { "text": "이진 탐색 트리는 부모가 자식보다 항상 작은 완전 이진 트리이며 최솟값을 O(1)에 꺼낼 수 있다", "correct": false },
+      { "text": "편향 문제는 트리 대신 해시 테이블로 바꿔야만 해결할 수 있으며 균형 트리라는 개념은 없다", "correct": false }
+    ],
+    "choiceExplanation": "BST는 정렬된 순서로 삽입하면 연결리스트처럼 편향되어 높이가 n이 됩니다. AVL이나 레드블랙 트리는 삽입·삭제 시 회전과 재색칠로 높이를 O(log n)으로 유지합니다. 부모가 자식보다 작은 완전 이진 트리는 힙에 대한 설명입니다.",
+    "modelAnswer": "이진 탐색 트리는 각 노드 기준으로 왼쪽에는 더 작은 값, 오른쪽에는 더 큰 값을 두는 트리라서 탐색할 때마다 절반씩 범위를 줄여 평균 O(log n)에 찾을 수 있습니다. 그런데 1, 2, 3처럼 정렬된 데이터를 순서대로 넣으면 한쪽으로만 자라서 사실상 연결리스트가 되고 O(n)이 됩니다. 이걸 막으려고 삽입·삭제 때 회전으로 높이를 맞추는 AVL 트리나 레드블랙 트리 같은 균형 트리를 씁니다. 자바의 TreeMap, TreeSet이 레드블랙 트리이고, 데이터베이스 인덱스는 디스크 I/O를 줄이려고 한 노드에 키를 여러 개 담는 B+트리를 씁니다.",
+    "keywordGroups": [["왼쪽", "작은"], ["o(log n)", "log n"], ["편향", "skewed", "치우", "o(n)"], ["균형", "balanced", "avl", "레드블랙", "red-black"], ["회전", "rotation"]],
+    "followUps": ["AVL 트리와 레드블랙 트리는 어떤 차이가 있고 왜 자바는 레드블랙 트리를 쓸까요?", "DB 인덱스는 왜 이진 트리가 아니라 B+트리를 쓰나요?", "BST를 중위 순회하면 어떤 결과가 나오나요?"],
+    "source": "자주 나오는 질문 (자료구조 기본)"
+  },
+  {
+    "code": "DATA_STRUCTURE-009",
+    "category": "DATA_STRUCTURE",
+    "topic": "힙과 우선순위 큐",
+    "difficulty": 2,
+    "interviewerQuestion": "힙이라는 자료구조와 우선순위 큐의 관계를 설명해 주시고요, 자바 PriorityQueue를 쓸 때 주의할 점이 있다면 같이 말씀해 주시겠어요?",
+    "choices": [
+      { "text": "힙은 부모가 자식보다 항상 작거나(최소 힙) 큰 완전 이진 트리로 배열로 구현하며, 삽입·삭제 O(log n), 최솟값 확인 O(1)이다. PriorityQueue의 iterator는 정렬 순서를 보장하지 않는다", "correct": true },
+      { "text": "힙은 모든 원소가 완전히 정렬된 상태로 유지되므로 PriorityQueue를 for-each로 돌리면 우선순위 순서대로 나온다", "correct": false },
+      { "text": "자바 PriorityQueue는 기본이 최대 힙이라 poll하면 가장 큰 값이 나온다", "correct": false },
+      { "text": "힙에서 임의의 값을 찾는 것도 이진 탐색 트리처럼 O(log n)이다", "correct": false }
+    ],
+    "choiceExplanation": "힙은 부모-자식 간 대소 관계만 보장하는 부분 정렬 구조라 순회 순서는 정렬되어 있지 않고, 임의 값 탐색은 O(n)입니다. 자바 PriorityQueue는 기본이 최소 힙이며 최대 힙은 Comparator.reverseOrder()로 만듭니다.",
+    "modelAnswer": "힙은 부모가 자식보다 항상 작거나 같은 최소 힙, 혹은 크거나 같은 최대 힙 조건을 만족하는 완전 이진 트리이고, 보통 배열로 구현합니다. 우선순위 큐는 가장 우선순위 높은 걸 먼저 꺼내는 추상 자료형이고, 그걸 가장 효율적으로 구현하는 게 힙이라 삽입과 꺼내기가 O(log n), 맨 위 확인이 O(1)입니다. 자바 PriorityQueue는 기본이 최소 힙이라 최대 힙이 필요하면 Comparator.reverseOrder()를 넘기고, for-each로 순회하면 정렬 순서로 안 나오기 때문에 poll로 꺼내야 합니다. 실무에서는 상위 K개 추출이나 다익스트라, 예약 작업 스케줄링 같은 데 씁니다.",
+    "keywordGroups": [["완전 이진 트리", "complete binary tree"], ["최소 힙", "최대 힙", "min heap", "max heap"], ["o(log n)", "log n"], ["배열", "array"], ["comparator", "reverseorder", "비교자"], ["poll", "순회", "iterator", "정렬 보장"]],
+    "followUps": ["n개 원소로 힙을 만드는 heapify의 시간복잡도는 얼마인가요?", "데이터 100만 개 중 상위 10개를 구하려면 어떤 힙을 어떤 크기로 쓰시겠어요?"],
+    "source": "자주 나오는 질문 (PriorityQueue Javadoc)"
+  },
+  {
+    "code": "DATA_STRUCTURE-010",
+    "category": "DATA_STRUCTURE",
+    "topic": "그래프 탐색 BFS vs DFS",
+    "difficulty": 2,
+    "interviewerQuestion": "그래프 탐색에서 BFS와 DFS의 차이를 설명해 주시겠어요? 각각 어떤 문제에 더 적합한지도 말씀해 주세요.",
+    "choices": [
+      { "text": "BFS는 큐로 가까운 정점부터 층별로 탐색해 가중치 없는 그래프의 최단 거리를 구할 수 있고, DFS는 스택이나 재귀로 한 경로를 끝까지 파고들어 경로 탐색·사이클 검출·백트래킹에 적합하다", "correct": true },
+      { "text": "DFS도 먼저 도달한 경로가 항상 최단 경로이므로 최단 거리 문제에 BFS와 똑같이 쓸 수 있다", "correct": false },
+      { "text": "BFS는 스택, DFS는 큐를 사용하며 둘 다 가중치 있는 그래프의 최단 경로를 구한다", "correct": false },
+      { "text": "BFS와 DFS는 인접 리스트 기준 시간복잡도가 각각 O(V^2), O(log V)로 다르다", "correct": false }
+    ],
+    "choiceExplanation": "BFS는 큐를 써서 시작점에서 가까운 순으로 방문하므로 간선 가중치가 모두 같을 때 처음 도달한 거리가 최단입니다. DFS는 먼저 찾은 경로가 최단이라는 보장이 없습니다. 둘 다 인접 리스트 기준 O(V+E)이며, 가중치 있는 최단 경로에는 다익스트라 등을 씁니다.",
+    "modelAnswer": "BFS는 큐를 써서 시작점에서 가까운 정점부터 한 층씩 넓게 탐색하고, DFS는 스택이나 재귀로 한 방향을 끝까지 깊게 들어갔다가 되돌아옵니다. 그래서 가중치가 없는 그래프에서 최단 거리나 최소 이동 횟수를 구할 때는 BFS가 맞고, 모든 경로를 다 봐야 하는 백트래킹이나 사이클 검출, 연결 요소 찾기에는 DFS가 자연스럽습니다. 둘 다 인접 리스트로 표현하면 O(V+E)이고, 방문 체크를 꼭 해야 무한 루프를 피할 수 있습니다. 재귀 DFS는 그래프가 깊으면 StackOverflowError가 날 수 있어서 그럴 땐 명시적 스택으로 바꿉니다.",
+    "keywordGroups": [["큐를", "큐로", "큐에", "queue"], ["스택", "stack", "재귀", "recursion"], ["최단", "shortest"], ["o(v+e)", "v+e"], ["방문", "visited"], ["백트래킹", "backtracking", "사이클", "cycle"]],
+    "followUps": ["간선마다 가중치가 다르면 최단 경로는 어떻게 구하시겠어요?", "인접 행렬과 인접 리스트는 언제 각각 유리한가요?", "0과 1 가중치만 있는 그래프라면 어떤 방법을 쓸 수 있을까요?"],
+    "source": "자주 나오는 질문 (알고리즘 기본)"
+  },
+  {
+    "code": "DATA_STRUCTURE-011",
+    "category": "DATA_STRUCTURE",
+    "topic": "시간복잡도와 Big-O",
+    "difficulty": 1,
+    "interviewerQuestion": "Big-O 표기법이 무엇을 나타내는지 설명해 주시고요, 실무 코드에서 시간복잡도를 의식했던 경험이 있으시면 같이 말씀해 주시겠어요?",
+    "choices": [
+      { "text": "입력 크기 n이 커질 때 연산 횟수가 증가하는 상한(증가율)을 나타내며 상수와 낮은 차수 항은 무시한다", "correct": true },
+      { "text": "코드가 실제로 걸리는 밀리초 단위 실행 시간을 의미하므로 O(1)이면 항상 O(n)보다 빠르다", "correct": false },
+      { "text": "평균적인 경우만 표현하는 표기라서 최악의 경우는 Big-O로 나타낼 수 없다", "correct": false },
+      { "text": "O(2n)과 O(n)은 서로 다른 복잡도 등급이므로 반드시 구분해서 써야 한다", "correct": false }
+    ],
+    "choiceExplanation": "Big-O는 실행 시간이 아니라 입력 크기 대비 증가율의 점근적 상한입니다. 상수가 크면 작은 n에서 O(1)이 O(n)보다 느릴 수도 있습니다. Big-O는 최악·평균 어떤 경우에도 적용할 수 있는 상한 표기이며, 상수 계수를 무시하므로 O(2n)은 O(n)입니다.",
+    "modelAnswer": "Big-O는 입력 크기가 커질 때 연산 횟수가 어떤 비율로 늘어나는지, 즉 증가율의 상한을 나타내는 표기입니다. 상수나 낮은 차수 항은 n이 커지면 의미가 없어서 무시하기 때문에 O(2n)도 O(n)으로 봅니다. 실제 실행 시간 자체는 아니라서 데이터가 작을 때는 상수 차이가 더 중요할 수도 있습니다. 실무에서는 리스트 두 개를 이중 for문으로 매칭하던 O(n*m) 코드를 한쪽을 HashMap으로 만들어 O(n+m)으로 바꾼 적이 있고, JPA에서 N+1 쿼리도 결국 루프 안에서 I/O가 n번 도는 문제라 같은 관점으로 봅니다.",
+    "keywordGroups": [["증가율", "증가", "growth", "점근"], ["상한", "upper bound", "최악", "worst"], ["입력 크기", "input size", "n이 커"], ["상수", "constant", "무시"], ["o(n", "o(1)", "o(log"]],
+    "followUps": ["공간복잡도는 어떻게 따지나요? 재귀 호출도 공간을 차지하나요?", "Big-O, Big-Omega, Big-Theta의 차이는요?"],
+    "source": "자주 나오는 질문 (알고리즘 기본)"
+  },
+  {
+    "code": "DATA_STRUCTURE-012",
+    "category": "DATA_STRUCTURE",
+    "topic": "정렬 알고리즘 비교와 안정성",
+    "difficulty": 2,
+    "interviewerQuestion": "퀵 정렬, 병합 정렬, 힙 정렬을 시간복잡도, 추가 메모리, 안정성 관점에서 비교해 주시겠어요?",
+    "choices": [
+      { "text": "퀵 정렬은 평균 O(n log n)·최악 O(n^2)·불안정, 병합 정렬은 항상 O(n log n)·O(n) 추가 메모리·안정, 힙 정렬은 항상 O(n log n)·O(1) 추가 메모리·불안정이다", "correct": true },
+      { "text": "세 알고리즘 모두 최악 시간복잡도가 O(n log n)이고 모두 안정 정렬이다", "correct": false },
+      { "text": "퀵 정렬은 항상 O(n log n)이 보장되고, 병합 정렬은 추가 메모리 없이 제자리에서 정렬하는 불안정 정렬이다", "correct": false },
+      { "text": "힙 정렬은 같은 값의 원래 순서를 유지하는 안정 정렬이라 객체 정렬에 주로 쓰인다", "correct": false }
+    ],
+    "choiceExplanation": "퀵 정렬은 피벗이 계속 한쪽으로 치우치면 O(n^2)이 되고 원소 교환 때문에 불안정합니다. 병합 정렬은 분할이 항상 절반이라 O(n log n)이 보장되며 병합용 배열이 필요하지만 안정적입니다. 힙 정렬은 제자리 정렬이지만 힙 연산 중 같은 값의 순서가 바뀌므로 불안정합니다.",
+    "modelAnswer": "퀵 정렬은 평균 O(n log n)이고 캐시 효율이 좋아서 실제로 빠른 편이지만, 피벗을 잘못 고르면 최악 O(n^2)이고 같은 값의 순서가 바뀌는 불안정 정렬입니다. 병합 정렬은 항상 절반으로 나누니까 최악도 O(n log n)이고 안정적이지만 병합할 때 O(n) 추가 메모리가 필요합니다. 힙 정렬은 추가 메모리 없이 최악 O(n log n)을 보장하지만 불안정하고 캐시 효율이 떨어집니다. 안정성은 예를 들어 주문을 날짜로 먼저 정렬한 뒤 상태로 다시 정렬할 때, 같은 상태 안에서 날짜 순서가 유지되느냐의 문제라 객체 정렬에서 중요합니다.",
+    "keywordGroups": [["o(n log n)", "n log n", "nlogn"], ["o(n^2)", "n^2", "n제곱", "최악"], ["안정", "stable"], ["추가 메모리", "추가 공간", "extra memory", "제자리", "in-place"], ["피벗", "pivot"]],
+    "followUps": ["퀵 정렬의 최악 케이스를 피하려면 피벗을 어떻게 고르나요?", "자바 Arrays.sort는 기본형 배열과 객체 배열에 각각 어떤 알고리즘을 쓰나요?", "연결리스트를 정렬해야 한다면 어떤 알고리즘이 적합할까요?"],
+    "source": "자주 나오는 질문 (알고리즘 기본)"
+  },
+  {
+    "code": "DATA_STRUCTURE-013",
+    "category": "DATA_STRUCTURE",
+    "topic": "자바 정렬 구현과 Comparator",
+    "difficulty": 3,
+    "interviewerQuestion": "자바에서 Arrays.sort로 int 배열을 정렬할 때와 객체 리스트를 Collections.sort나 List.sort로 정렬할 때 내부 알고리즘이 다르다고 하는데요, 어떻게 다르고 왜 그렇게 나눴는지 아시나요?",
+    "choices": [
+      { "text": "기본형 배열은 Dual-Pivot Quicksort, 객체 정렬은 안정 정렬인 TimSort(병합+삽입 정렬 기반)를 쓴다. 기본형은 같은 값을 구별할 필요가 없어 안정성이 불필요하기 때문이다", "correct": true },
+      { "text": "둘 다 힙 정렬을 쓰며 메모리를 아끼기 위해서다", "correct": false },
+      { "text": "기본형 배열은 TimSort, 객체 정렬은 Quicksort를 쓴다. 객체는 비교 비용이 커서 가장 빠른 퀵 정렬이 필요하기 때문이다", "correct": false },
+      { "text": "Collections.sort는 내부적으로 버블 정렬을 사용해 데이터가 작을 때만 쓰도록 권장된다", "correct": false }
+    ],
+    "choiceExplanation": "OpenJDK에서 int[] 같은 기본형은 Dual-Pivot Quicksort 계열, Object[]와 List.sort는 TimSort를 씁니다. 객체 정렬은 다른 기준으로 이미 정렬된 순서를 유지해야 하는 경우가 많아 안정성이 보장되어야 하고, 기본형은 동일 값이 구별되지 않으니 안정성이 의미가 없습니다.",
+    "modelAnswer": "int 배열 같은 기본형은 Dual-Pivot Quicksort를 쓰고, 객체 배열이나 List.sort는 병합 정렬과 삽입 정렬을 섞은 TimSort를 씁니다. 기본형은 같은 값끼리 구별할 방법이 없으니 안정성이 필요 없어서 빠른 퀵 정렬 계열을 쓰는 거고, 객체는 다른 필드 기준으로 이미 정렬된 순서를 유지해야 할 수 있어서 안정 정렬이 필요합니다. TimSort는 실제 데이터에 흔한 부분적으로 정렬된 구간(run)을 활용해서 거의 정렬된 데이터에서는 O(n)에 가깝게 빠릅니다. 그래서 실무에서는 Comparator.comparing(Order::getStatus).thenComparing(Order::getCreatedAt)처럼 비교자를 조합해서 정렬합니다.",
+    "keywordGroups": [["dual-pivot", "듀얼 피벗", "퀵 정렬", "quicksort"], ["timsort", "팀소트", "팀 소트"], ["안정", "stable"], ["기본형", "primitive", "원시"], ["run", "부분적으로 정렬", "거의 정렬"]],
+    "followUps": ["Comparator의 compare 구현에서 a - b로 뺄셈을 쓰면 어떤 버그가 날 수 있나요?", "Comparable과 Comparator는 언제 각각 쓰나요?"],
+    "source": "OpenJDK Arrays/List.sort Javadoc"
+  },
+  {
+    "code": "DATA_STRUCTURE-014",
+    "category": "DATA_STRUCTURE",
+    "topic": "이분 탐색",
+    "difficulty": 1,
+    "interviewerQuestion": "이분 탐색이 어떻게 동작하는지, 그리고 쓰려면 어떤 전제 조건이 필요한지 설명해 주시겠어요?",
+    "choices": [
+      { "text": "정렬된 데이터에서 중간값과 비교해 탐색 범위를 절반씩 줄이는 방식으로 O(log n)이며, 데이터가 정렬되어 있고 임의 접근이 가능해야 효율적이다", "correct": true },
+      { "text": "정렬 여부와 관계없이 어떤 배열에서도 O(log n)으로 값을 찾을 수 있다", "correct": false },
+      { "text": "연결리스트에서도 배열과 똑같이 O(log n)에 이분 탐색할 수 있다", "correct": false },
+      { "text": "탐색 범위를 3분의 1씩 줄이므로 시간복잡도는 O(n/3)이다", "correct": false }
+    ],
+    "choiceExplanation": "이분 탐색은 정렬이 전제이며, 중간 원소에 바로 접근할 수 있어야 O(log n)이 됩니다. 연결리스트는 중간 노드까지 가는 데 O(n)이 들어 이점이 사라집니다. 범위를 절반씩 줄이므로 O(log n)입니다.",
+    "modelAnswer": "이분 탐색은 정렬된 배열에서 가운데 값을 보고, 찾는 값이 더 작으면 왼쪽 절반, 크면 오른쪽 절반만 남기는 걸 반복하는 방식이라 O(log n)입니다. 전제 조건은 데이터가 정렬돼 있어야 하고, 인덱스로 중간 원소에 O(1)로 임의 접근할 수 있어야 한다는 겁니다. 구현할 때는 mid를 (low + high) / 2로 하면 int 오버플로가 날 수 있어서 low + (high - low) / 2로 쓰고, 경계 조건에서 무한 루프가 안 나게 주의합니다. 값 찾기뿐 아니라 조건을 만족하는 최솟값을 찾는 파라메트릭 서치나 lower bound 같은 형태로도 자주 씁니다.",
+    "keywordGroups": [["정렬", "sorted"], ["절반", "반씩", "half", "중간", "mid"], ["o(log n)", "log n"], ["임의 접근", "random access", "인덱스"], ["오버플로", "overflow", "경계", "lower bound", "파라메트릭", "parametric"]],
+    "followUps": ["중복된 값이 여러 개 있을 때 가장 왼쪽 위치를 찾으려면 어떻게 바꾸나요?", "DB 인덱스 탐색도 이분 탐색과 비슷한 원리일까요?"],
+    "source": "자주 나오는 질문 (알고리즘 기본)"
+  },
+  {
+    "code": "DATA_STRUCTURE-015",
+    "category": "DATA_STRUCTURE",
+    "topic": "DP vs 분할 정복 vs 그리디",
+    "difficulty": 2,
+    "interviewerQuestion": "동적 계획법, 분할 정복, 그리디 알고리즘이 각각 어떤 아이디어인지, 서로 어떻게 다른지 설명해 주시겠어요?",
+    "choices": [
+      { "text": "분할 정복은 서로 독립적인 하위 문제로 나눠 합치고, DP는 겹치는 하위 문제의 결과를 저장해 재사용하며, 그리디는 매 순간 최선의 선택을 하되 탐욕 선택 속성이 성립할 때만 최적해가 보장된다", "correct": true },
+      { "text": "그리디는 항상 최적해를 보장하기 때문에 DP보다 언제나 더 좋은 선택이다", "correct": false },
+      { "text": "DP와 분할 정복은 같은 개념이며, 하위 문제가 겹치지 않을 때만 DP를 쓸 수 있다", "correct": false },
+      { "text": "DP는 메모이제이션 없이 순수 재귀로 푸는 방식을 말한다", "correct": false }
+    ],
+    "choiceExplanation": "분할 정복(병합 정렬 등)은 하위 문제가 독립적이고, DP는 하위 문제가 겹칠 때 메모이제이션이나 테이블로 중복 계산을 없앱니다. 그리디는 동전 문제처럼 특정 조건에서만 최적이고 일반적으로는 보장되지 않습니다.",
+    "modelAnswer": "분할 정복은 문제를 서로 독립적인 작은 문제로 쪼개서 풀고 합치는 방식이고, 병합 정렬이 대표적입니다. DP는 쪼갠 하위 문제가 서로 겹칠 때 그 결과를 메모이제이션이나 테이블에 저장해서 다시 계산하지 않는 방식이라, 피보나치를 순수 재귀로 하면 지수 시간인데 DP로 하면 O(n)이 됩니다. 그리디는 매 단계에서 지금 가장 좋아 보이는 선택을 하는 건데, 탐욕 선택 속성과 최적 부분 구조가 성립할 때만 최적해가 보장됩니다. 예를 들어 동전이 500, 100, 50원처럼 배수 관계면 그리디가 맞지만 1, 4, 6원 같은 구성에서 8원을 만들면 틀려서 DP를 써야 합니다.",
+    "keywordGroups": [["독립", "independent", "분할"], ["겹치", "겹칠", "중복", "overlapping"], ["메모이제이션", "memoization", "테이블", "tabulation", "저장"], ["최적 부분 구조", "optimal substructure"], ["탐욕 선택", "greedy choice", "그리디", "탐욕"]],
+    "followUps": ["Top-down과 Bottom-up DP는 어떤 차이가 있나요?", "그리디가 최적이라는 걸 어떻게 확신할 수 있을까요?"],
+    "source": "자주 나오는 질문 (알고리즘 기본)"
+  },
+  {
+    "code": "DATA_STRUCTURE-016",
+    "category": "DATA_STRUCTURE",
+    "topic": "다익스트라 최단 경로",
+    "difficulty": 3,
+    "interviewerQuestion": "간선마다 가중치가 있는 그래프에서 최단 경로를 구할 때 다익스트라를 많이 쓰는데요, 동작 방식과 시간복잡도, 그리고 쓸 수 없는 경우를 설명해 주시겠어요?",
+    "choices": [
+      { "text": "현재까지 거리가 가장 짧은 정점을 우선순위 큐로 꺼내 인접 간선을 완화하며, 힙 사용 시 O(E log V)이고 음수 가중치 간선이 있으면 정확하지 않아 벨만-포드 등을 쓴다", "correct": true },
+      { "text": "모든 정점 쌍을 DP로 갱신하는 방식이라 항상 O(V^3)이다", "correct": false },
+      { "text": "음수 가중치가 있어도 정상 동작하며 음수 사이클까지 검출한다", "correct": false },
+      { "text": "BFS와 완전히 같으며 큐에 넣는 순서만 지키면 가중치와 무관하게 최단 경로가 나온다", "correct": false }
+    ],
+    "choiceExplanation": "다익스트라는 그리디하게 최단 거리 미확정 정점 중 가장 가까운 것을 확정하므로, 음수 간선이 있으면 이미 확정한 거리가 나중에 줄어들 수 있어 틀립니다. 모든 쌍 O(V^3)은 플로이드-워셜이고, 음수 사이클 검출은 벨만-포드의 특징입니다.",
+    "modelAnswer": "다익스트라는 시작점에서 거리를 0으로 두고, 아직 확정 안 된 정점 중 거리가 가장 짧은 정점을 꺼내서 그 정점을 거쳐 가는 게 더 짧으면 이웃 거리를 갱신하는 걸 반복합니다. 가장 짧은 정점을 매번 찾는 걸 우선순위 큐로 하면 O(E log V)입니다. 다만 한 번 확정한 거리는 다시 안 줄어든다는 그리디 가정에 기대기 때문에 음수 가중치가 있으면 틀릴 수 있고, 그때는 벨만-포드를 씁니다. 자바로 구현할 땐 PriorityQueue에 (정점, 거리)를 넣고, 꺼낸 거리가 이미 기록된 거리보다 크면 건너뛰는 처리를 넣습니다.",
+    "keywordGroups": [["우선순위 큐", "priority queue", "priorityqueue", "heap"], ["완화", "relaxation", "갱신"], ["o(e log v)", "e log v", "elogv"], ["음수", "negative"], ["벨만-포드", "벨만포드", "bellman-ford", "bellman ford"]],
+    "followUps": ["모든 정점 쌍 사이의 최단 거리가 필요하다면 무엇을 쓰시겠어요?", "실제 지도 길찾기 서비스에서는 다익스트라를 그대로 쓸까요?"],
+    "source": "자주 나오는 질문 (알고리즘 심화)"
+  },
+  {
+    "code": "DATA_STRUCTURE-017",
+    "category": "DATA_STRUCTURE",
+    "topic": "LRU 캐시 구현",
+    "difficulty": 3,
+    "interviewerQuestion": "가장 오래 사용되지 않은 항목부터 버리는 LRU 캐시를 get, put 모두 O(1)로 구현해야 한다면 어떤 자료구조를 조합하시겠어요? 자바에서는 어떻게 간단히 만들 수 있을까요?",
+    "choices": [
+      { "text": "해시맵으로 키에서 노드를 O(1)에 찾고 이중 연결리스트로 사용 순서를 관리한다. 자바에서는 LinkedHashMap을 accessOrder=true로 만들고 removeEldestEntry를 재정의하면 된다", "correct": true },
+      { "text": "배열 하나에 넣고 접근할 때마다 정렬하면 O(1)로 구현할 수 있다", "correct": false },
+      { "text": "TreeMap에 마지막 접근 시각을 키로 저장하면 get, put이 모두 O(1)이다", "correct": false },
+      { "text": "PriorityQueue에 사용 횟수를 넣고 poll하면 LRU가 O(1)로 구현된다", "correct": false }
+    ],
+    "choiceExplanation": "O(1) 조회는 해시맵이, O(1) 순서 이동·제거는 이중 연결리스트가 담당합니다. LinkedHashMap은 정확히 이 조합이며 accessOrder 생성자와 removeEldestEntry로 LRU를 만들 수 있습니다. 정렬이나 TreeMap·힙은 O(log n) 이상이고, 사용 횟수 기준은 LFU에 가깝습니다.",
+    "modelAnswer": "해시맵과 이중 연결리스트를 조합하면 됩니다. 해시맵으로 키에서 노드를 O(1)에 찾고, 접근할 때마다 그 노드를 리스트 맨 앞으로 옮기고, 용량이 넘치면 맨 뒤 노드를 지우는데 이중 연결리스트라 이 연산들이 다 O(1)입니다. 자바에서는 LinkedHashMap이 이미 이 구조라서 생성자에 accessOrder를 true로 주고 removeEldestEntry를 size() > capacity로 재정의하면 몇 줄로 끝납니다. 다만 이건 스레드 안전하지 않아서 실제 서비스에서는 Caffeine 같은 검증된 캐시 라이브러리를 스프링 캐시와 같이 쓰는 편입니다.",
+    "keywordGroups": [["해시맵", "hashmap", "해시"], ["이중 연결리스트", "doubly linked list", "연결리스트", "linked list"], ["linkedhashmap"], ["accessorder", "접근 순서"], ["removeeldestentry", "가장 오래된", "eviction", "제거"]],
+    "followUps": ["멀티스레드 환경에서 이 캐시를 안전하게 쓰려면 어떻게 하시겠어요?", "LRU와 LFU는 어떤 상황에서 각각 유리한가요?"],
+    "source": "LeetCode 146 / LinkedHashMap Javadoc"
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "video_id": "ZZoYwo7qZoc",
+  "url": "https://www.youtube.com/watch?v=ZZoYwo7qZoc",
+  "title": "11년차 개발자가 말하는 기술면접, 결국 붙는 사람은 이렇게 준비합니다",
+  "collected_at": "2026-12-15T13:52:26+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "면접관이 나에게 할 질문을 내가 먼저 만드는 방법 | 기술면접 준비법",
+      "title_check": "partial",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 65766,
+        "candidatesTokenCount": 3005,
+        "totalTokenCount": 68771,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 65603
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "ok",
+      "cause": null
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=partial)"
+}

@@ -1,0 +1,49 @@
+{
+  "video_id": "Kal934dDwdw",
+  "url": "https://www.youtube.com/watch?v=Kal934dDwdw",
+  "title": "신입 개발자 필수 시청! AI 대체 불가 여부를 가르는 면접관의 결정적 단골 질문 | 개발자 면접 총정리",
+  "collected_at": "2026-12-15T13:53:32+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "가짜 개발자의 최후와 면접 준비법 (AI 시대 백엔드 면접의 비밀)",
+      "title_check": "mismatch",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 48394,
+        "candidatesTokenCount": 2866,
+        "totalTokenCount": 51260,
+        "cachedContentTokenCount": 46135,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 48231
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 155
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 45980
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "needs_review",
+      "cause": "TITLE_CHECK_MISMATCH_NEEDS_REVIEW"
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (검증 필요: 제목 대조 불일치, gemini_seen_title=가짜 개발자의 최후와 면접 준비법 (AI 시대 백엔드 면접의 비밀))"
+}

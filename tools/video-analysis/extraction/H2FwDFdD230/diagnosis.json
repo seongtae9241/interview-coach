@@ -1,0 +1,45 @@
+{
+  "video_id": "H2FwDFdD230",
+  "url": "https://www.youtube.com/watch?v=H2FwDFdD230",
+  "title": "예시와 함께 보는 컬쳐핏 면접 실수 3가지 - 6년차 개발자 24개 회사 이직 스토리 [ep 5]",
+  "collected_at": "2026-12-15T13:54:31+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "result": "fail",
+      "cause": "GEMINI_RATE_LIMIT",
+      "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+    },
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 1,
+      "seen_title": "컬처핏 면접 100% 떨어지는 3가지 오답 유형",
+      "title_check": "mismatch",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 52212,
+        "candidatesTokenCount": 3017,
+        "totalTokenCount": 55229,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 52049
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "needs_review",
+      "cause": "TITLE_CHECK_MISMATCH_NEEDS_REVIEW"
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (검증 필요: 제목 대조 불일치, gemini_seen_title=컬처핏 면접 100% 떨어지는 3가지 오답 유형)"
+}

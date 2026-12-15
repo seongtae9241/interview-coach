@@ -1,0 +1,42 @@
+# 공통 설정. 비밀 값은 전부 환경변수로만 주입한다 (이 파일에는 절대 키를 쓰지 않는다).
+spring:
+  application:
+    name: interview-coach
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false          # 컨트롤러까지 커넥션을 붙잡지 않도록 (AI 호출 대기 중 커넥션 고갈 방지)
+    hibernate:
+      ddl-auto: validate         # 스키마는 Flyway 가 만들고, 엔티티와 어긋나면 기동 시 바로 실패
+    properties:
+      hibernate.default_batch_fetch_size: 100
+  flyway:
+    enabled: true
+  jackson:
+    time-zone: Asia/Seoul
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+  forward-headers-strategy: framework   # Render 등 프록시 뒤에서 https/클라이언트 IP 를 올바르게 인식
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    access-token-ttl: ${JWT_TTL:PT12H}
+    cookie-name: IC_SESSION
+    cookie-secure: true
+  ai:
+    api-key: ${ANTHROPIC_API_KEY:}       # 비어 있으면 AI 기능만 꺼지고 나머지는 정상 동작
+    model: ${AI_MODEL:claude-opus-5-5}
+    daily-limit-per-member: ${AI_DAILY_LIMIT:30}
+    request-timeout: ${AI_TIMEOUT:PT90S}
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN

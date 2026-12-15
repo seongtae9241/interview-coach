@@ -1,0 +1,56 @@
+{
+  "video_id": "Y1FbowQRcmI",
+  "url": "https://www.youtube.com/watch?v=Y1FbowQRcmI",
+  "title": "데이터 정규화가 뭔지 설명해보세요 (개발면접타임)",
+  "collected_at": "2026-12-15T14:35:47+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "result": "fail",
+      "cause": "GEMINI_OVERLOADED",
+      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 1,
+      "seen_title": "데이터베이스 정규화 개념 완벽 정리! (1분컷 아님 주의)",
+      "title_check": "mismatch",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 48392,
+        "candidatesTokenCount": 3189,
+        "totalTokenCount": 51581,
+        "cachedContentTokenCount": 46141,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 48229
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 155
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 45986
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "needs_review",
+      "cause": "TITLE_CHECK_MISMATCH_NEEDS_REVIEW"
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (검증 필요: 제목 대조 불일치, gemini_seen_title=데이터베이스 정규화 개념 완벽 정리! (1분컷 아님 주의))"
+}

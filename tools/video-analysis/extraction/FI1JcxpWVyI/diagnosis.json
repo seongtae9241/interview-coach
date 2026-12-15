@@ -1,0 +1,38 @@
+{
+  "video_id": "FI1JcxpWVyI",
+  "url": "https://www.youtube.com/watch?v=FI1JcxpWVyI",
+  "title": "경력개발자는 기술면접때 뭐물어봄? 이직 3번 하면서 기억에 남는 기술면접 질문들 / 9년차 서버개발자가 기술면접을 대하는 태도",
+  "collected_at": "2026-12-15T14:31:37+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "[9~10년 차 개발자] 개발자 기술면접 썰, 좋은 면접이란?",
+      "title_check": "mismatch",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 53302,
+        "candidatesTokenCount": 2561,
+        "totalTokenCount": 55863,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 53139
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "needs_review",
+      "cause": "TITLE_CHECK_MISMATCH_NEEDS_REVIEW"
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (검증 필요: 제목 대조 불일치, gemini_seen_title=[9~10년 차 개발자] 개발자 기술면접 썰, 좋은 면접이란?)"
+}

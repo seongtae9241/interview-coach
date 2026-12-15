@@ -1,0 +1,38 @@
+{
+  "video_id": "0mjOySRBDy8",
+  "url": "https://www.youtube.com/watch?v=0mjOySRBDy8",
+  "title": "[프론트엔드 면접] 이거 모르면 아무리 준비해도 면접 탈락합니다",
+  "collected_at": "2026-12-15T14:33:12+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "책을 읽는 것에서 내 답변을 만드는 것까지",
+      "title_check": "mismatch",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 40563,
+        "candidatesTokenCount": 2154,
+        "totalTokenCount": 42717,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 40400
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "needs_review",
+      "cause": "TITLE_CHECK_MISMATCH_NEEDS_REVIEW"
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (검증 필요: 제목 대조 불일치, gemini_seen_title=책을 읽는 것에서 내 답변을 만드는 것까지)"
+}

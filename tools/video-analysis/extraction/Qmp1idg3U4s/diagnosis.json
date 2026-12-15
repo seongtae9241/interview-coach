@@ -1,0 +1,38 @@
+{
+  "video_id": "Qmp1idg3U4s",
+  "url": "https://www.youtube.com/watch?v=Qmp1idg3U4s",
+  "title": "토스 1차 직무 인터뷰 솔직 후기 | 면접 난이도, 질문 유형, 결과 통보 시간 등 면접의 모든 것!",
+  "collected_at": "2026-12-15T14:37:42+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "토스 경력직 PO 비대면 인터뷰 후기 (면접 프로세스, 하드스킬/소프트스킬 비율, 질문 스타일, 면접 시간, 면접관 성향, 분위기, 난이도, 결과 발표 시간, 복기 후 보완할 점, 면접 준비 방법)",
+      "title_check": "match",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 91979,
+        "candidatesTokenCount": 5263,
+        "totalTokenCount": 97242,
+        "promptTokensDetails": [
+          {
+            "modality": "VIDEO",
+            "tokenCount": 91816
+          },
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "ok",
+      "cause": null
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (title_check=match, gemini_seen_title=토스 경력직 PO 비대면 인터뷰 후기 (면접 프로세스, 하드스킬/소프트스킬 비율, 질문 스타일, 면접 시간, 면접관 성향, 분위기, 난이도, 결)"
+}

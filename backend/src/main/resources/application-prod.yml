@@ -1,0 +1,15 @@
+# 운영(Render + Neon PostgreSQL). 모든 접속 정보는 환경변수로.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5      # 무료 DB 커넥션 한도에 맞춘 작은 풀
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    cookie-secure: true

@@ -1,0 +1,38 @@
+{
+  "video_id": "DB_4Oq6rZH4",
+  "url": "https://www.youtube.com/watch?v=DB_4Oq6rZH4",
+  "title": "[뚜퀴즈] #6 내가 뽑은 신입 개발자들에게 ‘합격 노하우’를 묻다 (개발자 면접 팁)",
+  "collected_at": "2026-12-15T14:29:04+00:00",
+  "uploader_subtitles": "unknown(메타데이터 미확보)",
+  "auto_caption_korean": "unknown(메타데이터 미확보)",
+  "auth_used": "none",
+  "attempts": [
+    {
+      "method": "gemini:gemini-3.5-flash-lite",
+      "retry": 0,
+      "seen_title": "[뚜데] #31 백엔드 면접 팁2 - 이 정도는 알고 오자 리마인드 버전 (2년 전 썰을 푼다)",
+      "title_check": "mismatch",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 68426,
+        "candidatesTokenCount": 5802,
+        "totalTokenCount": 74228,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 163
+          },
+          {
+            "modality": "VIDEO",
+            "tokenCount": 68263
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "result": "needs_review",
+      "cause": "TITLE_CHECK_MISMATCH_NEEDS_REVIEW"
+    }
+  ],
+  "main_failure_cause": null,
+  "final_data": "gemini:gemini-3.5-flash-lite (검증 필요: 제목 대조 불일치, gemini_seen_title=[뚜데] #31 백엔드 면접 팁2 - 이 정도는 알고 오자 리마인드 버전 (2년 전 썰을 푼다))"
+}
