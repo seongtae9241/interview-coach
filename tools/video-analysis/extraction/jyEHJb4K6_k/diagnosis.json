@@ -2,11 +2,32 @@
   "video_id": "jyEHJb4K6_k",
   "url": "https://www.youtube.com/watch?v=jyEHJb4K6_k",
   "title": "이게 요즘 면접 질문이라고? AI시대 백엔드 면접 필수 질문 3개 털어왔습니다 | 개발자 면접 ep.2",
-  "collected_at": "2026-12-15T15:02:31+00:00",
+  "collected_at": "2026-12-15T15:58:16+00:00",
   "uploader_subtitles": "unknown(메타데이터 미확보)",
   "auto_caption_korean": "unknown(메타데이터 미확보)",
   "auth_used": "none",
   "attempts": [
+    {
+      "method": "gemini:gemini-3.8-flash",
+      "retry": 0,
+      "result": "fail",
+      "cause": "GEMINI_RATE_LIMIT",
+      "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+    },
+    {
+      "method": "gemini:gemini-3.8-flash",
+      "retry": 1,
+      "result": "fail",
+      "cause": "GEMINI_RATE_LIMIT",
+      "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+    },
+    {
+      "method": "gemini:gemini-3.8-flash",
+      "retry": 2,
+      "result": "fail",
+      "cause": "GEMINI_RATE_LIMIT",
+      "error": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+    },
     {
       "method": "gemini:gemini-3.5-flash-lite",
       "retry": 0,
@@ -27,29 +48,8 @@
       "result": "fail",
       "cause": "GEMINI_OVERLOADED",
       "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-    },
-    {
-      "method": "gemini:gemini-3.5-flash-lite",
-      "retry": 3,
-      "result": "fail",
-      "cause": "GEMINI_OVERLOADED",
-      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-    },
-    {
-      "method": "gemini:gemini-3.8-flash",
-      "retry": 0,
-      "result": "fail",
-      "cause": "GEMINI_OVERLOADED",
-      "error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-    },
-    {
-      "method": "gemini:gemini-3.8-flash",
-      "retry": 1,
-      "result": "fail",
-      "cause": "GEMINI_HTTP_502",
-      "error": "upstream request failed"
     }
   ],
-  "main_failure_cause": "GEMINI_OVERLOADED",
+  "main_failure_cause": "GEMINI_RATE_LIMIT",
   "final_data": "title+channel only"
 }

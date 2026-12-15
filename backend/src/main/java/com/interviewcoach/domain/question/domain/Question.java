@@ -9,6 +9,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
@@ -34,8 +35,13 @@ import java.util.Optional;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Question {
 
+    /**
+     * 시퀀스로 id 를 미리 50개씩 받아 두어, 시드 저장 시 INSERT 를 묶음(batch)으로 보낼 수 있게 한다.
+     * (IDENTITY 는 한 행마다 DB 왕복이 필요해서, 서버와 DB 가 멀면 시드 513문항 저장에 수 분이 걸렸다)
+     */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "question_id_generator")
+    @SequenceGenerator(name = "question_id_generator", sequenceName = "question_seq", allocationSize = 50)
     private Long id;
 
     /** 시드 파일의 고유 코드 (예: JAVA-001). 시드를 다시 읽을 때 같은 질문을 찾는 기준 */

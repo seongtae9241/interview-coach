@@ -12,6 +12,9 @@ public interface QuestionRepository extends JpaRepository<Question, Long> {
 
     Optional<Question> findByCode(String code);
 
+    /** 시드 동기화용: 여러 코드를 한 번에 조회 */
+    List<Question> findByCodeIn(Collection<String> codes);
+
     List<Question> findAllByCategoryInOrderByCodeAsc(Collection<QuestionCategory> categories);
 
     List<Question> findAllByOrderByCodeAsc();
