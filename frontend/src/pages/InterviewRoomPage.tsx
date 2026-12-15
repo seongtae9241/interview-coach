@@ -64,7 +64,7 @@ export function InterviewRoomPage() {
     setBusy(true)
     setErrorText('')
     try {
-      const nextSession = await api.post<InterviewSession>(`/api/interviews/${sessionId}/next`)
+      const nextSession = await api.post<InterviewSession>(`/api/interviews/${sessionId}/next?fromSequence=${session.currentSequence}`)
       if (nextSession.status === 'FINISHED') {
         navigate(`/interview/${sessionId}/summary`)
         return

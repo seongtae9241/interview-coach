@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -72,8 +73,9 @@ public class InterviewSessionController {
     }
 
     @PostMapping("/{sessionId}/next")
-    public InterviewSessionResponse next(@AuthenticationPrincipal LoginMember loginMember, @PathVariable Long sessionId) {
-        return interviewSessionService.moveToNextQuestion(loginMember.memberId(), sessionId);
+    public InterviewSessionResponse next(@AuthenticationPrincipal LoginMember loginMember, @PathVariable Long sessionId,
+                                         @RequestParam(required = false) Integer fromSequence) {
+        return interviewSessionService.moveToNextQuestion(loginMember.memberId(), sessionId, fromSequence);
     }
 
     @PostMapping("/{sessionId}/finish")

@@ -102,8 +102,14 @@ public class InterviewSession {
         return currentItem;
     }
 
-    /** 다음 질문으로 넘어간다. 마지막 질문 다음이면 면접을 끝낸다. (답하지 않고 넘기기 = "패스" 도 허용) */
-    public void moveToNextQuestion(LocalDateTime now) {
+    /**
+     * 다음 질문으로 넘어간다. 마지막 질문 다음이면 면접을 끝낸다. (답하지 않고 넘기기 = "패스" 도 허용)
+     * fromSequence 가 지금 차례와 다르면 이미 처리된 중복 요청이므로 아무것도 바꾸지 않는다 (null 이면 검사하지 않음).
+     */
+    public void moveToNextQuestion(Integer fromSequence, LocalDateTime now) {
+        if (fromSequence != null && (status == SessionStatus.FINISHED || fromSequence != currentSequence)) {
+            return;
+        }
         if (status == SessionStatus.FINISHED) {
             throw new BusinessException(ErrorCode.SESSION_ALREADY_FINISHED);
         }

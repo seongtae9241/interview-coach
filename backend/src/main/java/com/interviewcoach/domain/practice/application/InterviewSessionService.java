@@ -116,11 +116,14 @@ public class InterviewSessionService {
         return toAnswerResult(savedAnswer, question, progress);
     }
 
-    /** 다음 질문으로. 답하지 않고 넘기면 "패스" 로 남는다 (모르는 질문에 대처하는 연습도 면접의 일부) */
+    /**
+     * 다음 질문으로. 답하지 않고 넘기면 "패스" 로 남는다 (모르는 질문에 대처하는 연습도 면접의 일부)
+     * fromSequence: 화면이 보고 있던 질문 번호. 같은 요청이 두 번 오면(더블 탭, 네트워크 재시도) 두 번째는 무시해서 질문을 건너뛰지 않는다.
+     */
     @Transactional
-    public InterviewSessionResponse moveToNextQuestion(Long memberId, Long sessionId) {
+    public InterviewSessionResponse moveToNextQuestion(Long memberId, Long sessionId, Integer fromSequence) {
         InterviewSession session = findOwnedSession(memberId, sessionId);
-        session.moveToNextQuestion(LocalDateTime.now(applicationClock));
+        session.moveToNextQuestion(fromSequence, LocalDateTime.now(applicationClock));
         return toSessionResponse(session);
     }
 
