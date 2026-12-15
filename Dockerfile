@@ -22,6 +22,6 @@ RUN addgroup -S app && adduser -S app -G app
 COPY --from=backend-build /backend/target/interview-coach-*.jar app.jar
 USER app
 ENV SPRING_PROFILES_ACTIVE=prod \
-    JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75 -XX:+UseSerialGC -Xss512k"
+    JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75 -XX:+UseSerialGC -Xss512k -Duser.timezone=Asia/Seoul"
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
