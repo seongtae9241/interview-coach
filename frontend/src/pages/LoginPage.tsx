@@ -40,7 +40,7 @@ export function LoginPage() {
         <h1>면접 코치</h1>
         <p>면접관이 묻는 그대로 질문하고, 처음엔 객관식으로 떠올리고 다음엔 말로 설명하게 해서 기억에 남게 만드는 개발자 기술면접 훈련.</p>
         <ul>
-          <li>Java · Spring · JPA · DB · 네트워크 · OS · 보안 · React · AI 활용 · 프로젝트 등 310문항</li>
+          <li>Java · Spring · JPA · DB · 네트워크 · OS · 보안 · React · AI 활용 · 프로젝트 등 513문항</li>
           <li>객관식 → 주관식 → 간격 반복 복습</li>
           <li>AI 면접관 첨삭과 약점 분석</li>
         </ul>

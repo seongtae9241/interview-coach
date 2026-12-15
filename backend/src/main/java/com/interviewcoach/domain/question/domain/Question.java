@@ -76,8 +76,8 @@ public class Question {
     @Column(name = "follow_up_questions", nullable = false, columnDefinition = "text")
     private List<String> followUpQuestions = new ArrayList<>();
 
-    /** 출처·근거 메모 (어떤 영상/자료에서 자주 나온 주제인지) */
-    @Column(length = 300)
+    /** 출처·근거 메모 (어떤 영상/자료에서 자주 나온 주제인지). 링크가 여러 개라 길이 제한 없이 text 로 둔다 */
+    @Column(columnDefinition = "text")
     private String source;
 
     /** 시드 내용 지문. 시드 파일이 바뀌었을 때만 DB 를 갱신하려고 저장한다 */

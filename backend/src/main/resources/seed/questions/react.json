@@ -275,7 +275,7 @@
       "검색어가 바뀔 때마다 요청을 보낼 때 race condition은 어떻게 막으시나요?",
       "useEffect가 필요 없는 경우에는 어떤 것들이 있나요?"
     ],
-    "source": "자주 나오는 React 면접 질문 (react.dev 공식 문서 기준)"
+    "source": "자주 나오는 React 면접 질문 (react.dev 공식 문서 기준) / YouTube: [프론트엔드 면접] 이거 모르면 아무리 준비해도 면접 탈락합니다 | 개발자 취업 알려주는 채드 https://www.youtube.com/watch?v=0mjOySRBDy8"
   },
   {
     "code": "REACT-006",
@@ -1094,5 +1094,574 @@
       "렌더 중에 ref.current를 읽으면 왜 문제가 되나요?"
     ],
     "source": "자주 나오는 React 면접 질문 (react.dev 공식 문서 기준)"
+  },
+  {
+    "code": "REACT-020",
+    "category": "REACT",
+    "topic": "React를 선택한 이유",
+    "difficulty": 1,
+    "interviewerQuestion": "프로젝트에서 React를 쓰셨던데요, 왜 React를 선택하셨나요? 다른 선택지와 비교해서 어떤 점이 좋았는지, 그리고 상태 관리나 테스트는 어떻게 하셨는지도 이어서 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "상태가 바뀌면 UI를 선언적으로 다시 그려 주는 컴포넌트 모델 덕분에 복잡한 화면을 재사용 가능한 단위로 나누기 쉽고, 생태계와 채용 시장이 넓다는 점을 프로젝트 요구와 연결해 설명한다",
+        "correct": true
+      },
+      {
+        "text": "React는 Virtual DOM을 쓰기 때문에 어떤 경우에도 직접 DOM을 조작하는 것보다 항상 빠르다",
+        "correct": false
+      },
+      {
+        "text": "React는 라우팅, 상태 관리, 데이터 페칭, 테스트 도구가 모두 내장된 풀 프레임워크라 별도 라이브러리가 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "React는 양방향 데이터 바인딩을 기본으로 해서 폼 입력과 상태가 자동으로 동기화된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "React의 핵심 가치는 선언적 UI와 컴포넌트 단위 재사용이며, 넓은 생태계가 장점입니다. Virtual DOM이 항상 직접 조작보다 빠른 것은 아니고, React는 UI 라이브러리라 라우팅·서버 상태 등은 별도 라이브러리를 고르며, 데이터 흐름은 단방향입니다.",
+    "modelAnswer": "React를 고른 가장 큰 이유는 상태만 바꾸면 화면은 React가 맞춰 그려 주는 선언적 방식이라, DOM을 직접 조작할 때보다 화면 상태가 꼬이는 버그가 훨씬 줄어든다는 점이었습니다. 화면을 컴포넌트로 쪼개 재사용할 수 있어 관리자 페이지처럼 비슷한 폼과 테이블이 반복되는 화면에 잘 맞았고, TanStack Query나 React Hook Form 같은 검증된 라이브러리와 자료가 많은 생태계도 팀 규모가 작은 상황에서 중요했습니다. 다만 Virtual DOM이 무조건 빠르다기보다는 적당한 성능을 유지하면서 개발 생산성을 얻는 쪽이라고 생각합니다. 상태는 서버 데이터는 TanStack Query로, 화면 전용 상태는 useState와 Zustand로 나눴고, 테스트는 핵심 유틸 함수는 단위 테스트, 저장 흐름은 React Testing Library로 사용자 동작 기준 테스트를 작성했습니다.",
+    "keywordGroups": [
+      [
+        "선언적",
+        "declarative"
+      ],
+      [
+        "컴포넌트",
+        "component"
+      ],
+      [
+        "재사용",
+        "reuse"
+      ],
+      [
+        "생태계",
+        "커뮤니티",
+        "ecosystem"
+      ],
+      [
+        "상태 관리",
+        "state"
+      ]
+    ],
+    "followUps": [
+      "Vue나 Svelte와 비교했을 때 React의 단점은 무엇이라고 생각하시나요?",
+      "상태 관리는 어떤 기준으로 나누셨나요?",
+      "테스트는 어떤 범위까지, 어떤 도구로 작성하셨나요?"
+    ],
+    "source": "YouTube: 11년차 개발자가 말하는 기술면접, 결국 붙는 사람은 이렇게 준비합니다 | 개발자 취업 알려주는 채드 https://www.youtube.com/watch?v=ZZoYwo7qZoc / 웹 조사: front-interview-questions-archive 리액트를 사용하는 이유는 무엇인가요? (https://github.com/dev-junehee/front-interview-questions-archive)"
+  },
+  {
+    "code": "REACT-021",
+    "category": "REACT",
+    "topic": "useEffect vs useLayoutEffect",
+    "difficulty": 2,
+    "interviewerQuestion": "useEffect 말고 useLayoutEffect라는 훅도 있는데요, 둘의 실행 시점이 어떻게 다르고, 어떤 상황에서 useLayoutEffect를 쓰셔야 하는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "useLayoutEffect는 DOM 변경 후 브라우저가 화면을 그리기 전에 동기적으로 실행되고, useEffect는 보통 페인트 이후 실행된다. 그래서 레이아웃을 측정해 위치를 바로 잡아야 깜빡임이 없을 때만 useLayoutEffect를 쓴다",
+        "correct": true
+      },
+      {
+        "text": "useLayoutEffect는 렌더 함수가 실행되기 전에 호출되므로 초기 state를 계산할 때 쓴다",
+        "correct": false
+      },
+      {
+        "text": "useLayoutEffect가 useEffect보다 항상 빠르므로 성능을 위해 기본으로 useLayoutEffect를 쓰는 것이 좋다",
+        "correct": false
+      },
+      {
+        "text": "useEffect는 서버 렌더링 중에도 실행되고 useLayoutEffect는 클라이언트에서만 실행된다는 것이 유일한 차이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "useLayoutEffect는 커밋 후 페인트 전에 동기 실행되어 화면 그리기를 막기 때문에, 측정·위치 조정처럼 깜빡임을 피해야 할 때만 씁니다. 렌더 전에 실행되지 않고, 무거운 작업을 넣으면 오히려 화면이 늦게 그려지며, 두 훅 모두 서버 렌더링 중에는 실행되지 않습니다.",
+    "modelAnswer": "둘 다 렌더 결과가 DOM에 반영된 뒤 실행되지만, useLayoutEffect는 브라우저가 화면을 그리기 전에 동기적으로 실행되고 useEffect는 일반적으로 화면이 그려진 뒤에 실행됩니다. 그래서 툴팁이나 드롭다운을 띄울 때 요소의 크기를 측정해서 위치를 다시 잡는 경우 useEffect를 쓰면 잘못된 위치에 한 번 그려졌다가 옮겨지는 깜빡임이 보이는데, useLayoutEffect를 쓰면 측정과 재배치가 페인트 전에 끝나 사용자는 최종 위치만 보게 됩니다. 대신 useLayoutEffect 안의 코드와 거기서 일으킨 상태 업데이트가 끝날 때까지 화면 그리기가 막히기 때문에, 데이터 요청이나 구독 같은 일반 작업은 useEffect에 두는 게 원칙입니다. 저는 기본은 useEffect로 쓰고, 실제로 깜빡임이 보일 때만 useLayoutEffect로 바꿉니다.",
+    "keywordGroups": [
+      [
+        "uselayouteffect"
+      ],
+      [
+        "페인트",
+        "paint",
+        "화면을 그리기 전",
+        "그리기 전"
+      ],
+      [
+        "동기",
+        "synchronous"
+      ],
+      [
+        "측정",
+        "레이아웃",
+        "위치"
+      ],
+      [
+        "깜빡임",
+        "flicker"
+      ]
+    ],
+    "followUps": [
+      "Next.js 같은 서버 렌더링 환경에서 useLayoutEffect를 쓸 때는 무엇을 주의해야 하나요?",
+      "useInsertionEffect는 어떤 용도로 만들어진 훅인가요?"
+    ],
+    "source": "웹 조사: front-interview-questions-archive useEffect와 useLayoutEffect의 차이점 (https://github.com/dev-junehee/front-interview-questions-archive) / React 공식 문서 useLayoutEffect (https://ko.react.dev/reference/react/useLayoutEffect)"
+  },
+  {
+    "code": "REACT-022",
+    "category": "REACT",
+    "topic": "Fragment와 JSX 루트",
+    "difficulty": 1,
+    "interviewerQuestion": "JSX를 반환할 때 최상위 요소를 하나로 감싸야 하잖아요. 왜 그래야 하는지, 그리고 React.Fragment를 쓰면 div로 감싸는 것과 무엇이 다른지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "JSX는 결국 하나의 값(React 엘리먼트)으로 변환되는 표현식이라 하나로 묶어야 하며, Fragment는 실제 DOM 노드를 만들지 않고 자식들을 묶어 주므로 불필요한 래퍼 div가 생기지 않는다",
+        "correct": true
+      },
+      {
+        "text": "Fragment는 div와 똑같이 DOM에 그려지지만 스타일을 적용할 수 없는 태그다",
+        "correct": false
+      },
+      {
+        "text": "최상위를 하나로 감싸야 하는 이유는 React가 HTML 표준상 루트 요소가 하나여야 하기 때문이며, Fragment는 이를 우회하려고 숨겨진 span을 만든다",
+        "correct": false
+      },
+      {
+        "text": "축약형 <></>에도 key 속성을 줄 수 있으므로 리스트 렌더링에서도 항상 축약형을 쓰면 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "JSX는 React.createElement(또는 jsx) 호출 하나로 변환되기 때문에 여러 형제를 그대로 반환할 수 없습니다. Fragment는 DOM 노드를 만들지 않으며, 축약형 <></>에는 key를 줄 수 없어 리스트에서는 <Fragment key>를 써야 합니다.",
+    "modelAnswer": "JSX는 컴파일되면 함수 호출 하나로 바뀌는 표현식이라 함수가 값 두 개를 동시에 반환할 수 없듯이 형제 요소를 그대로 여러 개 반환할 수 없고, 그래서 하나의 루트로 묶어야 합니다. 이때 div로 감싸면 실제 DOM에 의미 없는 div가 생겨서 table의 tr 안이나 flex, grid 레이아웃에서 구조와 스타일이 깨질 수 있습니다. Fragment는 묶는 역할만 하고 DOM에는 아무것도 남기지 않아서, 예를 들어 td 여러 개를 반환하는 컴포넌트에 쓰면 표 구조가 그대로 유지됩니다. 평소에는 축약형 <></>를 쓰지만, map으로 Fragment를 여러 개 만들 때는 key가 필요해서 <Fragment key={id}>로 씁니다.",
+    "keywordGroups": [
+      [
+        "fragment",
+        "프래그먼트"
+      ],
+      [
+        "dom 노드",
+        "dom에",
+        "래퍼",
+        "wrapper"
+      ],
+      [
+        "하나의",
+        "단일",
+        "루트"
+      ],
+      [
+        "key"
+      ],
+      [
+        "<></>",
+        "축약"
+      ]
+    ],
+    "followUps": [
+      "컴포넌트가 배열을 반환하는 것과 Fragment를 반환하는 것은 어떻게 다른가요?",
+      "불필요한 div가 많아지면 실제로 어떤 문제가 생기나요?"
+    ],
+    "source": "웹 조사: front-interview-questions-archive React.Fragment에 대해 설명해 주세요 (https://github.com/dev-junehee/front-interview-questions-archive) / tech-interview-for-developer React Fragment (https://github.com/gyoogle/tech-interview-for-developer)"
+  },
+  {
+    "code": "REACT-023",
+    "category": "REACT",
+    "topic": "클래스 컴포넌트·PureComponent와 함수 컴포넌트",
+    "difficulty": 2,
+    "interviewerQuestion": "요즘은 대부분 함수 컴포넌트를 쓰지만, 레거시 코드에서는 클래스 컴포넌트를 만나기도 하잖아요. PureComponent가 무엇인지, 그리고 함수 컴포넌트에서는 같은 역할을 무엇이 하는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "PureComponent는 shouldComponentUpdate에서 props와 state를 얕은 비교해 바뀌지 않았으면 리렌더를 건너뛰는 클래스 컴포넌트이고, 함수 컴포넌트에서는 React.memo가 props에 대해 같은 역할을 한다",
+        "correct": true
+      },
+      {
+        "text": "PureComponent는 부수 효과(side effect)를 가질 수 없는 컴포넌트로, 내부에서 API를 호출하면 에러가 난다",
+        "correct": false
+      },
+      {
+        "text": "PureComponent는 props를 깊은 비교하므로 중첩 객체를 직접 수정해도 변경을 정확히 감지한다",
+        "correct": false
+      },
+      {
+        "text": "함수 컴포넌트는 항상 순수 함수라서 React가 자동으로 메모이제이션하므로 React.memo가 필요 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "PureComponent는 얕은 비교로 리렌더를 건너뛰는 최적화용 클래스이며, 깊은 비교를 하지 않기 때문에 객체를 직접 수정하면 변경을 놓칩니다. 함수 컴포넌트는 기본적으로 부모가 렌더되면 함께 렌더되므로 필요할 때 React.memo로 감싸야 하며(React Compiler 도입 시 자동화 가능), 부수 효과 금지와는 관계가 없습니다.",
+    "modelAnswer": "PureComponent는 shouldComponentUpdate를 직접 구현하지 않아도 이전과 다음 props, state를 얕은 비교해서 달라진 게 없으면 리렌더를 건너뛰는 클래스 컴포넌트입니다. 얕은 비교라서 배열이나 객체를 직접 수정해 참조가 그대로면 변경을 놓치고, 반대로 매 렌더마다 새 객체나 함수를 props로 넘기면 비교가 항상 실패해서 효과가 없습니다. 함수 컴포넌트에서는 React.memo가 props에 대해 같은 역할을 하고, 넘기는 객체와 함수의 참조를 유지하려고 useMemo와 useCallback을 함께 씁니다. 함수 컴포넌트가 주류가 된 이유는 훅으로 상태와 생명주기 로직을 관심사별로 묶고 커스텀 훅으로 재사용하기 쉬워서이고, 클래스는 this 바인딩이나 생명주기 메서드에 로직이 흩어지는 문제가 있었습니다. 지금도 에러 바운더리는 클래스로만 만들 수 있어서 그 부분은 클래스 문법을 알아야 합니다.",
+    "keywordGroups": [
+      [
+        "purecomponent"
+      ],
+      [
+        "얕은 비교",
+        "shallow"
+      ],
+      [
+        "shouldcomponentupdate"
+      ],
+      [
+        "react.memo",
+        "memo"
+      ],
+      [
+        "훅",
+        "hook"
+      ]
+    ],
+    "followUps": [
+      "componentDidMount, componentDidUpdate, componentWillUnmount는 훅으로 어떻게 옮기시나요?",
+      "React Compiler가 도입되면 memo나 useCallback을 직접 쓰는 일이 어떻게 달라지나요?"
+    ],
+    "source": "웹 조사: front-interview-questions-archive Pure Component에 대해 설명해 주세요 (https://github.com/dev-junehee/front-interview-questions-archive)"
+  },
+  {
+    "code": "REACT-024",
+    "category": "REACT",
+    "topic": "Suspense와 Error Boundary",
+    "difficulty": 2,
+    "interviewerQuestion": "로딩 화면과 에러 화면을 처리할 때 Suspense와 Error Boundary를 쓰는 방식이 있는데요, 각각 무엇을 처리하는지, 그리고 컴포넌트마다 isLoading, isError로 분기하는 방식과 비교해서 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "Suspense는 자식이 준비되지 않아 일시 중단되면 가장 가까운 경계의 fallback을 보여 주고, Error Boundary는 렌더링 중 발생한 에러를 잡아 대체 UI를 보여 준다. 로딩·에러 처리를 컴포넌트 밖 경계로 빼서 컴포넌트는 성공 상태만 다루게 된다",
+        "correct": true
+      },
+      {
+        "text": "Suspense는 useEffect 안에서 fetch를 호출하기만 하면 자동으로 로딩 상태를 감지해 fallback을 보여 준다",
+        "correct": false
+      },
+      {
+        "text": "Error Boundary는 이벤트 핸들러와 setTimeout 안에서 던진 에러까지 모두 잡아 준다",
+        "correct": false
+      },
+      {
+        "text": "Error Boundary는 useErrorBoundary라는 기본 훅으로 함수 컴포넌트에서 바로 만들 수 있다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Suspense는 lazy, use(promise), Suspense를 지원하는 데이터 라이브러리처럼 '중단'을 알리는 소스에만 반응하며, useEffect 안의 일반 fetch는 감지하지 못합니다. Error Boundary는 렌더링·생명주기 중 에러만 잡고 이벤트 핸들러나 비동기 콜백 에러는 잡지 못하며, React 자체에는 훅 버전이 없어 클래스나 react-error-boundary 같은 라이브러리를 씁니다.",
+    "modelAnswer": "Suspense는 자식 컴포넌트가 아직 준비되지 않아 렌더링을 일시 중단하면 가장 가까운 Suspense 경계의 fallback을 대신 보여 주는 기능이고, Error Boundary는 하위 트리의 렌더링 중 에러를 잡아 앱 전체가 흰 화면이 되지 않도록 대체 UI를 보여 주는 컴포넌트입니다. 이 둘을 쓰면 로딩과 에러 처리를 컴포넌트 바깥의 경계로 옮길 수 있어서, 컴포넌트 안에서는 데이터가 있다고 가정하고 성공 화면만 작성하면 됩니다. 다만 Suspense는 React.lazy나 use, TanStack Query의 useSuspenseQuery처럼 중단을 지원하는 방식으로 데이터를 읽을 때만 동작하고, Error Boundary는 이벤트 핸들러나 setTimeout 안의 에러는 잡지 못해서 그런 에러는 try/catch로 따로 처리해야 합니다. 실무에서는 react-error-boundary 라이브러리로 재시도 버튼이 있는 에러 화면을 만들고, 섹션 단위로 경계를 나눠 한 영역이 실패해도 나머지는 보이도록 구성했습니다.",
+    "keywordGroups": [
+      [
+        "suspense",
+        "서스펜스"
+      ],
+      [
+        "fallback",
+        "폴백",
+        "대체 ui"
+      ],
+      [
+        "error boundary",
+        "에러 바운더리",
+        "errorboundary"
+      ],
+      [
+        "이벤트 핸들러",
+        "비동기",
+        "try/catch",
+        "try-catch"
+      ],
+      [
+        "선언적",
+        "경계",
+        "boundary"
+      ]
+    ],
+    "followUps": [
+      "Error Boundary가 클래스 컴포넌트로만 만들어지는 이유는 무엇인가요?",
+      "Suspense 경계를 너무 위에 두거나 너무 잘게 나누면 각각 어떤 문제가 생기나요?"
+    ],
+    "source": "웹 조사: velog [10분 테코톡] 서스펜스와 에러바운더리 (https://velog.io/@hyeon9782/10분-테코톡-서스펜스와-에러바운더리)"
+  },
+  {
+    "code": "REACT-025",
+    "category": "REACT",
+    "topic": "state 불변성",
+    "difficulty": 1,
+    "interviewerQuestion": "React에서 state가 객체나 배열이면 직접 수정하지 말고 새로 만들어서 set 하라고 하잖아요. 왜 불변성을 지켜야 하는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "React는 이전 state와 새 state를 Object.is로 비교해 변경을 판단하므로, 객체를 직접 수정하면 참조가 같아 리렌더가 일어나지 않거나 memo 최적화가 깨질 수 있다",
+        "correct": true
+      },
+      {
+        "text": "state 객체를 직접 수정하면 React가 자동으로 깊은 비교를 해서 리렌더하므로 문제는 없고, 불변성은 코드 스타일 권장일 뿐이다",
+        "correct": false
+      },
+      {
+        "text": "불변성을 지키는 이유는 자바스크립트 객체가 기본적으로 읽기 전용이라 직접 수정하면 에러가 나기 때문이다",
+        "correct": false
+      },
+      {
+        "text": "state를 직접 수정해도 리렌더는 정상적으로 되지만, 메모리 사용량이 늘어나는 문제만 있다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "React는 state 변경을 참조 비교(Object.is)로 판단합니다. 같은 객체를 수정해서 다시 넣으면 변경이 없다고 보고 렌더를 건너뛸 수 있고, React.memo나 의존성 배열 비교도 참조 기준이라 잘못 동작합니다. 자동 깊은 비교는 하지 않습니다.",
+    "modelAnswer": "React는 setState로 받은 새 값을 이전 값과 Object.is로 비교해서, 참조가 같으면 바뀐 게 없다고 보고 리렌더를 건너뛸 수 있습니다. 그래서 user.name = 'kim'처럼 객체를 직접 바꾼 뒤 setUser(user)를 하면 참조가 같아 화면이 갱신되지 않거나, 다른 이유로 렌더될 때 뒤늦게 반영되는 이상한 버그가 생깁니다. 또 React.memo, useMemo, useEffect 의존성 배열도 모두 참조 비교라서 불변성을 지켜야 최적화와 effect가 의도대로 동작합니다. 그래서 {...user, name}이나 배열의 map, filter, 스프레드로 새 객체를 만들어 넘기고, 중첩이 깊어서 코드가 복잡해지면 Immer를 써서 수정하듯 작성하되 결과는 새 객체로 만들어지게 합니다.",
+    "keywordGroups": [
+      [
+        "불변성",
+        "immutability",
+        "불변"
+      ],
+      [
+        "참조",
+        "reference"
+      ],
+      [
+        "object.is",
+        "비교"
+      ],
+      [
+        "리렌더",
+        "렌더링",
+        "re-render"
+      ],
+      [
+        "스프레드",
+        "spread",
+        "새 객체",
+        "immer"
+      ]
+    ],
+    "followUps": [
+      "배열 state에 아이템을 추가·삭제·수정할 때 각각 어떤 메서드를 쓰시나요?",
+      "Immer는 어떤 원리로 불변 업데이트를 만들어 주나요?"
+    ],
+    "source": "웹 조사: React 공식 문서 객체 State 업데이트하기 (https://ko.react.dev/learn/updating-objects-in-state) / fatalism-developer.tistory (https://fatalism-developer.tistory.com/123)"
+  },
+  {
+    "code": "REACT-026",
+    "category": "REACT",
+    "topic": "Props Drilling과 해결 방법",
+    "difficulty": 2,
+    "interviewerQuestion": "컴포넌트 트리가 깊어지면 중간 컴포넌트는 쓰지도 않는 props를 계속 내려줘야 하는 경우가 생기잖아요. 이 props drilling을 어떻게 해결하시는지, 방법별로 언제 쓰시는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "상황에 따라 컴포넌트 합성(children 전달)으로 중간 단계를 없애거나, 여러 깊이에서 공유하는 값은 Context, 자주 바뀌는 전역 상태는 상태 관리 라이브러리로 해결하며, 두세 단계 전달은 그대로 두는 것이 더 명확할 수 있다",
+        "correct": true
+      },
+      {
+        "text": "props drilling은 성능 문제이므로 무조건 모든 상태를 전역 스토어로 옮겨야 한다",
+        "correct": false
+      },
+      {
+        "text": "Context를 쓰면 값을 구독하는 컴포넌트만 정확히 리렌더되므로 자주 바뀌는 상태도 Context에 넣는 것이 가장 좋다",
+        "correct": false
+      },
+      {
+        "text": "props drilling은 React 18부터 자동으로 최적화되어 더 이상 고려할 필요가 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "props drilling은 주로 유지보수성 문제이고, 깊이와 공유 범위에 맞춰 합성·Context·상태 라이브러리를 고르는 것이 핵심입니다. Context는 value가 바뀌면 그 Context를 쓰는 모든 컴포넌트가 리렌더되므로 자주 바뀌는 상태에는 부적합할 수 있고, 무조건 전역화하면 오히려 데이터 흐름 추적이 어려워집니다.",
+    "modelAnswer": "props drilling은 중간 컴포넌트가 자기는 쓰지 않는 값을 전달만 하느라 결합이 생기고, props 이름 하나 바꾸려 해도 여러 파일을 고쳐야 한다는 유지보수 문제입니다. 먼저 컴포넌트 합성을 고려하는데, 부모가 깊은 곳의 컴포넌트를 직접 만들어 children으로 넘기면 중간 레이아웃 컴포넌트는 데이터를 몰라도 됩니다. 테마나 로그인 사용자처럼 여러 깊이에서 읽지만 자주 바뀌지 않는 값은 Context로 공유하고, 장바구니처럼 자주 바뀌고 여러 화면에서 쓰는 상태는 selector로 필요한 조각만 구독할 수 있는 Zustand 같은 라이브러리를 씁니다. 다만 두세 단계 정도의 전달은 데이터 흐름이 눈에 보여서 오히려 낫다고 생각해서, 불편함이 실제로 생길 때 단계적으로 바꾸는 편입니다.",
+    "keywordGroups": [
+      [
+        "props drilling",
+        "프롭스 드릴링",
+        "prop drilling"
+      ],
+      [
+        "합성",
+        "composition",
+        "children"
+      ],
+      [
+        "context",
+        "컨텍스트"
+      ],
+      [
+        "zustand",
+        "redux",
+        "상태 관리 라이브러리",
+        "전역 상태"
+      ],
+      [
+        "유지보수",
+        "결합"
+      ]
+    ],
+    "followUps": [
+      "Context value로 매번 새 객체를 넘기면 어떤 문제가 생기고 어떻게 막으시나요?",
+      "상태를 사용하는 곳 가까이에 두는 colocation은 어떤 장점이 있나요?"
+    ],
+    "source": "웹 조사: velog [기술면접] 상태관리와 Props Drilling (https://velog.io/@ahsy92/기술면접-상태관리와-Props-Drilling)"
+  },
+  {
+    "code": "REACT-027",
+    "category": "REACT",
+    "topic": "하이드레이션 에러 트러블슈팅",
+    "difficulty": 3,
+    "interviewerQuestion": "Next.js로 작업하다 보면 hydration 관련 에러를 한 번쯤 보게 되는데요, 하이드레이션이 무엇이고, 불일치 에러가 왜 나며 어떻게 해결하셨는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "하이드레이션은 서버가 만든 HTML에 클라이언트 React가 같은 트리를 렌더해 이벤트를 연결하는 과정이며, 서버와 클라이언트의 첫 렌더 결과가 다르면 불일치가 난다. 렌더 중 Date·랜덤 값·window 접근, 잘못된 HTML 중첩 등이 원인이고 브라우저 전용 값은 마운트 이후 useEffect에서 반영한다",
+        "correct": true
+      },
+      {
+        "text": "하이드레이션은 서버에서 받은 JSON 데이터를 클라이언트 상태에 복사하는 과정이라, 불일치 에러는 API 응답 형식이 바뀌었을 때만 발생한다",
+        "correct": false
+      },
+      {
+        "text": "불일치 에러는 경고일 뿐 화면 결과에는 아무 영향이 없으므로, suppressHydrationWarning을 최상위에 붙여 모두 숨기는 것이 정석이다",
+        "correct": false
+      },
+      {
+        "text": "렌더 함수 안에서 typeof window !== 'undefined'로 분기해 서버와 클라이언트에서 다른 JSX를 반환하는 것이 불일치를 막는 권장 방법이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "하이드레이션은 서버 HTML과 클라이언트 첫 렌더 결과가 같다는 전제로 이벤트를 붙이는 과정이라, 렌더 중 환경에 따라 다른 값을 쓰면 불일치가 납니다. typeof window 분기는 오히려 서버/클라이언트 결과를 다르게 만드는 대표 원인이고, suppressHydrationWarning은 한 요소의 텍스트 차이를 의도적으로 허용할 때만 좁게 쓰는 탈출구입니다.",
+    "modelAnswer": "하이드레이션은 서버가 미리 렌더링해 보낸 HTML 위에서 클라이언트 React가 같은 컴포넌트를 다시 렌더링해 보고, 결과가 같다는 전제로 이벤트 핸들러와 상태를 연결해 인터랙티브하게 만드는 과정입니다. 그래서 서버와 클라이언트의 첫 렌더 결과가 다르면 불일치 에러가 나는데, 렌더 중에 new Date()나 Math.random()을 쓰거나, localStorage·window 값을 바로 읽거나, p 태그 안에 div를 넣는 잘못된 중첩, 서버와 브라우저의 시간대 차이로 날짜 포맷이 달라지는 경우가 흔한 원인입니다. 저는 로그인 여부를 localStorage에서 읽어 헤더를 다르게 그리다가 이 에러를 겪었고, 첫 렌더는 서버와 같게 두고 useEffect에서 마운트된 뒤 값을 읽어 상태를 갱신하는 방식으로 고쳤습니다. 꼭 클라이언트에서만 그려야 하는 컴포넌트는 next/dynamic의 ssr: false로 분리하고, 시간 표시처럼 차이가 불가피한 텍스트만 suppressHydrationWarning을 좁게 씁니다.",
+    "keywordGroups": [
+      [
+        "하이드레이션",
+        "hydration"
+      ],
+      [
+        "불일치",
+        "mismatch"
+      ],
+      [
+        "서버",
+        "ssr",
+        "server"
+      ],
+      [
+        "useeffect",
+        "마운트"
+      ],
+      [
+        "date",
+        "window",
+        "localstorage",
+        "random"
+      ]
+    ],
+    "followUps": [
+      "Server Component와 'use client' 컴포넌트 중 어느 쪽이 하이드레이션 대상인가요?",
+      "브라우저 확장 프로그램 때문에 생기는 불일치는 어떻게 구분하시나요?"
+    ],
+    "source": "웹 조사: velog sue77 [Next.js] Hydration이란? (https://velog.io/@sue77/Next.js-Hydration이란) / 인프런 Q&A v15 업데이트 이후 하이드레이션 오류 (https://www.inflearn.com/community/questions/1414065/v15-업데이트-이후-하이드레이션-오류-발생)"
+  },
+  {
+    "code": "REACT-028",
+    "category": "REACT",
+    "topic": "낙관적 업데이트",
+    "difficulty": 2,
+    "interviewerQuestion": "좋아요 버튼처럼 바로 반응해야 하는 기능에서 서버 응답을 기다리지 않고 화면을 먼저 바꾸는 낙관적 업데이트를 해 보셨나요? 어떻게 구현하고, 실패하면 어떻게 처리하시는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "요청 전에 진행 중인 refetch를 취소하고 이전 캐시를 스냅샷으로 저장한 뒤 캐시를 예상 결과로 먼저 갱신하고, 실패하면 스냅샷으로 롤백하며, 끝나면 서버 데이터로 다시 동기화(invalidate)한다",
+        "correct": true
+      },
+      {
+        "text": "낙관적 업데이트는 서버 요청을 아예 보내지 않고 클라이언트 상태만 바꾸는 방식이다",
+        "correct": false
+      },
+      {
+        "text": "낙관적 업데이트를 하면 서버 응답과 상관없이 화면 값이 최종 결과이므로 실패 처리나 재조회가 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "낙관적 업데이트는 결제나 송금처럼 실패하면 안 되는 중요한 작업에 가장 적합하다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "낙관적 업데이트는 요청은 그대로 보내되 성공을 가정해 UI를 먼저 바꾸고, 실패 시 롤백하고 완료 후 서버 값으로 맞추는 것이 핵심입니다. 실패 가능성이 낮고 되돌려도 큰 문제가 없는 작업에 적합하며, 결제처럼 결과가 확정되어야 하는 작업에는 쓰지 않습니다.",
+    "modelAnswer": "낙관적 업데이트는 요청이 대부분 성공한다고 보고, 응답을 기다리지 않고 화면을 먼저 바꿔서 체감 속도를 높이는 방식입니다. TanStack Query에서는 useMutation의 onMutate에서 먼저 cancelQueries로 진행 중인 조회를 취소해 낙관적 값이 덮어씌워지지 않게 하고, getQueryData로 이전 값을 스냅샷으로 저장한 뒤 setQueryData로 좋아요 수와 상태를 먼저 바꿉니다. 요청이 실패하면 onError에서 저장해 둔 스냅샷으로 되돌리고 토스트로 알려 주며, onSettled에서 invalidateQueries로 서버 값과 다시 맞춥니다. React 19에서는 useOptimistic 훅으로 비슷한 흐름을 Actions와 함께 구현할 수 있습니다. 다만 결제처럼 실패하면 사용자에게 잘못된 정보를 준 셈이 되는 작업에는 쓰지 않고, 좋아요나 북마크처럼 되돌려도 괜찮은 곳에만 적용합니다.",
+    "keywordGroups": [
+      [
+        "낙관적",
+        "optimistic"
+      ],
+      [
+        "롤백",
+        "rollback",
+        "되돌"
+      ],
+      [
+        "스냅샷",
+        "snapshot",
+        "이전 값"
+      ],
+      [
+        "onmutate",
+        "setquerydata",
+        "캐시"
+      ],
+      [
+        "invalidate",
+        "재조회",
+        "동기화"
+      ]
+    ],
+    "followUps": [
+      "좋아요를 빠르게 여러 번 누르면 요청 순서 때문에 어떤 문제가 생길 수 있고 어떻게 막으시나요?",
+      "useOptimistic은 TanStack Query 방식과 무엇이 다른가요?"
+    ],
+    "source": "웹 조사: velog chaeerim Optimistic Update로 UX 개선하기 with Tanstack Query (https://velog.io/@chaeerim/Optimistic-Update로-UX-개선하기-with-Tanstack-Query) / TanStack Query 공식 문서 Optimistic Updates (https://tanstack.com/query/v5/docs/react/guides/optimistic-updates)"
+  },
+  {
+    "code": "REACT-029",
+    "category": "REACT",
+    "topic": "React 컴포넌트 테스트 (React Testing Library)",
+    "difficulty": 2,
+    "interviewerQuestion": "React 컴포넌트 테스트를 작성해 보셨나요? React Testing Library를 쓴다면 무엇을 기준으로 테스트하는지, 그리고 API 호출이 있는 컴포넌트는 어떻게 테스트하시는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "내부 state나 구현이 아니라 사용자가 보는 화면과 상호작용을 기준으로, role·label 등 접근성 기반 쿼리로 요소를 찾고 user-event로 조작한 뒤 결과를 검증하며, API는 MSW나 jest.fn/vi.fn 목으로 대체한다",
+        "correct": true
+      },
+      {
+        "text": "컴포넌트의 내부 state 값과 호출된 훅의 순서를 직접 검사하는 것이 가장 신뢰도 높은 테스트다",
+        "correct": false
+      },
+      {
+        "text": "getBy 쿼리는 요소가 없으면 null을 반환하므로 '없음'을 검증할 때 getBy를 쓴다",
+        "correct": false
+      },
+      {
+        "text": "비동기로 나타나는 요소는 getBy로 찾으면 React Testing Library가 자동으로 기다려 준다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "RTL의 철학은 구현 세부가 아닌 사용자 관점 검증입니다. getBy는 없으면 에러를 던지고, 없음을 검증할 때는 queryBy(없으면 null)를, 비동기로 나타나는 요소는 Promise를 반환하는 findBy나 waitFor를 씁니다.",
+    "modelAnswer": "React Testing Library는 내부 state나 메서드가 아니라 사용자가 실제로 보는 화면과 행동을 기준으로 테스트하라는 철학이라, 리팩터링으로 구현이 바뀌어도 동작이 같으면 테스트가 깨지지 않습니다. 그래서 요소는 getByRole('button', { name: '저장' })이나 getByLabelText처럼 사용자가 인식하는 방식으로 찾고, user-event로 입력과 클릭을 한 뒤 화면에 결과 문구가 보이는지 검증합니다. 쿼리는 있어야 하는 요소는 getBy, 없음을 확인할 때는 queryBy, 비동기로 나타나는 요소는 findBy로 구분해서 씁니다. API 호출은 MSW로 네트워크 레벨에서 가짜 응답을 주면 실제 fetch 코드를 그대로 통과시킬 수 있어서, 저장 성공과 실패 시 메시지가 다르게 뜨는지를 각각 테스트했습니다.",
+    "keywordGroups": [
+      [
+        "testing library",
+        "rtl",
+        "react testing library"
+      ],
+      [
+        "사용자 관점",
+        "사용자",
+        "구현 세부"
+      ],
+      [
+        "getbyrole",
+        "role",
+        "접근성"
+      ],
+      [
+        "user-event",
+        "userevent",
+        "fireevent"
+      ],
+      [
+        "msw",
+        "mock",
+        "목"
+      ]
+    ],
+    "followUps": [
+      "getBy, queryBy, findBy는 각각 언제 쓰나요?",
+      "단위 테스트, 통합 테스트, E2E 테스트의 비중은 어떻게 가져가시나요?"
+    ],
+    "source": "웹 조사: velog React Testing Library 라는 도구에 대해 알아보자 (https://velog.io/@jeong_lululala/React-Testing-Library-라는-도구에-대해-알아보자) / velog dongha1992 React Testing (https://velog.io/@dongha1992/React-Testing)"
   }
 ]
