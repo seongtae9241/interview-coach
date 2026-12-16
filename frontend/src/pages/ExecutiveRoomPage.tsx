@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { api, errorMessage } from '../api/client'
+import { api, ApiError, errorMessage, UPSTREAM_INTERRUPTED } from '../api/client'
 import type { ExecutiveAttempt, ExecutiveEvaluation, ExecutiveInterview, ExecutiveReport, ExecutiveTurn } from '../api/types'
 import { EstimatedProgress, PageLoading } from '../components/ProgressBar'
 import { formatSeconds, useSpeechRecognition, useSpeechSynthesis } from '../components/useSpeech'
@@ -16,6 +16,36 @@ const LONG_ANSWER_SECONDS = 120
 const TTS_STORAGE_KEY = 'exec.readQuestionAloud'
 
 type Working = 'answer' | 'next' | 'finish' | null
+
+/** 응답만 끊기고 서버는 평가를 계속하고 있을 수 있는 실패: 연결 끊김, 앞단 프록시의 HTML 오류, "앞선 답변 평가 중" */
+function mayStillBeProcessing(error: unknown) {
+  return !(error instanceof ApiError) || error.code === UPSTREAM_INTERRUPTED || error.code === 'EXECUTIVE_BUSY'
+}
+const RECOVERY_POLL_MS = 5000
+const RECOVERY_LIMIT_MS = 200_000 // 서버의 평가 잠금(3분)보다 조금 길게
+
+/**
+ * 요청을 보내고, 응답이 중간에 끊기면 같은 요청을 다시 보내지 않고 면접 상태를 다시 읽어 결과가 저장됐는지 확인한다.
+ * (다시 보내면 같은 답변이 재답변으로 한 번 더 저장돼 재답변 기회를 써 버린다)
+ */
+async function postAndConfirm(path: string, body: unknown, interviewId: number, isDone: (fresh: ExecutiveInterview) => boolean) {
+  try {
+    return await api.post<ExecutiveInterview>(path, body)
+  } catch (error) {
+    if (!mayStillBeProcessing(error)) throw error
+    const deadline = Date.now() + RECOVERY_LIMIT_MS
+    while (Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, RECOVERY_POLL_MS))
+      try {
+        const fresh = await api.get<ExecutiveInterview>(`/api/executive-interviews/${interviewId}`)
+        if (isDone(fresh)) return fresh
+      } catch {
+        // 아직 연결이 불안정하면 계속 기다린다
+      }
+    }
+    throw error
+  }
+}
 
 /**
  * 임원 면접실.
@@ -105,9 +135,11 @@ export function ExecutiveRoomPage() {
       setErrorText('답변을 입력해 주세요.')
       return
     }
+    const attemptsBefore = currentTurn.attempts.length
     const updated = await perform('answer', () =>
-      api.post<ExecutiveInterview>(`/api/executive-interviews/${interview.interviewId}/turns/${currentTurn.turnId}/answers`,
-        { answer: answerText, spoken }))
+      postAndConfirm(`/api/executive-interviews/${interview.interviewId}/turns/${currentTurn.turnId}/answers`,
+        { answer: answerText, spoken }, interview.interviewId,
+        (fresh) => (fresh.turns.find((turn) => turn.turnId === currentTurn.turnId)?.attempts.length ?? 0) > attemptsBefore))
     if (!updated) return // 실패하면 쓴 답변을 그대로 둔다
     setAnswerText('')
     setSpoken(false)
@@ -128,7 +160,8 @@ export function ExecutiveRoomPage() {
 
   const finish = () => {
     if (!interview.readyToFinish && !window.confirm('아직 남은 질문이 있습니다. 지금까지 답한 내용으로 면접을 끝낼까요?')) return
-    perform('finish', () => api.post<ExecutiveInterview>(`/api/executive-interviews/${interview.interviewId}/finish`))
+    perform('finish', () => postAndConfirm(`/api/executive-interviews/${interview.interviewId}/finish`, undefined,
+      interview.interviewId, (fresh) => fresh.status !== 'IN_PROGRESS'))
   }
 
   return (

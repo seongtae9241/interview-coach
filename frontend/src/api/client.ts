@@ -10,6 +10,9 @@ import type { ApiErrorBody } from './types'
  * - API 키 같은 비밀값은 프론트엔드에 절대 두지 않는다. AI 호출은 전부 백엔드가 한다.
  */
 
+/** 응답이 중간에 끊겼다는 표시 (서버가 아니라 앞단 프록시가 답했거나 연결이 끊김) */
+export const UPSTREAM_INTERRUPTED = 'UPSTREAM_INTERRUPTED'
+
 export class ApiError extends Error {
   constructor(public readonly status: number, public readonly code: string, message: string) {
     super(message)
@@ -51,7 +54,13 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     return undefined as T
   }
   const responseText = await response.text()
-  const parsedBody = responseText ? JSON.parse(responseText) : undefined
+  let parsedBody: unknown
+  try {
+    parsedBody = responseText ? JSON.parse(responseText) : undefined
+  } catch {
+    // 우리 서버는 항상 JSON 으로 답한다. HTML 이 왔다면 앞단 프록시(Render)가 대신 답한 것 (502 등): 서버는 요청을 계속 처리 중일 수 있다
+    throw new ApiError(response.status, UPSTREAM_INTERRUPTED, '서버와의 연결이 잠시 끊겼습니다. 잠시 후 다시 시도해 주세요.')
+  }
   if (!response.ok) {
     const errorBody = parsedBody as ApiErrorBody | undefined
     throw new ApiError(response.status, errorBody?.code ?? 'UNKNOWN', errorBody?.message ?? '요청을 처리하지 못했습니다.')
