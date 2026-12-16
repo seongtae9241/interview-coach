@@ -17,7 +17,8 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = "/home/user/interview-trainer/backend/src/main/resources/executive"
+# 입력(조사 중간 결과 JSON)은 이 스크립트와 같은 폴더에 둔다. 출력은 KB_OUT 환경 변수, 없으면 저장소의 리소스 폴더
+OUT = os.environ.get("KB_OUT") or os.path.join(HERE, "..", "..", "backend", "src", "main", "resources", "executive")
 VERSION = "2026-12-16"
 ACCESSED = "2026-12-16"
 
