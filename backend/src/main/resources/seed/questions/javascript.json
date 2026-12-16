@@ -2690,5 +2690,733 @@
       "React 컴포넌트에서 setInterval을 쓸 때는 어떤 점을 주의하시나요?"
     ],
     "source": "웹 조사: junh0328 prepare_frontend_interview (https://github.com/junh0328/prepare_frontend_interview) (타이머: 호출 스케줄링·타이머 함수 문항) / MDN setTimeout (https://developer.mozilla.org/ko/docs/Web/API/Window/setTimeout)"
+  },
+  {
+    "code": "JAVASCRIPT-050",
+    "category": "JAVASCRIPT",
+    "topic": "$(document).ready와 window.onload",
+    "difficulty": 1,
+    "interviewerQuestion": "jQuery 쓰실 때 $(document).ready를 많이 보셨을 텐데요, 이게 언제 실행되고 window.onload랑은 뭐가 다른지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "ready는 DOM 트리가 완성되면, onload는 이미지 등 리소스까지 다 받은 뒤 실행된다",
+        "correct": true
+      },
+      {
+        "text": "ready는 이미지와 CSS까지 모두 받은 뒤 실행되고, onload는 HTML 파싱이 시작되면 바로 실행된다",
+        "correct": false
+      },
+      {
+        "text": "둘은 실행 시점이 완전히 같고, jQuery를 쓰느냐 순수 JS를 쓰느냐의 문법 차이일 뿐이다",
+        "correct": false
+      },
+      {
+        "text": "window.onload는 여러 번 대입하면 모두 실행되지만, ready는 마지막에 등록한 것만 실행된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "ready는 DOM이 준비된 시점(DOMContentLoaded와 비슷한 시점)에 실행되므로 onload보다 빠릅니다. window.onload는 프로퍼티라 다시 대입하면 앞의 핸들러가 덮어써지고, ready는 여러 번 등록해도 모두 실행됩니다.",
+    "modelAnswer": "$(document).ready는 HTML을 다 읽어서 DOM 트리가 완성되면 실행되고, window.onload는 이미지나 iframe 같은 리소스까지 모두 받은 뒤에 실행되니까 ready가 더 빨리 실행됩니다. 그래서 버튼에 이벤트를 다는 것처럼 DOM만 있으면 되는 작업은 ready에 넣습니다. 또 window.onload는 한 번만 대입할 수 있어서 두 번 쓰면 앞의 것이 덮어써지지만, ready는 여러 번 등록해도 다 실행됩니다. 순수 자바스크립트에서는 document.addEventListener('DOMContentLoaded', ...)가 ready와 비슷한 역할이고, 요즘은 script에 defer를 붙여서 따로 감싸지 않기도 합니다.",
+    "keywordGroups": [
+      [
+        "dom 트리",
+        "dom"
+      ],
+      [
+        "이미지",
+        "리소스"
+      ],
+      [
+        "덮어써",
+        "한 번만"
+      ],
+      [
+        "domcontentloaded"
+      ]
+    ],
+    "followUps": [
+      "$(function(){ ... })은 무엇의 축약형인가요?",
+      "script 태그를 body 맨 아래에 두면 ready가 꼭 필요한가요?",
+      "이미지 크기를 읽어서 레이아웃을 계산해야 한다면 어느 쪽을 써야 하나요?"
+    ],
+    "source": "웹 조사: api.jquery.com (https://api.jquery.com/ready/), learn.jquery.com (https://learn.jquery.com/using-jquery-core/document-ready/)"
+  },
+  {
+    "code": "JAVASCRIPT-051",
+    "category": "JAVASCRIPT",
+    "topic": "jQuery 선택자와 jQuery 객체",
+    "difficulty": 1,
+    "interviewerQuestion": "jQuery에서 $('#id'), $('.class') 같은 선택자를 쓰잖아요. 이렇게 가져온 결과는 일반 DOM 요소와 어떻게 다른가요?",
+    "choices": [
+      {
+        "text": "jQuery 객체는 DOM 요소를 감싼 묶음이라 순수 DOM 속성은 [0]이나 get(0)으로 꺼내 쓴다",
+        "correct": true
+      },
+      {
+        "text": "$('#id')는 getElementById와 똑같이 순수 DOM 요소를 돌려주므로 .value를 바로 쓸 수 있다",
+        "correct": false
+      },
+      {
+        "text": "$('.class')는 일치하는 요소 중 첫 번째 하나만 담고, 나머지는 each로 따로 찾아야 한다",
+        "correct": false
+      },
+      {
+        "text": "선택 결과가 없으면 $()는 null을 반환하므로 메서드를 호출하면 바로 에러가 난다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "$()는 항상 jQuery 객체를 반환하고, 그 안에 일치한 DOM 요소들이 배열처럼 담깁니다. 결과가 없어도 길이 0인 jQuery 객체라 에러가 나지 않고, 존재 여부는 length로 확인합니다.",
+    "modelAnswer": "$('#id')는 id로, $('.class')는 클래스로, $('div')는 태그로 요소를 찾는데, CSS 선택자 문법을 그대로 쓴다고 보면 됩니다. 결과는 순수 DOM 요소가 아니라 그 요소들을 감싼 jQuery 객체라서 .val(), .css() 같은 jQuery 메서드를 쓰고, 일치하는 요소가 여러 개면 한꺼번에 적용됩니다. 순수 DOM 속성이 필요하면 $('#name')[0]이나 get(0)으로 꺼내야 하고, 반대로 DOM 요소를 $(el)로 감싸면 jQuery 객체가 됩니다. 결과가 없어도 null이 아니라 빈 jQuery 객체라서, 요소가 있는지는 length로 확인합니다.",
+    "keywordGroups": [
+      [
+        "jquery 객체"
+      ],
+      [
+        "css 선택자",
+        "선택자"
+      ],
+      [
+        "get(0)",
+        "[0]"
+      ],
+      [
+        "length"
+      ]
+    ],
+    "followUps": [
+      "이벤트 핸들러 안에서 this와 $(this)는 어떻게 다른가요?",
+      "같은 선택자를 반복문 안에서 계속 호출하면 어떤 문제가 있나요?"
+    ],
+    "source": "웹 조사: api.jquery.com (https://api.jquery.com/jQuery/), learn.jquery.com (https://learn.jquery.com/using-jquery-core/jquery-object/)"
+  },
+  {
+    "code": "JAVASCRIPT-052",
+    "category": "JAVASCRIPT",
+    "topic": "jQuery .on()과 동적 요소 이벤트",
+    "difficulty": 1,
+    "interviewerQuestion": "jQuery로 목록에 항목을 append로 추가했는데, 새로 추가된 항목은 클릭 이벤트가 안 먹는 경우가 있잖아요. 왜 그렇고 어떻게 해결하시나요?",
+    "choices": [
+      {
+        "text": "바인딩 시점에 없던 요소라서, 정적인 부모에 on('click', '자식선택자', fn)으로 위임한다",
+        "correct": true
+      },
+      {
+        "text": "append로 추가한 요소는 jQuery가 인식하지 못하므로 페이지를 새로고침해야 이벤트가 붙는다",
+        "correct": false
+      },
+      {
+        "text": "click() 대신 on('click', fn)으로만 바꿔 쓰면 나중에 생긴 요소에도 자동으로 이벤트가 붙는다",
+        "correct": false
+      },
+      {
+        "text": "새 요소에는 버블링이 일어나지 않기 때문에, 반드시 요소를 만들 때 onclick 속성을 넣어야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "$('.item').click(fn)이나 $('.item').on('click', fn)은 실행 시점에 존재하는 요소에만 핸들러를 붙입니다. 두 번째 인자로 선택자를 준 위임 방식은 부모가 버블링된 이벤트를 받아 선택자와 맞는지 검사하므로 나중에 추가된 요소에도 동작합니다.",
+    "modelAnswer": "$('.item').click(...)처럼 쓰면 그 코드가 실행되는 순간에 있던 요소에만 이벤트가 붙기 때문에, 나중에 append한 요소에는 핸들러가 없습니다. 그래서 처음부터 있는 부모 요소에 $('#list').on('click', '.item', ...)처럼 두 번째 인자로 자식 선택자를 주는 이벤트 위임을 씁니다. 클릭 이벤트가 부모까지 버블링되면 jQuery가 실제 클릭된 요소가 선택자와 맞는지 확인해서 핸들러를 실행해 주는 방식입니다. 예전 .live()나 .delegate()는 지금은 쓰지 않고 .on()으로 통일됐습니다.",
+    "keywordGroups": [
+      [
+        "버블링"
+      ],
+      [
+        "이벤트 위임",
+        "위임"
+      ],
+      [
+        "부모"
+      ],
+      [
+        "두 번째 인자",
+        "선택자"
+      ]
+    ],
+    "followUps": [
+      "$(document).on으로 전부 위임하면 어떤 단점이 있나요?",
+      "순수 자바스크립트로 같은 위임을 하려면 어떻게 하나요?",
+      "같은 요소에 on을 여러 번 호출하면 어떤 버그가 생길 수 있나요?"
+    ],
+    "source": "웹 조사: api.jquery.com (https://api.jquery.com/on/), velog (https://velog.io/@limchard/jquery-동적이벤트-on-method)"
+  },
+  {
+    "code": "JAVASCRIPT-053",
+    "category": "JAVASCRIPT",
+    "topic": "AJAX와 $.ajax",
+    "difficulty": 1,
+    "interviewerQuestion": "AJAX가 무엇인지, 그리고 jQuery의 $.ajax로 서버에 요청을 보낼 때 보통 어떤 옵션들을 쓰시는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "새로고침 없이 비동기로 서버와 데이터를 주고받는 방식이고 url·type·data·success를 쓴다",
+        "correct": true
+      },
+      {
+        "text": "XML 형식으로만 데이터를 주고받는 기술이라 JSON 응답은 $.ajax로 처리할 수 없다",
+        "correct": false
+      },
+      {
+        "text": "서버가 HTML 페이지 전체를 다시 그려서 보내 주는 방식이고, $.ajax는 form 제출을 대신한다",
+        "correct": false
+      },
+      {
+        "text": "$.ajax는 기본으로 동기 요청이라 응답이 올 때까지 화면이 멈추고, async:true를 줘야 비동기가 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "AJAX는 이름에 XML이 들어 있지만 실제로는 JSON을 주로 씁니다. $.ajax는 기본이 비동기(async: true)이며, $.get, $.post는 $.ajax를 간단히 쓰게 해 주는 축약형입니다.",
+    "modelAnswer": "AJAX는 페이지 전체를 새로고침하지 않고 자바스크립트로 서버와 비동기 통신해서 필요한 부분만 바꾸는 방식입니다. jQuery에서는 $.ajax에 url, type(GET이나 POST), data, dataType을 넣고, 성공하면 success, 실패하면 error 콜백을 실행합니다. 예를 들어 JSP 게시판에서 아이디 중복 확인 버튼을 누르면 $.ajax로 컨트롤러에 아이디를 보내고, 응답 JSON을 받아 메시지만 바꿔 주는 식으로 썼습니다. JSON 본문으로 보낼 때는 contentType을 application/json으로 주고 JSON.stringify로 감싸야 Spring의 @RequestBody가 받습니다.",
+    "keywordGroups": [
+      [
+        "새로고침"
+      ],
+      [
+        "비동기"
+      ],
+      [
+        "success",
+        "error"
+      ],
+      [
+        "contenttype",
+        "json.stringify"
+      ]
+    ],
+    "followUps": [
+      "$.get, $.post와 $.ajax는 어떤 관계인가요?",
+      "다른 도메인의 API를 $.ajax로 호출했더니 CORS 에러가 났다면 어디를 고쳐야 하나요?"
+    ],
+    "source": "웹 조사: api.jquery.com (https://api.jquery.com/jquery.ajax/), velog 면접 예상 질문 (https://velog.io/@neul/면접예상-20230720)"
+  },
+  {
+    "code": "JAVASCRIPT-054",
+    "category": "JAVASCRIPT",
+    "topic": "jQuery .val() .text() .html()",
+    "difficulty": 1,
+    "interviewerQuestion": "jQuery에서 .val(), .text(), .html()이 각각 어떤 값을 다루는지 차이를 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "val은 폼 요소의 값, text는 태그를 뺀 글자, html은 태그를 포함한 마크업을 다룬다",
+        "correct": true
+      },
+      {
+        "text": "val은 모든 요소의 안쪽 글자를 읽고, text는 input의 입력값만 읽는다",
+        "correct": false
+      },
+      {
+        "text": "text와 html은 결과가 늘 같고, html이 조금 더 빠르기 때문에 html을 쓰는 편이 낫다",
+        "correct": false
+      },
+      {
+        "text": "html()로 넣은 문자열은 태그가 그대로 글자로 보이고, text()로 넣으면 태그로 해석된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "input의 입력값은 .val()로 다룹니다. .text()로 넣은 값은 이스케이프되어 글자로 보이고, .html()로 넣은 값은 태그로 해석되므로 사용자 입력을 html()에 넣으면 XSS 위험이 있습니다.",
+    "modelAnswer": ".val()은 input, select, textarea 같은 폼 요소의 value를 읽거나 바꿀 때 쓰고, .text()는 태그를 뺀 순수 텍스트, .html()은 태그를 포함한 안쪽 HTML을 다룹니다. 그래서 input에 입력한 값은 text()가 아니라 val()로 읽어야 합니다. 값을 넣을 때 text()는 태그도 글자 그대로 보여 주지만 html()은 태그로 해석하기 때문에, 사용자가 쓴 댓글을 html()로 넣으면 XSS 공격에 노출될 수 있습니다. 그래서 사용자 입력은 text()로 넣는 것을 원칙으로 했습니다.",
+    "keywordGroups": [
+      [
+        "폼 요소",
+        "value"
+      ],
+      [
+        "태그를 뺀",
+        "순수 텍스트"
+      ],
+      [
+        "태그를 포함",
+        "태그로 해석"
+      ],
+      [
+        "xss"
+      ]
+    ],
+    "followUps": [
+      "순수 자바스크립트에서는 각각 어떤 속성에 해당하나요?",
+      "checkbox가 체크됐는지는 val()로 알 수 있나요?"
+    ],
+    "source": "웹 조사: api.jquery.com (https://api.jquery.com/val/), velog (https://velog.io/@shson/컨텐츠-가져-오기-text-html-및-val)"
+  },
+  {
+    "code": "JAVASCRIPT-055",
+    "category": "JAVASCRIPT",
+    "topic": "jQuery와 바닐라 JS",
+    "difficulty": 1,
+    "interviewerQuestion": "학원에서 jQuery를 배우셨던데, 요즘 새 프로젝트에서는 jQuery를 잘 안 쓰잖아요. 왜 그런지, 그리고 jQuery 코드를 순수 자바스크립트로 바꾼다면 어떻게 대응되는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "표준 DOM API가 충분해졌고 React가 DOM을 관리해서 직접 조작할 일이 줄었다",
+        "correct": true
+      },
+      {
+        "text": "jQuery는 보안 취약점 때문에 최신 브라우저에서 아예 실행이 차단되기 때문이다",
+        "correct": false
+      },
+      {
+        "text": "jQuery는 서버 사이드 전용 라이브러리라 브라우저에서 쓰려면 별도 변환이 필요하기 때문이다",
+        "correct": false
+      },
+      {
+        "text": "순수 자바스크립트에는 아직 선택자로 요소를 찾는 기능이 없어서 jQuery와 함께 써야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "jQuery는 브라우저마다 달랐던 API를 통일해 주려고 나왔는데, 지금은 querySelector, addEventListener, fetch 같은 표준 API로 대부분 대체됩니다. 여전히 동작은 잘 되고 레거시 프로젝트에서 많이 쓰입니다.",
+    "modelAnswer": "jQuery는 예전에 브라우저마다 다르던 DOM API와 AJAX를 쉽게 통일해 주려고 많이 썼는데, 지금은 querySelector, addEventListener, fetch 같은 표준 API가 충분히 좋아져서 굳이 라이브러리를 받을 이유가 줄었습니다. 또 React처럼 상태를 바꾸면 프레임워크가 화면을 그려 주는 방식에서는 jQuery로 DOM을 직접 만지면 화면과 상태가 어긋나기 쉽습니다. 대응 관계로는 $('.a')가 document.querySelectorAll('.a'), .on('click')이 addEventListener, $.ajax가 fetch나 axios라고 보면 됩니다. 다만 JSP 기반 SI 프로젝트에는 아직 jQuery가 많아서 읽고 고칠 수는 있어야 한다고 생각합니다.",
+    "keywordGroups": [
+      [
+        "표준 api",
+        "queryselector"
+      ],
+      [
+        "addeventlistener"
+      ],
+      [
+        "fetch"
+      ],
+      [
+        "react",
+        "상태"
+      ]
+    ],
+    "followUps": [
+      "React 컴포넌트 안에서 jQuery로 DOM을 바꾸면 어떤 문제가 생기나요?",
+      "querySelector와 querySelectorAll은 반환값이 어떻게 다른가요?"
+    ],
+    "source": "웹 조사: youmightnotneedjquery.com (https://youmightnotneedjquery.com/), MDN querySelector (https://developer.mozilla.org/ko/docs/Web/API/Document/querySelector)"
+  },
+  {
+    "code": "JAVASCRIPT-056",
+    "category": "JAVASCRIPT",
+    "topic": "클릭 이벤트를 다는 방법",
+    "difficulty": 1,
+    "interviewerQuestion": "버튼에 클릭 이벤트를 다는 방법이 여러 가지 있잖아요. 알고 계신 방법들을 말씀해 주시고, 각각 어떤 차이가 있는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "onclick 속성·프로퍼티는 핸들러 하나만, addEventListener는 여러 개를 등록한다",
+        "correct": true
+      },
+      {
+        "text": "addEventListener로 같은 이벤트를 두 번 등록하면 앞의 것은 지워지고 마지막 것만 실행된다",
+        "correct": false
+      },
+      {
+        "text": "el.onclick에 함수를 여러 번 대입하면 대입한 순서대로 모든 함수가 차례로 실행된다",
+        "correct": false
+      },
+      {
+        "text": "HTML onclick 속성은 표준이 아니라서 최신 브라우저에서는 더 이상 동작하지 않는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "onclick 속성과 el.onclick 프로퍼티는 이벤트당 핸들러 하나만 가질 수 있어 새로 대입하면 이전 것이 사라집니다. addEventListener는 같은 이벤트에 여러 리스너를 달 수 있고 capture, once 같은 옵션도 줍니다.",
+    "modelAnswer": "크게 세 가지가 있습니다. 첫째는 <button onclick=\"save()\">처럼 HTML 속성에 쓰는 방법, 둘째는 자바스크립트에서 btn.onclick = function(){}처럼 프로퍼티에 대입하는 방법, 셋째는 btn.addEventListener('click', handler)입니다. 앞의 두 방법은 이벤트 하나에 핸들러를 하나만 가질 수 있어서 다시 대입하면 덮어써지고, HTML 속성 방식은 마크업과 로직이 섞입니다. addEventListener는 같은 이벤트에 여러 개를 등록할 수 있고 removeEventListener로 떼거나 once 옵션도 줄 수 있어서 기본으로 이걸 씁니다. 참고로 React의 onClick은 이름은 비슷하지만 React가 관리하는 별도 이벤트 시스템입니다.",
+    "keywordGroups": [
+      [
+        "onclick"
+      ],
+      [
+        "addeventlistener"
+      ],
+      [
+        "덮어써",
+        "하나만"
+      ],
+      [
+        "여러 개",
+        "removeeventlistener"
+      ]
+    ],
+    "followUps": [
+      "onclick 속성 안에서 this는 무엇을 가리키나요?",
+      "React의 onClick은 DOM에 직접 리스너를 다는 건가요?"
+    ],
+    "source": "웹 조사: MDN addEventListener (https://developer.mozilla.org/ko/docs/Web/API/EventTarget/addEventListener), daleseo.com (https://daleseo.com/js-dom-event-handling/)"
+  },
+  {
+    "code": "JAVASCRIPT-057",
+    "category": "JAVASCRIPT",
+    "topic": "removeEventListener와 함수 참조",
+    "difficulty": 1,
+    "interviewerQuestion": "addEventListener로 등록한 이벤트를 removeEventListener로 지웠는데 계속 실행되는 경우가 있어요. 왜 그럴까요?",
+    "choices": [
+      {
+        "text": "등록 때와 같은 함수 참조를 넘겨야 하는데, 익명 함수는 다시 넘길 수 없어서다",
+        "correct": true
+      },
+      {
+        "text": "removeEventListener는 이벤트 이름만 맞으면 지워지므로, 실행된다면 브라우저 버그다",
+        "correct": false
+      },
+      {
+        "text": "이벤트는 한 번 등록되면 페이지를 떠날 때까지 절대 제거할 수 없도록 설계되어 있다",
+        "correct": false
+      },
+      {
+        "text": "화살표 함수로 등록한 리스너는 this가 없어서 remove할 때 반드시 bind를 붙여야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "removeEventListener는 이벤트 이름, 함수 참조, capture 옵션이 등록 때와 같아야 제거됩니다. 모양이 같은 익명 함수를 새로 만들어 넘기면 다른 함수 객체라 지워지지 않습니다.",
+    "modelAnswer": "removeEventListener는 등록할 때 넘긴 것과 같은 함수 참조를 넘겨야 지워집니다. addEventListener('click', () => {...})처럼 익명 함수로 등록하고, remove에 똑같이 생긴 화살표 함수를 다시 쓰면 새로 만든 다른 함수 객체라서 아무것도 지워지지 않습니다. 그래서 나중에 떼야 하는 리스너는 const onScroll = () => {...}처럼 변수에 담아서 같은 참조로 등록하고 제거합니다. 또 capture 옵션도 등록할 때와 맞춰야 하고, 한 번만 실행하면 되는 경우는 once: true 옵션을 쓰면 간단합니다. React의 useEffect 클린업에서 window 리스너를 지울 때도 같은 원리입니다.",
+    "keywordGroups": [
+      [
+        "같은 함수",
+        "참조"
+      ],
+      [
+        "익명 함수"
+      ],
+      [
+        "capture"
+      ],
+      [
+        "once"
+      ]
+    ],
+    "followUps": [
+      "useEffect 클린업에서 리스너를 안 지우면 어떤 일이 생기나요?",
+      "AbortController로도 리스너를 지울 수 있다는데 어떻게 하나요?"
+    ],
+    "source": "웹 조사: MDN removeEventListener (https://developer.mozilla.org/ko/docs/Web/API/EventTarget/removeEventListener), velog (https://velog.io/@rkio/Javascript-addEventListener와-removeEventListener)"
+  },
+  {
+    "code": "JAVASCRIPT-058",
+    "category": "JAVASCRIPT",
+    "topic": "동기와 비동기, async/await",
+    "difficulty": 1,
+    "interviewerQuestion": "동기와 비동기의 차이를 쉽게 설명해 주시고, async/await로 API를 호출할 때 에러 처리는 어떻게 하시는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "동기는 끝나길 기다리고 비동기는 기다리지 않고 진행하며, await는 try/catch로 감싼다",
+        "correct": true
+      },
+      {
+        "text": "비동기는 여러 줄의 코드를 여러 CPU 스레드에서 동시에 실행하는 방식이라 자바스크립트에서는 쓸 수 없다",
+        "correct": false
+      },
+      {
+        "text": "await는 브라우저 전체를 멈추고 응답을 기다리므로 그동안 버튼 클릭 같은 다른 이벤트가 처리되지 않는다",
+        "correct": false
+      },
+      {
+        "text": "async 함수 안의 에러는 자동으로 무시되므로 따로 try/catch를 할 필요가 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "await는 그 async 함수의 실행만 멈추고, 그동안 다른 이벤트는 계속 처리됩니다. async 함수에서 난 에러는 거부된 Promise가 되므로 try/catch나 .catch로 잡아야 합니다.",
+    "modelAnswer": "동기는 작업을 순서대로 처리해서 앞 작업이 끝나야 다음 줄로 넘어가고, 비동기는 오래 걸리는 작업을 맡겨 두고 기다리지 않고 다음 코드를 진행한 뒤 결과가 오면 처리하는 방식입니다. 자바스크립트는 싱글 스레드라서 API 호출을 동기로 하면 응답이 올 때까지 화면이 멈추기 때문에 비동기로 처리합니다. async/await를 쓰면 await가 그 함수 안에서만 결과를 기다려서 코드가 위에서 아래로 읽히고, 에러는 try/catch로 감싸서 잡습니다. 예를 들어 저장 버튼에서 await axios.post를 호출하고 catch에서 에러 토스트를 띄우고, finally에서 로딩 상태를 끄는 식으로 씁니다.",
+    "keywordGroups": [
+      [
+        "동기"
+      ],
+      [
+        "비동기"
+      ],
+      [
+        "싱글 스레드"
+      ],
+      [
+        "try/catch"
+      ],
+      [
+        "finally"
+      ]
+    ],
+    "followUps": [
+      "await를 async 함수 밖에서 쓰면 어떻게 되나요?",
+      "서로 상관없는 요청 두 개를 await로 차례로 기다리면 어떤 문제가 있나요?"
+    ],
+    "source": "웹 조사: velog (https://velog.io/@sue77/JS-동기와-비동기의-차이점), MDN async function (https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Statements/async_function)"
+  },
+  {
+    "code": "JAVASCRIPT-059",
+    "category": "JAVASCRIPT",
+    "topic": "stopPropagation과 preventDefault",
+    "difficulty": 1,
+    "interviewerQuestion": "이벤트 핸들러에서 event.stopPropagation()과 event.preventDefault()를 쓰는데요, 둘이 각각 무엇을 막는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "stopPropagation은 부모로의 전파를, preventDefault는 링크 이동 같은 기본 동작을 막는다",
+        "correct": true
+      },
+      {
+        "text": "둘은 이름만 다르고 같은 기능이라, 어느 것을 써도 링크 이동과 버블링이 함께 막힌다",
+        "correct": false
+      },
+      {
+        "text": "stopPropagation은 form 제출을 막고, preventDefault는 부모 요소의 클릭 핸들러 실행을 막는다",
+        "correct": false
+      },
+      {
+        "text": "preventDefault를 호출하면 그 이벤트에 등록된 다른 핸들러도 모두 실행되지 않는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "버블링(전파)과 기본 동작은 별개입니다. 링크 클릭에서 stopPropagation만 하면 부모 핸들러는 안 돌지만 페이지 이동은 일어나고, preventDefault만 하면 이동은 막히지만 부모 핸들러는 실행됩니다.",
+    "modelAnswer": "stopPropagation은 이벤트가 부모 요소로 버블링되어 전파되는 것을 막고, preventDefault는 브라우저의 기본 동작을 막습니다. 예를 들어 form의 submit 이벤트에서 preventDefault를 부르면 페이지가 새로고침되지 않아서 AJAX로 직접 전송할 수 있고, a 태그 클릭에서 부르면 링크 이동이 막힙니다. 반면 목록 행 전체에 클릭 이벤트가 있는데 그 안의 삭제 버튼을 누를 때 행 클릭까지 실행되면 안 되니까, 삭제 버튼에서 stopPropagation을 씁니다. 둘은 별개라서 필요하면 같이 호출하고, jQuery 핸들러에서 return false를 하면 둘 다 한 번에 처리됩니다.",
+    "keywordGroups": [
+      [
+        "버블링",
+        "전파"
+      ],
+      [
+        "기본 동작"
+      ],
+      [
+        "새로고침",
+        "링크 이동"
+      ],
+      [
+        "return false"
+      ]
+    ],
+    "followUps": [
+      "이벤트 캡처링 단계는 무엇이고 어떻게 그 단계에서 핸들러를 실행하나요?",
+      "순수 자바스크립트 addEventListener에서 return false를 하면 jQuery처럼 동작하나요?"
+    ],
+    "source": "웹 조사: MDN Event.preventDefault (https://developer.mozilla.org/ko/docs/Web/API/Event/preventDefault), MDN Event.stopPropagation (https://developer.mozilla.org/ko/docs/Web/API/Event/stopPropagation)"
+  },
+  {
+    "code": "JAVASCRIPT-060",
+    "category": "JAVASCRIPT",
+    "topic": "null과 undefined",
+    "difficulty": 1,
+    "interviewerQuestion": "자바스크립트에는 값이 없다는 표현이 null이랑 undefined 두 가지가 있잖아요. 둘이 어떻게 다른지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "undefined는 값이 할당되지 않았을 때 주어지고, null은 일부러 비었다고 넣는 값이다",
+        "correct": true
+      },
+      {
+        "text": "null은 선언만 하고 값을 넣지 않은 변수의 기본값이고, undefined는 개발자가 일부러 넣는 값이다",
+        "correct": false
+      },
+      {
+        "text": "null === undefined는 true이므로 두 값은 완전히 같은 값으로 다뤄도 된다",
+        "correct": false
+      },
+      {
+        "text": "typeof null과 typeof undefined는 둘 다 \"undefined\"를 반환한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "선언만 한 변수, 없는 속성, 반환문이 없는 함수의 결과는 undefined입니다. null == undefined는 true지만 ===로는 false이고, typeof null은 역사적 버그로 \"object\"입니다.",
+    "modelAnswer": "undefined는 변수를 선언만 하고 값을 넣지 않았거나, 객체에 없는 속성을 읽거나, 함수가 아무것도 반환하지 않을 때 자바스크립트가 자동으로 주는 값입니다. null은 개발자가 여기는 값이 없다고 의도적으로 넣는 값입니다. 비교하면 null == undefined는 true지만 null === undefined는 false이고, typeof null은 \"object\"가 나오는 유명한 버그가 있습니다. 실무에서는 API 응답에서 선택 안 한 값을 null로 내려받고, 둘을 함께 거를 때는 ?? 연산자나 옵셔널 체이닝을 씁니다.",
+    "keywordGroups": [
+      [
+        "넣지 않",
+        "자동으로"
+      ],
+      [
+        "의도적"
+      ],
+      [
+        "typeof null",
+        "object"
+      ],
+      [
+        "== undefined",
+        "==="
+      ]
+    ],
+    "followUps": [
+      "JSON.stringify를 하면 null과 undefined 속성은 각각 어떻게 되나요?",
+      "함수 매개변수 기본값은 null이 들어와도 적용되나요?"
+    ],
+    "source": "웹 조사: web.dev (https://web.dev/learn/javascript/data-types/null-undefined), velog (https://velog.io/@woody_59/undefined와-null-의-차이점)"
+  },
+  {
+    "code": "JAVASCRIPT-061",
+    "category": "JAVASCRIPT",
+    "topic": "truthy와 falsy",
+    "difficulty": 1,
+    "interviewerQuestion": "if (value)처럼 조건문에 값을 그냥 넣을 때가 많은데요, falsy 값에는 어떤 것들이 있고 이 때문에 생길 수 있는 실수가 있다면 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "0·빈 문자열·null·undefined·NaN·false가 falsy, []·{}는 truthy",
+        "correct": true
+      },
+      {
+        "text": "빈 배열 []과 빈 객체 {}도 비어 있으므로 falsy로 취급되어 if문을 통과하지 못한다",
+        "correct": false
+      },
+      {
+        "text": "문자열 \"0\"과 \"false\"는 값의 의미가 거짓이므로 falsy로 취급된다",
+        "correct": false
+      },
+      {
+        "text": "falsy는 null과 undefined 두 가지뿐이고, 0이나 빈 문자열은 truthy로 취급된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "falsy는 false, 0, -0, 0n, \"\", null, undefined, NaN뿐이고 나머지는 모두 truthy입니다. 그래서 []와 {}, \"0\", \"false\"도 truthy입니다.",
+    "modelAnswer": "falsy 값은 false, 0, 빈 문자열, null, undefined, NaN 정도이고(-0, 0n도 포함), 이것들을 빼면 전부 truthy입니다. 그래서 빈 배열이나 빈 객체도 truthy라서 if (list)로는 목록이 비었는지 알 수 없고 list.length를 확인해야 합니다. 반대로 수량이 0이거나 입력값이 빈 문자열인 정상 값이 falsy라서 if (!count)로 검사하면 0도 값이 없는 것으로 처리되는 실수가 생깁니다. React에서는 {count && <Badge/>}처럼 쓰면 count가 0일 때 화면에 0이 그대로 찍히기도 해서, 조건을 count > 0처럼 명확하게 씁니다.",
+    "keywordGroups": [
+      [
+        "falsy"
+      ],
+      [
+        "truthy"
+      ],
+      [
+        "빈 배열",
+        "length"
+      ],
+      [
+        "0이",
+        "count > 0"
+      ]
+    ],
+    "followUps": [
+      "!!value는 어떤 의미인가요?",
+      "||와 ??는 falsy 처리에서 어떻게 다른가요?"
+    ],
+    "source": "웹 조사: MDN Falsy (https://developer.mozilla.org/ko/docs/Glossary/Falsy), forgottenknowledge.tistory.com 자바스크립트 면접 20문답 (https://forgottenknowledge.tistory.com/)"
+  },
+  {
+    "code": "JAVASCRIPT-062",
+    "category": "JAVASCRIPT",
+    "topic": "JSON.parse와 JSON.stringify",
+    "difficulty": 1,
+    "interviewerQuestion": "JSON.parse와 JSON.stringify는 각각 언제 쓰시나요? 쓰다가 주의할 점이 있었다면 같이 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "stringify는 객체→JSON 문자열, parse는 반대이고 틀린 형식은 parse가 에러를 낸다",
+        "correct": true
+      },
+      {
+        "text": "stringify는 JSON 문자열을 객체로 바꾸고, parse는 객체를 서버에 보낼 문자열로 바꾼다",
+        "correct": false
+      },
+      {
+        "text": "stringify를 하면 함수와 undefined 속성도 문자열로 그대로 보존되어 parse로 되살릴 수 있다",
+        "correct": false
+      },
+      {
+        "text": "JSON.parse는 형식이 틀린 문자열을 받으면 에러 대신 null을 반환하므로 따로 처리할 필요가 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "JSON.stringify는 함수나 undefined 값을 가진 속성을 빼고, Date는 문자열로 바뀝니다. JSON.parse는 형식이 틀리면 SyntaxError를 던지므로 외부 입력은 try/catch로 감쌉니다.",
+    "modelAnswer": "JSON.stringify는 자바스크립트 객체를 JSON 문자열로 바꾸는 것이라 서버에 JSON 본문을 보내거나 localStorage에 객체를 저장할 때 쓰고, JSON.parse는 반대로 JSON 문자열을 객체로 되돌릴 때 씁니다. localStorage는 문자열만 저장하니까 저장할 때 stringify, 꺼낼 때 parse를 짝으로 씁니다. 주의할 점은 stringify를 하면 함수나 undefined 값은 빠지고 Date는 문자열이 되어서 parse해도 원래 타입으로 돌아오지 않는다는 것입니다. 또 형식이 틀린 문자열을 parse하면 SyntaxError가 나서 try/catch로 감쌉니다.",
+    "keywordGroups": [
+      [
+        "json 문자열"
+      ],
+      [
+        "localstorage"
+      ],
+      [
+        "undefined",
+        "함수"
+      ],
+      [
+        "syntaxerror",
+        "try/catch"
+      ]
+    ],
+    "followUps": [
+      "JSON.parse(JSON.stringify(obj))로 깊은 복사를 하면 어떤 한계가 있나요?",
+      "fetch의 response.json()은 JSON.parse와 어떤 관계인가요?"
+    ],
+    "source": "웹 조사: MDN JSON (https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/JSON), daleseo.com (https://www.daleseo.com/js-json/)"
+  },
+  {
+    "code": "JAVASCRIPT-063",
+    "category": "JAVASCRIPT",
+    "topic": "fetch와 axios",
+    "difficulty": 1,
+    "interviewerQuestion": "API 호출할 때 fetch를 쓰기도 하고 axios를 쓰기도 하는데요, 둘의 차이를 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "fetch는 HTTP 에러에도 resolve돼 ok를 봐야 하고, axios는 2xx 외에는 reject한다",
+        "correct": true
+      },
+      {
+        "text": "fetch는 404나 500 응답을 받으면 자동으로 reject되므로 catch에서 바로 처리할 수 있다",
+        "correct": false
+      },
+      {
+        "text": "axios는 브라우저에 내장된 API라 설치가 필요 없고, fetch는 npm으로 설치해야 쓸 수 있다",
+        "correct": false
+      },
+      {
+        "text": "fetch는 응답 본문을 자동으로 객체로 바꿔 주고, axios는 매번 response.json()을 호출해야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "fetch는 네트워크 실패에만 reject하고 HTTP 에러 상태는 정상 응답으로 돌려주므로 response.ok를 직접 확인합니다. 본문도 response.json()을 호출해야 합니다. axios는 JSON 변환과 2xx 외 상태의 reject를 기본으로 해 줍니다.",
+    "modelAnswer": "fetch는 브라우저에 내장된 API라 설치가 필요 없고, axios는 따로 설치하는 라이브러리입니다. 가장 큰 차이는 에러 처리인데, fetch는 네트워크 오류일 때만 reject하고 404나 500 응답은 정상으로 돌려주기 때문에 response.ok를 직접 확인해야 하고, axios는 2xx가 아니면 reject해서 catch로 바로 잡힙니다. 또 fetch는 response.json()을 직접 호출해야 하지만 axios는 JSON 변환을 자동으로 해 주고, 인터셉터로 토큰을 붙이거나 401을 공통 처리하기 쉽습니다. 그래서 실무 프로젝트에서는 axios 인스턴스를 만들어 baseURL과 인터셉터를 한곳에서 관리했습니다.",
+    "keywordGroups": [
+      [
+        "내장",
+        "설치"
+      ],
+      [
+        "response.ok"
+      ],
+      [
+        "reject"
+      ],
+      [
+        "인터셉터"
+      ],
+      [
+        "response.json()",
+        "json 변환"
+      ]
+    ],
+    "followUps": [
+      "axios로 요청을 취소하려면 어떻게 하나요?",
+      "fetch로 POST에 JSON 본문을 보낼 때 꼭 넣어야 하는 설정은 무엇인가요?"
+    ],
+    "source": "웹 조사: MDN Fetch API (https://developer.mozilla.org/ko/docs/Web/API/Fetch_API/Using_Fetch), velog (https://velog.io/@from-minju/Axios와-Fetch-API의-차이점-기능비교)"
+  },
+  {
+    "code": "JAVASCRIPT-064",
+    "category": "JAVASCRIPT",
+    "topic": "화살표 함수와 일반 함수",
+    "difficulty": 1,
+    "interviewerQuestion": "화살표 함수와 일반 function 함수는 문법 말고 어떤 차이가 있는지, 기본적인 것만 짧게 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "화살표 함수는 자기 this와 arguments가 없고, new로 생성자 호출을 할 수 없다",
+        "correct": true
+      },
+      {
+        "text": "화살표 함수는 호출할 때마다 this가 자기 자신(함수 객체)을 가리키므로 객체 메서드에 쓰기 좋다",
+        "correct": false
+      },
+      {
+        "text": "화살표 함수는 호이스팅이 되어 선언 전에 호출할 수 있고, 일반 함수는 그렇지 않다",
+        "correct": false
+      },
+      {
+        "text": "화살표 함수도 new로 호출하면 객체가 만들어지며, 일반 함수와 프로토타입 동작이 같다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "화살표 함수는 this, arguments를 자기 것으로 만들지 않고 선언된 곳의 바깥 값을 씁니다. prototype이 없어 new로 호출하면 TypeError가 납니다. 객체 메서드를 화살표 함수로 만들면 this가 객체를 가리키지 않습니다.",
+    "modelAnswer": "가장 큰 차이는 this입니다. 일반 함수는 호출 방식에 따라 this가 정해지지만, 화살표 함수는 자기 this가 없어서 선언된 위치의 바깥 this를 그대로 씁니다. 그래서 setTimeout이나 콜백 안에서 바깥 this를 유지하고 싶을 때 화살표 함수가 편하지만, 객체 메서드를 화살표 함수로 만들면 this가 객체를 가리키지 않아 버그가 납니다. 그 밖에 arguments 객체가 없고, new로 생성자 호출을 할 수 없습니다. jQuery 이벤트 핸들러에서 $(this)를 쓰려면 화살표 함수 대신 일반 함수를 써야 하는 것도 같은 이유입니다.",
+    "keywordGroups": [
+      [
+        "this"
+      ],
+      [
+        "바깥",
+        "선언된 위치"
+      ],
+      [
+        "arguments"
+      ],
+      [
+        "new",
+        "생성자"
+      ]
+    ],
+    "followUps": [
+      "화살표 함수에 call이나 bind로 this를 바꿀 수 있나요?",
+      "React 클래스 컴포넌트 시절에 메서드를 화살표 함수로 쓰던 이유는 무엇인가요?"
+    ],
+    "source": "웹 조사: MDN 화살표 함수 (https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Functions/Arrow_functions), gyoogle tech-interview-for-developer (https://github.com/gyoogle/tech-interview-for-developer)"
   }
 ]

@@ -2553,5 +2553,352 @@
       "이메일 대신 휴대폰 인증으로 재설정한다면 무엇이 달라지나요?"
     ],
     "source": "웹 조사: OWASP Forgot Password Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) / OWASP WSTG 계정 열거 테스트 (https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/03-Identity_Management_Testing/04-Testing_for_Account_Enumeration_and_Guessable_User_Account.html)"
+  },
+  {
+    "code": "SECURITY-042",
+    "category": "SECURITY",
+    "topic": "Spring Security 의존성만 추가했을 때의 기본 동작",
+    "difficulty": 1,
+    "interviewerQuestion": "스프링 부트 프로젝트에 Spring Security 의존성만 추가하고 실행했더니 모든 페이지가 로그인 화면으로 바뀌었다면, 왜 그런 건가요?",
+    "choices": [
+      {
+        "text": "부트 자동 설정이 기본 보안을 켜서 모든 요청에 인증을 요구하고 기본 로그인 폼과 임시 계정을 만든다",
+        "correct": true
+      },
+      {
+        "text": "라이브러리 버전 충돌로 생긴 오류라 Spring Security를 제거하는 것 말고는 해결 방법이 없다",
+        "correct": false
+      },
+      {
+        "text": "브라우저 캐시에 예전 로그인 페이지가 남아 있어서 생기는 현상이므로 캐시만 지우면 된다",
+        "correct": false
+      },
+      {
+        "text": "Spring Security는 JSP 화면만 막고 REST API 요청은 기본적으로 모두 허용하는 것이 정상이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Spring Security가 클래스패스에 있으면 스프링 부트가 기본 보안 설정을 적용해 모든 엔드포인트에 인증을 요구하고, user 계정과 실행 시 콘솔에 출력되는 임시 비밀번호를 만듭니다. 직접 SecurityFilterChain을 등록하면 이 기본 설정이 대체됩니다.",
+    "modelAnswer": "Spring Security가 클래스패스에 있으면 스프링 부트 자동 설정이 기본 보안 설정을 적용해서, 따로 설정하지 않으면 모든 요청에 인증을 요구하기 때문입니다. 이때 기본 로그인 폼이 자동으로 만들어지고, 아이디는 user, 비밀번호는 실행할 때 콘솔에 찍히는 generated security password로 로그인할 수 있습니다. 그래서 실제 프로젝트에서는 SecurityFilterChain 빈을 직접 등록해 로그인 없이 열어 둘 경로와 막을 경로를 정하고, 사용자는 DB에서 조회하도록 UserDetailsService를 구현합니다.",
+    "keywordGroups": [
+      [
+        "자동 설정"
+      ],
+      [
+        "모든 요청",
+        "인증"
+      ],
+      [
+        "user"
+      ],
+      [
+        "generated security password",
+        "콘솔"
+      ],
+      [
+        "securityfilterchain",
+        "userdetailsservice"
+      ]
+    ],
+    "followUps": [
+      "기본 비밀번호를 매번 바뀌지 않게 고정하려면 어떻게 하나요?",
+      "REST API 서버라면 기본 로그인 폼 대신 무엇을 설정하시겠어요?"
+    ],
+    "source": "웹 조사: Spring Boot Reference - Spring Security (https://docs.spring.io/spring-boot/reference/web/spring-security.html) / Spring Security Reference - Hello Spring Security (https://docs.spring.io/spring-security/reference/servlet/getting-started.html)"
+  },
+  {
+    "code": "SECURITY-043",
+    "category": "SECURITY",
+    "topic": "Spring Security 6 설정: SecurityFilterChain 빈과 URL 권한",
+    "difficulty": 1,
+    "interviewerQuestion": "Spring Security 6에서 로그인 없이 볼 수 있는 URL과 관리자만 볼 수 있는 URL을 나누려면 설정을 어떻게 하시나요?",
+    "choices": [
+      {
+        "text": "SecurityFilterChain 빈을 등록하고 authorizeHttpRequests로 경로별 규칙을 준다",
+        "correct": true
+      },
+      {
+        "text": "WebSecurityConfigurerAdapter를 상속해 configure를 오버라이드하는 방식이 6에서도 유일한 방법이다",
+        "correct": false
+      },
+      {
+        "text": "컨트롤러 메서드 이름에 admin을 붙이기만 하면 시큐리티가 알아서 관리자 전용 URL로 처리한다",
+        "correct": false
+      },
+      {
+        "text": "anyRequest().authenticated()를 맨 위에 두어야 그 아래의 permitAll 규칙들이 덮어쓰며 적용된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "WebSecurityConfigurerAdapter는 5.7에서 deprecated되고 6.0에서 제거되어, SecurityFilterChain을 반환하는 @Bean으로 설정합니다. 규칙은 위에서부터 처음 맞는 것이 적용되므로 구체적인 경로를 먼저, anyRequest는 마지막에 둡니다.",
+    "modelAnswer": "Spring Security 6에서는 WebSecurityConfigurerAdapter를 상속하는 방식이 없어졌고, @Configuration 클래스에서 SecurityFilterChain을 반환하는 @Bean 메서드를 만들어 설정합니다. 그 안에서 http.authorizeHttpRequests로 /login, /signup 같은 경로는 permitAll, /admin/** 은 hasRole(\"ADMIN\"), 나머지는 anyRequest().authenticated()로 지정합니다. 규칙은 위에서부터 먼저 맞는 것이 적용되므로 구체적인 경로를 먼저 쓰고 anyRequest는 마지막에 둡니다. 예전 강의 코드처럼 adapter를 상속하면 6에서는 컴파일이 안 되므로 람다 DSL 방식으로 바꿔야 합니다.",
+    "keywordGroups": [
+      [
+        "securityfilterchain"
+      ],
+      [
+        "websecurityconfigureradapter"
+      ],
+      [
+        "authorizehttprequests"
+      ],
+      [
+        "permitall"
+      ],
+      [
+        "anyrequest",
+        "authenticated"
+      ]
+    ],
+    "followUps": [
+      "로그인하지 않은 사용자가 관리자 URL에 접근하면 401과 403 중 무엇이 나가야 할까요?",
+      "URL 단위 말고 메서드 단위로 권한을 검사하려면 어떻게 하나요?"
+    ],
+    "source": "웹 조사: Spring Blog - Spring Security without the WebSecurityConfigurerAdapter (https://spring.io/blog/2022/02/21/spring-security-without-the-websecurityconfigureradapter) / Spring Security Reference - Authorize HttpServletRequests (https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html)"
+  },
+  {
+    "code": "SECURITY-044",
+    "category": "SECURITY",
+    "topic": "hasRole vs hasAuthority (ROLE_ 접두사)",
+    "difficulty": 1,
+    "interviewerQuestion": "Spring Security에서 hasRole(\"ADMIN\")과 hasAuthority(\"ADMIN\")은 어떻게 다른가요?",
+    "choices": [
+      {
+        "text": "hasRole은 ROLE_ 접두사를 붙여 비교하고, hasAuthority는 그대로 비교한다",
+        "correct": true
+      },
+      {
+        "text": "hasRole은 로그인 여부만 확인하고, hasAuthority는 비밀번호가 맞는지까지 다시 검사한다",
+        "correct": false
+      },
+      {
+        "text": "둘 다 접두사를 붙이지 않기 때문에 DB에 저장된 값과 똑같은 문자열을 넘기기만 하면 된다",
+        "correct": false
+      },
+      {
+        "text": "hasAuthority는 Spring Security 6에서 제거되어 이제는 hasRole만 사용할 수 있다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "hasRole(\"ADMIN\")은 내부적으로 ROLE_ADMIN 권한이 있는지 검사하므로 hasAuthority(\"ROLE_ADMIN\")과 같습니다. hasAuthority는 접두사 없이 그대로 비교하며 6에서도 계속 쓰입니다.",
+    "modelAnswer": "hasRole은 넘긴 이름 앞에 ROLE_ 접두사를 자동으로 붙여 검사하고, hasAuthority는 문자열을 그대로 비교합니다. 그래서 hasRole(\"ADMIN\")은 사용자 권한 목록에 ROLE_ADMIN이 있어야 통과하고, hasAuthority(\"ROLE_ADMIN\")과 같은 검사가 됩니다. DB에 권한을 ADMIN으로만 저장해 두고 hasRole(\"ADMIN\")을 쓰면 관리자도 403을 받는 실수가 흔하기 때문에, 권한을 저장할 때 ROLE_ 접두사를 붙일지 미리 정해 두는 게 좋습니다.",
+    "keywordGroups": [
+      [
+        "hasrole"
+      ],
+      [
+        "hasauthority"
+      ],
+      [
+        "role_"
+      ],
+      [
+        "접두사"
+      ],
+      [
+        "403"
+      ]
+    ],
+    "followUps": [
+      "권한이 없는 사용자와 로그인하지 않은 사용자는 각각 어떤 상태 코드를 받나요?",
+      "@PreAuthorize로 메서드에 권한을 거는 방법도 써 보셨나요?"
+    ],
+    "source": "웹 조사: Spring Security Reference - Authorization Architecture (https://docs.spring.io/spring-security/reference/servlet/authorization/architecture.html) / Baeldung Spring Security Expressions (https://www.baeldung.com/spring-security-expressions)"
+  },
+  {
+    "code": "SECURITY-045",
+    "category": "SECURITY",
+    "topic": "현재 로그인한 사용자 정보 꺼내기",
+    "difficulty": 1,
+    "interviewerQuestion": "Spring Security를 쓰는 컨트롤러에서 지금 로그인한 사용자 정보를 꺼내려면 어떻게 하시나요?",
+    "choices": [
+      {
+        "text": "인증 정보는 SecurityContextHolder에 있고 @AuthenticationPrincipal로 받는다",
+        "correct": true
+      },
+      {
+        "text": "서버는 로그인 사용자를 기억하지 않으므로 사용자 ID를 항상 요청 본문으로 받아서 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "request.getParameter(\"user\")를 호출하면 시큐리티가 미리 넣어 둔 사용자 정보가 나온다",
+        "correct": false
+      },
+      {
+        "text": "SecurityContextHolder는 모든 스레드가 공유하는 전역 변수라 다른 사용자 정보가 섞여 나올 수 있다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "인증에 성공하면 Authentication이 SecurityContextHolder에 저장되며, 기본 전략은 ThreadLocal이라 요청을 처리하는 스레드별로 분리됩니다. 컨트롤러에서는 @AuthenticationPrincipal로 principal을 바로 받을 수 있고, 사용자 ID를 본문으로 받으면 다른 사람을 사칭할 수 있어 위험합니다.",
+    "modelAnswer": "인증이 끝나면 사용자 정보가 담긴 Authentication 객체가 SecurityContextHolder에 저장되기 때문에, 거기서 꺼내 쓰면 됩니다. 컨트롤러에서는 파라미터에 @AuthenticationPrincipal을 붙여 UserDetails 같은 principal 객체를 바로 주입받는 방법이 가장 깔끔하고, 다른 곳에서는 SecurityContextHolder.getContext().getAuthentication()으로 직접 꺼낼 수 있습니다. SecurityContextHolder는 기본적으로 ThreadLocal에 저장되어 요청을 처리하는 스레드 안에서만 유효합니다. 그래서 글 작성 API에서는 작성자 ID를 요청 본문으로 받지 말고 로그인 정보에서 꺼내야, 다른 사람 이름으로 글을 쓰는 것을 막을 수 있습니다.",
+    "keywordGroups": [
+      [
+        "securitycontextholder"
+      ],
+      [
+        "@authenticationprincipal"
+      ],
+      [
+        "authentication"
+      ],
+      [
+        "threadlocal"
+      ]
+    ],
+    "followUps": [
+      "로그인하지 않은 요청에서 principal을 꺼내면 어떤 값이 나오나요?",
+      "@Async로 넘긴 작업에서도 같은 방법으로 사용자 정보를 꺼낼 수 있을까요?"
+    ],
+    "source": "웹 조사: Spring Security Reference - Spring MVC Integration (https://docs.spring.io/spring-security/reference/servlet/integrations/mvc.html) / Spring Security Reference - Servlet Authentication Architecture (https://docs.spring.io/spring-security/reference/servlet/authentication/architecture.html)"
+  },
+  {
+    "code": "SECURITY-046",
+    "category": "SECURITY",
+    "topic": "Access Token과 Refresh Token을 나누는 이유",
+    "difficulty": 1,
+    "interviewerQuestion": "JWT를 쓸 때 Access Token과 Refresh Token을 왜 두 개로 나누는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "Access Token은 짧게 두어 탈취 피해를 줄이고, Refresh Token으로 새로 발급받는다",
+        "correct": true
+      },
+      {
+        "text": "Refresh Token을 모든 API 요청에 함께 보내야만 서버가 사용자를 인증할 수 있기 때문이다",
+        "correct": false
+      },
+      {
+        "text": "Access Token은 내용이 암호화되어 있고 Refresh Token은 서명이 없는 토큰이라 역할이 나뉜다",
+        "correct": false
+      },
+      {
+        "text": "두 토큰은 만료 시간이 같고 하나가 사라질 때를 대비한 백업용으로 하나를 더 발급하는 것이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Access Token은 API마다 보내므로 노출 기회가 많아 수명을 짧게 두고, Refresh Token은 재발급 요청에만 쓰면서 수명을 길게 둡니다. Refresh Token을 서버에 저장해 두면 서버가 폐기할 수도 있습니다. JWT 페이로드는 기본적으로 암호화가 아니라 인코딩입니다.",
+    "modelAnswer": "Access Token 하나만 쓰면 만료를 길게 잡을 때는 탈취됐을 때 오래 악용되고, 짧게 잡으면 사용자가 자주 다시 로그인해야 해서 둘로 나눕니다. Access Token은 30분 정도로 짧게 두고 API를 호출할 때마다 보내고, Refresh Token은 2주 정도로 길게 두되 Access Token이 만료됐을 때 재발급을 받는 용도로만 씁니다. Refresh Token은 서버 DB나 Redis에 저장해 두면 서버가 강제로 폐기할 수 있습니다. 예를 들어 프론트는 API에서 401을 받으면 Refresh Token으로 재발급을 요청하고, 그것도 실패하면 로그인 화면으로 보냅니다.",
+    "keywordGroups": [
+      [
+        "access token"
+      ],
+      [
+        "refresh token"
+      ],
+      [
+        "만료"
+      ],
+      [
+        "탈취"
+      ],
+      [
+        "재발급"
+      ]
+    ],
+    "followUps": [
+      "Refresh Token까지 탈취되면 어떻게 대응하시겠어요?",
+      "Refresh Token은 브라우저의 어디에 저장하시겠어요?"
+    ],
+    "source": "웹 조사: velog [기술면접] accessToken / refreshToken (https://velog.io/@rlaclgns321/accessToken-refreshToken) / Baeldung Access and Refresh Tokens (https://www.baeldung.com/cs/access-refresh-tokens)"
+  },
+  {
+    "code": "SECURITY-047",
+    "category": "SECURITY",
+    "topic": "JWT 로그아웃 구현",
+    "difficulty": 1,
+    "interviewerQuestion": "세션 방식은 세션을 지우면 로그아웃이 되는데요, JWT를 쓰면 로그아웃은 어떻게 구현하시나요?",
+    "choices": [
+      {
+        "text": "토큰을 즉시 취소할 수 없어 Refresh Token을 지우고 필요하면 블랙리스트를 쓴다",
+        "correct": true
+      },
+      {
+        "text": "서버의 JWT 서명 키를 바꾸면 로그아웃한 그 사용자의 토큰만 골라서 무효로 만들 수 있다",
+        "correct": false
+      },
+      {
+        "text": "클라이언트에서 토큰을 지우기만 하면 이미 탈취된 토큰 복사본도 함께 쓸 수 없게 된다",
+        "correct": false
+      },
+      {
+        "text": "JWT는 서버가 발급한 토큰 목록을 항상 기억하므로 세션처럼 서버에서 삭제만 하면 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "JWT는 서명만 맞으면 만료 전까지 유효하므로 서버가 발급한 토큰을 바로 취소할 수 없습니다. 그래서 저장된 Refresh Token을 삭제해 재발급을 막고, 즉시 차단이 필요하면 Access Token을 남은 만료 시간 동안 블랙리스트에 둡니다. 서명 키를 바꾸면 모든 사용자의 토큰이 한꺼번에 무효가 됩니다.",
+    "modelAnswer": "JWT는 서버가 상태를 저장하지 않고 서명만 검증하기 때문에, 이미 발급된 토큰을 서버가 바로 무효로 만들 수 없다는 게 핵심 문제입니다. 그래서 기본적으로는 클라이언트에서 토큰을 지우고, 서버에 저장한 Refresh Token을 삭제해 더 이상 재발급을 못 하게 하며, Access Token은 만료 시간을 짧게 둬서 남은 시간 동안의 위험을 줄입니다. 즉시 막아야 한다면 로그아웃한 Access Token을 남은 만료 시간만큼 Redis 블랙리스트에 넣고 요청마다 확인하는데, 이렇게 하면 매 요청 저장소를 조회하게 되어 무상태라는 장점이 일부 줄어듭니다.",
+    "keywordGroups": [
+      [
+        "상태를 저장하지",
+        "무상태"
+      ],
+      [
+        "refresh token"
+      ],
+      [
+        "블랙리스트"
+      ],
+      [
+        "redis"
+      ],
+      [
+        "만료"
+      ]
+    ],
+    "followUps": [
+      "블랙리스트를 쓰면 JWT를 쓰는 의미가 줄어들지 않나요?",
+      "비밀번호를 바꿨을 때 다른 기기의 로그인을 모두 끊으려면 어떻게 하시겠어요?"
+    ],
+    "source": "웹 조사: velog Spring Security - JWT 기반 로그아웃 (https://velog.io/@yuseogi0218/Spring-Security-JWT-기반-로그아웃-ekwdixis) / tistory JWT 로그인은 구현했는데 로그아웃은 어떻게 하지? (https://un-lazy-midnight.tistory.com/160)"
+  },
+  {
+    "code": "SECURITY-048",
+    "category": "SECURITY",
+    "topic": "JSP에서의 XSS와 c:out 이스케이프",
+    "difficulty": 1,
+    "interviewerQuestion": "JSP에서 게시글 제목을 ${post.title}로 그대로 출력하면 어떤 보안 문제가 생길 수 있고, 어떻게 막으시겠어요?",
+    "choices": [
+      {
+        "text": "EL은 기본 이스케이프가 없어 c:out이나 fn:escapeXml로 출력한다",
+        "correct": true
+      },
+      {
+        "text": "EL은 언제나 HTML을 자동으로 이스케이프해 주므로 JSP에서는 XSS를 따로 신경 쓸 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "c:out은 값을 암호화해서 출력하기 때문에 관리자 계정으로 볼 때만 원래 글자가 보인다",
+        "correct": false
+      },
+      {
+        "text": "XSS는 DB에 저장할 때만 생기므로 쿼리를 PreparedStatement로 바꾸면 완전히 해결된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "JSP의 EL 출력은 기본적으로 HTML 이스케이프를 하지 않아 사용자가 넣은 스크립트가 그대로 실행될 수 있습니다. c:out은 escapeXml 기본값이 true라 특수문자를 엔티티로 바꿔 줍니다. PreparedStatement는 SQL Injection 대책이지 XSS 대책이 아닙니다.",
+    "modelAnswer": "EL로 그대로 출력하면 기본적으로 HTML 이스케이프가 되지 않아서, 사용자가 제목에 <script> 태그를 넣으면 다른 사람 브라우저에서 그 스크립트가 실행되는 XSS가 생깁니다. JSTL의 <c:out value=\"${post.title}\"/>을 쓰면 escapeXml이 기본으로 true라 <, > 같은 문자가 &lt;, &gt;로 바뀌어 글자로만 보이고, 태그 속성 값 안에서는 fn:escapeXml을 쓸 수 있습니다. 사용자가 입력한 값은 출력할 때 반드시 이스케이프하는 것이 원칙이고, React는 기본으로 이스케이프해 주지만 JSP는 개발자가 직접 챙겨야 한다는 점이 다릅니다.",
+    "keywordGroups": [
+      [
+        "xss"
+      ],
+      [
+        "이스케이프",
+        "escape"
+      ],
+      [
+        "c:out"
+      ],
+      [
+        "escapexml"
+      ],
+      [
+        "<script>",
+        "스크립트"
+      ]
+    ],
+    "followUps": [
+      "게시판에서 굵게, 링크 같은 일부 HTML은 허용해야 한다면 어떻게 하시겠어요?",
+      "XSS로 쿠키를 훔치는 피해를 줄이려면 쿠키에 어떤 속성을 주나요?"
+    ],
+    "source": "웹 조사: OWASP JSP JSTL (https://wiki.owasp.org/index.php/JSP_JSTL) / Semgrep Java JSP XSS Cheat Sheet (https://docs.semgrep.dev/cheat-sheets/java-jsp-xss)"
   }
 ]

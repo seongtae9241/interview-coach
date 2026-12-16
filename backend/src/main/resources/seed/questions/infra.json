@@ -3252,5 +3252,1121 @@
       "캐시 서버가 죽었을 때 DB로 트래픽이 몰리는 걸 어떻게 막으시겠어요?"
     ],
     "source": "웹 조사: ksundong backend-interview-question (Redis와 Memcached의 차이에 대해서 설명해주세요) (https://github.com/ksundong/backend-interview-question)"
+  },
+  {
+    "code": "INFRA-056",
+    "category": "INFRA",
+    "topic": "Git과 GitHub의 차이",
+    "difficulty": 1,
+    "interviewerQuestion": "Git과 GitHub를 같은 걸로 말씀하시는 분들이 많은데요, 둘이 어떻게 다른지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "Git은 로컬에서도 쓰는 버전 관리 도구이고, GitHub는 Git 저장소를 올려 협업하는 서비스다",
+        "correct": true
+      },
+      {
+        "text": "GitHub가 버전 관리 도구 본체이고, Git은 GitHub에 접속하기 위해 PC에 설치하는 전용 클라이언트 프로그램이다",
+        "correct": false
+      },
+      {
+        "text": "Git은 인터넷에 연결되어 있어야만 커밋할 수 있고, 오프라인에서는 GitHub 웹 화면에서만 이력을 볼 수 있다",
+        "correct": false
+      },
+      {
+        "text": "Git과 GitHub는 같은 회사가 만든 같은 제품이라, GitLab이나 Bitbucket에서는 Git 저장소를 쓸 수 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Git은 리누스 토르발스가 만든 분산 버전 관리 시스템으로 인터넷 없이 로컬에서 커밋·브랜치가 모두 됩니다. GitHub는 Git 저장소를 호스팅하고 PR, 이슈, Actions 같은 협업 기능을 얹은 서비스이며, GitLab·Bitbucket도 같은 Git 저장소를 호스팅합니다.",
+    "modelAnswer": "Git은 파일의 변경 이력을 관리하는 분산 버전 관리 도구이고, GitHub는 Git 저장소를 인터넷에 올려 두고 협업할 수 있게 해 주는 원격 저장소 호스팅 서비스입니다. Git은 내 PC에만 설치돼 있어도 커밋과 브랜치를 다 쓸 수 있고, GitHub는 여기에 pull request, 코드 리뷰, 이슈 관리 같은 협업 기능을 더해 줍니다. 그래서 커밋은 로컬에서 하고, 팀원과 공유할 때 push로 GitHub에 올립니다. GitLab이나 Bitbucket도 GitHub와 같은 역할의 서비스입니다.",
+    "keywordGroups": [
+      [
+        "버전 관리"
+      ],
+      [
+        "원격 저장소",
+        "호스팅"
+      ],
+      [
+        "로컬"
+      ],
+      [
+        "pull request",
+        "코드 리뷰",
+        "협업"
+      ]
+    ],
+    "followUps": [
+      "Git이 분산 버전 관리라는 건 무슨 뜻인가요?",
+      "GitHub 말고 사내에서 쓰는 원격 저장소 서비스를 아시나요?"
+    ],
+    "source": "웹 조사: wikidocs Git 기초 (https://wikidocs.net/442066) / 웹 조사: git-scm.com Pro Git 시작하기 (https://git-scm.com/book/ko/v2/시작하기-Git-기초)"
+  },
+  {
+    "code": "INFRA-057",
+    "category": "INFRA",
+    "topic": "add·commit·push와 스테이징 영역",
+    "difficulty": 1,
+    "interviewerQuestion": "코드를 수정하고 GitHub에 올리기까지 add, commit, push를 하실 텐데요, 각각 무슨 일을 하는지, 그리고 스테이징 영역은 왜 있는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "add는 스테이징에 올리고, commit은 로컬 저장소에 기록하며, push는 원격 저장소로 보낸다",
+        "correct": true
+      },
+      {
+        "text": "add를 하는 순간 변경 내용이 GitHub에 바로 올라가고, commit은 올라간 내용에 메시지를 붙이는 역할만 한다",
+        "correct": false
+      },
+      {
+        "text": "commit을 하면 자동으로 원격 저장소까지 반영되므로, push는 다른 브랜치로 코드를 옮길 때만 쓰는 명령이다",
+        "correct": false
+      },
+      {
+        "text": "스테이징 영역은 커밋 이력을 압축해 두는 백업 공간이라, 수정한 파일은 add 없이도 전부 다음 커밋에 들어간다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Git은 작업 디렉터리 → 스테이징 영역(인덱스) → 로컬 저장소 → 원격 저장소 순서로 변경이 이동합니다. add와 commit은 내 PC 안에서만 일어나고, 다른 사람이 보려면 push해야 합니다. 스테이징 영역 덕분에 바뀐 파일 중 일부만 골라 커밋할 수 있습니다.",
+    "modelAnswer": "add는 작업 디렉터리에서 바꾼 파일을 스테이징 영역에 올리는 것이고, commit은 스테이징된 내용을 하나의 스냅샷으로 로컬 저장소에 기록하는 것이며, push는 로컬 커밋을 GitHub 같은 원격 저장소로 보내는 것입니다. 스테이징 영역이 있는 이유는 여러 파일을 고쳤을 때 이번 커밋에 넣을 것만 골라 담기 위해서입니다. 예를 들어 로그인 버그 수정과 디버깅용 로그 추가를 같이 했다면, 버그 수정 파일만 add해서 의미 있는 단위로 커밋할 수 있습니다. 올리기 전에는 git status와 git diff로 무엇이 스테이징됐는지 확인합니다.",
+    "keywordGroups": [
+      [
+        "스테이징"
+      ],
+      [
+        "로컬 저장소"
+      ],
+      [
+        "원격 저장소"
+      ],
+      [
+        "골라"
+      ],
+      [
+        "git status",
+        "git diff"
+      ]
+    ],
+    "followUps": [
+      "실수로 add한 파일을 스테이징에서 빼려면 어떻게 하나요?",
+      "커밋 메시지는 어떤 규칙으로 쓰셨나요?",
+      "push가 거절(rejected)되면 왜 그런 건가요?"
+    ],
+    "source": "웹 조사: git-scm.com Pro Git 한국어판 (https://git-scm.com/book/ko/v2/Git의-기초-수정하고-저장소에-저장하기) / 웹 조사: Atlassian Git 튜토리얼 (https://www.atlassian.com/ko/git/tutorials/saving-changes)"
+  },
+  {
+    "code": "INFRA-058",
+    "category": "INFRA",
+    "topic": "git revert와 git reset",
+    "difficulty": 1,
+    "interviewerQuestion": "이미 push한 커밋에 문제가 있어서 되돌려야 한다면 git reset과 git revert 중 무엇을 쓰시겠어요? 둘의 차이와 함께 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "revert는 되돌리는 새 커밋을 추가해 이력을 보존하므로, 이미 공유된 브랜치에서는 revert를 쓰는 게 안전하다",
+        "correct": true
+      },
+      {
+        "text": "reset은 이력을 남기고 새 커밋을 만드는 방식이라, 팀원과 공유하는 main 브랜치에서는 항상 reset이 더 안전하다",
+        "correct": false
+      },
+      {
+        "text": "revert는 지정한 커밋 이후의 커밋을 모두 삭제하고 브랜치를 과거로 옮기므로, 실행 후에는 force push가 필요하다",
+        "correct": false
+      },
+      {
+        "text": "reset --hard는 원격 저장소의 커밋까지 함께 지워 주므로, push 없이도 팀원들의 저장소에서 문제 커밋이 사라진다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "reset은 브랜치가 가리키는 커밋을 과거로 옮겨 이후 커밋을 이력에서 빼 버리고, 공유된 브랜치에서 쓰면 force push가 필요해 팀원 이력과 어긋납니다. revert는 문제 커밋의 반대 변경을 담은 새 커밋을 만들어 이력을 지키므로 공유 브랜치에 적합합니다. reset은 원격에 영향을 주지 않습니다.",
+    "modelAnswer": "이미 push해서 공유된 커밋이라면 revert를 쓰겠습니다. revert는 문제 커밋의 변경을 반대로 적용하는 새 커밋을 만들기 때문에 기존 이력이 그대로 남고, 팀원들도 평소처럼 pull만 받으면 됩니다. reset은 브랜치가 가리키는 위치 자체를 과거 커밋으로 옮겨 이후 커밋을 이력에서 없애는 방식이라, 공유 브랜치에서 쓰면 force push가 필요하고 다른 사람의 이력과 꼬입니다. 그래서 reset은 아직 push하지 않은 내 로컬 커밋을 정리할 때만 쓰고, --soft는 변경을 스테이징에 남기고 --hard는 작업 내용까지 버린다는 점을 주의합니다.",
+    "keywordGroups": [
+      [
+        "revert"
+      ],
+      [
+        "reset"
+      ],
+      [
+        "새 커밋"
+      ],
+      [
+        "이력"
+      ],
+      [
+        "force push"
+      ]
+    ],
+    "followUps": [
+      "reset의 --soft, --mixed, --hard는 어떻게 다른가요?",
+      "실수로 reset --hard를 했을 때 커밋을 되살릴 방법이 있나요?",
+      "merge 커밋을 revert할 때는 무엇을 더 지정해야 하나요?"
+    ],
+    "source": "웹 조사: Atlassian 재설정, 체크아웃 및 되돌리기 (https://www.atlassian.com/ko/git/tutorials/resetting-checking-out-and-reverting) / 웹 조사: git-scm.com Reset 명확히 알고 가기 (https://git-scm.com/book/ko/v2/Git-도구-Reset-명확히-알고-가기)"
+  },
+  {
+    "code": "INFRA-059",
+    "category": "INFRA",
+    "topic": "merge 충돌 해결",
+    "difficulty": 1,
+    "interviewerQuestion": "팀원과 같은 파일을 고쳐서 merge할 때 충돌이 났다고 해 볼게요. 충돌이 왜 생기고 어떻게 해결하시는지 순서대로 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "같은 파일의 같은 부분을 양쪽이 다르게 고치면 충돌이 나고, 표시된 부분을 직접 정리한 뒤 add와 commit으로 마무리한다",
+        "correct": true
+      },
+      {
+        "text": "같은 파일을 두 사람이 수정하기만 하면 수정 위치와 상관없이 항상 충돌이 나며, Git이 최신 커밋 쪽으로 자동 선택한다",
+        "correct": false
+      },
+      {
+        "text": "충돌이 나면 merge가 자동으로 취소되고 내 변경이 버려지므로, 처음부터 다시 작업해서 커밋해야만 한다",
+        "correct": false
+      },
+      {
+        "text": "충돌 표시(<<<<<<<, >>>>>>>)는 Git이 커밋할 때 자동으로 지워 주므로, 파일을 열지 않고 바로 commit해도 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Git은 서로 다른 부분의 수정은 자동으로 합치고, 같은 줄 근처를 양쪽이 다르게 바꿨을 때만 어느 쪽을 택할지 몰라 충돌로 멈춥니다. 충돌 마커는 사람이 지워야 하고, 정리한 파일을 add한 뒤 commit해야 merge가 끝납니다.",
+    "modelAnswer": "충돌은 두 브랜치가 같은 파일의 같은 부분을 서로 다르게 수정해서 Git이 어느 쪽을 택할지 자동으로 결정하지 못할 때 생깁니다. 먼저 git status로 충돌난 파일을 확인하고, 파일 안의 <<<<<<<, =======, >>>>>>> 충돌 마커 사이에서 내 변경과 상대 변경을 비교해 최종 코드로 직접 정리합니다. 애매하면 그 코드를 작성한 팀원과 이야기해서 결정하고, 정리가 끝나면 빌드와 테스트를 돌려 본 뒤 add와 commit으로 merge를 마무리합니다. IntelliJ의 merge 도구를 쓰면 양쪽을 나란히 보며 고를 수 있어서 편했고, 충돌을 줄이려고 작업 전에 자주 pull을 받습니다.",
+    "keywordGroups": [
+      [
+        "같은 부분"
+      ],
+      [
+        "충돌 마커",
+        "<<<<<<<"
+      ],
+      [
+        "git status"
+      ],
+      [
+        "add와 commit",
+        "commit"
+      ],
+      [
+        "테스트",
+        "빌드"
+      ]
+    ],
+    "followUps": [
+      "merge 도중에 그냥 취소하고 싶으면 어떤 명령을 쓰나요?",
+      "충돌을 애초에 줄이려면 팀에서 어떻게 일하는 게 좋을까요?"
+    ],
+    "source": "웹 조사: git-scm.com 브랜치와 Merge의 기초 (https://git-scm.com/book/ko/v2/Git-브랜치-브랜치와-Merge-의-기초) / 웹 조사: Atlassian merge 충돌 (https://www.atlassian.com/ko/git/tutorials/using-branches/merge-conflicts)"
+  },
+  {
+    "code": "INFRA-060",
+    "category": "INFRA",
+    "topic": "git pull과 git fetch",
+    "difficulty": 1,
+    "interviewerQuestion": "원격 저장소의 변경을 받아올 때 git pull과 git fetch가 있는데요, 둘이 어떻게 다른지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "fetch는 원격 변경을 받아 원격 추적 브랜치만 갱신하고, pull은 이어서 merge까지 한다",
+        "correct": true
+      },
+      {
+        "text": "fetch는 내 로컬 커밋을 원격 저장소로 올리는 명령이고, pull은 원격 커밋을 내려받는 명령이라 방향만 반대다",
+        "correct": false
+      },
+      {
+        "text": "pull은 원격 변경을 내려받기만 하고 내 파일은 그대로 두며, fetch는 내려받은 뒤 내 작업 파일을 덮어쓴다",
+        "correct": false
+      },
+      {
+        "text": "fetch와 pull은 이름만 다른 같은 명령이라, 어느 쪽을 써도 충돌이 나는 경우와 결과가 완전히 똑같다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "git fetch는 원격 저장소의 새 커밋을 가져와 origin/main 같은 원격 추적 브랜치만 갱신하고 내 작업 브랜치와 파일은 건드리지 않습니다. git pull은 fetch 다음에 merge(설정에 따라 rebase)를 이어서 하므로 충돌이 날 수 있습니다.",
+    "modelAnswer": "fetch는 원격 저장소의 새 커밋을 내려받아 origin/main 같은 원격 추적 브랜치만 갱신하고, 내 작업 브랜치와 파일은 건드리지 않습니다. pull은 fetch를 한 다음 그 내용을 현재 브랜치에 merge까지 해 주는 명령이라, 사실상 fetch와 merge를 합친 것입니다. 그래서 pull은 바로 충돌이 날 수 있고, fetch는 먼저 받아서 git log나 diff로 무엇이 바뀌었는지 확인한 뒤 합칠 수 있어서 더 안전합니다. 저는 평소에는 pull을 쓰지만, 다른 사람이 큰 변경을 올렸을 때는 fetch로 먼저 확인합니다.",
+    "keywordGroups": [
+      [
+        "fetch"
+      ],
+      [
+        "pull"
+      ],
+      [
+        "원격 추적 브랜치",
+        "origin/main"
+      ],
+      [
+        "merge"
+      ],
+      [
+        "충돌"
+      ]
+    ],
+    "followUps": [
+      "git pull --rebase는 일반 pull과 어떻게 다른가요?",
+      "origin/main과 main은 무엇이 다른가요?"
+    ],
+    "source": "웹 조사: freeCodeCamp 한국어 Git Fetch vs Pull (https://www.freecodecamp.org/korean/news/git-fetch-vs-pull/) / 웹 조사: DataCamp Git 면접 질문 (https://www.datacamp.com/ko/blog/git-interview-questions-and-answers)"
+  },
+  {
+    "code": "INFRA-061",
+    "category": "INFRA",
+    "topic": ".gitignore",
+    "difficulty": 1,
+    "interviewerQuestion": ".gitignore 파일은 어떤 역할을 하고, 보통 어떤 파일들을 넣으시나요? 이미 커밋된 파일을 나중에 .gitignore에 추가하면 어떻게 되는지도 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "추적 전 파일에만 적용되므로, 이미 커밋된 파일은 git rm --cached로 추적을 끊어야 한다",
+        "correct": true
+      },
+      {
+        "text": ".gitignore에 파일을 추가하면 이미 커밋된 파일도 원격 저장소의 과거 이력에서 자동으로 완전히 삭제된다",
+        "correct": false
+      },
+      {
+        "text": ".gitignore는 GitHub 웹에서만 적용되는 설정이라, 로컬에서는 git add .을 하면 무시 목록도 함께 커밋된다",
+        "correct": false
+      },
+      {
+        "text": ".gitignore에는 소스 코드를 적어 두는 것이 일반적이고, 빌드 결과물과 node_modules는 반드시 커밋해야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": ".gitignore는 추적되지 않은(untracked) 파일이 add되지 않도록 막는 규칙일 뿐, 이미 추적 중인 파일에는 효과가 없습니다. git rm --cached로 인덱스에서만 빼야 하며, 과거 이력에 남은 비밀값은 지워지지 않으므로 키를 교체해야 합니다.",
+    "modelAnswer": ".gitignore는 Git이 추적하지 않을 파일 규칙을 적어 두는 파일로, 빌드 결과물, node_modules, IDE 설정 폴더 .idea, 로그 파일, 그리고 비밀번호가 들어 있는 환경 설정 파일을 넣습니다. 다만 .gitignore는 아직 추적되지 않은 파일에만 적용되기 때문에, 이미 커밋된 파일은 추가해도 계속 추적됩니다. 그럴 때는 git rm --cached로 저장소에서만 빼고 커밋해야 합니다. 특히 DB 비밀번호 같은 값이 한 번 push됐다면 과거 이력에 남아 있으니, 파일을 빼는 것과 별개로 비밀번호 자체를 바꿔야 합니다.",
+    "keywordGroups": [
+      [
+        "추적"
+      ],
+      [
+        "빌드 결과물",
+        "node_modules"
+      ],
+      [
+        "git rm --cached",
+        "rm --cached"
+      ],
+      [
+        "비밀번호",
+        "환경 설정"
+      ]
+    ],
+    "followUps": [
+      "application.yml에 DB 비밀번호를 넣고 이미 push했다면 무엇부터 하시겠어요?",
+      "팀 공용 .gitignore와 개인 전역 gitignore는 어떻게 구분하나요?"
+    ],
+    "source": "웹 조사: git-scm.com 파일 무시하기 (https://git-scm.com/book/ko/v2/Git의-기초-수정하고-저장소에-저장하기) / 웹 조사: Atlassian .gitignore (https://www.atlassian.com/ko/git/tutorials/saving-changes/gitignore)"
+  },
+  {
+    "code": "INFRA-062",
+    "category": "INFRA",
+    "topic": "Git 브랜치 기본 사용",
+    "difficulty": 1,
+    "interviewerQuestion": "Git에서 브랜치는 왜 쓰는 건지, 그리고 새 기능을 개발할 때 브랜치를 만들고 이동하고 합치는 기본 흐름을 명령어로 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "브랜치는 커밋을 가리키는 가벼운 포인터라서, 기능별로 따서 독립적으로 작업한 뒤 merge나 PR로 합친다",
+        "correct": true
+      },
+      {
+        "text": "브랜치를 만들면 프로젝트 전체 파일이 새 폴더로 복사되기 때문에, 디스크 용량을 아끼려면 최대한 적게 만들어야 한다",
+        "correct": false
+      },
+      {
+        "text": "새 브랜치에서 만든 커밋은 main 브랜치에도 즉시 같이 반영되므로, 따로 merge할 필요 없이 바로 배포된다",
+        "correct": false
+      },
+      {
+        "text": "브랜치는 원격 저장소에만 만들 수 있어서, 로컬에서 브랜치를 만들려면 먼저 GitHub 화면에서 생성해야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Git 브랜치는 특정 커밋을 가리키는 포인터일 뿐이라 만들고 지우는 비용이 아주 작습니다. 로컬에서 자유롭게 만들 수 있고, 다른 브랜치의 커밋은 merge하기 전까지 서로 영향을 주지 않습니다.",
+    "modelAnswer": "브랜치는 main 코드에 영향을 주지 않고 기능이나 버그 수정을 독립적으로 작업하려고 씁니다. Git의 브랜치는 커밋을 가리키는 가벼운 포인터라서 부담 없이 만들 수 있습니다. 흐름은 git switch -c feature/login이나 git checkout -b로 브랜치를 만들어 이동하고, 작업 후 커밋해서 git push origin feature/login으로 올린 다음 GitHub에서 PR을 열어 리뷰를 받고 main에 merge합니다. merge가 끝나면 브랜치를 지우고, 로컬 main은 pull로 최신화합니다.",
+    "keywordGroups": [
+      [
+        "독립"
+      ],
+      [
+        "포인터"
+      ],
+      [
+        "switch",
+        "checkout"
+      ],
+      [
+        "push"
+      ],
+      [
+        "merge"
+      ]
+    ],
+    "followUps": [
+      "git switch와 git checkout은 어떻게 다른가요?",
+      "작업 중인 변경을 커밋하지 않고 잠깐 다른 브랜치로 가야 하면 어떻게 하나요?"
+    ],
+    "source": "웹 조사: git-scm.com 브랜치란 무엇인가 (https://git-scm.com/book/ko/v2/Git-브랜치-브랜치란-무엇인가) / 웹 조사: KodeKloud Git interview questions (https://kodekloud.com/blog/git-interview-questions/)"
+  },
+  {
+    "code": "INFRA-063",
+    "category": "INFRA",
+    "topic": "리눅스 기본 명령어 (파일·디렉터리)",
+    "difficulty": 1,
+    "interviewerQuestion": "리눅스 서버에 처음 접속했을 때 자주 쓰는 기본 명령어들, 예를 들어 현재 위치 확인, 목록 보기, 폴더 이동, 복사와 삭제는 어떤 명령으로 하시나요?",
+    "choices": [
+      {
+        "text": "pwd로 현재 위치, ls -al로 목록, cd로 이동, cp·mv로 복사·이동, rm -r로 삭제한다",
+        "correct": true
+      },
+      {
+        "text": "cd는 현재 위치를 출력하는 명령이고, pwd는 다른 디렉터리로 이동할 때 쓰는 명령이라 둘을 함께 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "rm으로 지운 파일은 휴지통으로 이동하므로, 실수로 지워도 restore 명령으로 언제든 쉽게 복구할 수 있다",
+        "correct": false
+      },
+      {
+        "text": "ls는 파일 내용을 화면에 출력하는 명령이고, cat은 디렉터리 안의 파일 목록을 보여 주는 명령이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "pwd는 현재 작업 디렉터리를 출력하고 cd는 이동합니다. ls는 목록, cat은 파일 내용 출력입니다. 리눅스의 rm은 휴지통 없이 바로 삭제하므로 rm -rf는 특히 경로를 확인하고 써야 합니다.",
+    "modelAnswer": "pwd로 현재 디렉터리를 확인하고, ls -al로 숨김 파일과 권한까지 포함한 목록을 보고, cd로 디렉터리를 이동합니다. 파일은 cp로 복사, mv로 이동이나 이름 변경, mkdir로 디렉터리 생성, rm으로 삭제하고 디렉터리는 rm -r로 지웁니다. 파일 내용은 짧으면 cat, 길면 less로 봅니다. 리눅스 rm은 휴지통 없이 바로 지워지기 때문에, 배포 서버에서 예전 jar를 지울 때도 경로를 한 번 더 확인하고 지웠습니다.",
+    "keywordGroups": [
+      [
+        "pwd"
+      ],
+      [
+        "ls -al",
+        "ls"
+      ],
+      [
+        "cd로"
+      ],
+      [
+        "cp",
+        "mv"
+      ],
+      [
+        "휴지통",
+        "rm -r"
+      ]
+    ],
+    "followUps": [
+      "절대 경로와 상대 경로는 어떻게 다른가요?",
+      "파일 이름으로 서버 전체에서 파일을 찾으려면 어떤 명령을 쓰나요?"
+    ],
+    "source": "웹 조사: LabEx Linux 면접 질문 (https://labex.io/ko/tutorials/linux-linux-interview-questions-and-answers-593689) / 웹 조사: velog 리눅스 자주 사용하는 명령어 (https://velog.io/@qlgks1/리눅스-자주-사용하는-명령어-cheat-sheet)"
+  },
+  {
+    "code": "INFRA-064",
+    "category": "INFRA",
+    "topic": "리눅스 파일 권한과 chmod 755",
+    "difficulty": 1,
+    "interviewerQuestion": "리눅스에서 ls -l을 하면 rwxr-xr-x 같은 게 보이는데요, 이게 무슨 뜻인지, 그리고 chmod 755는 어떤 권한을 주는 건지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "소유자·그룹·기타 순서로 r4·w2·x1을 더한 값이라 755는 rwxr-xr-x다",
+        "correct": true
+      },
+      {
+        "text": "755는 소유자는 읽기만, 그룹과 기타 사용자는 읽기·쓰기·실행을 모두 할 수 있는 권한을 뜻한다",
+        "correct": false
+      },
+      {
+        "text": "숫자 세 자리는 각각 읽기·쓰기·실행 횟수 제한을 뜻해서, 755는 실행을 다섯 번까지만 허용한다",
+        "correct": false
+      },
+      {
+        "text": "chmod 777은 소유자만 모든 권한을 갖게 하는 가장 안전한 설정이라 서버 배포 시 기본으로 권장된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "권한은 소유자(user), 그룹(group), 기타(others) 세 묶음이고 읽기 4, 쓰기 2, 실행 1의 합으로 숫자를 만듭니다. 755는 rwxr-xr-x이고, 777은 모든 사용자에게 쓰기까지 허용하므로 보안상 피해야 합니다.",
+    "modelAnswer": "앞에서부터 세 글자씩 소유자, 그룹, 기타 사용자의 권한이고, r은 읽기, w는 쓰기, x는 실행입니다. 숫자로는 읽기 4, 쓰기 2, 실행 1을 더하기 때문에 755는 소유자가 7로 rwx 전부, 그룹과 기타는 5로 읽기와 실행만 가능하다는 뜻입니다. 실행 스크립트나 디렉터리에는 보통 755, 일반 파일에는 644를 주고, 모두에게 쓰기를 여는 777은 보안상 피합니다. 실제로 배포 스크립트를 만들고 실행했더니 Permission denied가 나서 chmod +x로 실행 권한을 준 적이 있습니다.",
+    "keywordGroups": [
+      [
+        "소유자"
+      ],
+      [
+        "그룹"
+      ],
+      [
+        "읽기",
+        "쓰기",
+        "실행"
+      ],
+      [
+        "755"
+      ],
+      [
+        "777",
+        "permission denied"
+      ]
+    ],
+    "followUps": [
+      "디렉터리에서 x 권한은 무슨 의미인가요?",
+      "파일 소유자를 바꾸려면 어떤 명령을 쓰나요?",
+      "SSH 키 파일 권한이 너무 열려 있으면 어떤 일이 생기나요?"
+    ],
+    "source": "웹 조사: Red Hat chmod 소개 (https://www.redhat.com/ko/blog/introduction-chmod) / 웹 조사: velog 리눅스 Read, Write, Execute 권한 (https://velog.io/@jvn4dev/리눅스-Read-Write-Execute-권한)"
+  },
+  {
+    "code": "INFRA-065",
+    "category": "INFRA",
+    "topic": "프로세스 확인과 종료 (ps, kill, 포트 점유)",
+    "difficulty": 1,
+    "interviewerQuestion": "서버에서 Spring 애플리케이션을 다시 띄우려는데 8080 포트가 이미 사용 중이라는 에러가 났다고 해 볼게요. 실행 중인 프로세스를 어떻게 찾아서 종료하시겠어요?",
+    "choices": [
+      {
+        "text": "ps나 ss -tlnp로 PID를 찾아 kill로 종료를 요청하고, 안 될 때만 kill -9를 쓴다",
+        "correct": true
+      },
+      {
+        "text": "kill -9는 프로세스에 정상 종료를 요청하는 시그널이라, 항상 kill -9부터 보내는 것이 가장 안전한 방법이다",
+        "correct": false
+      },
+      {
+        "text": "포트가 사용 중이면 서버를 재부팅하는 방법밖에 없어서, ps나 kill로는 특정 포트의 프로세스를 다룰 수 없다",
+        "correct": false
+      },
+      {
+        "text": "ps 명령은 CPU 사용률만 보여 주고 PID는 알려 주지 않으므로, 프로세스 이름으로만 kill 명령을 실행해야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "kill은 기본으로 SIGTERM(15)을 보내 정상 종료를 요청하고, 애플리케이션이 정리 작업을 할 기회를 줍니다. kill -9는 SIGKILL로 즉시 강제 종료하므로 최후 수단입니다. ps는 PID를 보여 주며, 포트 기준으로는 ss -tlnp나 lsof -i :8080으로 찾습니다.",
+    "modelAnswer": "먼저 ps -ef | grep java로 실행 중인 자바 프로세스와 PID를 찾거나, 포트 기준으로 ss -tlnp나 lsof -i :8080으로 8080을 잡고 있는 프로세스를 확인합니다. 그다음 kill PID로 종료를 요청하는데, 기본 kill은 SIGTERM이라 스프링이 진행 중인 요청과 커넥션을 정리하고 내려갈 수 있습니다. 그래도 안 죽을 때만 kill -9로 강제 종료합니다. 예전에 nohup으로 띄운 이전 jar가 남아 있어서 새 jar가 안 뜬 적이 있는데, 이렇게 찾아서 정리했습니다.",
+    "keywordGroups": [
+      [
+        "ps -ef",
+        "grep java"
+      ],
+      [
+        "pid"
+      ],
+      [
+        "lsof",
+        "ss -tlnp"
+      ],
+      [
+        "sigterm"
+      ],
+      [
+        "kill -9",
+        "강제 종료"
+      ]
+    ],
+    "followUps": [
+      "SIGTERM과 SIGKILL의 차이는 무엇인가요?",
+      "top 명령으로는 어떤 정보를 볼 수 있나요?"
+    ],
+    "source": "웹 조사: Red Hat 프로세스 관리 명령어 (https://www.redhat.com/ko/blog/linux-command-basics-7-commands-process-management) / 웹 조사: LabEx Linux 면접 질문 (https://labex.io/ko/tutorials/linux-linux-interview-questions-and-answers-593689)"
+  },
+  {
+    "code": "INFRA-066",
+    "category": "INFRA",
+    "topic": "로그 확인 (tail -f, grep)",
+    "difficulty": 1,
+    "interviewerQuestion": "운영 서버에서 에러가 났다는 연락을 받으면 로그 파일은 어떻게 확인하시나요? 실시간으로 보거나 특정 에러만 찾을 때 쓰는 명령어를 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "tail -f로 새로 쌓이는 로그를 실시간으로 보고, grep으로 ERROR나 특정 키워드가 있는 줄만 걸러 본다",
+        "correct": true
+      },
+      {
+        "text": "tail -f는 로그 파일의 처음 10줄만 한 번 출력하고 끝나는 명령이라, 실시간 로그는 cat으로만 볼 수 있다",
+        "correct": false
+      },
+      {
+        "text": "grep은 로그 파일에서 찾은 줄을 삭제하는 명령이라, 에러 로그를 정리할 때 grep ERROR로 지운다",
+        "correct": false
+      },
+      {
+        "text": "로그 파일은 크기가 커서 서버에서 직접 열 수 없으므로, 항상 로컬 PC로 내려받은 뒤에만 확인해야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "tail은 파일의 마지막 부분을 보여 주고 -f 옵션은 파일에 추가되는 줄을 계속 따라가며 출력합니다. grep은 패턴과 일치하는 줄을 검색할 뿐 파일을 바꾸지 않습니다. 큰 파일도 tail, grep, less로 서버에서 바로 볼 수 있습니다.",
+    "modelAnswer": "tail -f로 로그 파일 끝을 실시간으로 따라가며 보고, 이미 지나간 에러는 tail -n 500으로 최근 부분을 보거나 grep -n ERROR로 에러가 난 줄만 찾습니다. 에러 주변 맥락이 필요하면 grep -A 20처럼 뒤쪽 줄을 같이 출력해서 스택 트레이스를 봅니다. 또 tail -f app.log | grep 주문번호처럼 파이프로 이어 특정 요청만 걸러 볼 수 있습니다. systemd로 띄운 서비스라면 journalctl -u 서비스명 -f로 같은 방식으로 확인합니다.",
+    "keywordGroups": [
+      [
+        "tail -f"
+      ],
+      [
+        "grep"
+      ],
+      [
+        "실시간"
+      ],
+      [
+        "스택 트레이스"
+      ],
+      [
+        "파이프",
+        "journalctl"
+      ]
+    ],
+    "followUps": [
+      "grep 결과에서 특정 시간대 로그만 보려면 어떻게 하나요?",
+      "로그 파일이 너무 커지는 걸 막으려면 어떻게 하나요?"
+    ],
+    "source": "웹 조사: LabEx Linux 면접 질문 (https://labex.io/ko/tutorials/linux-linux-interview-questions-and-answers-593689) / 웹 조사: KodeKloud Linux interview questions (https://kodekloud.com/blog/linux-interview-questions/)"
+  },
+  {
+    "code": "INFRA-067",
+    "category": "INFRA",
+    "topic": "서버 자원 확인 (top, free, df, du)",
+    "difficulty": 1,
+    "interviewerQuestion": "서버가 갑자기 느려졌다는 얘기를 들으면, 리눅스에서 CPU, 메모리, 디스크 상태를 각각 어떤 명령으로 먼저 확인하시나요?",
+    "choices": [
+      {
+        "text": "top으로 CPU, free -h로 메모리, df -h로 디스크, du -sh로 폴더 용량을 본다",
+        "correct": true
+      },
+      {
+        "text": "df -h는 메모리 사용량을, free -h는 디스크 남은 용량을 보여 주는 명령이라 두 개를 바꿔 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "top은 가장 큰 파일 순서로 목록을 보여 주는 명령이라, 디스크가 찼을 때만 쓰고 CPU 확인에는 쓰지 않는다",
+        "correct": false
+      },
+      {
+        "text": "리눅스는 자원 상태를 명령어로 볼 수 없어서, 반드시 별도 모니터링 솔루션을 설치해야만 확인할 수 있다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "top(또는 htop)은 실시간 CPU·메모리 사용률과 프로세스 목록을, free -h는 메모리와 스왑을, df -h는 파일 시스템별 디스크 사용량을, du -sh는 특정 디렉터리의 크기를 보여 줍니다. 리눅스는 남는 메모리를 캐시로 쓰므로 free의 available 값을 함께 봐야 합니다.",
+    "modelAnswer": "top으로 전체 CPU 사용률과 어떤 프로세스가 CPU나 메모리를 많이 쓰는지 먼저 보고, free -h로 메모리와 스왑 사용량을 확인합니다. 디스크는 df -h로 파티션별 사용률을 보고, 가득 찼다면 du -sh로 어떤 폴더가 큰지 따라 내려갑니다. 리눅스는 남는 메모리를 캐시로 쓰기 때문에 free에서는 used보다 available 값을 보는 게 정확합니다. 예를 들어 로그가 쌓여 디스크가 꽉 차면 애플리케이션이 이상하게 동작할 수 있어서 df -h는 꼭 확인합니다.",
+    "keywordGroups": [
+      [
+        "top"
+      ],
+      [
+        "free -h"
+      ],
+      [
+        "df -h"
+      ],
+      [
+        "du -sh"
+      ],
+      [
+        "available",
+        "캐시"
+      ]
+    ],
+    "followUps": [
+      "free에서 used가 높아도 괜찮은 경우는 왜 그런가요?",
+      "특정 자바 프로세스의 메모리 사용량만 보려면 어떻게 하나요?"
+    ],
+    "source": "웹 조사: KodeKloud Linux interview questions (https://kodekloud.com/blog/linux-interview-questions/) / 웹 조사: velog System Monitoring (https://velog.io/@minmin02/System-Monitering)"
+  },
+  {
+    "code": "INFRA-068",
+    "category": "INFRA",
+    "topic": "systemctl과 서비스 관리",
+    "difficulty": 1,
+    "interviewerQuestion": "Ubuntu 서버에서 Nginx 같은 서비스를 시작하거나 상태를 확인할 때 systemctl을 쓰는데요, 자주 쓰는 명령과 enable의 의미를 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "start·stop으로 실행을 제어하고 status로 상태를 보며, enable은 부팅 시 자동 시작 등록이다",
+        "correct": true
+      },
+      {
+        "text": "enable은 서비스를 지금 바로 실행하는 명령이고, start는 다음 부팅부터 자동 실행되도록 예약만 해 두는 명령이다",
+        "correct": false
+      },
+      {
+        "text": "systemctl status는 서비스의 설정 파일 내용을 그대로 출력할 뿐, 실행 중인지와 최근 로그는 보여 주지 않는다",
+        "correct": false
+      },
+      {
+        "text": "서비스 설정 파일을 고친 뒤에는 서버를 반드시 재부팅해야 하며, systemctl 명령만으로는 반영할 방법이 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "start는 지금 실행, enable은 부팅 시 자동 시작 등록으로 서로 다릅니다(enable --now는 둘을 함께). status는 active 여부, PID, 최근 로그 몇 줄을 보여 줍니다. 유닛 파일을 고치면 systemctl daemon-reload 후 restart하면 되고 재부팅은 필요 없습니다.",
+    "modelAnswer": "systemctl은 systemd가 관리하는 서비스를 다루는 명령으로, start, stop, restart로 실행을 제어하고 status로 실행 중인지와 최근 로그를 확인합니다. enable은 지금 실행하는 게 아니라 서버가 재부팅될 때 자동으로 시작되도록 등록하는 것이라 start와 다릅니다. Nginx는 설정만 바꿨을 때 restart 대신 reload를 써서 연결을 끊지 않고 설정을 다시 읽게 합니다. 스프링 jar도 서비스 파일로 등록해 두면 systemctl로 똑같이 관리할 수 있고, 파일을 고친 뒤에는 daemon-reload를 해 줍니다.",
+    "keywordGroups": [
+      [
+        "systemd"
+      ],
+      [
+        "start",
+        "stop",
+        "restart"
+      ],
+      [
+        "status"
+      ],
+      [
+        "enable"
+      ],
+      [
+        "reload"
+      ]
+    ],
+    "followUps": [
+      "스프링 jar를 systemd 서비스로 등록하려면 서비스 파일에 무엇을 적나요?",
+      "서비스 로그는 어떻게 보나요?"
+    ],
+    "source": "웹 조사: DigitalOcean systemctl 사용법 (https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units) / 웹 조사: LabEx Linux 면접 질문 (https://labex.io/ko/tutorials/linux-linux-interview-questions-and-answers-593689)"
+  },
+  {
+    "code": "INFRA-069",
+    "category": "INFRA",
+    "topic": "SSH 접속과 scp 파일 전송",
+    "difficulty": 1,
+    "interviewerQuestion": "클라우드 서버에 접속하고, 로컬에서 빌드한 jar 파일을 서버로 옮길 때 어떤 명령을 쓰시나요? 키 파일은 어떻게 다루시는지도 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "ssh -i로 접속하고 scp로 jar를 복사하며, 개인키는 chmod 400처럼 본인만 읽게 둔다",
+        "correct": true
+      },
+      {
+        "text": "SSH 접속에는 공개키 파일을 -i 옵션으로 넘기고, 개인키는 서버의 authorized_keys에 올려 두어야 한다",
+        "correct": false
+      },
+      {
+        "text": "scp는 서버 안에서 파일을 복사하는 명령이라, 로컬 PC의 파일을 서버로 보내려면 FTP만 사용할 수 있다",
+        "correct": false
+      },
+      {
+        "text": "키 파일 권한을 777로 열어 두어야 ssh 프로그램이 파일을 읽을 수 있어서 접속 오류가 나지 않는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "SSH 키 인증은 서버의 authorized_keys에 공개키를 두고, 클라이언트는 개인키로 접속합니다. OpenSSH는 개인키 권한이 너무 열려 있으면 'UNPROTECTED PRIVATE KEY FILE' 경고와 함께 키 사용을 거부하므로 400이나 600으로 둡니다. scp는 SSH로 원격 복사를 합니다.",
+    "modelAnswer": "ssh -i 개인키파일 ubuntu@서버IP 형태로 키 인증으로 접속하고, 파일은 scp -i 개인키파일 app.jar ubuntu@서버IP:~/app/처럼 SSH 위에서 복사합니다. 서버에는 공개키가 authorized_keys에 등록돼 있고, 내 PC의 개인키는 절대 공유하지 않습니다. 개인키 권한이 너무 열려 있으면 SSH가 키 사용을 거부해서 chmod 400으로 바꿔야 했던 경험이 있습니다. OCI Ubuntu 인스턴스는 기본 사용자가 ubuntu라서 그 계정으로 접속했습니다.",
+    "keywordGroups": [
+      [
+        "ssh -i",
+        "ssh"
+      ],
+      [
+        "scp"
+      ],
+      [
+        "개인키"
+      ],
+      [
+        "공개키",
+        "authorized_keys"
+      ],
+      [
+        "chmod 400",
+        "400"
+      ]
+    ],
+    "followUps": [
+      "비밀번호 로그인 대신 키 인증을 쓰는 이유는 무엇인가요?",
+      "SSH 기본 포트는 몇 번이고, 보안을 위해 무엇을 바꿀 수 있나요?"
+    ],
+    "source": "웹 조사: Oracle Cloud 인스턴스 접속 문서 (https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/accessinginstance.htm) / 웹 조사: LabEx Linux 면접 질문 (https://labex.io/ko/tutorials/linux-linux-interview-questions-and-answers-593689)"
+  },
+  {
+    "code": "INFRA-070",
+    "category": "INFRA",
+    "topic": "apt와 sudo로 패키지 설치",
+    "difficulty": 1,
+    "interviewerQuestion": "Ubuntu 서버에 Java나 Nginx를 설치할 때 apt를 쓰셨을 텐데요, apt update와 apt upgrade는 어떻게 다르고, 앞에 sudo는 왜 붙이는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "update는 패키지 목록 갱신, upgrade는 실제 업데이트이고, sudo는 관리자 권한 실행이다",
+        "correct": true
+      },
+      {
+        "text": "apt update는 설치된 모든 프로그램을 최신 버전으로 실제 교체하고, apt upgrade는 패키지 목록만 다시 받아 온다",
+        "correct": false
+      },
+      {
+        "text": "sudo는 명령을 백그라운드로 실행하라는 뜻이라, 터미널을 닫아도 설치가 계속되게 하려고 앞에 붙인다",
+        "correct": false
+      },
+      {
+        "text": "apt install은 소스 코드를 직접 내려받아 컴파일하므로, 설치 전에 반드시 Maven이나 Gradle이 있어야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "apt update는 저장소의 패키지 인덱스만 갱신하고, apt upgrade가 설치된 패키지를 새 버전으로 올립니다. 시스템 영역에 설치하므로 root 권한이 필요해 sudo를 붙입니다. apt는 미리 빌드된 바이너리 패키지를 설치합니다.",
+    "modelAnswer": "apt update는 저장소에서 설치 가능한 패키지 목록을 새로 받아 오는 것이고, apt upgrade는 이미 설치된 패키지를 그 목록 기준으로 실제 업데이트하는 것입니다. 그래서 설치 전에 보통 sudo apt update를 먼저 하고 sudo apt install openjdk-17-jdk nginx처럼 설치합니다. sudo는 시스템 디렉터리에 파일을 쓰는 작업이라 관리자 권한으로 실행하려고 붙입니다. 설치 후에는 java -version과 nginx -v로 버전을 확인했습니다.",
+    "keywordGroups": [
+      [
+        "apt update"
+      ],
+      [
+        "apt upgrade",
+        "upgrade"
+      ],
+      [
+        "패키지 목록"
+      ],
+      [
+        "sudo"
+      ],
+      [
+        "관리자 권한"
+      ]
+    ],
+    "followUps": [
+      "서버에 Java 버전이 여러 개 설치돼 있으면 어떻게 전환하나요?",
+      "운영 서버에서 apt upgrade를 함부로 하면 어떤 위험이 있을까요?"
+    ],
+    "source": "웹 조사: Ubuntu 공식 패키지 관리 문서 (https://documentation.ubuntu.com/server/how-to/software/package-management/) / 웹 조사: SSD Nodes certbot Ubuntu 24.04 가이드 (https://www.ssdnodes.com/learn/lang/ko/certbot-ubuntu-24-04-lets-encrypt-nginx)"
+  },
+  {
+    "code": "INFRA-071",
+    "category": "INFRA",
+    "topic": "Nginx 설정 기본 구조",
+    "difficulty": 1,
+    "interviewerQuestion": "OCI 서버에 Nginx를 직접 설정하셨다고 했는데요, React 빌드 파일과 Spring API를 같이 서비스하려면 설정 파일에 어떤 내용을 쓰고, 바꾼 설정은 어떻게 적용하시나요?",
+    "choices": [
+      {
+        "text": "location /는 root로 빌드 폴더를, /api는 proxy_pass로 8080을 지정하고 reload한다",
+        "correct": true
+      },
+      {
+        "text": "Nginx 설정은 Spring의 application.yml에 함께 적어야 하고, 바꾸면 Spring만 재시작하면 Nginx에도 반영된다",
+        "correct": false
+      },
+      {
+        "text": "설정 파일을 수정하면 Nginx가 파일 변경을 감지해 즉시 자동 반영하므로, nginx -t나 reload는 필요하지 않다",
+        "correct": false
+      },
+      {
+        "text": "Nginx는 정적 파일만 서빙할 수 있어서, /api 요청을 Spring 8080 포트로 넘기는 설정은 Nginx로 불가능하다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Nginx는 server 블록과 location 블록으로 요청을 나누고, 정적 파일은 root와 try_files로, API는 proxy_pass로 뒤 서버에 넘깁니다. 설정은 자동 반영되지 않으므로 nginx -t로 문법을 검사한 뒤 reload합니다.",
+    "modelAnswer": "Ubuntu에서는 /etc/nginx/sites-available에 설정 파일을 만들고 sites-enabled에 링크를 걸어 활성화합니다. server 블록에 listen 80과 server_name으로 도메인을 정하고, location /에는 root로 React 빌드 폴더를 지정하고 try_files로 없는 경로는 index.html을 돌려주게 합니다. location /api/에는 proxy_pass http://localhost:8080으로 Spring에 넘깁니다. 수정 후에는 sudo nginx -t로 문법을 검사하고 sudo systemctl reload nginx로 적용합니다.",
+    "keywordGroups": [
+      [
+        "server 블록",
+        "server_name"
+      ],
+      [
+        "location"
+      ],
+      [
+        "root",
+        "try_files"
+      ],
+      [
+        "proxy_pass"
+      ],
+      [
+        "nginx -t",
+        "reload"
+      ]
+    ],
+    "followUps": [
+      "try_files를 안 쓰면 React 라우터 경로에서 새로고침할 때 어떤 문제가 생기나요?",
+      "Nginx 에러 로그는 어디서 볼 수 있나요?"
+    ],
+    "source": "웹 조사: nginx.org Beginner's Guide (https://nginx.org/en/docs/beginners_guide.html) / 웹 조사: DigitalOcean Nginx on Ubuntu (https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-22-04)"
+  },
+  {
+    "code": "INFRA-072",
+    "category": "INFRA",
+    "topic": "Nginx 502 Bad Gateway 원인 확인",
+    "difficulty": 1,
+    "interviewerQuestion": "Nginx 뒤에 Spring을 두고 배포했는데 브라우저에 502 Bad Gateway가 뜬다고 해 볼게요. 이게 무슨 의미이고 무엇부터 확인하시겠어요?",
+    "choices": [
+      {
+        "text": "Nginx는 요청을 받았지만 뒤쪽 Spring에서 정상 응답을 못 받았다는 뜻이라, 앱 실행 여부와 포트부터 본다",
+        "correct": true
+      },
+      {
+        "text": "502는 브라우저 캐시가 깨졌다는 뜻이라 서버는 정상이고, 사용자에게 캐시를 지우라고 안내하면 해결된다",
+        "correct": false
+      },
+      {
+        "text": "502는 Nginx 자체가 설치되지 않았을 때 나는 코드라서, Spring 쪽은 확인할 필요 없이 Nginx만 재설치한다",
+        "correct": false
+      },
+      {
+        "text": "502는 클라이언트가 잘못된 JSON을 보냈다는 뜻이라, 프론트엔드의 요청 본문 형식만 고치면 해결된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "502 Bad Gateway는 게이트웨이나 프록시 역할을 하는 서버가 뒤쪽(upstream) 서버로부터 잘못된 응답을 받았거나 연결하지 못했을 때 반환합니다. 응답이 너무 늦으면 504 Gateway Timeout이 납니다. 잘못된 요청 형식은 400대 오류입니다.",
+    "modelAnswer": "502는 Nginx가 요청은 받았지만 proxy_pass로 넘긴 뒤쪽 서버, 즉 Spring에서 정상 응답을 받지 못했다는 뜻입니다. 그래서 먼저 Spring이 실제로 떠 있는지 ps나 systemctl status로 보고, ss -tlnp로 8080을 듣고 있는지, 서버 안에서 curl localhost:8080으로 직접 응답이 오는지 확인합니다. 그다음 /var/log/nginx/error.log에서 Connection refused 같은 메시지를 보고 proxy_pass 포트가 맞는지 봅니다. 실제로 jar가 기동 중 DB 연결 실패로 죽어 있어서 502가 났던 적이 있어, 애플리케이션 로그도 같이 확인합니다.",
+    "keywordGroups": [
+      [
+        "뒤쪽 서버"
+      ],
+      [
+        "proxy_pass"
+      ],
+      [
+        "curl localhost"
+      ],
+      [
+        "error.log"
+      ],
+      [
+        "애플리케이션 로그"
+      ]
+    ],
+    "followUps": [
+      "502와 504는 어떻게 다른가요?",
+      "Spring은 떠 있는데 계속 502가 난다면 다음으로 무엇을 의심하시겠어요?"
+    ],
+    "source": "웹 조사: MDN 502 Bad Gateway (https://developer.mozilla.org/ko/docs/Web/HTTP/Status/502) / 웹 조사: nginx.org ngx_http_proxy_module (https://nginx.org/en/docs/http/ngx_http_proxy_module.html)"
+  },
+  {
+    "code": "INFRA-073",
+    "category": "INFRA",
+    "topic": "Nginx에 HTTPS 적용 (Let's Encrypt)",
+    "difficulty": 1,
+    "interviewerQuestion": "직접 띄운 Ubuntu 서버의 Nginx에 HTTPS를 적용한다면 어떤 순서로 하시겠어요? 무료 인증서를 쓸 때 주의할 점도 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "도메인을 서버에 연결하고 포트를 연 뒤 certbot으로 발급하며, 90일마다 자동 갱신한다",
+        "correct": true
+      },
+      {
+        "text": "Let's Encrypt 인증서는 IP 주소만 있으면 발급되고 한 번 받으면 만료 없이 계속 쓸 수 있어서 갱신이 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "HTTPS를 쓰려면 Spring 코드에서 모든 컨트롤러에 암호화 로직을 직접 넣어야 하고, Nginx는 관여할 수 없다",
+        "correct": false
+      },
+      {
+        "text": "인증서를 받은 뒤에는 443 포트를 닫고 80 포트만 열어 두어야 브라우저가 암호화된 연결로 접속할 수 있다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Let's Encrypt는 도메인 소유를 HTTP-01 같은 챌린지로 검증하므로 도메인이 서버를 가리키고 80 포트에 접근 가능해야 합니다. 인증서 유효기간은 90일이라 certbot의 타이머 등으로 자동 갱신하고 certbot renew --dry-run으로 점검합니다. HTTPS 트래픽은 443 포트를 씁니다.",
+    "modelAnswer": "먼저 도메인의 A 레코드가 서버 공인 IP를 가리키게 하고, 클라우드 방화벽과 서버 방화벽에서 80과 443 포트를 엽니다. 그다음 sudo apt install certbot python3-certbot-nginx로 설치하고 sudo certbot --nginx -d 도메인을 실행하면, 도메인 소유를 확인한 뒤 인증서를 받아 Nginx 설정에 443 설정과 HTTP에서 HTTPS로의 리다이렉트를 넣어 줍니다. Let's Encrypt 인증서는 유효기간이 90일이라 자동 갱신이 동작하는지 certbot renew --dry-run으로 확인합니다. 이렇게 하면 Nginx에서 TLS를 처리하고 뒤의 Spring은 그대로 HTTP 8080으로 받습니다.",
+    "keywordGroups": [
+      [
+        "a 레코드",
+        "도메인"
+      ],
+      [
+        "443"
+      ],
+      [
+        "certbot"
+      ],
+      [
+        "90일",
+        "자동 갱신"
+      ],
+      [
+        "리다이렉트",
+        "tls"
+      ]
+    ],
+    "followUps": [
+      "인증서 발급할 때 80 포트가 막혀 있으면 왜 실패하나요?",
+      "HTTPS를 Nginx에서 처리하면 Spring은 원래 요청이 HTTPS였는지 어떻게 아나요?"
+    ],
+    "source": "웹 조사: DigitalOcean How To Secure Nginx with Let's Encrypt on Ubuntu (https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-22-04) / 웹 조사: F5 NGINX 블로그 Let's Encrypt 인증서 사용하기 (https://www.f5.com/ko_kr/company/blog/nginx/using-free-ssltls-certificates-from-lets-encrypt-with-nginx.html)"
+  },
+  {
+    "code": "INFRA-074",
+    "category": "INFRA",
+    "topic": "Spring Boot jar를 클라우드 VM에 배포하는 흐름",
+    "difficulty": 1,
+    "interviewerQuestion": "교육 과정에서 OCI Ubuntu 서버에 배포해 보셨다고 했는데요, Spring Boot 애플리케이션을 빌드해서 서버에서 실행하고 외부에서 접속되게 하기까지 과정을 순서대로 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "jar를 빌드해 올리고 java -jar로 실행한 뒤, 포트를 열고 Nginx로 8080에 넘긴다",
+        "correct": true
+      },
+      {
+        "text": "Spring Boot jar는 내장 서버가 없어서, 서버에 반드시 별도 톰캣을 설치하고 webapps 폴더에 넣어야만 실행된다",
+        "correct": false
+      },
+      {
+        "text": "java -jar로 실행하면 서버의 모든 포트가 자동으로 열리므로, 클라우드 방화벽이나 보안 규칙은 설정할 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "서버에서 소스 코드를 IntelliJ로 열어 Run 버튼으로 실행하는 것이 표준 배포 방식이라 jar 빌드는 필요 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Spring Boot의 실행 가능한 jar에는 내장 톰캣이 들어 있어 java -jar만으로 실행됩니다. 클라우드에서는 VCN 보안 규칙(OCI Security List 등)과 OS 방화벽에서 포트를 열어야 외부 접속이 되며, 보통 Nginx를 앞에 두고 80/443을 받아 8080으로 넘깁니다.",
+    "modelAnswer": "먼저 로컬에서 ./gradlew bootJar나 mvn package로 내장 톰캣이 포함된 실행 가능한 jar를 만들고, scp로 서버에 올립니다. 서버에는 apt로 JDK를 설치하고 java -jar app.jar --spring.profiles.active=prod처럼 운영 프로필로 실행하는데, SSH를 끊어도 살아 있도록 nohup이나 systemd 서비스로 띄웁니다. 그다음 OCI 콘솔의 보안 목록에서 80, 443 포트를 열고, Nginx가 80으로 받은 요청을 proxy_pass로 8080에 넘기게 설정합니다. 마지막으로 브라우저에서 접속해 보고 로그로 정상 기동을 확인합니다.",
+    "keywordGroups": [
+      [
+        "jar"
+      ],
+      [
+        "내장 톰캣"
+      ],
+      [
+        "java -jar"
+      ],
+      [
+        "nohup",
+        "systemd"
+      ],
+      [
+        "보안 목록",
+        "proxy_pass"
+      ]
+    ],
+    "followUps": [
+      "SSH 접속을 끊었더니 애플리케이션이 같이 종료됐다면 왜 그런가요?",
+      "운영 DB 비밀번호 같은 설정은 jar 안에 넣지 않고 어떻게 넘기셨나요?",
+      "새 버전을 배포할 때 다운타임을 줄이려면 어떻게 하나요?"
+    ],
+    "source": "웹 조사: Spring Boot 공식 문서 Deploying (https://docs.spring.io/spring-boot/how-to/deployment/index.html) / 웹 조사: Oracle 개발자 블로그 Ubuntu 이미지 네트워크 트래픽 허용 (https://blogs.oracle.com/developers/post/enabling-network-traffic-to-ubuntu-images-in-oracle-cloud-infrastructure)"
+  },
+  {
+    "code": "INFRA-075",
+    "category": "INFRA",
+    "topic": "OCI에서 포트가 안 열릴 때 (보안 목록과 iptables)",
+    "difficulty": 2,
+    "interviewerQuestion": "OCI 콘솔의 보안 목록에서 80 포트를 열었는데도 외부에서 Nginx에 접속이 안 된다고 해 볼게요. 어디를 더 확인하시겠어요?",
+    "choices": [
+      {
+        "text": "보안 목록과 별개로 OS 방화벽이 있어, Ubuntu 이미지의 iptables에도 80을 허용해야 한다",
+        "correct": true
+      },
+      {
+        "text": "보안 목록에서 포트를 열면 OS 방화벽도 자동으로 같이 열리므로, 접속이 안 되면 무조건 Nginx 설치 문제다",
+        "correct": false
+      },
+      {
+        "text": "OCI는 무료 계정에서 80 포트 사용 자체가 금지되어 있어서, 반드시 8080 포트로만 서비스를 열어야 한다",
+        "correct": false
+      },
+      {
+        "text": "보안 목록은 아웃바운드 트래픽만 다루는 설정이라, 인바운드 허용은 Nginx 설정 파일의 listen에서만 정한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "OCI는 VCN의 보안 목록이나 NSG(클라우드 계층)와 인스턴스 OS의 방화벽(호스트 계층)이 따로 동작합니다. Oracle 개발자 블로그에 따르면 OCI의 Ubuntu 이미지는 iptables 규칙으로 기본 차단을 하므로 /etc/iptables/rules.v4에 허용 규칙을 넣어야 재부팅 후에도 유지됩니다.",
+    "modelAnswer": "트래픽은 클라우드의 보안 목록과 서버 OS의 방화벽을 둘 다 통과해야 하는데, OCI의 Ubuntu 이미지는 기본적으로 iptables 규칙으로 SSH 외의 인바운드를 막고 있습니다. 그래서 서버 안에서 curl localhost로 Nginx가 응답하는지 먼저 보고, 응답한다면 sudo iptables -L INPUT으로 80 허용 규칙이 REJECT 규칙보다 앞에 있는지 확인합니다. 허용 규칙을 추가할 때는 재부팅 후에도 유지되도록 /etc/iptables/rules.v4에 저장합니다. 이렇게 클라우드 방화벽, OS 방화벽, 애플리케이션 순서로 계층을 나눠 보면 원인을 빨리 찾을 수 있습니다.",
+    "keywordGroups": [
+      [
+        "보안 목록"
+      ],
+      [
+        "iptables"
+      ],
+      [
+        "curl localhost"
+      ],
+      [
+        "rules.v4",
+        "재부팅"
+      ],
+      [
+        "os 방화벽"
+      ]
+    ],
+    "followUps": [
+      "ufw와 iptables는 어떤 관계인가요?",
+      "보안 목록과 NSG(네트워크 보안 그룹)는 어떻게 다른가요?"
+    ],
+    "source": "웹 조사: Oracle 개발자 블로그 Enabling Network Traffic to Ubuntu Images in OCI (https://blogs.oracle.com/developers/post/enabling-network-traffic-to-ubuntu-images-in-oracle-cloud-infrastructure) / 웹 조사: Oracle 포럼 Free tier inbound port 80 blocked (https://forums.oracle.com/ords/apexds/post/free-tier-inbound-port-80-blocked-despite-correct-security-5495)"
+  },
+  {
+    "code": "INFRA-076",
+    "category": "INFRA",
+    "topic": "IntelliJ 디버거 기본 사용",
+    "difficulty": 1,
+    "interviewerQuestion": "IntelliJ에서 디버깅하실 때 어떻게 하시나요? 브레이크포인트, Step Over, Step Into 같은 기능을 어떤 상황에 쓰는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "Debug 모드에서 멈춘 뒤 Step Over는 다음 줄로, Step Into는 메서드 안으로 들어간다",
+        "correct": true
+      },
+      {
+        "text": "Step Into는 현재 메서드를 끝까지 실행하고 호출한 쪽으로 돌아가는 기능이고, Step Over는 메서드 안으로 들어간다",
+        "correct": false
+      },
+      {
+        "text": "브레이크포인트는 Run 버튼으로 일반 실행해도 똑같이 멈추므로, Debug 모드는 로그를 더 자세히 찍을 때만 쓴다",
+        "correct": false
+      },
+      {
+        "text": "Evaluate Expression은 코드를 영구적으로 수정해 저장하는 기능이라, 디버깅이 끝나면 변경 내용을 되돌려야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "브레이크포인트는 Debug 모드에서만 멈춥니다. Step Over(F8)는 현재 줄을 실행하고 다음 줄로, Step Into(F7)는 호출된 메서드 안으로, Step Out(Shift+F8)은 현재 메서드를 마치고 호출한 곳으로 돌아갑니다. Evaluate Expression은 멈춘 시점의 문맥에서 식을 계산해 보는 기능으로 소스 파일을 바꾸지 않습니다.",
+    "modelAnswer": "의심 가는 줄 왼쪽에 브레이크포인트를 걸고 Debug 모드로 실행한 뒤, 요청을 보내 멈추면 Variables 창에서 그 시점의 변수 값을 봅니다. Step Over는 현재 줄을 실행하고 다음 줄로 넘어가고, Step Into는 호출하는 메서드 안으로 들어가며, Step Out은 현재 메서드를 마치고 호출한 곳으로 돌아갑니다. Evaluate Expression으로 멈춘 상태에서 user.getRole() 같은 식을 바로 계산해 볼 수 있고, 반복문 안에서는 조건부 브레이크포인트로 특정 id일 때만 멈추게 합니다. 예를 들어 서비스에서 null이 넘어오는 원인을 찾을 때 컨트롤러부터 Step Into로 따라가며 값이 어디서 비는지 확인했습니다.",
+    "keywordGroups": [
+      [
+        "브레이크포인트"
+      ],
+      [
+        "step over"
+      ],
+      [
+        "step into"
+      ],
+      [
+        "evaluate expression"
+      ],
+      [
+        "조건부"
+      ]
+    ],
+    "followUps": [
+      "운영 서버처럼 디버거를 붙일 수 없는 환경에서는 어떻게 원인을 찾나요?",
+      "Step Out은 어떤 경우에 쓰나요?"
+    ],
+    "source": "웹 조사: JetBrains IntelliJ IDEA Help Step through the program (https://www.jetbrains.com/help/idea/stepping-through-the-program.html) / 웹 조사: JetBrains IntelliJ IDEA Help Evaluate expressions (https://www.jetbrains.com/help/idea/evaluate-expression.html)"
+  },
+  {
+    "code": "INFRA-077",
+    "category": "INFRA",
+    "topic": "로그의 스택 트레이스 읽고 버그 찾기",
+    "difficulty": 1,
+    "interviewerQuestion": "운영 로그에 긴 Exception 스택 트레이스가 찍혀 있다고 해 볼게요. 어디부터 읽어서 버그 위치를 찾으시나요?",
+    "choices": [
+      {
+        "text": "예외 종류와 메시지를 보고, 마지막 Caused by와 내 패키지 첫 줄을 찾는다",
+        "correct": true
+      },
+      {
+        "text": "스택 트레이스는 가장 아래 줄이 항상 예외가 발생한 코드 위치이므로, 맨 마지막 줄만 보면 충분하다",
+        "correct": false
+      },
+      {
+        "text": "스택 트레이스에 나오는 프레임워크 클래스 줄이 버그 위치라서, 스프링 내부 코드를 먼저 수정해야 한다",
+        "correct": false
+      },
+      {
+        "text": "예외 메시지는 매번 랜덤하게 만들어지므로 의미가 없고, 예외 클래스 이름만으로 원인을 판단해야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "스택 트레이스의 첫 줄은 예외 타입과 메시지, 그 아래 at 줄은 위에서부터 가장 최근 호출입니다. 예외가 감싸져 있으면 Caused by가 이어지며 가장 마지막 Caused by가 근본 원인인 경우가 많습니다. 프레임워크 줄은 대개 호출 경로일 뿐이고, 내 코드 패키지가 처음 나오는 줄이 확인할 지점입니다.",
+    "modelAnswer": "먼저 맨 위의 예외 종류와 메시지를 봅니다. 예를 들어 NullPointerException인지 DataIntegrityViolationException인지만 봐도 방향이 잡힙니다. 그다음 아래쪽의 Caused by를 따라가서 가장 마지막 원인을 찾고, at 줄들 중 com.회사명처럼 내 패키지가 처음 나오는 클래스와 줄 번호로 들어가 코드를 봅니다. 스프링이나 톰캣 내부 줄은 대부분 호출 경로일 뿐이라 건너뜁니다. 원인이 바로 안 보이면 같은 시각의 요청 로그와 입력값을 grep으로 찾아 재현 조건을 만들고, 로컬에서 그 지점에 브레이크포인트를 걸어 확인합니다.",
+    "keywordGroups": [
+      [
+        "예외 종류",
+        "메시지"
+      ],
+      [
+        "caused by"
+      ],
+      [
+        "내 패키지",
+        "줄 번호"
+      ],
+      [
+        "재현"
+      ],
+      [
+        "브레이크포인트"
+      ]
+    ],
+    "followUps": [
+      "로그에 스택 트레이스 없이 에러 메시지 한 줄만 남는다면 무엇을 고쳐야 할까요?",
+      "같은 에러가 특정 사용자에게만 난다면 로그로 어떻게 좁히시겠어요?"
+    ],
+    "source": "웹 조사: Oracle Java SE Throwable.printStackTrace 문서 (https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html#printStackTrace()) / 웹 조사: JetBrains IntelliJ IDEA Help Analyze stack traces (https://www.jetbrains.com/help/idea/analyzing-external-stacktraces.html)"
   }
 ]

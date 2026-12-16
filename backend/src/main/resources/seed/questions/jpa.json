@@ -2327,5 +2327,706 @@
       "쿼리 캐시는 2차 캐시와 어떻게 다르고 왜 조심해서 써야 하나요?"
     ],
     "source": "웹 조사: devSquad-study/2023-CS-Study JPA 예상 질문 (https://github.com/devSquad-study/2023-CS-Study/blob/main/Interview/jpa_expected_question.md) / 웹 조사: VSFe/Tech-Interview 언어/프레임워크 관련 질문(Java, Spring) (https://github.com/VSFe/Tech-Interview/blob/main/07-JAVA_SPRING.md)"
+  },
+  {
+    "code": "JPA-041",
+    "category": "JPA",
+    "topic": "MyBatis란 무엇이고 어떻게 구성되나",
+    "difficulty": 1,
+    "interviewerQuestion": "MyBatis를 써 보셨다고 하셨는데요, MyBatis가 무엇이고 매퍼 인터페이스와 XML이 어떻게 연결되어 동작하는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "SQL을 직접 쓰고 결과를 매핑하는 SQL Mapper로, namespace는 인터페이스, id는 메서드와 짝을 이룬다",
+        "correct": true
+      },
+      {
+        "text": "JPA처럼 엔티티를 분석해 SQL을 자동 생성하는 ORM이라, 매퍼 XML에는 SQL 없이 테이블 이름만 적어 두면 된다",
+        "correct": false
+      },
+      {
+        "text": "매퍼 인터페이스를 직접 구현한 DAO 클래스를 반드시 만들어야 하고, XML은 그 구현 클래스의 설정 파일 역할만 한다",
+        "correct": false
+      },
+      {
+        "text": "XML 파일 이름과 인터페이스 파일 이름만 같으면 연결되고, namespace나 SQL id는 아무 값이나 넣어도 상관없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "MyBatis는 SQL을 개발자가 쓰고 파라미터 바인딩과 결과 매핑을 해 주는 SQL Mapper입니다. 매퍼 XML의 namespace를 인터페이스 전체 이름과, SQL 태그의 id를 메서드 이름과 맞추면 MyBatis가 런타임에 인터페이스 구현 프록시를 만들어 줍니다.",
+    "modelAnswer": "MyBatis는 개발자가 SQL을 직접 작성하고, 파라미터 바인딩과 조회 결과를 자바 객체로 옮기는 일을 대신해 주는 SQL Mapper입니다. JDBC로 직접 하면 Connection, PreparedStatement, ResultSet 처리 코드가 반복되는데 이걸 줄여 줍니다. 보통 @Mapper를 붙인 인터페이스에 메서드를 선언하고, 매퍼 XML의 namespace를 인터페이스의 전체 경로로, select나 insert 태그의 id를 메서드 이름과 같게 맞추면 MyBatis가 구현 프록시를 만들어 해당 SQL을 실행해 줍니다. JPA 같은 ORM과 달리 SQL이 그대로 보이니까 복잡한 조회나 DB 고유 기능을 쓰기 편하지만, 단순 CRUD도 SQL을 직접 써야 합니다.",
+    "keywordGroups": [
+      [
+        "sql mapper"
+      ],
+      [
+        "namespace"
+      ],
+      [
+        "id",
+        "메서드 이름"
+      ],
+      [
+        "@mapper",
+        "프록시"
+      ],
+      [
+        "orm"
+      ]
+    ],
+    "followUps": [
+      "XML 대신 애너테이션으로 SQL을 쓸 수도 있나요? 언제 그렇게 하시겠어요?",
+      "namespace와 id가 맞지 않으면 어떤 오류가 나나요?"
+    ],
+    "source": "웹 조사: MyBatis 공식 문서 시작하기 (https://mybatis.org/mybatis-3/ko/getting-started.html) / 웹 조사: velog [Spring] MyBatis (https://velog.io/@jckim22/Spring-MyBatis)"
+  },
+  {
+    "code": "JPA-042",
+    "category": "JPA",
+    "topic": "MyBatis #{}와 ${}의 차이와 LIKE 검색",
+    "difficulty": 1,
+    "interviewerQuestion": "MyBatis에서 파라미터를 넣을 때 #{}와 ${}를 쓰는데요, 둘이 어떻게 다른지, 그리고 LIKE 검색은 어떻게 작성하시는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "#{}는 ? 바인딩이라 안전하고 ${}는 문자열 치환이라 위험해, LIKE는 CONCAT('%', #{kw}, '%')로 쓴다",
+        "correct": true
+      },
+      {
+        "text": "${}는 PreparedStatement 바인딩이라 안전하고 #{}는 문자열 그대로 치환이라, LIKE 검색은 ${}로 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "LIKE '%#{kw}%'처럼 따옴표 안에 #{}를 바로 넣으면 MyBatis가 알아서 %를 붙인 값으로 안전하게 바인딩한다",
+        "correct": false
+      },
+      {
+        "text": "#{}와 ${}는 결과와 보안 면에서 차이가 없고, ${}가 조금 더 빠르기 때문에 성능을 위해 ${}를 권장한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "#{}는 PreparedStatement의 ? 자리에 값으로 바인딩되어 SQL Injection에 안전합니다. ${}는 값을 SQL 문자열에 그대로 끼워 넣습니다. 따옴표 안의 #{}는 바인딩 자리로 인식되지 않으므로 LIKE는 CONCAT이나 bind 태그로 %를 붙입니다.",
+    "modelAnswer": "#{}는 SQL에 ? 자리표시자를 두고 값을 PreparedStatement로 바인딩해서, 입력값이 SQL 문법으로 해석되지 않아 SQL Injection에 안전합니다. ${}는 값을 SQL 문자열에 그대로 끼워 넣기 때문에 사용자 입력을 넣으면 위험하고, ORDER BY 뒤의 컬럼 이름이나 테이블 이름처럼 값이 아닌 부분에만 화이트리스트로 검증한 뒤 씁니다. LIKE 검색은 '%${kw}%'로 쓰기 쉬운데 이러면 인젝션에 열리니까, MySQL에서는 LIKE CONCAT('%', #{kw}, '%')처럼 쓰거나 bind 태그로 %를 붙인 값을 만들어 #{}로 넘깁니다.",
+    "keywordGroups": [
+      [
+        "#{}"
+      ],
+      [
+        "${}"
+      ],
+      [
+        "preparedstatement",
+        "바인딩"
+      ],
+      [
+        "sql injection",
+        "인젝션"
+      ],
+      [
+        "concat",
+        "bind"
+      ]
+    ],
+    "followUps": [
+      "정렬 컬럼을 사용자에게 입력받아야 한다면 어떻게 안전하게 처리하시겠어요?",
+      "Oracle에서는 LIKE 검색을 어떻게 쓰나요?"
+    ],
+    "source": "웹 조사: madplay MyBatis #{}와 ${}의 차이 (https://madplay.github.io/en/post/difference-between-dollar-sign-and-sharp-sign-in-mybatis) / 웹 조사: MyBatis 공식 문서 Mapper XML 파일 - 문자열 대체 (https://mybatis.org/mybatis-3/ko/sqlmap-xml.html)"
+  },
+  {
+    "code": "JPA-043",
+    "category": "JPA",
+    "topic": "MyBatis resultType과 resultMap",
+    "difficulty": 1,
+    "interviewerQuestion": "MyBatis select 태그에서 resultType과 resultMap을 쓰는데요, 둘의 차이와 각각 언제 쓰시는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "resultType은 이름이 같으면 자동 매핑하고, resultMap은 이름이 다르거나 연관 객체일 때 직접 매핑한다",
+        "correct": true
+      },
+      {
+        "text": "resultMap은 결과를 Map 타입으로만 돌려주는 옵션이라 DTO 객체로 받으려면 반드시 resultType을 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "resultType과 resultMap은 한 select 태그에 함께 써야 하며, 하나만 쓰면 MyBatis가 결과를 매핑하지 못한다",
+        "correct": false
+      },
+      {
+        "text": "resultType은 INSERT 결과의 영향받은 행 수를 받는 속성이고, 조회 결과를 객체로 받을 때는 resultMap만 쓴다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "resultType은 클래스만 지정하면 컬럼 이름과 프로퍼티 이름을 맞춰 자동 매핑합니다. resultMap은 컬럼과 프로퍼티를 직접 짝지어 주고 association, collection으로 연관 객체도 매핑합니다. 둘은 한 태그에 함께 쓸 수 없습니다.",
+    "modelAnswer": "resultType은 결과를 받을 클래스만 지정하면 컬럼 이름과 필드 이름이 같은 것끼리 자동으로 매핑해 줍니다. DB는 member_name 같은 스네이크 케이스, 자바는 memberName 같은 카멜 케이스라 이름이 안 맞을 때가 많은데, mapUnderscoreToCamelCase 설정을 켜거나 SQL에 별칭을 주면 resultType으로도 해결됩니다. resultMap은 컬럼과 필드를 하나씩 직접 짝지어 주는 방식이라 이름 규칙이 제각각이거나, 주문 안에 회원 객체나 주문 상품 목록처럼 association, collection으로 연관 객체를 채워야 할 때 씁니다. 한 select에는 둘 중 하나만 씁니다.",
+    "keywordGroups": [
+      [
+        "resulttype"
+      ],
+      [
+        "resultmap"
+      ],
+      [
+        "mapunderscoretocamelcase",
+        "별칭"
+      ],
+      [
+        "association",
+        "collection"
+      ],
+      [
+        "자동으로 매핑",
+        "직접 짝"
+      ]
+    ],
+    "followUps": [
+      "조회 결과가 null인 필드만 들어오는 버그가 있다면 무엇부터 확인하시겠어요?",
+      "collection으로 일대다를 매핑할 때 주의할 점은 무엇인가요?"
+    ],
+    "source": "웹 조사: MyBatis 공식 문서 Mapper XML 파일 - Result Maps (https://mybatis.org/mybatis-3/ko/sqlmap-xml.html) / 웹 조사: 텐센트 클라우드 MyBatis 면접 질문 정리 (https://developer.cloud.tencent.com/article/2586660)"
+  },
+  {
+    "code": "JPA-044",
+    "category": "JPA",
+    "topic": "MyBatis 동적 SQL",
+    "difficulty": 1,
+    "interviewerQuestion": "검색 조건이 있을 때만 WHERE에 넣고 싶을 때 MyBatis에서는 동적 SQL을 쓰는데요, 어떤 태그들을 어떻게 쓰시는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "<if>로 조건을 넣고 <where>가 앞의 AND를 정리하며, <foreach>로 IN 목록을 만든다",
+        "correct": true
+      },
+      {
+        "text": "동적 SQL은 자바 코드에서 문자열을 + 로 이어 붙여야만 만들 수 있고, MyBatis XML에는 조건 분기 기능이 없다",
+        "correct": false
+      },
+      {
+        "text": "<where> 태그는 조건이 하나도 없으면 WHERE 1=0을 붙여 결과를 0건으로 만들어 전체 조회를 막아 준다",
+        "correct": false
+      },
+      {
+        "text": "<foreach>는 결과 목록을 자바에서 반복 처리하는 태그라, SQL의 IN (...) 목록을 만드는 데는 쓸 수 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "<if test>로 값이 있을 때만 조건을 붙이고, <where>는 안에 내용이 있을 때만 WHERE를 붙이며 맨 앞의 AND/OR를 제거합니다. 조건이 없으면 WHERE 자체를 붙이지 않습니다. <foreach>는 컬렉션으로 IN 목록이나 다중 INSERT를 만듭니다.",
+    "modelAnswer": "MyBatis는 XML 태그로 조건에 따라 SQL을 바꿀 수 있어서 문자열을 직접 이어 붙일 필요가 없습니다. <if test=\"name != null\">로 값이 있을 때만 AND name = #{name}을 붙이고, 이걸 <where>로 감싸면 조건이 하나라도 있을 때만 WHERE를 붙이고 맨 앞의 AND도 지워 줍니다. 상태 값 여러 개로 검색할 때는 <foreach collection=\"statuses\" open=\"(\" separator=\",\" close=\")\">로 IN 목록을 만들고, UPDATE에서 바뀐 값만 수정할 때는 <set>이 끝의 쉼표를 정리해 줍니다. 여러 경우 중 하나만 고를 때는 <choose>, <when>, <otherwise>를 씁니다.",
+    "keywordGroups": [
+      [
+        "<if"
+      ],
+      [
+        "<where>"
+      ],
+      [
+        "<foreach"
+      ],
+      [
+        "<set>",
+        "<choose>"
+      ],
+      [
+        "and"
+      ]
+    ],
+    "followUps": [
+      "<foreach>에 빈 리스트가 넘어오면 어떤 SQL이 만들어지고, 어떻게 막으시겠어요?",
+      "조건이 모두 비어 있을 때 전체 조회가 되는 걸 막으려면 어떻게 하시겠어요?"
+    ],
+    "source": "웹 조사: MyBatis 공식 문서 동적 SQL (https://mybatis.org/mybatis-3/ko/dynamic-sql.html) / 웹 조사: velog mybatis 공부 : 기능 정리 - 동적 쿼리 (https://velog.io/@hyunsoo730/mybatis-공부-기능-정리-동적-쿼리)"
+  },
+  {
+    "code": "JPA-045",
+    "category": "JPA",
+    "topic": "MyBatis에서 INSERT 후 생성된 PK 받기",
+    "difficulty": 1,
+    "interviewerQuestion": "MyBatis로 게시글을 INSERT한 직후 AUTO_INCREMENT로 생성된 id를 바로 써야 한다면 어떻게 받아 오시겠어요?",
+    "choices": [
+      {
+        "text": "useGeneratedKeys와 keyProperty나 selectKey를 써서 파라미터 객체의 id 필드에 채운다",
+        "correct": true
+      },
+      {
+        "text": "insert 메서드의 반환값이 생성된 id이므로, 별도 설정 없이 int id = mapper.insert(post)로 바로 받으면 된다",
+        "correct": false
+      },
+      {
+        "text": "INSERT 직후 SELECT MAX(id)를 따로 실행해서 가져오는 것이 표준 방법이고, 동시 요청에서도 항상 정확하다",
+        "correct": false
+      },
+      {
+        "text": "useGeneratedKeys를 켜면 MyBatis가 id 값을 직접 계산해 INSERT 문에 넣어 주므로 DB의 자동 증가는 끈다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "insert 메서드의 반환값은 영향받은 행 수입니다. useGeneratedKeys=\"true\" keyProperty=\"id\"는 JDBC getGeneratedKeys로 생성된 키를 받아 파라미터 객체에 넣습니다. selectKey는 시퀀스나 LAST_INSERT_ID 같은 SQL로 키를 얻습니다. MAX(id)는 동시성 문제로 부정확합니다.",
+    "modelAnswer": "MyBatis의 insert 메서드는 영향받은 행 수를 반환하기 때문에 id가 필요하면 따로 설정해야 합니다. MySQL처럼 AUTO_INCREMENT를 쓰면 insert 태그에 useGeneratedKeys=\"true\" keyProperty=\"id\"를 주면 JDBC의 생성 키 기능으로 값을 받아서 넘긴 파라미터 객체의 id 필드에 채워 줍니다. Oracle 시퀀스처럼 별도 SQL로 키를 얻어야 하면 selectKey 태그를 쓰고, order를 BEFORE나 AFTER로 정해서 INSERT 전후에 실행합니다. SELECT MAX(id)로 다시 조회하면 그 사이 다른 요청이 INSERT했을 때 엉뚱한 id를 받을 수 있어서 쓰지 않습니다.",
+    "keywordGroups": [
+      [
+        "usegeneratedkeys"
+      ],
+      [
+        "keyproperty"
+      ],
+      [
+        "selectkey"
+      ],
+      [
+        "영향받은 행 수"
+      ],
+      [
+        "max(id)"
+      ]
+    ],
+    "followUps": [
+      "게시글 저장 후 첨부파일 테이블에 그 id를 넣어야 하는데, 두 INSERT를 어떻게 묶으시겠어요?",
+      "JPA에서는 save 후 id를 어떻게 얻나요?"
+    ],
+    "source": "웹 조사: sowon-dev useGeneratedKeys과 selectKey방식 차이점 (https://sowon-dev.github.io/2021/07/26/210727MyBatis-keyProperty) / 웹 조사: MyBatis 공식 문서 Mapper XML 파일 - insert (https://mybatis.org/mybatis-3/ko/sqlmap-xml.html)"
+  },
+  {
+    "code": "JPA-046",
+    "category": "JPA",
+    "topic": "MyBatis XML의 부등호와 CDATA",
+    "difficulty": 1,
+    "interviewerQuestion": "MyBatis XML에 WHERE price < 1000 같은 조건을 그대로 쓰면 오류가 나는데요, 왜 그렇고 어떻게 해결하시나요?",
+    "choices": [
+      {
+        "text": "< 는 XML 태그 시작으로 해석되므로 &lt; 로 이스케이프하거나 CDATA 구역으로 감싸서 문자로 인식시킨다",
+        "correct": true
+      },
+      {
+        "text": "MyBatis는 SQL에서 비교 연산자를 지원하지 않으므로 부등호 조건은 자바 코드에서 걸러야 한다",
+        "correct": false
+      },
+      {
+        "text": "< 대신 반드시 ${}로 연산자를 문자열 치환해 넣어야 하며, 이것이 ${}를 써야 하는 대표적인 경우다",
+        "correct": false
+      },
+      {
+        "text": "CDATA로 감싸면 그 안에서도 <if>, <where> 같은 동적 SQL 태그가 그대로 동작하므로 전체를 감싸면 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "매퍼는 XML 문서라 < 가 태그 시작으로 해석되어 파싱 오류가 납니다. &lt; 같은 엔티티나 <![CDATA[ ]]>를 씁니다. CDATA 안은 순수 문자로 취급되므로 동적 SQL 태그는 동작하지 않아 필요한 부분만 감쌉니다.",
+    "modelAnswer": "매퍼 파일은 XML이라서 SQL 안의 < 를 새 태그의 시작으로 해석해 파싱 오류가 납니다. 해결 방법은 두 가지인데, &lt; 와 &gt; 처럼 XML 엔티티로 바꿔 쓰거나, <![CDATA[ price < 1000 ]]>처럼 CDATA 구역으로 감싸서 그 안을 순수 문자로 인식하게 하는 것입니다. 다만 CDATA 안에서는 <if>나 <where> 같은 동적 SQL 태그도 문자로 취급돼 동작하지 않기 때문에, 쿼리 전체가 아니라 부등호가 들어간 조건만 짧게 감싸거나 &lt; 를 씁니다.",
+    "keywordGroups": [
+      [
+        "xml"
+      ],
+      [
+        "&lt;"
+      ],
+      [
+        "cdata"
+      ],
+      [
+        "동적 sql",
+        "<if>"
+      ]
+    ],
+    "followUps": [
+      ">= 는 XML에서 문제가 되나요?",
+      "& 문자가 들어간 SQL은 어떻게 처리하시겠어요?"
+    ],
+    "source": "웹 조사: velog [MyBatis] 비교연산자(<, >, <=, >=) 사용하기 (https://velog.io/@cyseok123/MyBatis-비교연산자-사용하기) / 웹 조사: velog Spring Mybatis (https://velog.io/@jeong_woo/Spring-Mybatis)"
+  },
+  {
+    "code": "JPA-047",
+    "category": "JPA",
+    "topic": "MyBatis 매퍼 메서드에 여러 파라미터 넘기기",
+    "difficulty": 1,
+    "interviewerQuestion": "MyBatis 매퍼 인터페이스 메서드에 파라미터를 두 개 이상 넘기면 XML에서 어떻게 참조하나요? @Param은 왜 쓰는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "@Param(\"name\")으로 이름을 붙여 #{name}으로 참조하거나, DTO 하나로 묶어 넘긴다",
+        "correct": true
+      },
+      {
+        "text": "파라미터가 여러 개여도 자바 변수 이름이 항상 그대로 XML에 전달되므로 @Param은 쓸 일이 거의 없는 옵션이다",
+        "correct": false
+      },
+      {
+        "text": "MyBatis 매퍼 메서드는 파라미터를 하나만 받을 수 있어서, 두 개 이상이면 컴파일 단계에서 오류가 발생한다",
+        "correct": false
+      },
+      {
+        "text": "@Param은 파라미터 값을 SQL 문자열에 그대로 치환하게 만드는 설정이라, 붙이면 #{}가 ${}처럼 동작한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "파라미터가 여러 개면 MyBatis는 컴파일 옵션에 따라 arg0, param1 같은 이름만 알 수 있어 Parameter not found 오류가 나기 쉽습니다. @Param으로 이름을 붙이거나 DTO로 묶습니다. @Param은 바인딩 방식에는 영향을 주지 않습니다.",
+    "modelAnswer": "파라미터가 하나면 XML에서 바로 쓸 수 있지만, 두 개 이상이면 MyBatis가 자바 변수 이름을 알 수 없는 환경에서는 arg0, param1 같은 이름으로만 접근할 수 있어서 #{keyword}로 쓰면 Parameter not found 오류가 나곤 합니다. 그래서 findPosts(@Param(\"keyword\") String keyword, @Param(\"offset\") int offset)처럼 이름을 붙이고 XML에서 #{keyword}로 참조합니다. 파라미터가 많아지면 검색 조건 DTO 하나로 묶어 넘기는 게 더 깔끔해서, 저는 3개 이상이면 DTO를 만드는 편입니다. @Param은 이름만 붙일 뿐이라 #{}는 여전히 PreparedStatement 바인딩으로 동작합니다.",
+    "keywordGroups": [
+      [
+        "@param"
+      ],
+      [
+        "parameter not found",
+        "param1"
+      ],
+      [
+        "dto"
+      ],
+      [
+        "#{keyword}",
+        "바인딩"
+      ]
+    ],
+    "followUps": [
+      "Spring Boot의 MyBatis 스타터에서는 @Param 없이도 이름이 인식되는 경우가 있는데 왜 그럴까요?",
+      "파라미터로 List를 넘겨 foreach를 쓸 때 collection 이름은 무엇으로 쓰나요?"
+    ],
+    "source": "웹 조사: MyBatis 공식 문서 Java API - Mapper Annotations (https://mybatis.org/mybatis-3/ko/java-api.html) / 웹 조사: velog [SpringDB] MyBatis (https://velog.io/@szlee/SpringDB-MyBatis)"
+  },
+  {
+    "code": "JPA-048",
+    "category": "JPA",
+    "topic": "QueryDSL이란 무엇이고 왜 쓰나",
+    "difficulty": 1,
+    "interviewerQuestion": "이력서에 QueryDSL을 쓰셨다고 되어 있는데요, QueryDSL이 무엇이고 JPQL 문자열로 쿼리를 쓰는 것보다 뭐가 좋은지 간단히 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "엔티티로 생성한 Q클래스로 쿼리를 자바 코드로 작성하는 빌더라, 오타를 컴파일 시점에 잡고 동적 조건 조합이 쉽다",
+        "correct": true
+      },
+      {
+        "text": "QueryDSL은 DB에 직접 붙는 별도 SQL 엔진이라 JPA를 거치지 않고 실행되므로, 영속성 컨텍스트와는 관계가 없다",
+        "correct": false
+      },
+      {
+        "text": "Q클래스는 개발자가 엔티티마다 직접 손으로 작성해야 하는 클래스이고, 빌드 과정에서 자동으로 만들어지지 않는다",
+        "correct": false
+      },
+      {
+        "text": "JPQL 문자열도 컴파일러가 문법을 검사해 주므로 QueryDSL의 장점은 코드가 짧아진다는 것 하나뿐이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "QueryDSL은 Q클래스를 이용해 타입 안전한 쿼리를 작성하는 빌더이고, JPA와 함께 쓰면 JPQL을 생성해 실행합니다. Q클래스는 애너테이션 프로세서가 빌드 시 자동 생성합니다. 문자열 JPQL은 실행해 봐야(또는 로딩 시점에) 오류가 드러납니다.",
+    "modelAnswer": "QueryDSL은 쿼리를 문자열이 아니라 자바 코드로 작성하게 해 주는 쿼리 빌더이고, JPA와 함께 쓰면 내부적으로 JPQL을 만들어 실행합니다. 빌드할 때 애너테이션 프로세서가 엔티티마다 QMember 같은 Q클래스를 자동 생성하고, queryFactory.selectFrom(member).where(member.name.eq(name))처럼 씁니다. JPQL 문자열은 필드 이름에 오타가 있어도 실행해 봐야 알 수 있는데, QueryDSL은 컴파일 시점에 오류가 나고 IDE 자동 완성도 됩니다. 특히 검색 조건이 있을 때만 붙는 동적 쿼리를 깔끔하게 조합할 수 있어서, 저는 단순 CRUD는 Spring Data JPA로, 검색 목록은 QueryDSL로 나눠 썼습니다.",
+    "keywordGroups": [
+      [
+        "q클래스",
+        "qmember"
+      ],
+      [
+        "컴파일 시점"
+      ],
+      [
+        "jpql"
+      ],
+      [
+        "동적 쿼리"
+      ],
+      [
+        "애너테이션 프로세서"
+      ]
+    ],
+    "followUps": [
+      "Q클래스는 어디에 생성되고 Git에 올려야 하나요?",
+      "JPAQueryFactory는 어떻게 빈으로 등록해서 쓰셨나요?"
+    ],
+    "source": "웹 조사: velog QueryDsl 소개 (https://velog.io/@jeong_woo/QueryDsl-소개) / 웹 조사: velog [JPA] QueryDSL는 왜 사용할까? (https://velog.io/@wujin/JPA-QueryDSL)"
+  },
+  {
+    "code": "JPA-049",
+    "category": "JPA",
+    "topic": "QueryDSL BooleanBuilder와 BooleanExpression",
+    "difficulty": 2,
+    "interviewerQuestion": "QueryDSL로 동적 조건을 만들 때 BooleanBuilder와 BooleanExpression을 쓰는데요, 둘의 차이와 어떤 방식을 주로 쓰시는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "BooleanBuilder는 조건을 and로 쌓는 가변 객체, BooleanExpression은 메서드로 나눠 null이면 무시된다",
+        "correct": true
+      },
+      {
+        "text": "BooleanExpression은 where에 null을 넘기면 NullPointerException이 나므로, 동적 쿼리에는 절대 쓸 수 없다",
+        "correct": false
+      },
+      {
+        "text": "BooleanBuilder는 Q클래스 없이 문자열로 조건을 쓰는 방식이라 컴파일 시점 검사를 받을 수 없다",
+        "correct": false
+      },
+      {
+        "text": "둘은 실행 결과 SQL이 서로 달라서 BooleanBuilder를 쓰면 항상 서브쿼리가 생기고 BooleanExpression은 조인이 생긴다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "BooleanBuilder는 if문으로 조건을 누적하는 가변 객체입니다. BooleanExpression 방식은 nameEq처럼 null을 반환할 수 있는 메서드로 분리하고 where(a, b)에 넘기면 null 조건은 무시됩니다. 둘 다 같은 Q타입 기반이고 같은 조건이면 같은 쿼리가 나옵니다.",
+    "modelAnswer": "BooleanBuilder는 new BooleanBuilder()를 만들고 if문으로 값이 있을 때마다 builder.and(member.name.eq(name))처럼 조건을 쌓는 가변 객체라 처음 쓰기 쉽습니다. 대신 조건이 많아지면 메서드 안에 if문이 길어져 어떤 쿼리인지 한눈에 보기 어렵습니다. BooleanExpression 방식은 nameEq(name)처럼 값이 없으면 null을 반환하는 메서드로 조건을 하나씩 분리하고 where(nameEq(name), ageGoe(age))에 넘기는데, where는 null 인자를 무시해서 동적 쿼리가 됩니다. 조건 메서드를 다른 쿼리에서도 재사용할 수 있어서 저는 주로 BooleanExpression을 쓰고, OR가 섞인 복잡한 묶음이나 null 체이닝 문제가 있을 때 BooleanBuilder를 같이 씁니다.",
+    "keywordGroups": [
+      [
+        "booleanbuilder"
+      ],
+      [
+        "booleanexpression"
+      ],
+      [
+        "null"
+      ],
+      [
+        "재사용"
+      ],
+      [
+        "가변"
+      ]
+    ],
+    "followUps": [
+      "nameEq(name).and(ageGoe(age))처럼 체이닝할 때 앞 조건이 null이면 어떻게 되나요?",
+      "모든 조건이 null이면 어떤 쿼리가 나가고, 위험하지 않을까요?"
+    ],
+    "source": "웹 조사: velog BooleanBuilder와 BooleanExpression의 차이 (https://velog.io/@rancho0408/Spring-boot-BooleanBuilder와-BooleanExpression의-차이) / 웹 조사: 인프런 QueryDSL BooleanExpression에 대한 질문 (https://www.inflearn.com/community/questions/793658/querydsl-booleanexpression에-대한-질문)"
+  },
+  {
+    "code": "JPA-050",
+    "category": "JPA",
+    "topic": "엔티티 클래스 기본 매핑",
+    "difficulty": 1,
+    "interviewerQuestion": "JPA 엔티티 클래스를 만들 때 꼭 필요한 것들이 있는데요, @Entity, @Id 같은 애너테이션과 기본 생성자에 대해 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "@Entity로 관리 대상을 표시하고 @Id로 PK를 지정하며, 기본 생성자가 필요하다",
+        "correct": true
+      },
+      {
+        "text": "@Entity만 붙이면 @Id는 없어도 되고, JPA가 첫 번째 필드를 자동으로 기본 키로 사용해 테이블을 매핑한다",
+        "correct": false
+      },
+      {
+        "text": "엔티티에는 기본 생성자를 두면 안 되며, 모든 필드를 받는 생성자 하나만 있어야 JPA가 값을 채울 수 있다",
+        "correct": false
+      },
+      {
+        "text": "@Table과 @Column을 모든 필드에 빠짐없이 붙여야 매핑되며, 붙이지 않은 필드는 DB 컬럼과 연결되지 않는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "@Entity가 붙은 클래스는 JPA가 관리하며 @Id로 식별자를 반드시 지정해야 합니다. JPA는 리플렉션으로 객체를 생성하므로 public이나 protected 기본 생성자가 필요합니다. @Column이 없어도 필드는 기본 규칙으로 매핑되고, 제외하려면 @Transient를 씁니다.",
+    "modelAnswer": "@Entity를 붙이면 JPA가 관리하는 엔티티가 되고, 반드시 @Id로 기본 키 필드를 지정해야 합니다. JPA는 조회한 데이터로 객체를 만들 때 리플렉션으로 기본 생성자를 호출하기 때문에 public이나 protected 기본 생성자가 필요하고, 저는 무분별한 생성을 막으려고 protected로 둡니다. @Table이나 @Column은 테이블명, 컬럼명, 길이, nullable 같은 걸 바꿀 때만 쓰고, 안 붙여도 필드는 기본 규칙으로 매핑됩니다. Spring Boot는 기본 네이밍 전략으로 memberName 필드를 member_name 컬럼으로 바꿔 주고, DB에 저장하지 않을 필드는 @Transient로 뺍니다.",
+    "keywordGroups": [
+      [
+        "@entity"
+      ],
+      [
+        "@id"
+      ],
+      [
+        "기본 생성자"
+      ],
+      [
+        "@column",
+        "@table"
+      ],
+      [
+        "@transient",
+        "네이밍 전략"
+      ]
+    ],
+    "followUps": [
+      "기본 생성자를 protected로 두는 이유는 무엇인가요?",
+      "엔티티 클래스를 final로 만들면 어떤 문제가 생기나요?"
+    ],
+    "source": "웹 조사: wikidocs 엔티티(Entity) 매핑 기초 (https://wikidocs.net/297958) / 웹 조사: velog [JPA] @Id, @Column, @GeneratedValue, @Entity, @Table (https://velog.io/@leesomyoung/JPA-Id-Column-GeneratedValue-Entity-Table)"
+  },
+  {
+    "code": "JPA-051",
+    "category": "JPA",
+    "topic": "@GeneratedValue 기본 키 생성 전략",
+    "difficulty": 1,
+    "interviewerQuestion": "JPA에서 @GeneratedValue로 기본 키 생성 전략을 정하는데요, IDENTITY, SEQUENCE, AUTO가 각각 무엇인지, MySQL에서는 무엇을 쓰시는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "IDENTITY는 AUTO_INCREMENT에 맡기고, SEQUENCE는 DB 시퀀스, AUTO는 방언별 자동 선택이다",
+        "correct": true
+      },
+      {
+        "text": "IDENTITY는 JPA가 메모리에서 UUID를 만들어 넣는 방식이라 DB 종류와 상관없이 같은 값이 나온다",
+        "correct": false
+      },
+      {
+        "text": "SEQUENCE는 MySQL 전용 전략이고, Oracle이나 PostgreSQL에서는 시퀀스가 없어 IDENTITY만 쓸 수 있다",
+        "correct": false
+      },
+      {
+        "text": "AUTO를 쓰면 항상 MySQL의 AUTO_INCREMENT가 선택되므로 MySQL 프로젝트에서는 아무것도 지정하지 않아도 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "IDENTITY는 키 생성을 DB의 자동 증가 컬럼에 맡기고, SEQUENCE는 시퀀스 객체에서 값을 받아 옵니다. AUTO(기본값)는 DB 방언과 하이버네이트 버전에 따라 고르므로, MySQL에서 AUTO_INCREMENT를 기대한다면 IDENTITY를 명시하는 편이 안전합니다.",
+    "modelAnswer": "IDENTITY는 기본 키 생성을 DB에 맡기는 전략으로 MySQL의 AUTO_INCREMENT가 대표적이고, 저도 MySQL에서는 @GeneratedValue(strategy = GenerationType.IDENTITY)를 씁니다. SEQUENCE는 Oracle이나 PostgreSQL의 시퀀스 객체에서 다음 값을 받아 쓰는 방식이고, AUTO는 기본값으로 DB 방언에 맞춰 하이버네이트가 골라 줍니다. 다만 AUTO는 버전에 따라 MySQL에서 시퀀스 흉내 테이블을 쓰는 경우도 있어서 의도대로 동작하게 전략을 명시하는 편입니다. 참고로 IDENTITY는 INSERT를 해야 id를 알 수 있어서 persist 시점에 바로 INSERT가 나갑니다.",
+    "keywordGroups": [
+      [
+        "identity"
+      ],
+      [
+        "sequence",
+        "시퀀스"
+      ],
+      [
+        "auto"
+      ],
+      [
+        "auto_increment"
+      ],
+      [
+        "persist"
+      ]
+    ],
+    "followUps": [
+      "IDENTITY 전략에서는 왜 쓰기 지연이 안 되나요?",
+      "SEQUENCE 전략의 allocationSize는 어떤 역할을 하나요?"
+    ],
+    "source": "웹 조사: wikidocs @Id와 기본 키 생성 전략 (https://wikidocs.net/297962) / 웹 조사: velog JPA #3 Entity 매핑 (https://velog.io/@gudwn357/jpa3)"
+  },
+  {
+    "code": "JPA-052",
+    "category": "JPA",
+    "topic": "JPQL과 SQL의 차이",
+    "difficulty": 1,
+    "interviewerQuestion": "JPA를 쓰면 @Query에 JPQL을 쓰게 되는데요, JPQL이 무엇이고 SQL과 어떻게 다른지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "JPQL은 엔티티와 필드를 대상으로 쓰는 쿼리이고, JPA가 DB에 맞는 SQL로 바꿔 실행한다",
+        "correct": true
+      },
+      {
+        "text": "JPQL은 SQL과 완전히 같은 문법이라 FROM 뒤에 실제 테이블 이름과 컬럼 이름을 그대로 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "JPQL은 DB를 거치지 않고 영속성 컨텍스트 안에 있는 엔티티만 메모리에서 검색하는 쿼리 언어다",
+        "correct": false
+      },
+      {
+        "text": "JPQL은 MySQL에서만 동작하는 전용 문법이라 DB를 바꾸면 모든 쿼리를 다시 작성해야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "JPQL은 엔티티 이름과 필드 이름으로 작성하며, 하이버네이트가 방언(Dialect)에 맞춰 SQL로 번역해 DB에서 실행합니다. 그래서 DB 종속성이 줄어듭니다. 테이블 이름으로 직접 쓰려면 nativeQuery를 씁니다.",
+    "modelAnswer": "JPQL은 JPA가 제공하는 객체지향 쿼리 언어로, 테이블과 컬럼이 아니라 엔티티와 필드를 대상으로 씁니다. 예를 들어 select m from Member m where m.name = :name에서 Member는 클래스 이름, name은 필드 이름입니다. 실행하면 하이버네이트가 DB 방언에 맞는 SQL로 번역해서 실제 DB에 보내기 때문에, 페이징 문법처럼 DB마다 다른 부분도 JPA가 맞춰 줍니다. 그래서 DB 종속성이 줄어들지만, DB 고유 함수가 꼭 필요하면 nativeQuery = true로 진짜 SQL을 쓰기도 합니다.",
+    "keywordGroups": [
+      [
+        "jpql"
+      ],
+      [
+        "엔티티"
+      ],
+      [
+        "필드"
+      ],
+      [
+        "방언",
+        "sql로 번역"
+      ],
+      [
+        "nativequery"
+      ]
+    ],
+    "followUps": [
+      "JPQL에서 파라미터를 문자열로 이어 붙이면 어떤 문제가 있나요?",
+      "JPQL로 조회하면 영속성 컨텍스트를 먼저 보나요, DB를 먼저 보나요?"
+    ],
+    "source": "웹 조사: 인프런 강사님 스프링 데이터 JPA에 대해 질문있습니다 (https://www.inflearn.com/community/questions/685620/강사님-스프링-데이터-jpa에-대해-질문있습니다) / 웹 조사: tistory SQL, JPQL, 쿼리 메소드 비교 (https://whlsls3377.tistory.com/114)"
+  },
+  {
+    "code": "JPA-053",
+    "category": "JPA",
+    "topic": "Spring Data JPA 쿼리 메서드 작성 규칙",
+    "difficulty": 1,
+    "interviewerQuestion": "Spring Data JPA에서 메서드 이름만으로 쿼리를 만들 수 있는데요, 이메일로 회원을 찾거나 제목에 키워드가 포함된 글을 찾으려면 메서드를 어떻게 지으시겠어요?",
+    "choices": [
+      {
+        "text": "findByEmail, findByTitleContaining처럼 접두사, 필드명, 키워드를 조합해 짓는다",
+        "correct": true
+      },
+      {
+        "text": "메서드 이름은 아무렇게나 지어도 되고, 실제 조건은 메서드 위에 붙인 주석 내용을 읽어서 쿼리를 만든다",
+        "correct": false
+      },
+      {
+        "text": "findByTitleLike를 쓰면 Spring이 앞뒤에 %를 자동으로 붙여 주므로 Containing과 Like는 완전히 같다",
+        "correct": false
+      },
+      {
+        "text": "메서드 이름에는 DB 컬럼명을 써야 하므로 findByMember_email처럼 테이블 컬럼 이름을 그대로 적는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "쿼리 메서드는 find/count/exists 등 접두사 + By + 엔티티 필드명 + 키워드로 구성됩니다. Containing은 양쪽에 %를 붙이고, Like는 %를 직접 넣어야 합니다. 필드명은 컬럼명이 아니라 엔티티 필드 이름입니다.",
+    "modelAnswer": "findBy 뒤에 엔티티의 필드 이름을 붙여 findByEmail(String email)처럼 지으면 where email = ? 쿼리가 만들어지고, 결과가 하나면 Optional로 받습니다. 키워드 포함 검색은 findByTitleContaining이라고 하면 앞뒤에 %를 붙인 LIKE가 되고, 조건 여러 개는 findByNameAndAge, 정렬은 findByStatusOrderByCreatedAtDesc처럼 붙입니다. 개수는 countBy, 존재 여부는 existsByEmail처럼 써서 회원가입 중복 체크에 썼습니다. 여기서 이름은 DB 컬럼명이 아니라 엔티티 필드명이고, 조건이 길어져 이름이 너무 길면 @Query나 QueryDSL로 옮깁니다.",
+    "keywordGroups": [
+      [
+        "findby"
+      ],
+      [
+        "containing"
+      ],
+      [
+        "existsby",
+        "countby"
+      ],
+      [
+        "orderby"
+      ],
+      [
+        "필드 이름",
+        "필드명"
+      ]
+    ],
+    "followUps": [
+      "메서드 이름에 존재하지 않는 필드를 쓰면 언제 오류가 나나요?",
+      "findFirstBy나 findTop10By는 어떻게 동작하나요?"
+    ],
+    "source": "웹 조사: Spring Data JPA 공식 문서 Query Methods (https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html) / 웹 조사: velog Spring Data JPA 메서드 이름 기반 쿼리 생성의 규칙 (https://velog.io/@mython/Spring-Data-JPA-메서드-이름-기반-쿼리-생성의-규칙)"
+  },
+  {
+    "code": "JPA-054",
+    "category": "JPA",
+    "topic": "findById와 Optional 처리",
+    "difficulty": 1,
+    "interviewerQuestion": "Spring Data JPA의 findById는 엔티티가 아니라 Optional을 반환하는데요, 왜 그렇고 서비스 코드에서는 어떻게 처리하시는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "해당 id가 없을 수 있음을 타입으로 드러내려는 것이라, orElseThrow로 없으면 예외를 던지는 식으로 처리한다",
+        "correct": true
+      },
+      {
+        "text": "Optional은 조회 결과를 캐시하기 위한 래퍼라서 get()으로 바로 꺼내 쓰는 것이 가장 안전한 방법이다",
+        "correct": false
+      },
+      {
+        "text": "findById는 결과가 없으면 null이 담긴 엔티티 객체를 돌려주므로 Optional을 따로 확인할 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "Optional로 감싸면 지연 로딩이 즉시 로딩으로 바뀌므로, 성능을 위해 항상 getReferenceById를 써야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Optional은 값이 없을 수 있다는 것을 반환 타입으로 표현해 null 체크 누락을 막습니다. 값이 없을 때 get()은 NoSuchElementException을 던지므로, orElseThrow로 의미 있는 예외를 던지는 방식이 일반적입니다.",
+    "modelAnswer": "findById는 그 id의 데이터가 없을 수도 있다는 걸 반환 타입으로 드러내려고 Optional을 돌려줍니다. 예전처럼 null을 반환하면 호출하는 쪽에서 null 체크를 빼먹어 NullPointerException이 나기 쉬운데, Optional이면 없는 경우를 처리하도록 자연스럽게 유도됩니다. 저는 서비스에서 memberRepository.findById(id).orElseThrow(() -> new MemberNotFoundException(id))처럼 없으면 의미 있는 예외를 던지고, 전역 예외 처리기에서 404로 응답하게 했습니다. 값이 없을 때 get()을 바로 부르면 NoSuchElementException이 나서 쓰지 않습니다.",
+    "keywordGroups": [
+      [
+        "optional"
+      ],
+      [
+        "orelsethrow"
+      ],
+      [
+        "nullpointerexception",
+        "null 체크"
+      ],
+      [
+        "get()"
+      ],
+      [
+        "404",
+        "예외 처리"
+      ]
+    ],
+    "followUps": [
+      "findById와 getReferenceById는 어떻게 다른가요?",
+      "Optional을 엔티티 필드나 메서드 파라미터 타입으로 쓰는 건 어떻게 생각하시나요?"
+    ],
+    "source": "웹 조사: Spring Data JPA 공식 문서 CrudRepository (https://docs.spring.io/spring-data/commons/docs/current/api/org/springframework/data/repository/CrudRepository.html) / 웹 조사: velog Spring Data JPA Repository (https://velog.io/@agida0413/Spring-Data-JPA-Repository)"
   }
 ]

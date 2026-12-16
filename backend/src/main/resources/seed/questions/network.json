@@ -2594,5 +2594,103 @@
       "HTTP/2에서는 이 메시지 구조가 어떻게 바뀌나요?"
     ],
     "source": "웹 조사: velog HTTP 메시지, HTTP 기본 정리 (https://velog.io/@minti12/HTTP-메시지-HTTP-기본-정리) / ckck803 네트워크 HTTP 메시지 구조 (https://ckck803.github.io/2021/12/27/computer-science/network/http/http-message)"
+  },
+  {
+    "code": "NETWORK-044",
+    "category": "NETWORK",
+    "topic": "캡슐화와 계층별 데이터 단위(PDU)",
+    "difficulty": 1,
+    "interviewerQuestion": "데이터가 OSI 계층을 따라 내려가면서 캡슐화된다고 하는데요, 캡슐화가 무엇이고 계층마다 데이터를 뭐라고 부르는지 예를 들어 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "계층마다 헤더를 붙이는 것이 캡슐화이고, 단위는 세그먼트·패킷·프레임 순이다",
+        "correct": true
+      },
+      {
+        "text": "캡슐화는 데이터를 암호화하는 과정이라, HTTPS를 쓸 때만 일어나고 일반 HTTP 통신에서는 일어나지 않는다",
+        "correct": false
+      },
+      {
+        "text": "네트워크 계층의 단위는 프레임, 데이터링크 계층의 단위는 세그먼트라서 MAC 주소는 세그먼트 헤더에 들어간다",
+        "correct": false
+      },
+      {
+        "text": "받는 쪽은 헤더를 그대로 둔 채 응용 계층까지 올려 보내고, 응용 프로그램이 모든 헤더를 직접 해석한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "캡슐화는 상위 계층 데이터에 하위 계층이 자기 헤더(데이터링크는 트레일러도)를 붙이는 과정이고, 수신 측은 계층을 올라가며 헤더를 하나씩 떼는 역캡슐화를 합니다. 전송 계층(TCP)은 세그먼트(UDP는 데이터그램), 네트워크 계층은 패킷, 데이터링크는 프레임, 물리 계층은 비트입니다. 암호화와는 별개 개념입니다.",
+    "modelAnswer": "캡슐화는 데이터가 아래 계층으로 내려갈 때마다 각 계층이 필요한 정보를 헤더로 붙여 감싸는 과정이고, 받는 쪽은 올라가면서 헤더를 하나씩 떼어 내는 역캡슐화를 합니다. 예를 들어 HTTP 메시지에 전송 계층이 포트 번호가 담긴 TCP 헤더를 붙이면 세그먼트, 네트워크 계층이 출발지와 목적지 IP 헤더를 붙이면 패킷, 데이터링크 계층이 MAC 주소 헤더와 오류 검사용 트레일러를 붙이면 프레임이 되고, 물리 계층에서는 비트 신호로 전송됩니다. 그래서 장비도 계층에 맞게 스위치는 프레임의 MAC 주소를, 라우터는 패킷의 IP 주소를 보고 전달합니다.",
+    "keywordGroups": [
+      [
+        "캡슐화"
+      ],
+      [
+        "헤더"
+      ],
+      [
+        "세그먼트"
+      ],
+      [
+        "패킷"
+      ],
+      [
+        "프레임"
+      ]
+    ],
+    "followUps": [
+      "UDP를 쓰면 전송 계층 데이터 단위는 뭐라고 부르나요?",
+      "라우터를 지날 때 프레임의 MAC 주소와 패킷의 IP 주소 중 무엇이 바뀌나요?"
+    ],
+    "source": "웹 조사: itwiki 캡슐화(네트워크) (https://itwiki.kr/w/캡슐화_(네트워크)) / 웹 조사: wonjoon gitbook 네트워크 면접 질문 (https://wonjoon.gitbook.io/joons-til/network/network-questions/week1-computer-network-basic)"
+  },
+  {
+    "code": "NETWORK-045",
+    "category": "NETWORK",
+    "topic": "자주 쓰는 포트 번호와 Well-known 포트",
+    "difficulty": 1,
+    "interviewerQuestion": "HTTP, HTTPS, SSH, MySQL 같은 것들이 기본으로 몇 번 포트를 쓰는지 아시나요? 그리고 Spring은 왜 80이 아니라 8080을 기본으로 쓸까요?",
+    "choices": [
+      {
+        "text": "HTTP 80, HTTPS 443, SSH 22, MySQL 3306이고, 낮은 포트는 root 권한이 필요하다",
+        "correct": true
+      },
+      {
+        "text": "HTTP는 8080, HTTPS는 8443이 표준 포트라서 브라우저는 주소에 포트를 안 쓰면 항상 8080으로 접속한다",
+        "correct": false
+      },
+      {
+        "text": "SSH는 3306, MySQL은 22 포트를 쓰기 때문에, 서버 보안 규칙에서 DB를 열려면 22번을 허용해야 한다",
+        "correct": false
+      },
+      {
+        "text": "포트 번호는 0부터 1023까지만 존재해서, 8080 같은 번호는 운영체제가 임시로 바꿔 부르는 별칭일 뿐이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Well-known 포트(0~1023)에는 HTTP 80, HTTPS 443, SSH 22, DNS 53 등이 있고, MySQL/MariaDB 3306, PostgreSQL 5432는 등록 포트 범위입니다. 포트는 0~65535까지이며, 리눅스에서는 기본적으로 1024 미만 포트에 바인드하려면 root 권한이나 별도 권한이 필요합니다.",
+    "modelAnswer": "HTTP는 80, HTTPS는 443, SSH는 22, DNS는 53을 쓰고, DB는 MySQL과 MariaDB가 3306, PostgreSQL이 5432, 톰캣은 기본 8080입니다. 0부터 1023까지를 well-known 포트라고 하는데, 리눅스에서는 기본적으로 이 범위에 바인드하려면 root 권한이 필요해서 애플리케이션은 8080처럼 높은 포트로 띄우는 경우가 많습니다. 그래서 실무에서는 Nginx가 80과 443을 받고 뒤의 Spring 8080으로 넘기는 구성을 씁니다. 서버 보안 규칙을 열 때도 이 포트들을 알아야 22, 80, 443만 외부에 열고 3306은 막아 둘 수 있습니다.",
+    "keywordGroups": [
+      [
+        "443"
+      ],
+      [
+        "3306"
+      ],
+      [
+        "well-known"
+      ],
+      [
+        "root 권한"
+      ],
+      [
+        "8080"
+      ]
+    ],
+    "followUps": [
+      "DB 포트 3306을 외부에 열어 두면 어떤 위험이 있나요?",
+      "브라우저 주소에 포트를 안 쓰면 어떤 포트로 접속하나요?"
+    ],
+    "source": "웹 조사: IANA Service Name and Port Number Registry (https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml) / 웹 조사: gyoogle tech-interview-for-developer Network (https://github.com/gyoogle/tech-interview-for-developer)"
   }
 ]

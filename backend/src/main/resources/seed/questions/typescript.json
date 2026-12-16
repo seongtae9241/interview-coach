@@ -1272,5 +1272,346 @@
       "@ts-ignore와 @ts-expect-error는 어떻게 다르고, 무엇을 쓰는 게 낫나요?"
     ],
     "source": "웹 조사: TSConfig Reference (https://www.typescriptlang.org/ko/tsconfig/) / 웹 조사: velog [번역] 타입스크립트 면접/인터뷰 질문 시리즈 (https://velog.io/@minbr0ther/번역-타입스크립트-면접인터뷰-질문-시리즈-2)"
+  },
+  {
+    "code": "TYPESCRIPT-027",
+    "category": "TYPESCRIPT",
+    "topic": "선택적 프로퍼티(?)",
+    "difficulty": 1,
+    "interviewerQuestion": "TypeScript에서 interface User { nickname?: string }처럼 프로퍼티 이름 뒤에 물음표를 붙이는데요, 이게 무슨 뜻이고 그 값을 쓸 때는 무엇을 조심해야 하나요?",
+    "choices": [
+      {
+        "text": "없어도 되는 프로퍼티라는 뜻이고, undefined일 수 있으니 확인하거나 기본값을 주고 쓴다",
+        "correct": true
+      },
+      {
+        "text": "null만 허용한다는 뜻이라서 값이 없을 때는 반드시 nickname: null을 넣어 줘야 객체를 만들 수 있다",
+        "correct": false
+      },
+      {
+        "text": "런타임에 값이 없으면 TypeScript가 빈 문자열을 자동으로 채워 주므로 그대로 문자열 메서드를 호출해도 된다",
+        "correct": false
+      },
+      {
+        "text": "물음표가 붙은 프로퍼티는 읽기 전용이 되어 객체를 만든 뒤에는 값을 바꿀 수 없다는 뜻이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "?는 선택적 프로퍼티로, 객체에 그 키가 없어도 되고 타입은 string | undefined로 읽힙니다. null 허용이나 자동 기본값, readonly와는 관계없어서 쓰기 전에 확인이 필요합니다.",
+    "modelAnswer": "물음표는 선택적 프로퍼티라는 뜻으로, 객체를 만들 때 그 키를 빼도 된다는 의미입니다. 대신 읽을 때 타입이 string | undefined가 되기 때문에, strictNullChecks가 켜져 있으면 user.nickname.length처럼 바로 쓰면 컴파일 에러가 납니다. 그래서 옵셔널 체이닝(?.)이나 ?? 기본값, if문으로 확인한 뒤에 씁니다. 예를 들어 닉네임이 없는 회원은 user.nickname ?? '익명'으로 표시했습니다.",
+    "keywordGroups": [
+      [
+        "선택적"
+      ],
+      [
+        "undefined"
+      ],
+      [
+        "옵셔널 체이닝",
+        "?."
+      ],
+      [
+        "기본값",
+        "??"
+      ]
+    ],
+    "followUps": [
+      "nickname?: string과 nickname: string | undefined는 완전히 같은가요?",
+      "모든 프로퍼티를 한 번에 선택적으로 바꾸려면 어떻게 하나요?"
+    ],
+    "source": "웹 조사: typescriptlang.org Everyday Types (https://www.typescriptlang.org/docs/handbook/2/everyday-types.html), typescriptlang.org Object Types (https://www.typescriptlang.org/docs/handbook/2/objects.html)"
+  },
+  {
+    "code": "TYPESCRIPT-028",
+    "category": "TYPESCRIPT",
+    "topic": "React 컴포넌트 Props 타입 지정 기본",
+    "difficulty": 1,
+    "interviewerQuestion": "React 컴포넌트를 TypeScript로 만들 때 Props 타입은 어떻게 지정하시나요? 꼭 안 받아도 되는 props나 children은 어떻게 처리하시는지도 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "Props를 interface로 정의하고, 선택 props는 ?와 기본값, children은 ReactNode로 받는다",
+        "correct": true
+      },
+      {
+        "text": "Props 타입은 런타임에 검사되므로 잘못된 값을 넘기면 화면에서 경고창이 뜨고 렌더링이 자동으로 멈춘다",
+        "correct": false
+      },
+      {
+        "text": "children은 TypeScript가 모든 컴포넌트에 자동으로 넣어 주므로 Props 타입에 따로 적을 필요가 전혀 없다",
+        "correct": false
+      },
+      {
+        "text": "선택적인 props는 타입으로 표현할 수 없어서 any로 받은 뒤 컴포넌트 안에서 직접 확인하는 수밖에 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Props는 interface나 type으로 정의해 함수 매개변수에 붙이고, 선택 props는 ?와 구조 분해 기본값으로 처리합니다. 타입 검사는 컴파일 시점에만 일어나며, 요즘 React 타입은 children을 자동으로 넣어 주지 않아 ReactNode로 직접 선언합니다.",
+    "modelAnswer": "interface ButtonProps { label: string; size?: 'sm' | 'md'; onClick: () => void }처럼 Props를 정의하고, function Button({ label, size = 'md', onClick }: ButtonProps)처럼 매개변수에 붙입니다. 꼭 안 받아도 되는 props는 물음표로 선택적으로 만들고 구조 분해할 때 기본값을 줍니다. children은 문자열, 태그, 배열 등 무엇이든 올 수 있어서 React.ReactNode로 받습니다. 이렇게 해 두면 부모에서 label을 빠뜨리거나 오타를 내면 컴파일 단계에서 바로 잡힙니다.",
+    "keywordGroups": [
+      [
+        "interface"
+      ],
+      [
+        "선택적",
+        "물음표"
+      ],
+      [
+        "기본값"
+      ],
+      [
+        "reactnode"
+      ],
+      [
+        "컴파일"
+      ]
+    ],
+    "followUps": [
+      "React.FC를 쓰는 것과 일반 함수에 Props 타입을 붙이는 것은 어떤 차이가 있나요?",
+      "부모가 넘기는 onClick 함수의 타입은 어떻게 적나요?"
+    ],
+    "source": "웹 조사: react.dev Using TypeScript (https://react.dev/learn/typescript), velog 신입 프론트엔드 면접 질문 모음 (https://velog.io/@honeysuckle/%EC%8B%A0%EC%9E%85-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EB%A9%B4%EC%A0%91-%EC%A7%88%EB%AC%B8-%EB%AA%A8%EC%9D%8C)"
+  },
+  {
+    "code": "TYPESCRIPT-029",
+    "category": "TYPESCRIPT",
+    "topic": "API 응답 타입 정의",
+    "difficulty": 1,
+    "interviewerQuestion": "Spring 백엔드에서 받아오는 API 응답을 프론트에서 TypeScript로 어떻게 타입 지정하셨나요?",
+    "choices": [
+      {
+        "text": "응답 DTO 모양대로 interface를 만들고 axios.get<User[]>처럼 제네릭으로 지정했다",
+        "correct": true
+      },
+      {
+        "text": "응답 데이터는 런타임에 정해지므로 타입을 정할 수 없어서 전부 any로 받은 뒤 필요한 곳에서 꺼내 썼다",
+        "correct": false
+      },
+      {
+        "text": "axios가 서버의 Java DTO를 읽어 TypeScript 타입을 자동으로 만들어 주기 때문에 따로 정의하지 않았다",
+        "correct": false
+      },
+      {
+        "text": "응답 타입을 지정해 두면 서버가 다른 모양으로 보낼 때 axios가 런타임에 자동으로 에러를 던져 준다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "보통 백엔드 DTO에 맞춰 interface를 정의하고 axios.get<T>나 fetch 결과에 타입을 붙입니다. 이 타입은 컴파일 시점의 약속일 뿐이라 서버가 다르게 보내도 자동으로 막아 주지 않고, Java DTO에서 자동 생성되지도 않습니다(OpenAPI 같은 도구를 따로 쓰면 가능).",
+    "modelAnswer": "백엔드 응답 DTO의 필드에 맞춰 interface User { id: number; name: string; email: string }처럼 타입을 만들고, axios.get<User[]>('/api/users')처럼 제네릭으로 응답 타입을 지정했습니다. 백엔드가 { code, message, data } 같은 공통 응답 형식을 쓰면 ApiResponse<T>처럼 data 부분만 바꿔 끼우는 제네릭 타입을 만들어 재사용했습니다. 다만 이 타입은 컴파일 시점의 약속일 뿐 런타임 검사가 아니라서, 서버 필드명이 바뀌면 같이 고쳐야 하고 중요한 곳은 런타임 검증을 추가했습니다.",
+    "keywordGroups": [
+      [
+        "interface"
+      ],
+      [
+        "dto"
+      ],
+      [
+        "제네릭"
+      ],
+      [
+        "apiresponse"
+      ],
+      [
+        "런타임"
+      ]
+    ],
+    "followUps": [
+      "백엔드 DTO가 바뀌었을 때 프론트 타입과 어긋나는 걸 어떻게 줄일 수 있을까요?",
+      "날짜 필드는 JSON으로 오면 어떤 타입으로 정의해야 하나요?"
+    ],
+    "source": "웹 조사: velog [기술면접] Typescript (https://velog.io/@rlaclgns321/Typescript), velog 제네릭(Generic)이란 (https://velog.io/@sue77/TS-제네릭Generic이란)"
+  },
+  {
+    "code": "TYPESCRIPT-030",
+    "category": "TYPESCRIPT",
+    "topic": "타입 추론과 타입 표기",
+    "difficulty": 1,
+    "interviewerQuestion": "TypeScript를 쓰면 모든 변수에 타입을 다 적어야 하나요? 타입 추론이 무엇인지와 직접 타입을 적어야 하는 경우를 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "값으로 알 수 있으면 추론에 맡기고, 매개변수나 null·빈 배열 초기값처럼 모를 때 적는다",
+        "correct": true
+      },
+      {
+        "text": "타입 추론은 런타임에 값을 보고 타입을 정하는 기능이라서 실행해 보기 전까지는 에러를 잡을 수 없다",
+        "correct": false
+      },
+      {
+        "text": "타입을 하나라도 생략하면 그 변수는 무조건 any가 되므로 안전하려면 모든 변수에 직접 타입을 적어야 한다",
+        "correct": false
+      },
+      {
+        "text": "타입 추론은 let에서만 동작하고 const나 함수 반환값에서는 동작하지 않아 항상 직접 적어 줘야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "TypeScript는 초기값, 반환문 등으로 컴파일 시점에 타입을 추론하므로 모든 곳에 적을 필요는 없습니다. 다만 매개변수는 추론되지 않아(noImplicitAny에서 에러) 직접 적고, 빈 배열이나 null로 시작하는 값도 의도한 타입을 적어 줘야 합니다.",
+    "modelAnswer": "모든 곳에 적을 필요는 없습니다. let count = 0처럼 초기값이 있으면 컴파일러가 number로 추론하고, 함수 반환 타입도 return 문을 보고 추론해 주기 때문에 굳이 적으면 코드만 길어집니다. 반면 함수 매개변수는 추론할 근거가 없어서 직접 적어야 하고, useState<User | null>(null)이나 빈 배열로 시작하는 값처럼 초기값만으로는 나중에 들어올 타입을 알 수 없을 때도 적어 줍니다. 저는 외부에 공개되는 함수의 반환 타입은 의도를 드러내려고 명시하는 편입니다.",
+    "keywordGroups": [
+      [
+        "추론"
+      ],
+      [
+        "매개변수"
+      ],
+      [
+        "초기값"
+      ],
+      [
+        "반환 타입",
+        "return"
+      ]
+    ],
+    "followUps": [
+      "const name = 'kim'과 let name = 'kim'은 추론되는 타입이 같은가요?",
+      "함수 반환 타입을 일부러 명시하면 어떤 이점이 있나요?"
+    ],
+    "source": "웹 조사: typescriptlang.org Type Inference (https://www.typescriptlang.org/docs/handbook/type-inference.html), coddy.tech TypeScript 면접 질문 (https://coddy.tech/docs/ko/typescript/interview-questions)"
+  },
+  {
+    "code": "TYPESCRIPT-031",
+    "category": "TYPESCRIPT",
+    "topic": "배열 타입과 튜플",
+    "difficulty": 1,
+    "interviewerQuestion": "TypeScript에서 string[] 같은 배열 타입과 [string, number] 같은 튜플 타입은 어떻게 다른가요? 튜플은 어디서 보셨는지도 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "배열은 같은 타입 요소가 몇 개든 오고, 튜플은 자리별 타입과 길이가 정해져 있다(useState 반환값)",
+        "correct": true
+      },
+      {
+        "text": "튜플은 런타임에 별도의 자료구조로 만들어져서 일반 JavaScript 배열 메서드를 전혀 쓸 수 없다",
+        "correct": false
+      },
+      {
+        "text": "string[]과 Array<string>은 서로 다른 타입이라 한쪽으로 선언한 값을 다른 쪽 변수에 넣으면 에러가 난다",
+        "correct": false
+      },
+      {
+        "text": "튜플은 요소 타입이 모두 같아야만 만들 수 있고, 서로 다른 타입을 섞으려면 반드시 객체를 써야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "배열 타입은 요소 타입만 정하고 길이는 자유이며, 튜플은 자리마다 타입과 개수가 정해진 배열입니다. 튜플도 런타임에는 평범한 배열이고, string[]과 Array<string>은 같은 타입의 두 가지 표기입니다.",
+    "modelAnswer": "string[]은 문자열이 몇 개든 들어갈 수 있는 배열이고, [string, number]처럼 쓰는 튜플은 첫 번째는 문자열, 두 번째는 숫자처럼 자리별 타입과 길이가 정해진 배열입니다. 런타임에는 둘 다 평범한 JavaScript 배열이고 차이는 컴파일 시점 검사뿐입니다. 가장 익숙한 예가 useState인데, [값, setter] 튜플을 반환해서 구조 분해할 때 각 자리 타입이 정확히 잡힙니다. 커스텀 훅에서 두세 개 값을 반환할 때 튜플을 쓰고, 그보다 많아지면 이름이 드러나는 객체로 반환했습니다.",
+    "keywordGroups": [
+      [
+        "튜플"
+      ],
+      [
+        "배열"
+      ],
+      [
+        "usestate"
+      ],
+      [
+        "구조 분해"
+      ],
+      [
+        "길이"
+      ]
+    ],
+    "followUps": [
+      "커스텀 훅에서 return [value, setValue]만 쓰면 왜 타입이 (string | function)[]처럼 잡히나요?",
+      "readonly 배열은 언제 쓰시나요?"
+    ],
+    "source": "웹 조사: typescriptlang.org Everyday Types (https://www.typescriptlang.org/docs/handbook/2/everyday-types.html), typescriptlang.org Object Types - Tuple Types (https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types)"
+  },
+  {
+    "code": "TYPESCRIPT-032",
+    "category": "TYPESCRIPT",
+    "topic": "Record와 인덱스 시그니처",
+    "difficulty": 1,
+    "interviewerQuestion": "코드값별 라벨처럼 키와 값이 짝지어진 객체를 TypeScript로 타입 지정할 때 Record나 인덱스 시그니처를 쓰잖아요. 어떻게 쓰시는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "Record<string, string>이나 인덱스 시그니처로 키·값 타입을 정하고, 키가 유니온이면 모두 필수다",
+        "correct": true
+      },
+      {
+        "text": "Record는 런타임에 Map 객체를 만들어 주는 클래스라서 new Record()로 생성한 뒤 set 메서드로 값을 넣는다",
+        "correct": false
+      },
+      {
+        "text": "인덱스 시그니처를 쓰면 키 타입을 정할 수 없어서 숫자와 문자열 등 아무 키나 any 값으로 받게 된다",
+        "correct": false
+      },
+      {
+        "text": "Record의 키에 유니온 타입을 넣으면 그중 일부 키만 있어도 되는 선택적 객체가 되어 빠진 키를 허용한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Record<K, V>는 키 K, 값 V인 객체 타입을 만드는 유틸리티 타입이고, 인덱스 시그니처도 키와 값 타입을 정합니다. Record의 키를 'READY' | 'DONE' 같은 유니온으로 주면 모든 키가 필수라서 빠뜨리면 에러가 납니다. 둘 다 타입일 뿐 런타임 Map이 아닙니다.",
+    "modelAnswer": "키가 정해져 있지 않은 객체는 { [key: string]: number } 같은 인덱스 시그니처나 Record<string, number>로 키와 값의 타입을 정합니다. 키가 정해진 경우에는 Record<OrderStatus, string>처럼 키에 유니온 타입을 넣는데, 그러면 모든 상태값의 라벨을 빠짐없이 적어야 해서 새 상태가 추가됐을 때 라벨 누락을 컴파일 에러로 잡을 수 있습니다. Record는 TypeScript가 기본으로 제공하는 유틸리티 타입이고, 실무에서 주문 상태 코드를 화면 라벨로 바꾸는 매핑 객체에 이렇게 썼습니다. 다만 string 키로 값을 꺼내면 실제로 없을 수도 있으니 undefined 가능성을 생각해야 합니다.",
+    "keywordGroups": [
+      [
+        "record"
+      ],
+      [
+        "인덱스 시그니처"
+      ],
+      [
+        "유니온"
+      ],
+      [
+        "유틸리티 타입"
+      ],
+      [
+        "undefined"
+      ]
+    ],
+    "followUps": [
+      "Record<string, T>에서 없는 키로 접근하면 타입이 어떻게 나오고, 이를 더 안전하게 하는 옵션이 있나요?",
+      "Map과 Record 객체는 언제 각각 쓰시나요?"
+    ],
+    "source": "웹 조사: typescriptlang.org Utility Types (https://www.typescriptlang.org/ko/docs/handbook/utility-types.html), chanhuiseok.github.io Partial·Required·Record (https://chanhuiseok.github.io/posts/ts-4)"
+  },
+  {
+    "code": "TYPESCRIPT-033",
+    "category": "TYPESCRIPT",
+    "topic": "함수 타입 지정 (매개변수·반환·선택 매개변수)",
+    "difficulty": 1,
+    "interviewerQuestion": "TypeScript에서 함수를 선언할 때 매개변수와 반환값 타입은 어떻게 적나요? 넘겨도 되고 안 넘겨도 되는 매개변수는 어떻게 처리하시나요?",
+    "choices": [
+      {
+        "text": "매개변수와 괄호 뒤에 타입을 적고, 선택 매개변수는 ?나 기본값으로 필수 매개변수 뒤에 둔다",
+        "correct": true
+      },
+      {
+        "text": "TypeScript 함수는 매개변수 개수를 검사하지 않으므로 선언보다 인자를 적게 넘겨도 항상 에러 없이 컴파일된다",
+        "correct": false
+      },
+      {
+        "text": "선택 매개변수는 맨 앞에 두어야 하고 필수 매개변수는 그 뒤에 와야 TypeScript 문법상 오류가 나지 않는다",
+        "correct": false
+      },
+      {
+        "text": "반환값이 없는 함수는 반환 타입을 never로 적어야 하고, void는 값을 반환하지 않는 함수에 쓸 수 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "function sum(a: number, b: number): number처럼 매개변수와 반환 타입을 적고, 선택 매개변수는 ?나 기본값으로 만들되 필수 매개변수 뒤에 둬야 합니다. 인자 개수도 검사되며, 아무것도 반환하지 않는 함수는 void, 정상적으로 끝나지 않는 함수가 never입니다.",
+    "modelAnswer": "function formatPrice(price: number, currency?: string): string처럼 매개변수 뒤에 콜론으로 타입을 적고, 괄호 뒤에 반환 타입을 적습니다. 안 넘겨도 되는 매개변수는 물음표를 붙이거나 currency = 'KRW'처럼 기본값을 주는데, 선택 매개변수는 필수 매개변수 뒤에 와야 합니다. 인자 개수와 타입이 맞지 않으면 컴파일 에러가 나고, 아무것도 반환하지 않는 함수는 void로 적습니다. 이벤트 핸들러처럼 함수를 props로 넘길 때는 (id: number) => void 같은 함수 타입 표현식을 씁니다.",
+    "keywordGroups": [
+      [
+        "매개변수"
+      ],
+      [
+        "반환 타입"
+      ],
+      [
+        "기본값"
+      ],
+      [
+        "void"
+      ],
+      [
+        "함수 타입"
+      ]
+    ],
+    "followUps": [
+      "화살표 함수 변수에 타입을 붙이는 방법은 두 가지가 있는데 어떤 차이가 있나요?",
+      "매개변수 개수가 정해지지 않은 함수는 어떻게 타입을 적나요?"
+    ],
+    "source": "웹 조사: typescriptlang.org More on Functions (https://www.typescriptlang.org/docs/handbook/2/functions.html), typescriptlang.org Everyday Types (https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)"
   }
 ]

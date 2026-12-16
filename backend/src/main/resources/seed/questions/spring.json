@@ -2618,5 +2618,451 @@
       "@Configuration 클래스와 @Component 클래스에 @Bean을 둘 때 처리 방식은 어떻게 다른가요?"
     ],
     "source": "웹 조사: VSFe/Tech-Interview 언어/프레임워크 관련 질문(Java, Spring) (https://github.com/VSFe/Tech-Interview/blob/main/07-JAVA_SPRING.md) / 웹 조사: devSquad-study/2023-CS-Study 스프링 예상 질문 (https://github.com/devSquad-study/2023-CS-Study/blob/main/Interview/spring_expected_question.md)"
+  },
+  {
+    "code": "SPRING-046",
+    "category": "SPRING",
+    "topic": "Spring vs Spring Boot",
+    "difficulty": 1,
+    "interviewerQuestion": "스프링과 스프링 부트는 어떻게 다른가요? 스프링 부트가 무엇을 편하게 해 주는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "부트는 스프링 위에서 스타터, 자동 설정, 내장 서버로 설정과 실행을 간단하게 해 주는 도구다",
+        "correct": true
+      },
+      {
+        "text": "스프링 부트는 스프링과 별개인 새 프레임워크라서 DI나 AOP 같은 스프링 기능은 쓸 수 없다",
+        "correct": false
+      },
+      {
+        "text": "스프링 부트를 쓰면 스프링 MVC 대신 Node.js 기반의 서버 위에서 애플리케이션이 동작한다",
+        "correct": false
+      },
+      {
+        "text": "스프링 부트는 설정 파일을 전혀 쓸 수 없고 모든 설정값을 자바 코드에 직접 적어야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "스프링 부트는 스프링 프레임워크를 그대로 쓰면서 스타터 의존성, 자동 설정, 내장 톰캣으로 초기 설정과 배포를 줄여 주는 도구입니다. DI와 AOP는 그대로 쓰고, application.yml 같은 설정 파일도 사용합니다.",
+    "modelAnswer": "스프링 부트는 스프링을 대체하는 게 아니라, 스프링 애플리케이션을 빠르게 만들고 실행하도록 설정을 대신 잡아 주는 도구입니다. 스프링만 쓸 때는 DispatcherServlet, 뷰 리졸버, DataSource 같은 설정을 XML이나 자바 설정으로 직접 하고 외부 톰캣에 WAR로 배포해야 했는데, 부트는 스타터 의존성으로 라이브러리 버전을 맞춰 주고 자동 설정으로 기본 빈을 등록하며 내장 톰캣으로 jar 하나만 실행하면 됩니다. 예를 들어 spring-boot-starter-web만 추가하면 톰캣, Spring MVC, JSON 변환용 Jackson까지 바로 쓸 수 있습니다.",
+    "keywordGroups": [
+      [
+        "자동 설정"
+      ],
+      [
+        "스타터",
+        "starter"
+      ],
+      [
+        "내장 톰캣"
+      ],
+      [
+        "dispatcherservlet",
+        "xml"
+      ]
+    ],
+    "followUps": [
+      "@SpringBootApplication 안에는 어떤 어노테이션들이 들어 있나요?",
+      "자동으로 등록된 빈을 내가 원하는 설정으로 바꾸려면 어떻게 하나요?"
+    ],
+    "source": "웹 조사: Spring Boot Reference 문서 (https://docs.spring.io/spring-boot/index.html) / velog Spring Framework와 Spring Boot (https://velog.io/@dbwls89173/Spring-Spring-Framework와-Spring-Boot)"
+  },
+  {
+    "code": "SPRING-047",
+    "category": "SPRING",
+    "topic": "@Controller vs @RestController",
+    "difficulty": 1,
+    "interviewerQuestion": "@Controller와 @RestController는 어떻게 다른지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "@RestController는 @Controller+@ResponseBody라 반환값을 본문(JSON)으로 쓴다",
+        "correct": true
+      },
+      {
+        "text": "@RestController는 GET 요청만, @Controller는 POST 요청만 처리하도록 역할이 나뉘어 있다",
+        "correct": false
+      },
+      {
+        "text": "@Controller도 반환한 문자열을 언제나 그대로 응답 본문에 글자로 내려 준다",
+        "correct": false
+      },
+      {
+        "text": "@RestController가 붙은 클래스는 스프링 빈으로 등록되지 않아 의존성 주입을 받을 수 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "@RestController는 @Controller에 @ResponseBody가 합쳐진 어노테이션입니다. @Controller는 문자열을 뷰 이름으로 보고 ViewResolver로 화면을 찾지만, @RestController는 반환 객체를 메시지 컨버터로 JSON 등 응답 본문에 씁니다. 둘 다 빈이며 HTTP 메서드 제한과는 무관합니다.",
+    "modelAnswer": "@RestController는 @Controller에 @ResponseBody를 합친 것이라, 메서드가 반환한 객체를 뷰를 거치지 않고 JSON 같은 응답 본문으로 바로 씁니다. @Controller는 기본적으로 반환한 문자열을 뷰 이름으로 보고 ViewResolver가 JSP나 Thymeleaf 같은 화면을 찾아 렌더링합니다. 그래서 JSP 화면을 보여 주는 컨트롤러는 @Controller로, React가 호출하는 API는 @RestController로 만들고, @Controller 안에서 일부 메서드만 JSON을 주려면 그 메서드에 @ResponseBody를 붙입니다.",
+    "keywordGroups": [
+      [
+        "@responsebody"
+      ],
+      [
+        "뷰"
+      ],
+      [
+        "json"
+      ],
+      [
+        "viewresolver"
+      ]
+    ],
+    "followUps": [
+      "@RestController에서 객체가 JSON으로 바뀌는 건 누가 해 주나요?",
+      "@Controller에서 \"redirect:/list\"를 반환하면 어떻게 되나요?"
+    ],
+    "source": "웹 조사: Spring Framework Reference - Annotated Controllers (https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html) / velog Controller와 Rest Controller (https://velog.io/@happysang/2-2.-Controller와-Rest-Controller)"
+  },
+  {
+    "code": "SPRING-048",
+    "category": "SPRING",
+    "topic": "@RequestParam vs @PathVariable",
+    "difficulty": 1,
+    "interviewerQuestion": "@RequestParam과 @PathVariable은 각각 어떤 값을 받을 때 쓰시나요?",
+    "choices": [
+      {
+        "text": "@PathVariable은 URL 경로의 값을, @RequestParam은 쿼리 스트링·폼 값을 받는다",
+        "correct": true
+      },
+      {
+        "text": "@PathVariable은 JSON 요청 본문을, @RequestParam은 HTTP 헤더에 담긴 값을 받는 데 쓴다",
+        "correct": false
+      },
+      {
+        "text": "@RequestParam은 POST 요청에서만, @PathVariable은 GET 요청에서만 사용할 수 있도록 제한된다",
+        "correct": false
+      },
+      {
+        "text": "@RequestParam은 값이 안 들어오면 언제나 null로 채워지므로 요청이 실패하는 일은 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "@PathVariable은 /posts/{id} 같은 경로 변수, @RequestParam은 ?page=2 같은 쿼리 파라미터나 폼 데이터를 받습니다. JSON 본문은 @RequestBody, 헤더는 @RequestHeader로 받으며, @RequestParam은 기본이 필수라 값이 없으면 400 오류가 납니다.",
+    "modelAnswer": "@PathVariable은 /posts/10의 10처럼 URL 경로의 일부를 받고, @RequestParam은 /posts?page=2&keyword=spring처럼 물음표 뒤 쿼리 스트링이나 폼 파라미터를 받습니다. 보통 특정 리소스를 가리키는 식별자는 경로에, 검색어·정렬·페이지 같은 선택 조건은 쿼리 파라미터에 둡니다. @RequestParam은 기본이 필수라 값이 없으면 400 에러가 나므로, 선택값은 required = false나 defaultValue를 지정합니다. JSON 본문 전체를 객체로 받을 때는 둘 다 아니고 @RequestBody를 씁니다.",
+    "keywordGroups": [
+      [
+        "@pathvariable"
+      ],
+      [
+        "@requestparam"
+      ],
+      [
+        "쿼리 스트링",
+        "쿼리 파라미터"
+      ],
+      [
+        "식별자"
+      ],
+      [
+        "required",
+        "defaultvalue"
+      ]
+    ],
+    "followUps": [
+      "@RequestParam 값이 빠진 요청이 오면 어떤 상태 코드가 나가나요?",
+      "검색 조건이 열 개쯤으로 많아지면 어떻게 받으시겠어요?"
+    ],
+    "source": "웹 조사: Spring Framework Reference - @RequestParam (https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/requestparam.html) / velog @RequestParam vs @PathVariable (https://velog.io/@yoonuk/Spring-RequestParam-vs-PathVariable)"
+  },
+  {
+    "code": "SPRING-049",
+    "category": "SPRING",
+    "topic": "Spring MVC에서 뷰 이름이 JSP가 되기까지 (ViewResolver)",
+    "difficulty": 1,
+    "interviewerQuestion": "Spring MVC에서 @Controller 메서드가 \"board/list\" 같은 문자열을 반환하면, 어떤 과정을 거쳐 JSP 화면이 나가는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "컨트롤러가 반환한 뷰 이름에 ViewResolver가 prefix·suffix를 붙여 JSP를 찾는다",
+        "correct": true
+      },
+      {
+        "text": "컨트롤러가 반환한 문자열이 그대로 브라우저에 전달되고, 브라우저가 그 이름의 JSP 파일을 찾아 연다",
+        "correct": false
+      },
+      {
+        "text": "HandlerMapping이 JSP 파일을 직접 컴파일해서 컨트롤러보다 먼저 실행하고 결과를 합쳐서 내보낸다",
+        "correct": false
+      },
+      {
+        "text": "ViewResolver는 객체를 JSON으로 바꾸는 전용 부품이라서 JSP를 쓸 때는 전혀 사용되지 않는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "DispatcherServlet이 HandlerMapping으로 컨트롤러를 찾아 실행하고, 반환된 논리 뷰 이름을 ViewResolver가 실제 뷰(JSP 경로)로 바꿉니다. 이후 Model 데이터가 request 속성으로 전달되어 JSP가 서버에서 HTML을 만듭니다. JSON 변환은 ViewResolver가 아니라 메시지 컨버터의 역할입니다.",
+    "modelAnswer": "요청은 먼저 DispatcherServlet이 받고, HandlerMapping으로 URL에 맞는 컨트롤러 메서드를 찾아 실행합니다. 컨트롤러가 Model에 데이터를 담고 \"board/list\"라는 뷰 이름을 반환하면, ViewResolver가 설정된 prefix와 suffix를 붙여 /WEB-INF/views/board/list.jsp 같은 실제 JSP 경로를 찾습니다. 그다음 Model 데이터가 request 속성으로 넘어가고 JSP가 EL과 JSTL로 HTML을 만들어 응답합니다. 스프링 부트에서는 spring.mvc.view.prefix와 spring.mvc.view.suffix로 이 경로를 설정합니다.",
+    "keywordGroups": [
+      [
+        "dispatcherservlet"
+      ],
+      [
+        "handlermapping"
+      ],
+      [
+        "viewresolver"
+      ],
+      [
+        "prefix",
+        "suffix"
+      ],
+      [
+        "model"
+      ]
+    ],
+    "followUps": [
+      "JSP 파일을 WEB-INF 아래에 두는 이유는 무엇인가요?",
+      "@RestController라면 이 흐름에서 무엇이 달라지나요?"
+    ],
+    "source": "웹 조사: Spring Framework Reference - View Resolution (https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet/viewresolver.html) / Spring Boot Reference - Servlet Web Applications (https://docs.spring.io/spring-boot/reference/web/servlet.html)"
+  },
+  {
+    "code": "SPRING-050",
+    "category": "SPRING",
+    "topic": "스프링 빈과 @Controller·@Service·@Repository",
+    "difficulty": 1,
+    "interviewerQuestion": "스프링 빈이 무엇인지, 그리고 @Controller, @Service, @Repository는 각각 어디에 붙이는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "셋 다 @Component라 빈이 되고 계층 역할을 나타내며, @Repository는 예외 변환도 한다",
+        "correct": true
+      },
+      {
+        "text": "@Service가 붙은 클래스만 싱글톤이고 @Controller와 @Repository는 요청마다 새 객체로 만들어진다",
+        "correct": false
+      },
+      {
+        "text": "셋은 이름만 다를 뿐 완전히 같아서 서로 바꿔 붙여도 동작에는 어떤 차이도 생기지 않는다",
+        "correct": false
+      },
+      {
+        "text": "@Repository를 붙이면 메서드 이름을 보고 SQL을 자동으로 만들어 주므로 JPA가 없어도 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "세 어노테이션은 모두 @Component를 메타 어노테이션으로 가져 컴포넌트 스캔 대상이 되고, 기본 스코프는 셋 다 싱글톤입니다. 역할을 드러내는 것 외에도 @Repository는 영속성 예외를 DataAccessException으로 바꾸는 대상이 되고, @Controller는 MVC 핸들러로 인식되므로 완전히 같지는 않습니다.",
+    "modelAnswer": "스프링 빈은 스프링 컨테이너가 생성하고 의존관계를 연결해 관리하는 객체이고, 기본은 싱글톤이라 하나를 만들어 여러 곳에서 공유합니다. @Controller, @Service, @Repository는 모두 @Component를 포함해서 컴포넌트 스캔으로 빈이 된다는 점은 같지만, 각각 웹 요청을 받는 계층, 비즈니스 로직 계층, DB에 접근하는 계층이라는 역할을 드러냅니다. 기능 차이도 있어서 @Repository는 JDBC나 JPA 예외를 스프링의 DataAccessException으로 바꿔 주는 예외 변환 대상이 됩니다. 예를 들어 회원 가입이라면 MemberController가 요청을 받고, MemberService가 중복 검사를 하고, MemberRepository가 저장합니다.",
+    "keywordGroups": [
+      [
+        "컨테이너"
+      ],
+      [
+        "싱글톤"
+      ],
+      [
+        "@component",
+        "컴포넌트 스캔"
+      ],
+      [
+        "계층"
+      ],
+      [
+        "예외 변환",
+        "dataaccessexception"
+      ]
+    ],
+    "followUps": [
+      "빈이 싱글톤이면 필드에 요청별 상태를 저장하면 안 되는 이유는 무엇인가요?",
+      "전부 @Component로 붙이지 않고 계층별 어노테이션을 나눠 쓰는 이유는 무엇인가요?"
+    ],
+    "source": "웹 조사: Spring Framework Reference - Classpath Scanning and Managed Components (https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html) / velog @Component, @Controller, @Service, @Repository 차이 (https://velog.io/@kguswo/Spring-어노테이션들의-차이-Component-Controller-Service-Repository)"
+  },
+  {
+    "code": "SPRING-051",
+    "category": "SPRING",
+    "topic": "@Transactional 기본과 기본 롤백 규칙",
+    "difficulty": 1,
+    "interviewerQuestion": "@Transactional을 붙이면 어떤 효과가 있는지, 그리고 어떤 예외가 나면 롤백되는지 간단히 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "한 트랜잭션으로 묶고 기본은 언체크 예외에 롤백, 체크 예외는 커밋한다",
+        "correct": true
+      },
+      {
+        "text": "어떤 예외가 나든 무조건 롤백되므로 rollbackFor 같은 설정은 따로 필요하지 않다",
+        "correct": false
+      },
+      {
+        "text": "체크 예외가 났을 때만 롤백되고 RuntimeException이 나면 그때까지의 작업이 커밋된다",
+        "correct": false
+      },
+      {
+        "text": "@Transactional을 붙이면 예외를 catch로 잡아서 로그만 남겨도 항상 자동으로 롤백된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "스프링의 선언적 트랜잭션은 기본적으로 언체크 예외(RuntimeException)와 Error에서 롤백하고, 체크 예외에서는 롤백하지 않습니다. 체크 예외에도 롤백하려면 rollbackFor를 지정하고, 예외를 잡아 삼키면 프록시가 정상 종료로 보고 커밋합니다.",
+    "modelAnswer": "@Transactional을 붙인 메서드 안의 DB 작업은 하나의 트랜잭션으로 묶여서, 모두 성공하면 커밋되고 중간에 예외가 나면 전부 롤백됩니다. 기본 규칙은 RuntimeException 같은 언체크 예외와 Error에서는 롤백하고, IOException 같은 체크 예외에서는 롤백하지 않고 커밋한다는 점이라 체크 예외에도 롤백하려면 rollbackFor를 지정합니다. 예를 들어 계좌 이체에서 출금은 됐는데 입금 중에 예외가 나면 출금까지 취소되어야 하므로, 이체 서비스 메서드에 @Transactional을 붙입니다.",
+    "keywordGroups": [
+      [
+        "커밋"
+      ],
+      [
+        "롤백"
+      ],
+      [
+        "runtimeexception",
+        "언체크"
+      ],
+      [
+        "체크 예외"
+      ],
+      [
+        "rollbackfor"
+      ]
+    ],
+    "followUps": [
+      "try-catch로 예외를 잡고 로그만 남기면 롤백될까요?",
+      "같은 클래스 안에서 @Transactional 메서드를 호출하면 어떻게 되나요?"
+    ],
+    "source": "웹 조사: Spring Framework Reference - Rolling Back a Declarative Transaction (https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html) / velog 서비스 계층의 분리와 @Transactional (https://velog.io/@iubar17/javaspring14)"
+  },
+  {
+    "code": "SPRING-052",
+    "category": "SPRING",
+    "topic": "application.properties vs application.yml과 프로파일",
+    "difficulty": 1,
+    "interviewerQuestion": "스프링 부트 설정 파일로 application.properties와 application.yml을 쓸 수 있는데요, 둘의 차이와 환경별로 설정을 나누는 방법을 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "형식만 다르며 둘 다 있으면 properties가 우선하고, 환경은 프로파일로 나눈다",
+        "correct": true
+      },
+      {
+        "text": "yml 형식은 스프링 부트 3부터 지원이 끊겨서 이제는 properties 파일만 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "properties는 개발용, yml은 운영용으로 정해져 있어서 파일 형식만으로 실행 환경이 구분된다",
+        "correct": false
+      },
+      {
+        "text": "두 파일이 함께 있으면 애플리케이션이 시작되지 않으므로 반드시 둘 중 하나를 지워야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "두 파일은 같은 설정을 다른 문법으로 적는 것일 뿐이고, 같은 위치에 둘 다 있으면 .properties가 우선합니다. 환경 구분은 파일 형식이 아니라 application-{profile} 파일과 spring.profiles.active로 합니다.",
+    "modelAnswer": "둘 다 같은 설정을 담는 파일이고 형식만 다른데, properties는 server.port=8080처럼 key=value를 한 줄씩 쓰고, yml은 들여쓰기로 계층을 표현해서 공통 접두사가 반복되지 않아 읽기 편합니다. 같은 위치에 둘 다 있으면 properties가 우선하기 때문에 보통 한 형식만 씁니다. 환경별로는 application-dev.yml, application-prod.yml처럼 프로파일 파일을 나누고 spring.profiles.active로 어떤 프로파일을 쓸지 고릅니다. yml은 들여쓰기가 하나만 어긋나도 의도와 다른 키가 되거나 파싱 오류가 나므로 주의해야 합니다.",
+    "keywordGroups": [
+      [
+        "properties"
+      ],
+      [
+        "yml"
+      ],
+      [
+        "들여쓰기",
+        "계층"
+      ],
+      [
+        "프로파일",
+        "profile"
+      ],
+      [
+        "spring.profiles.active"
+      ]
+    ],
+    "followUps": [
+      "설정 값을 코드에서 꺼내 쓰는 방법에는 무엇이 있나요?",
+      "DB 비밀번호 같은 값을 설정 파일에 그대로 적어도 될까요?"
+    ],
+    "source": "웹 조사: Spring Boot Reference - Externalized Configuration (https://docs.spring.io/spring-boot/reference/features/external-config.html) / velog application.properties와 application.yml (https://velog.io/@jeiho/231213)"
+  },
+  {
+    "code": "SPRING-053",
+    "category": "SPRING",
+    "topic": "@SpringBootApplication의 역할",
+    "difficulty": 1,
+    "interviewerQuestion": "스프링 부트 메인 클래스에 붙어 있는 @SpringBootApplication은 무슨 일을 하나요?",
+    "choices": [
+      {
+        "text": "설정 표시, 자동 설정 활성화, 하위 패키지 컴포넌트 스캔을 한 번에 해 준다",
+        "correct": true
+      },
+      {
+        "text": "프로젝트 클래스패스 전체를 스캔하므로 클래스가 어느 패키지에 있든 모두 빈으로 등록된다",
+        "correct": false
+      },
+      {
+        "text": "내장 톰캣을 끄고 외부 톰캣에서만 애플리케이션이 실행되도록 지정하는 어노테이션이다",
+        "correct": false
+      },
+      {
+        "text": "JPA 엔티티를 테이블로 만들어 주는 역할만 하고 빈 등록과는 아무 관련이 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "@SpringBootApplication은 @SpringBootConfiguration, @EnableAutoConfiguration, @ComponentScan을 합친 것입니다. 컴포넌트 스캔은 메인 클래스가 있는 패키지와 그 하위만 대상으로 하므로, 바깥 패키지의 클래스는 등록되지 않습니다.",
+    "modelAnswer": "@SpringBootApplication은 @SpringBootConfiguration, @EnableAutoConfiguration, @ComponentScan 세 가지를 합친 어노테이션입니다. 이 클래스가 설정 클래스라는 표시를 하고, 추가한 의존성에 맞는 자동 설정을 켜고, 이 클래스가 있는 패키지와 하위 패키지에서 @Component 계열 클래스를 찾아 빈으로 등록합니다. 그래서 메인 클래스는 보통 최상위 패키지에 두고, main 메서드의 SpringApplication.run()이 컨테이너를 만들고 내장 톰캣을 띄웁니다. 메인 클래스보다 바깥 패키지에 컨트롤러를 만들면 스캔되지 않아 404가 나는 실수가 흔합니다.",
+    "keywordGroups": [
+      [
+        "@enableautoconfiguration",
+        "자동 설정"
+      ],
+      [
+        "@componentscan"
+      ],
+      [
+        "하위 패키지",
+        "최상위 패키지"
+      ],
+      [
+        "springapplication.run"
+      ]
+    ],
+    "followUps": [
+      "메인 클래스 바깥 패키지의 클래스도 빈으로 등록하려면 어떻게 하나요?",
+      "어떤 자동 설정이 적용됐는지 확인하는 방법이 있나요?"
+    ],
+    "source": "웹 조사: Spring Boot Reference - Using the @SpringBootApplication Annotation (https://docs.spring.io/spring-boot/reference/using/using-the-springbootapplication-annotation.html) / velog [기술 면접] @SpringBootApplication 이해하기 (https://velog.io/@jinyeong-afk/기술-면접-SpringBootApplication-이해하기)"
+  },
+  {
+    "code": "SPRING-054",
+    "category": "SPRING",
+    "topic": "ResponseEntity를 쓰는 이유",
+    "difficulty": 1,
+    "interviewerQuestion": "REST API 컨트롤러에서 객체를 바로 반환하지 않고 ResponseEntity로 감싸서 반환하는 이유가 뭔가요?",
+    "choices": [
+      {
+        "text": "본문과 함께 HTTP 상태 코드와 헤더까지 직접 정해서 응답할 수 있기 때문이다",
+        "correct": true
+      },
+      {
+        "text": "ResponseEntity로 감싸야만 반환한 객체가 JSON으로 변환되기 때문이다",
+        "correct": false
+      },
+      {
+        "text": "ResponseEntity를 쓰면 응답 본문이 자동으로 암호화되어 보안이 강해지기 때문이다",
+        "correct": false
+      },
+      {
+        "text": "ResponseEntity는 비동기 응답 전용 타입이라 응답 속도가 빨라지기 때문이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "ResponseEntity는 상태 코드, 헤더, 본문을 모두 담는 HTTP 응답 표현입니다. JSON 변환은 @RestController에서 객체를 바로 반환해도 메시지 컨버터가 해 주며, 암호화나 비동기와는 관계가 없습니다.",
+    "modelAnswer": "ResponseEntity는 응답 본문뿐 아니라 HTTP 상태 코드와 헤더까지 직접 정해서 돌려줄 수 있는 클래스라서 씁니다. 객체만 반환하면 기본적으로 200 OK로 나가지만, ResponseEntity를 쓰면 회원 가입 성공에 201 Created와 Location 헤더를, 삭제 성공에 본문 없는 204 No Content를 명확하게 내려 줄 수 있습니다. 코드로는 ResponseEntity.status(HttpStatus.CREATED).body(dto)나 ResponseEntity.noContent().build()처럼 씁니다. 항상 200이면 되는 단순 조회는 객체를 바로 반환하거나 @ResponseStatus로 상태 코드만 지정하기도 합니다.",
+    "keywordGroups": [
+      [
+        "상태 코드"
+      ],
+      [
+        "헤더"
+      ],
+      [
+        "본문",
+        "body"
+      ],
+      [
+        "201",
+        "204"
+      ],
+      [
+        "@responsestatus"
+      ]
+    ],
+    "followUps": [
+      "예외가 났을 때 상태 코드는 어디서 정하시나요?",
+      "ResponseEntity<?>처럼 와일드카드를 쓰는 건 어떻게 보시나요?"
+    ],
+    "source": "웹 조사: Spring Framework Reference - ResponseEntity (https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html) / velog Spring에서 ResponseEntity<T>는 왜 쓰는 걸까 (https://velog.io/@qmffndoden/Spring에서-ResponseEntityT는-왜-쓰는-걸까)"
   }
 ]
