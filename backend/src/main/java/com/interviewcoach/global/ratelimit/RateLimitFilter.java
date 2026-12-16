@@ -26,7 +26,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * 짧은 시간에 몰리는 요청을 막는 토큰 버킷 필터.
  * <ul>
  *   <li>로그인·회원가입: IP 당 1분에 10번 (비밀번호 무차별 대입 방지. 아이디 기준 제한은 LoginAttemptLimiter)</li>
- *   <li>AI 첨삭·학습 계획: 회원당 1분에 5번 (API 비용 폭주 방지. 하루 총량은 AiUsagePolicy 가 따로 막는다)</li>
+ *   <li>AI 첨삭·학습 계획·회사 분석: 회원당 1분에 5번 (API 비용 폭주 방지. 하루 총량은 AiUsagePolicy 가 따로 막는다)</li>
  * </ul>
  * 서버 한 대(무료 호스팅) 기준이라 메모리 맵을 쓴다. 서버가 여러 대가 되면 Redis 기반 버킷으로 바꿔야 한다.
  */
@@ -51,7 +51,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
                 return;
             }
         }
-        if (isWriteRequest && (requestPath.endsWith("/ai-feedback") || requestPath.equals("/api/reports/study-plan"))) {
+        if (isWriteRequest && (requestPath.endsWith("/ai-feedback") || requestPath.equals("/api/reports/study-plan") || requestPath.equals("/api/company-research"))) {
             if (!consumeToken(aiBucketsByMemberId, currentMemberKey(request), 5)) {
                 writeTooManyRequests(response);
                 return;

@@ -180,3 +180,46 @@ export interface PageResponse<T> {
 }
 
 export interface ApiErrorBody { code: string; message: string }
+
+export type CompanyResearchStatus = 'PENDING' | 'DONE' | 'FAILED'
+
+export interface CompanyResearchResult {
+  companyName: string
+  oneLineSummary: string
+  companyFacts: { label: string; value: string }[]
+  products: { name: string; description: string }[]
+  recentNews: string[]
+  jobDuties: string[]
+  requirements: string[]
+  preferred: string[]
+  techStack: string[]
+  hiringProcess: string[]
+  interviewReviewSummary: string
+  expectedQuestions: { question: string; intent: string; answerTip: string }[]
+  experienceMatches: { requirement: string; myExperience: string; howToPresent: string }[]
+  weakPointsToPrepare: string[]
+  questionsToAsk: string[]
+  cautions: string[]
+}
+
+export interface CompanyResearch {
+  researchId: number
+  companyName: string
+  positionName: string | null
+  status: CompanyResearchStatus
+  failureReason: string | null
+  result: CompanyResearchResult | null
+  recommendedCategories: { category: string; displayName: string; priority: number; reason: string; focusTopics: string[]; questionCount: number }[]
+  sources: { title: string; url: string }[]
+  modelName: string | null
+  createdAt: string
+  completedAt: string | null
+}
+
+export interface CompanyResearchListItem {
+  researchId: number
+  companyName: string
+  positionName: string | null
+  status: CompanyResearchStatus
+  createdAt: string
+}

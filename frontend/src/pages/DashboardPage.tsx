@@ -42,6 +42,7 @@ export function DashboardPage() {
         )}
         <Link className={`button ${inProgressSession ? '' : 'primary'}`} to="/interview/new">새 모의 면접 시작</Link>
         <Link className="button" to="/report">내 약점 보기</Link>
+        <Link className="button" to="/company">지원 회사 분석</Link>
       </section>
 
       <section className="card">
@@ -51,6 +52,7 @@ export function DashboardPage() {
           <li>맞히면 다음부터는 같은 질문을 <strong>말로 설명하는 주관식</strong>으로 받습니다.</li>
           <li>잘 답할수록 복습 간격이 1일 → 3일 → 7일 → 14일 → 30일로 늘어나고, 못 답하면 금방 다시 나옵니다.</li>
           <li>답변마다 면접관의 <strong>꼬리질문</strong>까지 확인하고, AI 첨삭으로 더 나은 답변을 익힙니다.</li>
+          <li>지원할 회사 이름을 넣으면 <strong>회사 분석</strong>이 회사·공고를 조사해 준비할 분야와 예상 질문을 뽑아 줍니다.</li>
         </ol>
         {!dashboard.aiAvailable && <p className="muted small">현재 서버에 AI 키가 없어 AI 첨삭은 꺼져 있고, 키워드 채점만 동작합니다.</p>}
       </section>

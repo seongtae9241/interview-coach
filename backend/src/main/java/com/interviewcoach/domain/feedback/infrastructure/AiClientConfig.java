@@ -25,7 +25,7 @@ public class AiClientConfig {
     }
 
     /** app.ai.api-key 가 비어 있지 않을 때만 참 (빈 문자열도 "없음"으로 본다) */
-    static class AiApiKeyPresentCondition implements Condition {
+    public static class AiApiKeyPresentCondition implements Condition {
         @Override
         public boolean matches(ConditionContext conditionContext, AnnotatedTypeMetadata annotatedTypeMetadata) {
             String configuredApiKey = conditionContext.getEnvironment().getProperty("app.ai.api-key", "");

@@ -31,6 +31,11 @@ public enum ErrorCode {
     AI_DAILY_LIMIT_EXCEEDED(HttpStatus.TOO_MANY_REQUESTS, "오늘 사용할 수 있는 AI 첨삭 횟수를 모두 썼습니다. 내일 다시 이용해 주세요."),
     AI_TEMPORARILY_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "AI 첨삭을 잠시 사용할 수 없습니다. 키워드 기반 분석 결과를 먼저 확인해 주세요."),
 
+    COMPANY_RESEARCH_NOT_FOUND(HttpStatus.NOT_FOUND, "회사 분석 기록을 찾을 수 없습니다."),
+    COMPANY_RESEARCH_IN_PROGRESS(HttpStatus.CONFLICT, "이미 분석 중인 회사가 있습니다. 끝난 뒤에 다시 요청해 주세요."),
+    COMPANY_RESEARCH_DAILY_LIMIT_EXCEEDED(HttpStatus.TOO_MANY_REQUESTS, "회사 분석은 하루에 5번까지 할 수 있습니다. 내일 다시 이용해 주세요."),
+    AI_NOT_CONFIGURED(HttpStatus.SERVICE_UNAVAILABLE, "AI 기능이 꺼져 있어 회사 분석을 할 수 없습니다."),
+
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "일시적인 오류가 발생했습니다.");
 
     private final HttpStatus httpStatus;

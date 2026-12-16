@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './auth/AuthContext'
 import { Layout } from './components/Layout'
 import { AnswerDetailPage } from './pages/AnswerDetailPage'
+import { CompanyResearchPage } from './pages/CompanyResearchPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { HistoryPage } from './pages/HistoryPage'
 import { InterviewRoomPage } from './pages/InterviewRoomPage'
@@ -34,6 +35,8 @@ export default function App() {
             <Route path="/history/:answerRecordId" element={<AnswerDetailPage />} />
             <Route path="/report" element={<ReportPage />} />
             <Route path="/questions" element={<QuestionBankPage />} />
+            <Route path="/company" element={<CompanyResearchPage />} />
+            <Route path="/company/:researchId" element={<CompanyResearchPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

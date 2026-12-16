@@ -123,12 +123,19 @@ label input { margin-top: 0.25rem; color: var(--text); }
 @media (max-width: 759px) {
   .main-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; flex: none;
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
     background: var(--navy); padding: 0.3rem 0.25rem calc(0.3rem + env(safe-area-inset-bottom));
     box-shadow: 0 -2px 8px rgba(0,0,0,0.12);
   }
-  .main-nav a { text-align: center; font-size: 0.78rem; padding: 0.45rem 0.1rem; }
+  .main-nav a { text-align: center; font-size: 0.72rem; padding: 0.45rem 0.05rem; letter-spacing: -0.02em; }
   .top-bar { justify-content: space-between; }
   .page { padding-bottom: 5rem; }
   .sticky-actions { bottom: 3.4rem; }
 }
+
+/* 회사 분석 */
+.inline-check { display: flex; align-items: baseline; gap: 0.4rem; margin-bottom: 0.2rem; color: var(--text); font-size: 1rem; }
+.inline-check input { width: auto; margin: 0; }
+.expected-question { border-top: 1px solid var(--line); padding: 0.6rem 0; }
+.expected-question summary { cursor: pointer; font-weight: 600; }
+.expected-question p { margin: 0.4rem 0 0; }

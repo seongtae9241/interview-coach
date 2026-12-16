@@ -1,5 +1,6 @@
 package com.interviewcoach.domain.feedback.application;
 
+import com.interviewcoach.domain.company.domain.CompanyResearchRepository;
 import com.interviewcoach.domain.feedback.domain.AiFeedbackRepository;
 import com.interviewcoach.domain.feedback.domain.StudyPlanRepository;
 import com.interviewcoach.domain.feedback.infrastructure.AiProperties;
@@ -13,7 +14,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
- * 회원당 하루 AI 호출 횟수를 제한한다 (첨삭 + 학습 계획 합산).
+ * 회원당 하루 AI 호출 횟수를 제한한다 (첨삭 + 학습 계획 + 회사 분석 합산).
  * 키가 유출되지 않더라도, 로그인한 누군가가 버튼을 반복해서 누르면 비용이 샐 수 있으므로 서버에서 막는다.
  */
 @Component
@@ -22,6 +23,7 @@ public class AiUsagePolicy {
 
     private final AiFeedbackRepository aiFeedbackRepository;
     private final StudyPlanRepository studyPlanRepository;
+    private final CompanyResearchRepository companyResearchRepository;
     private final AiProperties aiProperties;
     private final Clock applicationClock;
 
@@ -38,6 +40,7 @@ public class AiUsagePolicy {
     private long countTodayUsage(Long memberId) {
         LocalDateTime startOfToday = LocalDate.now(applicationClock).atStartOfDay();
         return aiFeedbackRepository.countByMemberIdAndCreatedAtGreaterThanEqual(memberId, startOfToday)
-                + studyPlanRepository.countByMemberIdAndCreatedAtGreaterThanEqual(memberId, startOfToday);
+                + studyPlanRepository.countByMemberIdAndCreatedAtGreaterThanEqual(memberId, startOfToday)
+                + companyResearchRepository.countByMemberIdAndCreatedAtGreaterThanEqual(memberId, startOfToday);
     }
 }
