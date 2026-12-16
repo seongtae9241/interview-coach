@@ -133,10 +133,25 @@ public class ClaudeCompanyResearchClient implements CompanyResearchClient {
         if (memoText.toString().isBlank()) {
             throw new CompanyResearchFailedException("회사 정보를 찾지 못했습니다. 회사 이름을 정확히 입력하거나 채용 공고를 붙여 넣어 주세요.");
         }
-        searchResultsByUrl.forEach(sourcesByUrl::putIfAbsent);
+        // 검색 결과에는 이름이 비슷한 다른 회사 문서도 섞여 오므로, 제목에 회사 이름이 들어간 것만 채운다
+        String companyKeyword = toCompanyKeyword(researchInput.companyName());
+        searchResultsByUrl.forEach((url, source) -> {
+            if (toCompanyKeyword(source.title()).contains(companyKeyword)) {
+                sourcesByUrl.putIfAbsent(url, source);
+            }
+        });
         List<ResearchSource> sources = sourcesByUrl.values().stream().limit(MAX_SOURCES).toList();
         log.info("[회사 분석] 조사 메모 {}자, 출처 {}개", memoText.length(), sources.size());
         return new ResearchMemo(memoText.toString(), sources);
+    }
+
+    /** 회사 이름 비교용: (주)·㈜·주식회사 와 공백을 빼고 소문자로 맞춘다 */
+    private static String toCompanyKeyword(String name) {
+        if (name == null) {
+            return "";
+        }
+        return name.replace("(주)", "").replace("㈜", "").replace("주식회사", "")
+                .replaceAll("\\s+", "").toLowerCase(java.util.Locale.ROOT);
     }
 
     /** 응답의 글과, 글이 인용한 웹 문서·직접 읽은 페이지·검색 결과 주소를 모은다 (http/https 만) */
