@@ -1,6 +1,6 @@
 {
  "version": "2026-12-16",
- "notice": "officialFacts=공식 자료(대부분 검색 스니펫으로 확인), reportedInterviewFacts=개인 후기(일반화 금지), hypotheses=추론. 근거는 sources.json",
+ "notice": "officialFacts=공식 자료(applicability에 확인 수준 표기: 공식 원문 또는 검색 스니펫), reportedInterviewFacts=개인 후기(일반화 금지), hypotheses=추론. 근거는 sources.json",
  "profiles": [
   {
    "company": "삼성전자",
@@ -12,18 +12,18 @@
    ],
    "officialFacts": [
     {
-     "fact": "핵심가치: 인재제일·최고지향·변화선도·정도경영·상생추구",
+     "fact": "핵심가치 5가지: 인재제일(인재를 소중히 여기고 능력을 발휘할 기회 제공), 최고지향(열정과 도전정신으로 세계 최고 추구), 변화선도(위기의식을 가지고 신속·주도적으로 혁신), 정도경영(곧은 마음과 진실된 행동으로 정도 추구), 상생추구(지역사회·국가·인류의 공동 번영)",
      "sourceIds": [
-      "S-sec-coc"
+      "S-off-samsung-values"
      ],
-     "applicability": "2026"
+     "applicability": "삼성전자 공식 사이트 (원문 대조 완료, 2026-12-16)"
     },
     {
-     "fact": "인재상: 열정(Passion)·창의혁신(Creativity)·인간미/도덕성(Integrity) — 취업 플랫폼 2차 인용, 공식 원문 미확인",
+     "fact": "인재상 3가지: Passion 열정(끊임없는 열정으로 미래에 도전하는 인재), Creativity 창의혁신(창의와 혁신으로 세상을 변화시키는 인재), Integrity 인간미·도덕성(정직과 바른 행동으로 역할과 책임을 다하는 인재)",
      "sourceIds": [
-      "S-jp-sec-talent"
+      "S-off-samsung-dx-talent"
      ],
-     "applicability": "2025"
+     "applicability": "삼성전자 DX부문 채용 페이지 (사용자 확인, 2026-12-16. 이 세션의 원문 대조는 못함)"
     },
     {
      "fact": "경영방향: 2026 신년사: DS(전영현) 메모리 근원 기술경쟁력 회복·HBM4·파운드리 도약·환경안전 최우선 / DX(노태문) 전 디바이스 AI 통합·AX로 업무방식 혁신·빠른 실행·준법",
@@ -141,6 +141,13 @@
     }
    ],
    "hypotheses": [
+    {
+     "fact": "열정·도전만 말하는 답보다, 어려운 목표에서 실패했을 때 어떤 판단을 했고 결과에 어떤 책임을 졌는지 확인. 불리한 상황에서도 원칙을 지킨 경험(도덕성), 타인 입장을 이해하고 협력한 경험(인간미)",
+     "sourceIds": [
+      "S-off-samsung-dx-talent"
+     ],
+     "applicability": "공식 가치에서 추론한 검증 포인트, 회사가 밝힌 면접 기준 아님"
+    },
     {
      "fact": "기술 리더십 '회복' 국면에서 근본 원인을 끝까지 파고드는 태도가 있는가 (근거: DS 신년사: 근원적 기술경쟁력 회복)",
      "sourceIds": [],
@@ -309,6 +316,20 @@
    ],
    "officialFacts": [
     {
+     "fact": "LG Way: 비전 '일등LG'(시장에서 인정받고 시장을 리드하는 선도기업), 행동방식 '정도경영'(윤리경영을 기반으로 실력을 키워 정정당당하게 승부), 경영이념 '고객을 위한 가치창조'·'인간존중의 경영'. LG 인재상: LG WAY에 대한 신념과 실행력을 겸비한 사람",
+     "sourceIds": [
+      "S-off-lg-way"
+     ],
+     "applicability": "LG 공식 경영철학 (원문 대조 완료, 2026-12-16)"
+    },
+    {
+     "fact": "LG전자 인재상: 꿈과 열정을 가지고 세계 최고에 도전하는 사람 / 고객을 최우선으로 생각하고 끊임없이 혁신하는 사람 / 팀워크를 이루며 자율적이고 창의적으로 일하는 사람 / 꾸준히 실력을 배양하여 정정당당하게 경쟁하는 사람",
+     "sourceIds": [
+      "S-off-lge-talent"
+     ],
+     "applicability": "LG전자 채용 홈페이지 (원문 대조 완료, 2026-12-16)"
+    },
+    {
      "fact": "경영방향: LG 구광모 2026 신년사: 변곡점에서 기존 성공방식을 넘어서야, 고객가치 강조 / LG전자 류재철 CEO: 수익 중심 성장, 속도와 실행",
      "sourceIds": [
       "S-lg-newyear-2026",
@@ -385,6 +406,14 @@
    ],
    "hypotheses": [
     {
+     "fact": "LG Way를 외웠는지가 아니라 그에 맞게 행동했는지 검증: 고객 관점 문제 해결, 기존 방식 개선(혁신), 협업 성과, 지시 없이 문제를 찾아 실행(자율), 새 해결책(창의), 성과보다 원칙을 우선한 경험(정도경영), 부족한 역량을 꾸준히 키운 경험(자기계발)",
+     "sourceIds": [
+      "S-off-lg-way",
+      "S-off-lge-talent"
+     ],
+     "applicability": "공식 가치에서 추론한 검증 포인트, 회사가 밝힌 면접 기준 아님. 후기에서도 LG Way를 직접 묻는 경우는 드물다고 보고됨"
+    },
+    {
      "fact": "고객 관점에서 문제를 정의한 경험이 있는가 (근거: 고객가치 경영)",
      "sourceIds": [],
      "applicability": "가설: 공식 자료에서 추론"
@@ -410,11 +439,11 @@
    ],
    "officialFacts": [
     {
-     "fact": "핵심가치: 그룹 핵심가치 기반 일하는 방식 Hyundai Way 10가지(고객 최우선, 안전과 품질, 집요함, 도전적 실행 등 — 일부만 확인)",
+     "fact": "Hyundai Way 10가지 (5개 축): 고객 최우선 — 01 최고 수준의 안전과 품질, 02 집요함 / 도전적 실행 — 03 시도와 발전, 04 민첩한 실행 / 소통과 협력 — 05 협업, 06 회복탄력성 / 인재 존중 — 07 다양성 포용, 08 전문성 / 글로벌 지향 — 09 윤리준수, 10 데이터 기반 사고",
      "sourceIds": [
-      "S-hmc-mainvalue"
+      "S-off-hyundai-way"
      ],
-     "applicability": "2026"
+     "applicability": "공식 페이지 원문 (원문 대조 완료, 2026-12-16)"
     },
     {
      "fact": "경영방향: 정의선 2026 신년사: 위기 현실화의 해, 고객 관점 체질 개선, 민첩한 의사결정, AI 내재화, 협력, '문제를 숨기지 말고 빨리 수면 위로'",
@@ -428,13 +457,6 @@
      "fact": "사업이슈: 관세·규제 불확실성 속 2025년 매출 186조3000억원·414만 대, 현지화(인도 생산·중국 공략)",
      "sourceIds": [
       "S-hk-munoz-2026"
-     ],
-     "applicability": "2026"
-    },
-    {
-     "fact": "핵심가치: Hyundai Way 1번 고객 최우선(정직·투명·규정 준수 포함), 10번 데이터 기반 사고(직감이 아닌 데이터로 문제 해결)",
-     "sourceIds": [
-      "S-hmc-mainvalue"
      ],
      "applicability": "2026"
     }
@@ -517,6 +539,13 @@
     }
    ],
    "hypotheses": [
+    {
+     "fact": "문제를 끝까지 파고들어 해결한 경험이 있는가, 품질·안전을 일정보다 앞세운 판단이 있는가 (근거: 안전과 품질, 집요함)",
+     "sourceIds": [
+      "S-off-hyundai-way"
+     ],
+     "applicability": "공식 가치에서 추론한 검증 포인트, 회사가 밝힌 면접 기준 아님"
+    },
     {
      "fact": "문제를 숨기지 않고 조기에 공유하는가 (근거: 신년사 '문제를 숨기지 말라')",
      "sourceIds": [],
@@ -726,11 +755,11 @@
    ],
    "officialFacts": [
     {
-     "fact": "인재상: 리더십 원칙(LP): 'Wow the customer', 디테일에 대한 열정, 노력·시간을 결과와 혼동하지 않음, 변명 없이 의존성 돌파 등 (전체 목록 미확인)",
+     "fact": "리더십 원칙 15개: Wow the Customer, Ruthless Prioritization, Company-wide Perspective, Dive Deep, Think Systematically, Simplify, Disagree and Commit, Hire and Develop the Best, Deliver Results with Grit, Influence without Authority, Aim High and Find a Way, Learn Voraciously, Demand Excellence, Move with Urgency, Hate Waste",
      "sourceIds": [
-      "S-coupang-lp"
+      "S-off-coupang-lp"
      ],
-     "applicability": "2026"
+     "applicability": "공식 채용 페이지 (사용자 확인, 2026-12-16). 13번 이후 순서는 공식 순서와 다를 수 있음"
     },
     {
      "fact": "조직문화: Bar Raiser: 채용팀과 무관한 제3자 면접관이 LP·문화 부합을 평가, 전원 찬성이어도 반대 가능",
@@ -747,18 +776,17 @@
       "S-newsis-coupang-q1"
      ],
      "applicability": "2026"
-    },
-    {
-     "fact": "인재상: LP 15개(2020 잡코리아 정리): Wow the Customer, Company-wide Perspective, Ruthless Prioritization, Dive Deep, Think Systematically, Disagree and Commit, Simplify, Hire and Develop the Best, Deliver Results with Grit, Aim High and Find a Way, Influence without Authority, Learn Voraciously, Demand Excellence, Hate Waste, Move with Urgency. 공식: LP가 지원자 평가 기준",
-     "sourceIds": [
-      "S-jk-coupang-lp",
-      "S-coupang-interviewtips"
-     ],
-     "applicability": "2020/2026"
     }
    ],
    "reportedInterviewFacts": [],
    "hypotheses": [
+    {
+     "fact": "우선순위를 버린 경험(무엇을 하지 않기로 했는가), 권한 없이 다른 팀을 움직인 경험이 있는가 (근거: Ruthless Prioritization, Influence without Authority)",
+     "sourceIds": [
+      "S-off-coupang-lp"
+     ],
+     "applicability": "공식 가치에서 추론한 검증 포인트, 회사가 밝힌 면접 기준 아님"
+    },
     {
      "fact": "노력이 아닌 결과로 말하는가(수치·임팩트) (근거: LP: 노력과 결과를 혼동하지 않음)",
      "sourceIds": [],

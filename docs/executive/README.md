@@ -19,3 +19,12 @@
 
 - `build_profiles.py <조사 폴더> <출력 json>`: 회사 프로필 생성
 - `build_research_md.py <조사 폴더> <출력 md>`: 조사 보고서 생성
+- `merge_official.py <ext_official_user.json> <sources.json>`: 공식 원문 확인 자료의 출처를 출처 목록에 합침
+- `update_framework_md.py <framework.json> <INTERVIEW_EVALUATION_FRAMEWORK.md>`: 근거·행동 수준 참고·채점 원칙 부분을 다시 씀
+- `build_kb.py`: 질문 데이터베이스와 출처 목록 생성
+
+## 출처 확인 수준
+
+- `FULL_TEXT`: 공식 페이지 원문을 직접 열어 확인 (현대차, OPM, Google re:Work, LG, 삼성전자 핵심가치)
+- `OFFICIAL_USER_REPORTED`: 사용자가 공식 페이지에서 확인해 전달했고, 이 개발 환경에서는 접근 제한으로 대조하지 못함 (쿠팡, Amazon, Annual Reviews 표, 삼성전자 DX 인재상)
+- `SEARCH_SNIPPET`: 검색 결과 요약만 확인 (나머지 대부분)

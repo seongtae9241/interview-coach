@@ -7,165 +7,314 @@
       "name": "수치 검증",
       "trigger": "퍼센트·배수·금액·시간 단축 같은 성과 수치를 말했는데 측정 방법, 기준값, 기간, 비교 대상이 없다",
       "purpose": "수치가 실제로 측정된 것인지, 무엇과 비교한 것인지 확인한다",
-      "examples": ["말씀하신 30% 개선은 무엇을 기준으로, 어떻게 측정하신 건가요?", "개선 전 수치는 얼마였고, 얼마 동안 측정하셨어요?", "그 수치가 회사나 사용자에게 실제로 어떤 의미였나요?"],
-      "competencies": ["EVIDENCE", "INTEGRITY"],
+      "examples": [
+        "말씀하신 30% 개선은 무엇을 기준으로, 어떻게 측정하신 건가요?",
+        "개선 전 수치는 얼마였고, 얼마 동안 측정하셨어요?",
+        "그 수치가 회사나 사용자에게 실제로 어떤 의미였나요?"
+      ],
+      "competencies": [
+        "EVIDENCE",
+        "INTEGRITY"
+      ],
       "minPressure": 1,
       "priority": 1,
-      "sourceIds": ["YT-djmIhNIOfFA", "YT-eR1c6ALP_xM", "S-opm-si"]
+      "sourceIds": [
+        "YT-djmIhNIOfFA",
+        "YT-eR1c6ALP_xM",
+        "S-opm-si",
+        "S-off-amazon-lp"
+      ]
     },
     {
       "id": "VERIFY_OWNERSHIP",
       "name": "본인 역할 확인",
       "trigger": "'우리 팀이', '저희가'처럼 주어가 팀이고 본인이 직접 한 일이 드러나지 않는다",
       "purpose": "팀 성과와 개인 기여를 구분한다",
-      "examples": ["그중에서 본인이 직접 맡은 부분은 정확히 어디까지였나요?", "본인이 없었다면 그 결과가 어떻게 달라졌을까요?", "팀원은 몇 명이었고 역할은 어떻게 나눴나요?"],
-      "competencies": ["EVIDENCE", "OWNERSHIP"],
+      "examples": [
+        "그중에서 본인이 직접 맡은 부분은 정확히 어디까지였나요?",
+        "본인이 없었다면 그 결과가 어떻게 달라졌을까요?",
+        "팀원은 몇 명이었고 역할은 어떻게 나눴나요?"
+      ],
+      "competencies": [
+        "EVIDENCE",
+        "OWNERSHIP"
+      ],
       "minPressure": 1,
       "priority": 1,
-      "sourceIds": ["YT-VMD2QszeNZM", "YT-BFqMoJ-Wpyg"]
+      "sourceIds": [
+        "YT-VMD2QszeNZM",
+        "YT-BFqMoJ-Wpyg",
+        "S-off-opm-prof-lead"
+      ]
     },
     {
       "id": "MAKE_CONCRETE",
       "name": "추상어 구체화",
       "trigger": "'열심히', '소통을 잘해서', '책임감 있게'처럼 추상적인 말뿐이고 사례·행동이 없다",
       "purpose": "주장을 실제 행동 사례로 확인한다",
-      "examples": ["'소통을 잘했다'는 게 구체적으로 어떤 행동이었나요?", "그 책임감이 드러난 장면을 하나만 말씀해 주시겠어요?"],
-      "competencies": ["EVIDENCE", "LOGIC"],
+      "examples": [
+        "'소통을 잘했다'는 게 구체적으로 어떤 행동이었나요?",
+        "그 책임감이 드러난 장면을 하나만 말씀해 주시겠어요?"
+      ],
+      "competencies": [
+        "EVIDENCE",
+        "LOGIC"
+      ],
       "minPressure": 1,
       "priority": 2,
-      "sourceIds": ["YT-J6JnDH6jm8c", "YT-ArnZhfoHLdM", "S-flanagan1954"]
+      "sourceIds": [
+        "YT-J6JnDH6jm8c",
+        "YT-ArnZhfoHLdM",
+        "S-flanagan1954"
+      ]
     },
     {
       "id": "ASK_RESULT",
       "name": "결과 확인",
       "trigger": "상황과 행동은 말했는데 결과(성공·실패·수치·피드백)가 빠졌다",
       "purpose": "행동이 실제로 어떤 결과로 이어졌는지 확인한다",
-      "examples": ["그래서 결과는 어떻게 됐나요?", "처음 목표가 정확히 무엇이었고, 어디까지 달성하셨어요?"],
-      "competencies": ["EVIDENCE", "OWNERSHIP"],
+      "examples": [
+        "그래서 결과는 어떻게 됐나요?",
+        "처음 목표가 정확히 무엇이었고, 어디까지 달성하셨어요?"
+      ],
+      "competencies": [
+        "EVIDENCE",
+        "OWNERSHIP"
+      ],
       "minPressure": 1,
       "priority": 2,
-      "sourceIds": ["YT-01-9mdUyKaQ", "S-ddi-star"]
+      "sourceIds": [
+        "YT-01-9mdUyKaQ",
+        "S-ddi-star",
+        "S-off-rework-si-guide"
+      ]
     },
     {
       "id": "ASK_LEARNING",
       "name": "배운 점·행동 변화",
       "trigger": "실패·갈등·어려움 이야기에서 배운 점이 없거나, 배운 점이 추상적이고 이후 달라진 행동이 없다",
       "purpose": "경험에서 실제로 배우고 행동을 바꾸는 사람인지 확인한다",
-      "examples": ["그 경험 이후 실제로 달라진 행동이 있나요?", "같은 상황이 다시 오면 무엇을 다르게 하시겠어요?"],
-      "competencies": ["GROWTH"],
+      "examples": [
+        "그 경험 이후 실제로 달라진 행동이 있나요?",
+        "같은 상황이 다시 오면 무엇을 다르게 하시겠어요?"
+      ],
+      "competencies": [
+        "GROWTH"
+      ],
       "minPressure": 1,
       "priority": 2,
-      "sourceIds": ["YT-01-9mdUyKaQ", "YT-QCHc5At8-R4"]
+      "sourceIds": [
+        "YT-01-9mdUyKaQ",
+        "YT-QCHc5At8-R4",
+        "S-off-rework-si-guide"
+      ]
     },
     {
       "id": "ASK_WHY_DECISION",
       "name": "선택의 이유와 대안",
       "trigger": "어떤 방법·선택을 했다고 했는데 왜 그것을 골랐는지, 다른 선택지는 무엇이었는지가 없다",
       "purpose": "판단 기준과 사고 과정을 확인한다",
-      "examples": ["그 방법을 고른 이유는 무엇이었나요? 다른 방법은 검토하지 않으셨어요?", "A 대신 B를 택하지 않은 이유가 있나요?"],
-      "competencies": ["LOGIC", "JOB_FIT"],
+      "examples": [
+        "그 방법을 고른 이유는 무엇이었나요? 다른 방법은 검토하지 않으셨어요?",
+        "A 대신 B를 택하지 않은 이유가 있나요?"
+      ],
+      "competencies": [
+        "LOGIC",
+        "JOB_FIT"
+      ],
       "minPressure": 1,
       "priority": 3,
-      "sourceIds": ["YT-h6Q_9G5Al9A", "YT-djmIhNIOfFA"]
+      "sourceIds": [
+        "YT-h6Q_9G5Al9A",
+        "YT-djmIhNIOfFA"
+      ]
     },
     {
       "id": "CHECK_CONSISTENCY",
       "name": "앞 답변과의 모순 확인",
       "trigger": "이번 답변이 앞에서 한 말(수치, 역할, 동기, 강점·약점, 이직 사유)과 맞지 않는다",
       "purpose": "답변의 일관성과 정직성을 확인한다. 몰아세우지 않고 두 말을 나란히 놓고 설명을 듣는다",
-      "examples": ["아까는 혼자 맡으셨다고 하셨는데, 지금은 팀이 같이 했다고 하셔서요. 어느 쪽이 맞을까요?", "앞에서 말씀하신 강점과 지금 이야기가 조금 달라 보이는데, 어떻게 연결되나요?"],
-      "competencies": ["INTEGRITY", "EVIDENCE"],
+      "examples": [
+        "아까는 혼자 맡으셨다고 하셨는데, 지금은 팀이 같이 했다고 하셔서요. 어느 쪽이 맞을까요?",
+        "앞에서 말씀하신 강점과 지금 이야기가 조금 달라 보이는데, 어떻게 연결되나요?"
+      ],
+      "competencies": [
+        "INTEGRITY",
+        "EVIDENCE"
+      ],
       "minPressure": 1,
       "priority": 1,
-      "sourceIds": ["YT-BFqMoJ-Wpyg", "YT-biZxYw_R-1k", "YT-0p2JoRZv_6o"]
+      "sourceIds": [
+        "YT-BFqMoJ-Wpyg",
+        "YT-biZxYw_R-1k",
+        "YT-0p2JoRZv_6o",
+        "S-off-amazon-lp"
+      ]
     },
     {
       "id": "WHY_THIS_COMPANY",
       "name": "지원 동기 차별화",
       "trigger": "지원 동기·입사 후 목표가 회사 이름만 바꾸면 어디에나 통하는 일반론이다",
       "purpose": "이 회사여야 하는 이유와 회사 이해 수준을 확인한다",
-      "examples": ["그건 경쟁사에서도 할 수 있는 일 아닌가요? 왜 꼭 저희여야 하죠?", "저희 회사 제품이나 사업 중에 가장 관심 있는 게 뭔가요?"],
-      "competencies": ["COMMITMENT", "JOB_FIT"],
+      "examples": [
+        "그건 경쟁사에서도 할 수 있는 일 아닌가요? 왜 꼭 저희여야 하죠?",
+        "저희 회사 제품이나 사업 중에 가장 관심 있는 게 뭔가요?"
+      ],
+      "competencies": [
+        "COMMITMENT",
+        "JOB_FIT"
+      ],
       "minPressure": 1,
       "priority": 1,
-      "sourceIds": ["YT-63-l-Ss_GAg", "YT-_5It2jeqs9c", "YT-djmIhNIOfFA"]
+      "sourceIds": [
+        "YT-63-l-Ss_GAg",
+        "YT-_5It2jeqs9c",
+        "YT-djmIhNIOfFA"
+      ]
     },
     {
       "id": "REPEAT_RISK",
       "name": "같은 일이 반복될 위험",
       "trigger": "퇴사·이직·포기·갈등의 원인을 말했는데, 그 원인이 이 회사에서도 생길 수 있다",
       "purpose": "조기 퇴사·같은 문제 반복 위험을 확인한다",
-      "examples": ["저희 회사에서도 같은 상황이 생기면 또 그만두실 건가요?", "입사하면 한동안은 말씀하신 일을 못 할 수도 있는데, 괜찮으세요?"],
-      "competencies": ["COMMITMENT", "RESILIENCE"],
+      "examples": [
+        "저희 회사에서도 같은 상황이 생기면 또 그만두실 건가요?",
+        "입사하면 한동안은 말씀하신 일을 못 할 수도 있는데, 괜찮으세요?"
+      ],
+      "competencies": [
+        "COMMITMENT",
+        "RESILIENCE"
+      ],
       "minPressure": 2,
       "priority": 2,
-      "sourceIds": ["YT-zgMNy0X9FU8", "YT-2ncLoye6LxQ", "YT-i6F5-w8yRuk", "YT-_5It2jeqs9c"]
+      "sourceIds": [
+        "YT-zgMNy0X9FU8",
+        "YT-2ncLoye6LxQ",
+        "YT-i6F5-w8yRuk",
+        "YT-_5It2jeqs9c"
+      ]
     },
     {
       "id": "STRENGTH_COUNTER",
       "name": "강점이 약점이 되는 상황",
       "trigger": "자신의 강점(꼼꼼함, 추진력, 원칙 등)을 강조했다",
       "purpose": "그 강점이 다른 가치(일정, 협업, 고객)와 부딪힐 때의 판단을 본다",
-      "examples": ["꼼꼼하시다니, 그러면 일정이 밀려도 계속 분석하시겠네요?", "납기는 내일인데 오늘 문제가 발견되면 어떻게 하시겠어요?"],
-      "competencies": ["RESILIENCE", "ORG_FIT", "INTEGRITY"],
+      "examples": [
+        "꼼꼼하시다니, 그러면 일정이 밀려도 계속 분석하시겠네요?",
+        "납기는 내일인데 오늘 문제가 발견되면 어떻게 하시겠어요?"
+      ],
+      "competencies": [
+        "RESILIENCE",
+        "ORG_FIT",
+        "INTEGRITY"
+      ],
       "minPressure": 2,
       "priority": 3,
-      "sourceIds": ["YT-i6F5-w8yRuk"]
+      "sourceIds": [
+        "YT-i6F5-w8yRuk"
+      ]
     },
     {
       "id": "OTHER_PERSPECTIVE",
       "name": "상대 입장 확인",
       "trigger": "갈등·협업 이야기에서 상대방은 틀렸고 나는 옳았다는 구도이거나 상대 입장이 없다",
       "purpose": "상대를 이해하고 조직 목표 기준으로 조율하는 사람인지 본다",
-      "examples": ["그때 상대방은 왜 그렇게 생각했을까요?", "결국 누구 의견대로 갔고, 본인 의견이 채택되지 않았다면 어떻게 하셨을 것 같아요?"],
-      "competencies": ["ORG_FIT"],
+      "examples": [
+        "그때 상대방은 왜 그렇게 생각했을까요?",
+        "결국 누구 의견대로 갔고, 본인 의견이 채택되지 않았다면 어떻게 하셨을 것 같아요?"
+      ],
+      "competencies": [
+        "ORG_FIT"
+      ],
       "minPressure": 1,
       "priority": 2,
-      "sourceIds": ["YT-zgMNy0X9FU8", "YT-ZdROazcuKCw"]
+      "sourceIds": [
+        "YT-zgMNy0X9FU8",
+        "YT-ZdROazcuKCw",
+        "S-off-rework-si-guide"
+      ]
     },
     {
       "id": "BLAME_CHECK",
       "name": "책임 소재 확인",
       "trigger": "실패·문제의 원인을 다른 사람·환경·회사 탓으로 돌린다",
       "purpose": "자기 책임을 인정하는지, 남 탓하는지 확인한다 (대표적 탈락 사유로 반복 언급됨)",
-      "examples": ["그 상황에서 본인이 다르게 할 수 있었던 건 없었을까요?", "결과에 대해 본인 책임은 어디까지라고 보세요?"],
-      "competencies": ["OWNERSHIP", "GROWTH"],
+      "examples": [
+        "그 상황에서 본인이 다르게 할 수 있었던 건 없었을까요?",
+        "결과에 대해 본인 책임은 어디까지라고 보세요?"
+      ],
+      "competencies": [
+        "OWNERSHIP",
+        "GROWTH"
+      ],
       "minPressure": 1,
       "priority": 1,
-      "sourceIds": ["YT-BFqMoJ-Wpyg", "YT-01-9mdUyKaQ", "YT-zgMNy0X9FU8"]
+      "sourceIds": [
+        "YT-BFqMoJ-Wpyg",
+        "YT-01-9mdUyKaQ",
+        "YT-zgMNy0X9FU8",
+        "S-off-opm-prof-lead"
+      ]
     },
     {
       "id": "PRESSURE_CHALLENGE",
       "name": "반론 제시",
       "trigger": "답변의 주장이나 선택에 그럴듯한 반론이 있다 (압박 강도 3에서 주로)",
       "purpose": "반론 앞에서 방어적으로 굴지 않고 근거로 입장을 설명하거나 보완하는지 본다",
-      "examples": ["솔직히 그건 핑계로 들리는데요?", "그 정도는 누구나 하는 일 아닌가요?", "그 결정은 틀렸다고 보는 사람도 많을 것 같은데요?"],
-      "competencies": ["RESILIENCE", "LOGIC"],
+      "examples": [
+        "솔직히 그건 핑계로 들리는데요?",
+        "그 정도는 누구나 하는 일 아닌가요?",
+        "그 결정은 틀렸다고 보는 사람도 많을 것 같은데요?"
+      ],
+      "competencies": [
+        "RESILIENCE",
+        "LOGIC"
+      ],
       "minPressure": 3,
       "priority": 3,
-      "sourceIds": ["YT-zgMNy0X9FU8", "YT-_BHnk4WLgeQ", "YT-2ncLoye6LxQ"]
+      "sourceIds": [
+        "YT-zgMNy0X9FU8",
+        "YT-_BHnk4WLgeQ",
+        "YT-2ncLoye6LxQ"
+      ]
     },
     {
       "id": "ETHICS_EDGE",
       "name": "원칙과 현실의 충돌",
       "trigger": "원칙·정직·규정을 강조했거나, 가치관 질문에 원론만 말했다",
       "purpose": "손해를 보는 상황에서도 기준이 유지되는지, 현실적 해결책을 찾는지 본다",
-      "examples": ["그 원칙을 지키면 팀 성과가 떨어진다면요?", "상사가 규정에 어긋나는 지시를 하면 구체적으로 어떻게 하시겠어요?"],
-      "competencies": ["INTEGRITY", "ORG_FIT"],
+      "examples": [
+        "그 원칙을 지키면 팀 성과가 떨어진다면요?",
+        "상사가 규정에 어긋나는 지시를 하면 구체적으로 어떻게 하시겠어요?"
+      ],
+      "competencies": [
+        "INTEGRITY",
+        "ORG_FIT"
+      ],
       "minPressure": 2,
       "priority": 3,
-      "sourceIds": ["YT-ZdROazcuKCw", "S-mcdaniel2007-sjt"]
+      "sourceIds": [
+        "YT-ZdROazcuKCw",
+        "S-mcdaniel2007-sjt"
+      ]
     },
     {
       "id": "SHORT_ANSWER",
       "name": "너무 짧은 답 보충",
       "trigger": "답이 한두 문장이라 판단할 정보가 없다",
       "purpose": "평가에 필요한 최소한의 사례를 끌어낸다",
-      "examples": ["조금 더 자세히, 실제 있었던 일을 하나 들어서 말씀해 주시겠어요?"],
-      "competencies": ["LOGIC", "EVIDENCE"],
+      "examples": [
+        "조금 더 자세히, 실제 있었던 일을 하나 들어서 말씀해 주시겠어요?"
+      ],
+      "competencies": [
+        "LOGIC",
+        "EVIDENCE"
+      ],
       "minPressure": 1,
       "priority": 1,
-      "sourceIds": ["S-opm-si"]
+      "sourceIds": [
+        "S-opm-si"
+      ]
     }
   ]
 }

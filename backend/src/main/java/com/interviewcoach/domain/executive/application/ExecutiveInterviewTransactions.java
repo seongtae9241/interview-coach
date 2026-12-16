@@ -432,18 +432,25 @@ public class ExecutiveInterviewTransactions {
 
     private static String describeProfile(CompanyProfile profile) {
         StringBuilder text = new StringBuilder("[내장 회사 프로필: ").append(profile.company()).append(" — 공식 자료·후기·가설을 구분해 쓸 것]\n");
-        appendFacts(text, "공식 자료 (대부분 검색 결과 요약으로 확인)", profile.officialFacts());
-        appendFacts(text, "면접 후기 (개인 경험, 회사 공식 방식 아님)", profile.reportedInterviewFacts());
-        appendFacts(text, "가설 (공식 자료에서 추론)", profile.hypotheses());
+        // 공식 자료는 항목마다 확인 수준(공식 원문 / 검색 요약)이 달라 괄호로 같이 넘긴다
+        appendFacts(text, "공식 자료 (항목별 확인 수준은 괄호 안)", profile.officialFacts(), true);
+        appendFacts(text, "면접 후기 (개인 경험, 회사 공식 방식 아님)", profile.reportedInterviewFacts(), false);
+        appendFacts(text, "가설 (공식 가치에서 추론한 검증 포인트, 회사가 밝힌 면접 기준 아님)", profile.hypotheses(), false);
         return text.toString();
     }
 
-    private static void appendFacts(StringBuilder text, String label, List<CompanyProfile.ProfileFact> facts) {
+    private static void appendFacts(StringBuilder text, String label, List<CompanyProfile.ProfileFact> facts, boolean withApplicability) {
         if (facts == null || facts.isEmpty()) {
             return;
         }
         text.append(label).append(":\n");
-        facts.stream().limit(6).forEach(fact -> text.append("- ").append(fact.fact()).append('\n'));
+        facts.stream().limit(6).forEach(fact -> {
+            text.append("- ").append(fact.fact());
+            if (withApplicability && fact.applicability() != null && !fact.applicability().isBlank()) {
+                text.append(" (").append(fact.applicability()).append(')');
+            }
+            text.append('\n');
+        });
     }
 
     /** 최근 끝난 면접 3개에서 평균이 가장 낮았던 역량 2개 (70점 미만만) */

@@ -8,7 +8,8 @@ videos = [v for i in range(1, 7) for v in J(f"vout_{i}.json")["videos"]]
 blocked = [l.strip() for l in open(os.path.join(base, "nosubs2.txt")) if l.strip()]
 EXT = [("ext_academic.json", "학술·구조화 면접 연구"), ("ext_company.json", "회사별 공식 자료·인재상"),
        ("ext_exec_voices.json", "임원·인사담당자 발언"), ("ext_overseas.json", "해외 임원/리더십 면접"),
-       ("ext_reviews.json", "국내 면접 후기 커뮤니티")]
+       ("ext_reviews.json", "국내 면접 후기 커뮤니티"),
+       ("ext_official_user.json", "공식 원문 확인 (사용자 확인, 2026-12-16)")]
 ext = {n: J(n) for n, _ in EXT}
 
 def cell(x):
@@ -33,6 +34,7 @@ w(f"- **웹 자료**: 출처 {sum(len(d['sources']) for d in ext.values())}건. 
 w("- 이 세션의 네트워크 허용 목록 때문에 대부분 사이트의 본문(WebFetch)을 열 수 없었고, 공유 검색 한도(약 200회)도 소진했습니다. "
   "따라서 웹 자료는 거의 모두 **검색 결과 스니펫 수준**이며 원문 대조가 필요합니다.")
 w("- 로그인·유료·접근 통제가 걸린 자료(블라인드 댓글, 잡플래닛 프리미엄 후기, 유료 논문 등)는 열지 않았습니다. 대신 공개 스니펫·공식 자료·다른 출처로 보완했고, 못 채운 부분은 아래 '추가 조사 필요'에 남겼습니다.")
+w("- **공식 원문 추가 확인 (2026-12-16)**: 사용자가 공식 페이지를 직접 열어 Hyundai Way, 쿠팡·Amazon 리더십 원칙, Sackett 외(2022) 비교표, OPM 구조화 면접·리더십 숙련도, Google re:Work 가이드, LG Way·LG전자 인재상, 삼성전자 핵심가치·인재상을 확인해 전달했습니다. 출처 ID는 `S-off-`로 시작하고 접근 수준은 `OFFICIAL_USER_REPORTED`입니다. 그 뒤 해당 사이트를 허용한 별도 세션에서 원문을 직접 열어 대조했습니다. 현대차 Hyundai Way, OPM 구조화 면접·리더십 숙련도(PDF), Google re:Work, LG Way·LG전자 인재상, 삼성전자 핵심가치는 **원문과 일치**합니다(접근 수준 `FULL_TEXT`). 쿠팡·Annual Reviews는 Cloudflare 확인 화면, Amazon은 다른 도메인으로 이동해 열지 못했고 우회하지 않았습니다. 이 셋과 삼성전자 DX 인재상(주소 미전달)은 **사용자 확인만** 된 상태입니다(`OFFICIAL_USER_REPORTED`).")
 w("- 개인 후기는 한 사람의 경험입니다. 회사 전체 방식으로 일반화하지 않았고, 회사 프로필에서는 '개인 후기 종합, 회사 공식 방식 아님'으로 표시했습니다.\n")
 
 w("## 2. 영상 분석 요약\n")
@@ -50,7 +52,7 @@ for n, label in EXT:
     d = ext[n]
     kinds = collections.Counter(f.get("kind") for f in d["findings"])
     w(f"### 3.{EXT.index((n, label)) + 1} {label}\n")
-    w(f"출처 {len(d['sources'])}건 · 발견 {len(d['findings'])}건 (" + ", ".join(f"{k} {c}" for k, c in kinds.most_common()) + f") · 질문 {len(d['questions'])}건\n")
+    w(f"출처 {len(d['sources'])}건 · 발견 {len(d['findings'])}건 (" + ", ".join(f"{k} {c}" for k, c in kinds.most_common()) + f") · 질문 {len(d.get('questions', []))}건\n")
     for f in d["findings"][:12]:
         w(f"- [{f.get('kind')}] {cell(f.get('claim'))} — 출처 {cell(f.get('sourceIds'))}" +
           (f" · 적용 범위: {cell(f.get('applicability'))}" if f.get("applicability") else ""))

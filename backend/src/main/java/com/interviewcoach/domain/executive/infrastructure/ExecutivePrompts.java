@@ -62,6 +62,7 @@ public final class ExecutivePrompts {
             for (String level : List.of("1", "3", "5")) {
                 prompt.append(level).append("점: ").append(anchors.get(level)).append('\n');
             }
+            appendBehaviorReferences(prompt, competency);
             prompt.append('\n');
         }
         prompt.append("</competencies>\n");
@@ -215,5 +216,26 @@ public final class ExecutivePrompts {
 
     private static List<String> safe(List<String> values) {
         return values == null ? List.of() : values.stream().filter(value -> value != null && !value.isBlank()).collect(Collectors.toList());
+    }
+
+    /**
+     * 역량에 붙은 외부 행동 수준 모델(OPM 등)을 적는다.
+     * 점수 척도가 아니라는 주의 문구를 함께 넣어, AI 가 L1~L5 를 1~5점으로 옮기지 않게 한다.
+     */
+    private static void appendBehaviorReferences(StringBuilder prompt, Competency competency) {
+        List<Competency.BehaviorReference> references = competency.behaviorReferences();
+        if (references == null || references.isEmpty()) {
+            return;
+        }
+        for (Competency.BehaviorReference reference : references) {
+            prompt.append("행동 수준 참고 — ").append(reference.framework()).append(' ').append(reference.competency())
+                    .append(": ").append(reference.definition()).append('\n');
+            if (reference.levels() != null) {
+                reference.levels().entrySet().stream()
+                        .sorted(Map.Entry.comparingByKey())
+                        .forEach(level -> prompt.append("  ").append(level.getKey()).append(' ').append(level.getValue()).append('\n'));
+            }
+            prompt.append("  주의: ").append(reference.caveat()).append('\n');
+        }
     }
 }

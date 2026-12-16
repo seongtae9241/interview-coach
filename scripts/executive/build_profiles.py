@@ -58,7 +58,19 @@ if os.path.exists(rp):
             prof["reportedInterviewFacts"].append({"fact": "후기에 실제로 나왔다고 보고된 질문: " + " / ".join(q["question"] for q in qs[:6]),
                 "sourceIds": sorted({s for q in qs[:6] for s in q.get("sourceIds", [])}),
                 "applicability": "개인 후기 (연도·부문 다양), 회사 공식 질문 목록 아님"})
+# ext_official_user: 사용자가 공식 페이지에서 확인해 준 내용. 같은 항목의 검색 스니펫 사실은 빼고 공식 원문으로 바꾼다
+op = os.path.join(base, "ext_official_user.json")
+if os.path.exists(op):
+    for ov in json.load(open(op)).get("profileOverrides", []):
+        prof = next((x for x in profiles if x["company"] == ov["company"]), None)
+        if prof is None:
+            print("override: no profile", ov["company"])
+            continue
+        drop = set(ov.get("dropSourceIds", []))
+        prof["officialFacts"] = [f for f in prof["officialFacts"] if not (set(f["sourceIds"]) & drop)]
+        prof["officialFacts"] = ov["officialFacts"] + prof["officialFacts"]
+        prof["hypotheses"] = ov.get("hypotheses", []) + prof["hypotheses"]
 json.dump({"version": "2026-12-16",
-           "notice": "officialFacts=공식 자료(대부분 검색 스니펫으로 확인), reportedInterviewFacts=개인 후기(일반화 금지), hypotheses=추론. 근거는 sources.json",
+           "notice": "officialFacts=공식 자료(applicability에 확인 수준 표기: 공식 원문 또는 검색 스니펫), reportedInterviewFacts=개인 후기(일반화 금지), hypotheses=추론. 근거는 sources.json",
            "profiles": profiles}, open(out, "w"), ensure_ascii=False, indent=1)
 print(len(profiles), "profiles")
