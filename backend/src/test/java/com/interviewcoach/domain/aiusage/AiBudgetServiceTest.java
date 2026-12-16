@@ -20,8 +20,8 @@ import java.time.LocalDateTime;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** 회원별 AI 예산(기본 1달러)이 실제 토큰 비용으로 계산되고, 넘으면 Claude 를 부르기 전에 막히는지 확인 */
-@SpringBootTest
+/** 회원별 AI 예산(이 테스트는 1달러로 고정)이 실제 토큰 비용으로 계산되고, 넘으면 Claude 를 부르기 전에 막히는지 확인 */
+@SpringBootTest(properties = "app.ai.budget.per-member-usd=1.00") // 경계 계산을 1달러 기준으로 검증
 @ActiveProfiles("local")
 class AiBudgetServiceTest {
 

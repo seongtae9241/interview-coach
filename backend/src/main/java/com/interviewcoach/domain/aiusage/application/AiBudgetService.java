@@ -20,7 +20,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
- * 회원별 AI 예산(기본 1달러)을 지킨다.
+ * 회원별 AI 예산(기본 월 3달러)을 지킨다.
  *
  * <p>사용 순서
  * <ol>

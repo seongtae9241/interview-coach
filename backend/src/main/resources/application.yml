@@ -39,7 +39,7 @@ app:
     model: ${AI_MODEL:claude-opus-5-5}
     request-timeout: ${AI_TIMEOUT:PT90S}
     budget:
-      per-member-usd: ${AI_BUDGET_PER_MEMBER_USD:1.00}     # 회원 한 명이 쓸 수 있는 AI 비용 (달러)
+      per-member-usd: ${AI_BUDGET_PER_MEMBER_USD:3.00}     # 회원 한 명이 쓸 수 있는 AI 비용 (달러). 임원 면접 1회 약 0.8달러 추정
       period: ${AI_BUDGET_PERIOD:MONTHLY}                  # MONTHLY: 매달 1일(한국 시간)에 다시 채움, TOTAL: 계정당 한 번만
       service-daily-usd: ${AI_SERVICE_DAILY_USD:10.00}     # 서비스 전체 하루 상한 (계정을 여러 개 만들어 쓰는 경우까지 막는 안전장치)
       pricing:                                             # 모델 단가 (달러). AI_MODEL 을 바꾸면 이 값도 바꿔야 예산이 정확하다
