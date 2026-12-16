@@ -59,7 +59,7 @@ export function WrongAnswerNotePage() {
             <strong>남은 오답 {note.unresolvedCount}개</strong>
             <span className="muted small">지금까지 틀린 질문 {note.totalWrongQuestionCount}개</span>
           </div>
-          <div className="chip-row">
+          <div className="chip-row retry-count-row">
             {[5, 10, 20, 50].map((count) => (
               <button key={count} type="button" className={`chip ${retryCount === count ? 'chip-on' : ''}`} onClick={() => setRetryCount(count)}>
                 {count}문항
@@ -78,7 +78,7 @@ export function WrongAnswerNotePage() {
           <option value="">전체 분야</option>
           {categoryOptions.map(([code, displayName]) => <option key={code} value={code}>{displayName}</option>)}
         </select>
-        <label className="inline-check">
+        <label className="inline-check no-wrap">
           <input type="checkbox" checked={includeResolved} onChange={(event) => setIncludeResolved(event.target.checked)} /> 다시 맞힌 것도 보기
         </label>
       </div>

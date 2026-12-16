@@ -131,11 +131,17 @@ label input { margin-top: 0.25rem; color: var(--text); }
   .top-bar { justify-content: space-between; }
   .page { padding-bottom: 5rem; }
   .sticky-actions { bottom: 3.4rem; }
+  /* 오답 노트 문항 수 칩 4개를 한 줄에 */
+  .retry-count-row { flex-wrap: nowrap; }
+  .retry-count-row .chip { flex: 1; padding: 0.4rem 0.3rem; }
 }
 
 /* 회사 분석 */
 .inline-check { display: flex; align-items: baseline; gap: 0.4rem; margin-bottom: 0.2rem; color: var(--text); font-size: 1rem; }
 .inline-check input { width: auto; margin: 0; }
+/* 오답 노트: 체크박스 문구가 두 줄로 갈라지지 않게, 문항 수 칩은 제목과 간격을 둔다 */
+.inline-check.no-wrap { white-space: nowrap; align-items: center; flex-shrink: 0; }
+.retry-count-row { margin-top: 0.6rem; }
 .expected-question { border-top: 1px solid var(--line); padding: 0.6rem 0; }
 .expected-question summary { cursor: pointer; font-weight: 600; }
 .expected-question p { margin: 0.4rem 0 0; }
