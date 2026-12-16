@@ -11,19 +11,19 @@
         "correct": true
       },
       {
-        "text": "검색 엔진이 시맨틱 태그 사용 여부를 순위 점수에 직접 더해 줘서 노출 순위가 오른다",
+        "text": "nav·main이 Tab 순서에 들어가고, 검색 엔진도 구조를 이해하기 쉽다",
         "correct": false
       },
       {
-        "text": "section 안의 h1을 스크린 리더가 h2로 낮춰 읽어 줘서 제목 단계가 정리된다",
+        "text": "태그가 의미를 알려 줘서 스크린 리더가 구조를 이해하고, 검색 엔진은 순위 점수를 직접 더해 준다",
         "correct": false
       },
       {
-        "text": "nav나 main이 Tab 이동 순서에 추가돼 키보드로 구조를 탐색하기 쉽다",
+        "text": "nav·main이 Tab 순서에 들어가 키보드 탐색이 쉽고, 검색 엔진은 순위 점수를 직접 더해 준다",
         "correct": false
       }
     ],
-    "choiceExplanation": "시맨틱 태그의 핵심은 의미 전달입니다. 보조 기술은 main, nav 같은 랜드마크로 바로 이동할 수 있고 검색 엔진도 본문 구조를 파악하기 쉽습니다. 다만 검색 엔진이 태그 사용 여부 자체를 순위 점수로 더하는 것은 아니고, 구조 이해를 돕는 간접 효과입니다. section 중첩으로 제목 단계를 계산하던 예전 개요 알고리즘은 브라우저와 보조 기술에 구현되지 않았고 명세도 h1~h6 숫자 기준으로 바뀌었으므로, section 안의 h1도 h1로 전달되어 제목 단계는 직접 맞춰야 합니다. 랜드마크 이동은 스크린 리더의 탐색 기능이고, Tab 순서는 포커스 가능한 요소로만 정해집니다.",
+    "choiceExplanation": "시맨틱 태그의 핵심은 의미 전달입니다. 보조 기술은 main, nav 같은 랜드마크로 바로 이동할 수 있고 검색 엔진도 본문 구조를 파악하기 쉽습니다. 랜드마크 이동은 스크린 리더의 탐색 기능이고, Tab 순서는 포커스 가능한 요소로만 정해지므로 nav나 main이 Tab 순서에 추가되지는 않습니다. 검색 엔진이 태그 사용 여부 자체를 순위 점수로 더하는 것도 아니고, 구조 이해를 돕는 간접 효과입니다.",
     "modelAnswer": "시맨틱 태그를 쓰는 이유는 태그 이름만으로 그 영역이 무슨 역할인지 기계와 사람 모두에게 알려 주기 위해서입니다. 스크린 리더 사용자는 nav나 main 같은 랜드마크로 바로 건너뛸 수 있어서 접근성이 좋아지고, 검색 엔진도 본문이 어디인지 더 잘 파악해서 SEO에 도움이 됩니다. 협업할 때도 div가 잔뜩 중첩된 코드보다 구조가 한눈에 보여서 가독성이 좋습니다. 실무에서는 레이아웃은 header, main, footer로 나누고, 게시글 카드는 article, 클릭 동작은 div가 아니라 button으로 만드는 걸 기본 원칙으로 삼았습니다. 반대로 스타일링만을 위한 묶음은 그냥 div를 씁니다.",
     "keywordGroups": [
       [
@@ -156,19 +156,19 @@
         "correct": true
       },
       {
-        "text": "content-box면 한쪽 padding만 더해 220px, border-box면 200px이다",
+        "text": "content-box면 220px, border-box면 padding을 포함해 200px이다",
         "correct": false
       },
       {
-        "text": "content-box면 240px, border-box면 200px이지만 border를 주면 그 두께는 바깥에 더해진다",
+        "text": "content-box면 240px, border-box도 padding을 더해 240px이다",
         "correct": false
       },
       {
-        "text": "content-box면 240px, border-box면 200px이고 콘텐츠 영역도 200px이다",
+        "text": "content-box면 220px, border-box도 padding을 더해 220px이다",
         "correct": false
       }
     ],
-    "choiceExplanation": "박스는 content, padding, border, margin으로 구성되고 기본값인 content-box에서는 width가 콘텐츠만 의미하므로 좌우 padding 20px씩을 더해 240px이 됩니다. padding은 양쪽에 붙으므로 한쪽만 더한 220px은 틀립니다. border-box는 padding과 border까지 width에 포함하므로 border도 200px 안에 들어가고, 대신 콘텐츠 영역이 160px로 줄어듭니다. margin은 어느 경우에도 width에 포함되지 않습니다.",
+    "choiceExplanation": "박스는 content, padding, border, margin으로 구성되고 기본값인 content-box에서는 width가 콘텐츠만 의미하므로 좌우 padding 20px씩을 더해 240px이 됩니다. padding은 양쪽에 붙으므로 한쪽만 더한 220px은 틀립니다. border-box는 padding과 border까지 width에 포함하므로 padding을 바깥에 더하지 않고 200px이 유지되며, 대신 콘텐츠 영역이 160px로 줄어듭니다. margin은 어느 경우에도 width에 포함되지 않습니다.",
     "modelAnswer": "박스 모델은 모든 요소를 content, padding, border, margin 네 겹의 박스로 보고 크기와 간격을 계산하는 규칙입니다. 기본값인 content-box에서는 width가 콘텐츠 영역만 뜻해서, width 200px에 좌우 padding 20px씩이면 실제 너비는 240px이 됩니다. border-box로 바꾸면 padding과 border까지 width 안에 포함돼서 200px이 그대로 유지되고, 대신 콘텐츠 영역이 160px로 줄어듭니다. margin은 두 경우 모두 바깥 여백이라 너비에 포함되지 않습니다. 그래서 실무에서는 전역 스타일에 *, *::before, *::after { box-sizing: border-box }를 걸어 두고 시작해서, 디자인 시안의 크기와 실제 크기가 어긋나지 않게 했습니다.",
     "keywordGroups": [
       [
@@ -357,19 +357,19 @@
         "correct": true
       },
       {
-        "text": "Flexbox도 flex-wrap을 쓰면 줄이 바뀐 아이템끼리 열까지 맞춰 정렬되어 Grid와 같은 2차원 배치가 된다",
+        "text": "Flexbox도 flex-wrap을 쓰면 열까지 맞춰져 2차원 배치가 되고, 둘을 섞어 쓸 수 있다",
         "correct": false
       },
       {
-        "text": "Grid는 트랙 크기를 고정값으로 정하는 방식이라 콘텐츠 길이가 제각각인 카드 목록에는 Flexbox를 쓴다",
+        "text": "Flexbox는 1차원, Grid는 2차원 배치에 맞지만, Grid 아이템에 display: flex를 주면 grid 배치가 풀린다",
         "correct": false
       },
       {
-        "text": "Grid 아이템에는 display: flex를 줄 수 없어서 한 영역 안에서는 둘 중 하나를 골라 써야 한다",
+        "text": "Flexbox도 flex-wrap이면 2차원이 되고, Grid 아이템에 display: flex를 주면 grid 배치가 풀린다",
         "correct": false
       }
     ],
-    "choiceExplanation": "Flexbox는 주축 하나를 기준으로 아이템의 크기와 정렬을 다루는 1차원 모델이고, Grid는 행과 열 트랙을 먼저 정의하고 아이템을 배치하는 2차원 모델입니다. flex-wrap으로 줄을 바꿔도 각 줄은 따로 배치되어 위아래 줄의 열이 맞춰지지 않습니다. Grid 트랙은 auto, fr, minmax()처럼 콘텐츠와 남은 공간에 맞춰 늘고 주는 크기를 쓸 수 있습니다. Grid 아이템에 display: flex를 주어 내부를 Flexbox로 배치하는 식으로 둘을 함께 쓰는 경우가 많습니다.",
+    "choiceExplanation": "Flexbox는 주축 하나를 기준으로 아이템의 크기와 정렬을 다루는 1차원 모델이고, Grid는 행과 열 트랙을 먼저 정의하고 아이템을 배치하는 2차원 모델입니다. flex-wrap으로 줄을 바꿔도 각 줄은 따로 배치되어 위아래 줄의 열이 맞춰지지 않습니다. Grid 아이템에 display: flex를 주면 그 아이템의 내부만 Flexbox로 배치될 뿐 Grid 안의 위치는 그대로이므로, 둘을 함께 쓰는 경우가 많습니다.",
     "modelAnswer": "Flexbox는 한 방향, 즉 가로나 세로 한 축을 따라 아이템을 나열하고 정렬하는 1차원 레이아웃에 강하고, Grid는 행과 열을 동시에 정의해 칸에 배치하는 2차원 레이아웃에 강합니다. 그래서 내비게이션 바나 버튼 그룹처럼 한 줄로 늘어놓고 간격과 정렬을 맞추는 건 Flexbox를, 카드 목록이나 대시보드처럼 열 개수와 행 정렬을 같이 맞춰야 하는 건 Grid를 씁니다. 특히 Grid의 repeat(auto-fill, minmax(...))를 쓰면 미디어 쿼리 없이도 화면 너비에 따라 열 수가 바뀌어서 편했습니다. 실제로는 페이지 틀과 카드 목록은 Grid, 카드 내부의 아이콘과 텍스트 정렬은 Flexbox로 섞어서 썼습니다.",
     "keywordGroups": [
       [
@@ -602,19 +602,19 @@
         "correct": true
       },
       {
-        "text": "background-color도 레이아웃부터 다시 하므로 배경색 전환을 빼고 transform만 남겨 확인한다",
+        "text": "absolute 메뉴의 left는 페인트만 다시 하므로 transform·opacity로 바꿔 확인한다",
         "correct": false
       },
       {
-        "text": "position: absolute인 메뉴는 left를 바꿔도 레이아웃을 건너뛰므로 transition 시간을 줄여 확인한다",
+        "text": "left·width는 매 프레임 레이아웃부터 다시 하므로 will-change: left로 컴포지트만 하게 해 확인한다",
         "correct": false
       },
       {
-        "text": "will-change: left를 걸면 left 애니메이션도 컴포지트만 다시 하므로 속성은 두고 성능 패널로 확인한다",
+        "text": "absolute 메뉴의 left는 페인트만 다시 하므로 will-change: left로 레이어를 나눠 확인한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "속성마다 다시 실행되는 렌더링 단계가 다릅니다. 크기와 위치 계열은 레이아웃부터, background-color 같은 색상 계열은 레이아웃을 건너뛰고 페인트부터, transform과 opacity는 대개 컴포지트만 다시 합니다. absolute로 띄운 요소도 left가 바뀌면 레이아웃 계산이 다시 일어납니다. will-change는 레이어를 미리 만들어 줄 뿐 left 같은 레이아웃 속성을 컴포지트 단계로 바꾸지는 못하며, 메모리를 쓰므로 필요한 요소에만 잠깐 적용해야 합니다.",
+    "choiceExplanation": "속성마다 다시 실행되는 렌더링 단계가 다릅니다. 크기와 위치 계열은 레이아웃부터, 색상 계열은 페인트부터, transform과 opacity는 대개 컴포지트만 다시 합니다. absolute로 띄운 요소도 left가 바뀌면 레이아웃 계산이 다시 일어나므로 페인트만 다시 한다는 설명은 틀립니다. will-change는 레이어를 미리 만들어 줄 뿐 left 같은 레이아웃 속성을 컴포지트 단계로 바꾸지는 못하므로, 속성 자체를 transform·opacity로 바꿔야 합니다.",
     "modelAnswer": "애니메이션하는 속성에 따라 브라우저가 매 프레임마다 다시 하는 작업의 양이 달라지기 때문입니다. width, height, left, margin 같은 속성은 바뀔 때마다 레이아웃을 다시 계산하고 페인트까지 다시 하니 저사양 기기에서 프레임이 쉽게 떨어집니다. background-color 같은 속성은 레이아웃은 건너뛰지만 페인트를 다시 하고, transform과 opacity는 보통 별도 레이어에서 컴포지트 단계만 다시 해서 가장 가볍습니다. 그래서 메뉴를 left로 움직이던 걸 transform: translateX로 바꾸고, 크롬 성능 패널에서 Layout과 Paint 구간이 사라졌는지 확인하겠습니다. will-change는 레이어를 미리 만들어 주지만 메모리를 쓰기 때문에 실제로 움직이는 요소에만 제한적으로 쓰는 편입니다.",
     "keywordGroups": [
       [
@@ -654,19 +654,19 @@
         "correct": true
       },
       {
-        "text": "런타임 CSS-in-JS는 동적 스타일이 편하고, CSS Modules는 실행 중에 클래스명을 해시해 주입하므로 런타임 비용이 있다",
+        "text": "런타임 CSS-in-JS는 동적 스타일이 편하지만 런타임 비용이 있고, CSS Modules·Tailwind는 실행 중에 CSS를 넣는다",
         "correct": false
       },
       {
-        "text": "styled-components는 빌드 때 정적 CSS 파일로 추출돼 런타임 비용이 없고, CSS Modules·Tailwind도 빌드 때 CSS를 만든다",
+        "text": "styled-components는 빌드 때 정적 CSS로 추출되고, CSS Modules·Tailwind도 빌드 때 CSS를 만든다",
         "correct": false
       },
       {
-        "text": "런타임 CSS-in-JS는 동적 스타일이 편하지만 비용이 있고, Tailwind는 브라우저가 페이지에 쓰인 클래스를 찾아 실행 중에 CSS를 만든다",
+        "text": "styled-components는 빌드 때 정적 CSS로 추출되고, CSS Modules·Tailwind는 실행 중에 CSS를 넣는다",
         "correct": false
       }
     ],
-    "choiceExplanation": "런타임 CSS-in-JS는 렌더링 중에 스타일을 만들어 주입하므로 비용이 있고, React Server Components와 함께 쓰기 어렵다는 점이 최근 선택에 영향을 줍니다. styled-components도 런타임에 스타일을 만드는 방식이며, 빌드 때 정적 CSS로 뽑는 것은 vanilla-extract나 Linaria 같은 제로 런타임 라이브러리입니다. CSS Modules는 빌드 시점에 클래스 이름을 파일 단위로 고유하게 바꿔 충돌을 막으므로 런타임 비용이 없습니다. Tailwind도 빌드 때 소스를 스캔해 실제 사용한 클래스만 CSS로 만듭니다.",
+    "choiceExplanation": "런타임 CSS-in-JS는 렌더링 중에 스타일을 만들어 주입하므로 비용이 있고, React Server Components와 함께 쓰기 어렵다는 점이 최근 선택에 영향을 줍니다. styled-components도 런타임에 스타일을 만드는 방식이며, 빌드 때 정적 CSS로 뽑는 것은 vanilla-extract나 Linaria 같은 제로 런타임 라이브러리입니다. CSS Modules는 빌드 시점에 클래스 이름을 파일 단위로 고유하게 바꿔 충돌을 막고, Tailwind도 빌드 때 소스를 스캔해 실제 사용한 클래스만 CSS로 만들므로 실행 중에 CSS를 만들어 넣지 않습니다.",
     "modelAnswer": "저는 마지막 프로젝트에서 Tailwind를 썼는데, 선택 기준은 런타임 비용과 팀 생산성이었습니다. styled-components 같은 런타임 CSS-in-JS는 props로 동적 스타일을 주기 편하고 컴포넌트와 스타일이 한 파일에 있어서 좋지만, 렌더링 중에 스타일을 만들어 주입하는 런타임 비용이 있고 Next.js의 서버 컴포넌트와 같이 쓰기 까다롭습니다. CSS Modules는 일반 CSS를 쓰면서 클래스 이름을 파일 단위로 고유하게 바꿔 충돌을 막아 주고 런타임 비용이 없습니다. Tailwind는 사용한 유틸리티 클래스만 빌드 시점에 CSS로 뽑아 주고 디자인 토큰을 강제할 수 있어서 일관성이 좋았지만, className이 길어져 가독성이 떨어지는 단점이 있어서 반복되는 패턴은 컴포넌트로 추출해서 관리했습니다.",
     "keywordGroups": [
       [
@@ -703,19 +703,19 @@
         "correct": true
       },
       {
-        "text": "빌드 도구가 클래스 이름 뒤에 해시를 붙여 스타일 범위를 컴포넌트 파일 단위로 격리하는 규칙이다",
+        "text": "block__element__child 형식으로 중첩만큼 이어 붙여 이름 충돌과 명시도 문제를 줄이는 규칙이다",
         "correct": false
       },
       {
-        "text": "block__element__child 형식으로 HTML 중첩 깊이만큼 요소 이름을 이어 붙여 짓는 규칙이다",
+        "text": "block__element--modifier 형식에 해시를 붙여 파일 단위로 격리하는 규칙이다",
         "correct": false
       },
       {
-        "text": "block--modifier로 상태를 나타내고, .block .element처럼 자손 선택자로 요소를 고르는 규칙이다",
+        "text": "block__element__child 형식에 해시를 붙여 파일 단위로 격리하는 규칙이다",
         "correct": false
       }
     ],
-    "choiceExplanation": "BEM은 block, element, modifier로 클래스 이름을 짓는 명명 규칙으로, 클래스 하나로 요소를 지정해 명시도를 낮고 일정하게 유지합니다. .block .element 같은 자손 선택자를 쓰면 명시도가 올라가 BEM의 목적과 어긋납니다. element는 DOM 중첩이 깊어도 block__element 한 단계로 이름 짓습니다. 해시로 스코프를 격리하는 건 CSS Modules 같은 빌드 도구의 기능이고, BEM은 사람이 지키는 이름 규칙입니다.",
+    "choiceExplanation": "BEM은 block, element, modifier로 클래스 이름을 짓는 명명 규칙으로, 클래스 하나로 요소를 지정해 이름 충돌을 줄이고 명시도를 낮고 일정하게 유지합니다. element는 DOM 중첩이 깊어도 block__element 한 단계로 이름 짓습니다. 해시로 스코프를 격리하는 건 CSS Modules 같은 빌드 도구의 기능이고, BEM은 사람이 지키는 이름 규칙입니다.",
     "modelAnswer": "BEM은 Block, Element, Modifier의 약자로, card__title--active처럼 클래스 이름에 어떤 블록의 어떤 요소이고 어떤 상태인지를 담는 명명 규칙입니다. CSS는 기본적으로 전역 스코프라 프로젝트가 커지면 클래스 이름이 충돌하고, .header .menu li a처럼 중첩 선택자를 쓰다 보면 명시도 싸움이 생기는데 이걸 줄이려는 거죠. BEM에서는 클래스 하나로만 요소를 선택하니까 명시도가 낮고 평평해서 덮어쓰기가 예측 가능하고, 이름만 봐도 HTML 구조를 짐작할 수 있습니다. 단점은 이름이 길어진다는 건데, 요즘은 CSS Modules나 CSS-in-JS가 스코프를 자동으로 나눠 줘서 BEM을 엄격히 쓸 필요는 줄었습니다. 그래도 레거시 Sass 프로젝트를 유지보수할 때는 BEM 규칙 덕분에 영향 범위를 파악하기 쉬웠습니다.",
     "keywordGroups": [
       [
@@ -752,19 +752,19 @@
         "correct": true
       },
       {
-        "text": "가상 요소는 박스를 만들어 content 없이도 그려지고, 가상 클래스는 상태를 고른다",
+        "text": "가상 클래스는 상태를, 가상 요소는 :first-child 같은 위치나 일부를 다룬다",
         "correct": false
       },
       {
-        "text": "가상 클래스는 기존 요소를 고르고, 가상 요소는 DOM에 노드를 추가해 querySelector로 고른다",
+        "text": "가상 클래스는 상태나 위치를 고르고, 가상 요소는 DOM에 노드를 추가해 querySelector로 고른다",
         "correct": false
       },
       {
-        "text": "가상 요소는 요소의 일부를 다루며, :first-child처럼 위치로 고르는 것도 가상 요소에 속한다",
+        "text": "가상 클래스는 상태를 고르고, 가상 요소는 :first-child 같은 위치나 DOM에 추가된 노드를 고른다",
         "correct": false
       }
     ],
-    "choiceExplanation": "가상 클래스(:hover, :focus, :nth-child, :first-child)는 상태나 위치 조건으로 기존 요소를 고르고, 가상 요소(::before, ::after, ::first-line, ::placeholder)는 요소의 일부나 생성된 콘텐츠를 다룹니다. ::before와 ::after는 content 속성이 있어야 그려집니다. 생성된 콘텐츠는 DOM 노드가 아니라서 querySelector로 선택할 수 없습니다. :first-child는 위치로 요소를 고르는 가상 클래스이고, 첫 줄을 다루는 ::first-line이 가상 요소입니다.",
+    "choiceExplanation": "가상 클래스(:hover, :focus, :nth-child, :first-child)는 상태나 위치 조건으로 기존 요소를 고르고, 가상 요소(::before, ::after, ::first-line, ::placeholder)는 요소의 일부나 생성된 콘텐츠를 다룹니다. :first-child는 위치로 요소를 고르는 가상 클래스이고, 첫 줄을 다루는 ::first-line이 가상 요소입니다. 생성된 콘텐츠는 DOM 노드가 아니라서 querySelector로 선택할 수 없습니다.",
     "modelAnswer": "가상 클래스는 :hover, :focus-visible, :nth-child처럼 이미 있는 요소가 특정 상태이거나 특정 위치에 있을 때를 선택하는 선택자입니다. 가상 요소는 ::before, ::after, ::placeholder처럼 요소의 특정 부분을 지정하거나 DOM에 없는 콘텐츠를 만들어 꾸밀 때 씁니다. 표기도 구분해서 가상 클래스는 콜론 하나, 가상 요소는 콜론 두 개를 쓰고, ::before와 ::after는 content 속성이 있어야 그려집니다. 실무에서는 필수 입력 라벨 옆 별표나 말풍선 꼬리를 ::after로 만들고, 키보드 포커스 스타일은 :focus-visible로 처리했습니다. 다만 가상 요소로 만든 텍스트는 스크린 리더가 읽을 수도 있고 복사가 안 되기도 해서, 의미 있는 정보는 넣지 않는 편입니다.",
     "keywordGroups": [
       [
@@ -801,19 +801,19 @@
         "correct": true
       },
       {
-        "text": "none은 자리와 낭독 모두 없고, hidden은 자리와 클릭이 남으며, opacity: 0은 자리·클릭·낭독이 모두 남는다",
+        "text": "none은 자리만 없고 낭독은 되며, hidden은 자리만 남으며, opacity: 0은 클릭만 막힌다",
         "correct": false
       },
       {
-        "text": "none은 자리가 없어도 DOM에 남아 낭독되고, hidden은 자리만 남으며, opacity: 0은 자리·클릭·낭독이 남는다",
+        "text": "none은 자리와 낭독 모두 없고, hidden은 자리와 클릭이 남으며, opacity: 0은 클릭만 막힌다",
         "correct": false
       },
       {
-        "text": "none은 자리가 없고 hidden은 자리만 남으며, opacity: 0은 투명해도 클릭은 막히고 자리와 낭독만 남는다",
+        "text": "none은 자리만 없고 낭독은 되며, hidden은 자리와 클릭이 남으며, opacity: 0은 자리·클릭·낭독이 모두 남는다",
         "correct": false
       }
     ],
-    "choiceExplanation": "display: none은 렌더 트리에서 빠져 공간을 차지하지 않고, DOM에 남아 있어도 접근성 트리에서 빠져 스크린 리더가 읽지 않습니다. visibility: hidden은 공간은 유지하되 클릭과 접근성 트리에서 빠집니다. opacity: 0은 보이지만 않을 뿐 공간, 클릭, 스크린 리더 노출이 그대로라 의도치 않은 클릭 영역이 남을 수 있습니다.",
+    "choiceExplanation": "display: none은 렌더 트리에서 빠져 공간을 차지하지 않고, DOM에 남아 있어도 접근성 트리에서 빠져 스크린 리더가 읽지 않습니다. visibility: hidden은 공간은 유지하되 클릭과 접근성 트리에서 빠지므로 클릭이 남는다는 설명은 틀립니다. opacity: 0은 보이지만 않을 뿐 공간, 클릭, 스크린 리더 노출이 그대로라 클릭이 막히지 않고, 의도치 않은 클릭 영역이 남을 수 있습니다.",
     "modelAnswer": "display: none은 렌더 트리에서 빠져서 공간도 차지하지 않고, 클릭도 안 되고, 스크린 리더도 읽지 않습니다. visibility: hidden은 공간은 그대로 남기 때문에 레이아웃이 흔들리지 않지만, 클릭은 되지 않고 스크린 리더에서도 빠집니다. opacity: 0은 투명하게만 만든 것이라 공간과 클릭 이벤트가 살아 있고 스크린 리더도 읽어서, 보이지 않는 버튼이 클릭되는 버그가 생길 수 있습니다. 그래서 페이드 아웃 애니메이션은 opacity로 처리하되 끝나면 visibility도 hidden으로 바꿔 줍니다. 반대로 화면에서는 숨기고 스크린 리더에는 읽혀야 하는 아이콘 버튼 설명 같은 건 sr-only 클래스로 처리했습니다.",
     "keywordGroups": [
       [
@@ -850,19 +850,19 @@
         "correct": true
       },
       {
-        "text": "장식 이미지에도 alt에 모양을 설명해 넣고, label 연결, 키보드 포커스, 색 대비를 지킨다",
+        "text": "장식 이미지도 alt에 모양을 설명하고 label 연결, 키보드 포커스, 본문 색 대비 3:1을 지킨다",
         "correct": false
       },
       {
-        "text": "이미지엔 alt를 주고 label 대신 placeholder로 입력 안내를 하며, 키보드 포커스와 색 대비를 지킨다",
+        "text": "의미 있는 이미지엔 alt, 장식엔 빈 alt를 주고 label 대신 placeholder, 키보드 포커스, 본문 색 대비 3:1을 지킨다",
         "correct": false
       },
       {
-        "text": "의미 있는 이미지엔 alt를 주고 label 연결, 키보드 포커스를 지키며, 본문 색 대비는 3:1 이상으로 맞춘다",
+        "text": "장식 이미지도 alt에 모양을 설명하고 label 대신 placeholder, 키보드 포커스, 색 대비를 지킨다",
         "correct": false
       }
     ],
-    "choiceExplanation": "의미 있는 이미지는 alt로 내용을 전달하고, 장식 이미지는 alt=\"\"로 두어 스크린 리더가 건너뛰게 해야 합니다. 장식 이미지에 설명을 넣으면 불필요한 정보를 읽어 탐색을 방해합니다. placeholder는 입력하면 사라지고 label처럼 입력 요소의 이름으로 쓰이지 않으므로 label을 연결해야 합니다. WCAG AA 기준은 일반 텍스트 4.5:1 이상이고, 3:1은 큰 글자에 적용되는 기준입니다.",
+    "choiceExplanation": "의미 있는 이미지는 alt로 내용을 전달하고, 장식 이미지는 alt를 빈 문자열로 두어 스크린 리더가 건너뛰게 해야 합니다. 장식 이미지에 설명을 넣으면 불필요한 정보를 읽어 탐색을 방해합니다. placeholder는 입력하면 사라지고 label처럼 입력 요소의 이름으로 쓰이지 않으므로 label을 연결해야 합니다. WCAG AA 기준은 일반 텍스트 4.5:1 이상이고, 3:1은 큰 글자에 적용되는 기준입니다.",
     "modelAnswer": "접근성은 보조 기술과 키보드 사용자도 같은 기능을 쓸 수 있게 하는 게 목표라서, 몇 가지 기본을 꼭 지키려고 합니다. 이미지는 의미가 있으면 alt에 내용을 설명하고, 순수 장식이면 alt를 빈 문자열로 둬서 스크린 리더가 건너뛰게 합니다. 폼은 placeholder만 두지 않고 label을 for와 id로 연결해서, 클릭 영역도 넓어지고 스크린 리더가 무슨 입력인지 읽을 수 있게 합니다. 키보드 사용자를 위해 클릭 가능한 건 div 대신 button이나 a를 쓰고, outline을 지우지 않고 :focus-visible로 포커스 스타일을 다듬었습니다. 색상은 텍스트와 배경의 색 대비를 WCAG AA 기준인 일반 텍스트 4.5:1 이상으로 맞추고, 에러를 빨간색만으로 표시하지 않고 문구도 같이 보여 줬습니다.",
     "keywordGroups": [
       [
@@ -1050,19 +1050,19 @@
         "correct": true
       },
       {
-        "text": "모든 이미지는 lazy, 해상도는 srcset, 포맷은 picture, CLS는 width·height로 대응한다",
+        "text": "첫 화면 이미지도 lazy, 해상도는 srcset, 포맷은 picture, CLS는 width·height로 대응한다",
         "correct": false
       },
       {
-        "text": "화면 밖 이미지는 lazy, 포맷은 picture로 하고, srcset은 w 서술자만 주면 sizes 없이 표시 너비에 맞춰 고른다",
+        "text": "화면 밖 이미지는 lazy, 해상도는 srcset, 포맷은 picture로 맞추고, CLS는 lazy가 줄여 준다",
         "correct": false
       },
       {
-        "text": "화면 밖 이미지는 lazy, 해상도는 srcset, 포맷은 picture로 맞추고, lazy를 쓰면 CLS도 함께 줄어든다",
+        "text": "첫 화면 이미지도 lazy, 해상도는 srcset, 포맷은 picture로 맞추고, CLS는 lazy가 줄여 준다",
         "correct": false
       }
     ],
-    "choiceExplanation": "첫 화면의 LCP 이미지에 lazy를 걸면 오히려 늦어지므로 화면 밖 이미지에만 써야 합니다. srcset에 w 서술자를 줄 때 sizes가 없으면 브라우저는 이미지가 화면 전체 너비(100vw)로 표시된다고 보고 고르므로, 작게 표시되는 목록 이미지에도 큰 파일을 받게 됩니다. picture는 포맷 대체나 아트 디렉션을 위한 태그입니다. lazy는 로딩 시점만 늦출 뿐 공간을 미리 잡아 주지 않으므로, width·height를 지정해야 CLS를 줄일 수 있습니다.",
+    "choiceExplanation": "첫 화면의 LCP 이미지에 lazy를 걸면 오히려 늦어지므로 화면 밖 이미지에만 써야 합니다. srcset은 해상도 후보를, picture는 포맷 대체나 아트 디렉션을 맡습니다. lazy는 로딩 시점만 늦출 뿐 공간을 미리 잡아 주지 않으므로 CLS를 줄이지 못하고, width·height를 지정해야 비율 공간이 잡혀 CLS를 줄일 수 있습니다.",
     "modelAnswer": "먼저 화면 밖에 있는 이미지는 loading=\"lazy\"를 붙여서 스크롤로 가까워질 때 내려받게 합니다. 다만 첫 화면의 큰 대표 이미지는 LCP 요소라 lazy를 걸면 오히려 늦어져서, 거기엔 lazy를 빼고 fetchpriority=\"high\"를 주는 편입니다. 다음으로 srcset과 sizes로 여러 해상도 후보를 알려 주면 브라우저가 화면 크기와 픽셀 밀도에 맞는 것 하나만 골라 받아서, 모바일이 데스크톱용 큰 이미지를 받지 않게 됩니다. picture는 source로 AVIF나 WebP를 먼저 제안하고 지원하지 않으면 img의 JPEG로 돌아가게 하거나, 모바일과 데스크톱에 구도가 다른 이미지를 보여 줄 때 씁니다. 마지막으로 img에 width와 height를 넣어 비율 공간을 미리 잡아서 이미지가 늦게 떠도 레이아웃이 밀리는 CLS를 막았습니다.",
     "keywordGroups": [
       [
@@ -1102,19 +1102,19 @@
         "correct": true
       },
       {
-        "text": "pattern 속성은 부분 일치로 검사돼서 아이디 규칙에는 ^와 $를 붙여 전체 일치를 강제하고, 서버 검증도 한다",
+        "text": "input type으로 키보드와 기본 검증을 얻고 required로 공백 입력까지 거르되, 서버 검증도 한다",
         "correct": false
       },
       {
-        "text": "이름 칸은 required로 공백만 넣은 입력까지 거르고, 이메일은 type=email로 형식을 검증하며 서버 검증도 한다",
+        "text": "novalidate면 type별 키보드도 꺼지니 text로 두고 required·pattern으로 제약을 걸되, 서버 검증도 한다",
         "correct": false
       },
       {
-        "text": "form에 novalidate를 주면 브라우저 검증과 함께 type=email의 모바일 키보드도 꺼지니, 직접 검증할 땐 text로 둔다",
+        "text": "novalidate면 type별 키보드도 꺼지니 text로 두고 required로 공백 입력까지 거르되, 서버 검증도 한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "input type은 모바일 키보드와 기본 형식 검증, 자동완성에 영향을 주고, required·pattern 같은 제약 속성과 Constraint Validation API로 상당 부분을 처리할 수 있습니다. 클라이언트 검증은 우회할 수 있으므로 서버 검증은 필수입니다. pattern은 브라우저가 값 전체와 일치하는지 검사하므로 ^와 $를 따로 붙이지 않아도 됩니다. type=text의 required는 값이 비었는지만 보므로 공백만 넣어도 통과해, 공백 입력은 직접 걸러야 합니다. novalidate는 제출 시 검증만 끄고 type에 따른 모바일 키보드는 그대로 둡니다.",
+    "choiceExplanation": "input type은 모바일 키보드와 기본 형식 검증, 자동완성에 영향을 주고, required·pattern 같은 제약 속성과 Constraint Validation API로 상당 부분을 처리할 수 있습니다. 클라이언트 검증은 우회할 수 있으므로 서버 검증은 필수입니다. type=text의 required는 값이 비었는지만 보므로 공백만 넣어도 통과해, 공백 입력은 직접 걸러야 합니다. novalidate는 제출 시 검증만 끄고 type에 따른 모바일 키보드는 그대로 두므로, 직접 검증하더라도 type을 text로 바꿀 이유가 없습니다.",
     "modelAnswer": "HTML만으로도 꽤 많은 걸 할 수 있습니다. input type을 email, tel, number로 맞추면 모바일에서 알맞은 키보드가 뜨고 email 형식 같은 기본 검증도 브라우저가 해 줍니다. required, minlength, pattern 같은 속성으로 제약을 걸면 제출 시 브라우저가 막아 주고, :invalid 가상 클래스나 checkValidity 같은 Constraint Validation API로 직접 메시지를 다루는 것도 가능합니다. 그리고 div와 onClick 대신 form 태그와 onSubmit을 쓰면 엔터로 제출되고 스크린 리더도 폼으로 인식해서, preventDefault만 해 주면 SPA에서도 문제없습니다. 또 autocomplete 속성을 제대로 주면 비밀번호 관리자 자동완성이 잘 됩니다. 다만 클라이언트 검증은 사용자 편의일 뿐이라 서버에서도 반드시 다시 검증합니다.",
     "keywordGroups": [
       [
@@ -1203,19 +1203,19 @@
         "correct": true
       },
       {
-        "text": "font-display: swap은 웹 폰트가 올 때까지 글자를 숨겨 FOUT를 없애고, 서브셋·preload로 숨김 시간을 줄인다",
+        "text": "글자를 숨기면 FOIT, 대체 폰트가 보이면 FOUT이며, 첫 화면 폰트를 preload하면 FOIT·FOUT가 사라진다",
         "correct": false
       },
       {
-        "text": "첫 화면 폰트를 preload하면 렌더링 전에 폰트가 확보돼 FOIT·FOUT가 사라지고, 서브셋으로 용량을 줄인다",
+        "text": "font-display: swap을 주면 글자를 숨겨 FOUT를 막고, 서브셋·preload로 FOIT 시간을 줄인다",
         "correct": false
       },
       {
-        "text": "글자를 숨기면 FOIT이고, font-display: optional을 주면 폰트가 늦게 와도 도착 즉시 바꿔 그려서 FOUT가 길어진다",
+        "text": "font-display: swap을 주면 글자를 숨겨 FOUT를 막고, 첫 화면 폰트를 preload하면 FOIT도 사라진다",
         "correct": false
       }
     ],
-    "choiceExplanation": "FOIT는 폰트 로딩 중 텍스트가 보이지 않는 현상, FOUT는 대체 폰트로 보이다 바뀌는 현상입니다. font-display: swap은 글자를 숨기지 않고 대체 폰트로 바로 그렸다가 웹 폰트가 오면 바꾸므로 FOUT 쪽을 고르는 설정이고, 글자를 숨기는 것은 block입니다. preload는 폰트 요청을 앞당길 뿐 첫 렌더링 전에 도착을 보장하지 않아 font-display 설정이 여전히 필요합니다. optional은 짧은 시간 안에 폰트가 오지 않으면 그 페이지에서는 대체 폰트를 유지하므로 늦은 교체가 일어나지 않습니다. 한글 폰트는 용량이 커서 자주 쓰는 글자만 담는 서브셋과 woff2가 효과적입니다.",
+    "choiceExplanation": "FOIT는 폰트 로딩 중 텍스트가 보이지 않는 현상, FOUT는 대체 폰트로 보이다 바뀌는 현상입니다. font-display: swap은 글자를 숨기지 않고 대체 폰트로 바로 그렸다가 웹 폰트가 오면 바꾸므로 FOUT 쪽을 고르는 설정이고, 글자를 숨기는 것은 block입니다. preload는 폰트 요청을 앞당길 뿐 첫 렌더링 전에 도착을 보장하지 않아 FOIT·FOUT가 사라지지 않으며 font-display 설정이 여전히 필요합니다. 한글 폰트는 용량이 커서 자주 쓰는 글자만 담는 서브셋과 woff2가 효과적입니다.",
     "modelAnswer": "웹 폰트를 내려받는 동안 브라우저가 글자를 숨기면 안 보이다 나타나는 FOIT가 되고, 대체 폰트로 먼저 그렸다가 바꾸면 모양이 바뀌는 FOUT가 됩니다. 브라우저 기본 동작은 짧은 시간 글자를 숨기는 쪽이라, font-display: swap을 주면 대체 폰트로 바로 보여 줘서 콘텐츠를 빨리 읽을 수 있습니다. 대신 swap은 폰트가 바뀔 때 글자 폭 차이로 레이아웃이 밀릴 수 있어서, 대체 폰트 크기를 비슷하게 맞추거나 중요하지 않은 폰트에는 optional을 쓰기도 합니다. 근본적으로는 폰트를 빨리 받는 게 중요해서, woff2 포맷을 쓰고 한글은 용량이 크니 자주 쓰는 글자만 담은 서브셋 폰트를 쓰고, 첫 화면에 쓰는 폰트는 preload했습니다. 실제로 Pretendard를 서브셋 woff2로 바꾸고 나서 폰트 용량이 크게 줄었습니다.",
     "keywordGroups": [
       [
@@ -1255,19 +1255,19 @@
         "correct": true
       },
       {
-        "text": "id는 문서에서 유일, class는 여러 요소가 공유, name이 없으면 id가 폼 전송 키로 대신 쓰인다",
-        "correct": false
-      },
-      {
-        "text": "class는 공유하고, name은 id처럼 문서에서 유일해야 해서 radio마다 다르게 준다",
+        "text": "id는 문서에서 유일, class는 여러 요소가 공유, name도 유일해 radio마다 다르게 준다",
         "correct": false
       },
       {
         "text": "id는 폼 전송 시 서버로 가는 키, class는 여러 요소가 공유, name은 JS로 요소를 찾는 용도다",
         "correct": false
+      },
+      {
+        "text": "id는 폼 전송 시 서버로 가는 키, class는 여러 요소가 공유, name은 유일해 radio마다 다르게 준다",
+        "correct": false
       }
     ],
-    "choiceExplanation": "id는 문서에서 유일해야 하고 #으로 선택합니다. class는 여러 요소에, 한 요소에 여러 개 붙일 수 있고 .으로 선택합니다. name은 form 제출 때 name=value 형태로 전송되는 키이고, name이 없는 입력은 id가 있어도 전송되지 않습니다. 같은 name을 준 radio끼리 한 그룹으로 묶여 하나만 선택되므로 name은 유일할 필요가 없습니다.",
+    "choiceExplanation": "id는 문서에서 유일해야 하고 #으로 선택합니다. class는 여러 요소에, 한 요소에 여러 개 붙일 수 있고 .으로 선택합니다. name은 form 제출 때 name=value 형태로 전송되는 키이고, name이 없는 입력은 id가 있어도 전송되지 않으므로 id는 전송 키가 아닙니다. 같은 name을 준 radio끼리 한 그룹으로 묶여 하나만 선택되므로 name은 유일할 필요가 없고, radio마다 다르게 주면 그룹이 깨집니다.",
     "modelAnswer": "id는 문서 안에서 하나만 있어야 하는 고유 식별자라서 CSS에서는 #, 자바스크립트에서는 getElementById로 특정 요소 하나를 찾을 때 씁니다. class는 여러 요소에 같은 이름을 붙일 수 있고 한 요소에 여러 개도 붙일 수 있어서 공통 스타일을 줄 때 씁니다. name은 폼 요소에서 쓰는데, form을 제출하면 name이 키, value가 값이 되어 서버로 전송되고, 같은 name의 radio는 하나만 선택되도록 묶입니다. 예를 들어 JSP에서 <input name=\"userId\">로 보내면 서블릿에서 request.getParameter(\"userId\")로 받고, id는 label 연결이나 스크립트용으로 따로 씁니다.",
     "keywordGroups": [
       [
@@ -1306,7 +1306,7 @@
         "correct": true
       },
       {
-        "text": "브라우저가 두 번째 요소의 #id 스타일을 무시해 첫 번째 요소에만 적용된다",
+        "text": "#id 스타일은 첫 번째 요소에만 적용되고, getElementById는 문서상 첫 번째 요소만 돌려준다",
         "correct": false
       },
       {
@@ -1314,11 +1314,11 @@
         "correct": false
       },
       {
-        "text": "querySelectorAll('#id')를 써도 첫 번째 요소 하나만 담긴 목록이 반환된다",
+        "text": "#id 스타일은 첫 번째 요소에만 적용되고, getElementById는 문서상 마지막 요소를 돌려준다",
         "correct": false
       }
     ],
-    "choiceExplanation": "id 중복은 HTML 명세 위반이지만 브라우저는 관대하게 렌더링하고, CSS의 #id 선택자도 두 요소 모두에 적용되는 경우가 많습니다. getElementById와 $('#id')는 문서 순서상 첫 번째 요소 하나만 반환하므로 두 번째 요소에는 스크립트가 적용되지 않는 버그가 납니다. querySelectorAll('#id')는 같은 id를 가진 요소를 모두 돌려줍니다. label for와 접근성 연결도 꼬입니다.",
+    "choiceExplanation": "id 중복은 HTML 명세 위반이지만 브라우저는 관대하게 렌더링하고, CSS의 #id 선택자도 두 요소 모두에 적용되는 경우가 많아 첫 번째 요소에만 스타일이 걸리는 것은 아닙니다. getElementById와 $('#id')는 문서 순서상 마지막이 아니라 첫 번째 요소 하나만 반환하므로 두 번째 요소에는 스크립트가 적용되지 않는 버그가 납니다. label for와 접근성 연결도 꼬입니다.",
     "modelAnswer": "id 중복은 HTML 규칙 위반이지만 브라우저가 에러를 내지 않아서 화면은 대체로 그대로 보이고, CSS의 #id 선택자도 두 요소 모두에 적용되는 경우가 많습니다. 문제는 자바스크립트인데, getElementById나 jQuery의 $('#id')는 문서 순서상 첫 번째 요소 하나만 돌려줘서 두 번째 요소에는 이벤트나 값 변경이 안 먹습니다. 예를 들어 JSP 반복문 안에서 버튼마다 id=\"btnDelete\"를 주면 첫 줄 버튼만 동작하는 버그가 생깁니다. 그래서 반복되는 요소는 class나 data- 속성으로 구분하고 querySelectorAll로 찾습니다.",
     "keywordGroups": [
       [
@@ -1401,19 +1401,19 @@
         "correct": true
       },
       {
-        "text": "for에는 input의 name을 적고, 라벨을 눌러도 선택되며 스크린 리더가 이름을 읽는다",
+        "text": "for에는 name 값을 적고, 라벨을 눌러도 선택되며 스크린 리더가 이름을 읽는다",
         "correct": false
       },
       {
-        "text": "for 대신 input을 label로 감싸면 클릭은 되지만 스크린 리더에는 이름이 연결되지 않는다",
+        "text": "for에는 input의 id를 적고, 라벨 클릭은 되지만 이름은 aria-label로 따로 줘야 읽힌다",
         "correct": false
       },
       {
-        "text": "for에는 div의 id도 적을 수 있고, 라벨을 누르면 그 div에 포커스가 옮겨 간다",
+        "text": "for에는 input의 name을 적고, 라벨 클릭은 되지만 이름은 aria-label로 따로 줘야 읽힌다",
         "correct": false
       }
     ],
-    "choiceExplanation": "label의 for 값은 연결할 input의 id와 같아야 하며 name과는 관계없습니다. input을 label 안에 감싸는 방식도 클릭과 접근 가능한 이름이 함께 연결됩니다. for는 input, select, textarea, button 같은 레이블 가능 요소에만 연결되고 div에는 효과가 없습니다. 연결하면 클릭 영역이 넓어지고 보조기기가 입력란의 이름을 읽을 수 있습니다.",
+    "choiceExplanation": "label의 for 값은 연결할 input의 id와 같아야 하며 name과는 관계없습니다. 이렇게 연결하면 라벨 텍스트가 그 입력란의 접근 가능한 이름이 되므로, 스크린 리더도 라벨 텍스트를 이름으로 읽어 aria-label을 따로 줄 필요가 없습니다. 연결하면 클릭 영역이 넓어지고 보조기기가 입력란의 이름을 읽을 수 있습니다.",
     "modelAnswer": "label의 for에는 연결할 input의 id를 적습니다. 이렇게 연결하면 라벨 글자를 눌러도 input에 포커스가 가거나 checkbox가 체크돼서 클릭 영역이 넓어지고, 스크린 리더가 이 입력란이 무엇인지 읽어 줘서 접근성도 좋아집니다. for 대신 <label><input> 동의합니다</label>처럼 input을 label 안에 감싸도 연결됩니다. 특히 작은 checkbox나 radio는 라벨을 눌러서 선택되게 하는 게 모바일에서 사용하기 훨씬 편합니다.",
     "keywordGroups": [
       [
@@ -1453,15 +1453,15 @@
         "correct": false
       },
       {
-        "text": "인라인 > id > class > 태그 순, !important는 명시도가 같을 때만 비교된다",
+        "text": "인라인 > !important > id > class > 태그 순, 같으면 나중 규칙",
         "correct": false
       },
       {
-        "text": "선택자에 태그가 많을수록 세서 div p span이 .title보다 먼저 적용된다",
+        "text": "인라인 > !important > id > class > 태그 순, class 11개면 id 하나를 이긴다",
         "correct": false
       }
     ],
-    "choiceExplanation": "명시도는 인라인 > id > class·속성·가상 클래스 > 태그 순이고 자릿수처럼 비교하므로 class를 여러 개 붙여도 id 하나를 넘지 못하고, 태그 세 개짜리 div p span도 class 하나를 넘지 못합니다. 명시도가 같으면 나중 규칙이 이깁니다. !important는 명시도와 상관없이 일반 선언보다 먼저 비교됩니다. (최신 명세에서 인라인 스타일은 명시도와 별도 단계로 먼저 비교되지만, 결과 순서는 같습니다.)",
+    "choiceExplanation": "명시도는 인라인 > id > class·속성·가상 클래스 > 태그 순이고 자릿수처럼 비교하므로 class를 여러 개 붙여도 id 하나를 넘지 못합니다. 명시도가 같으면 나중 규칙이 이깁니다. !important는 명시도와 인라인 여부보다 먼저 비교되므로, 스타일시트의 !important 선언이 일반 인라인 스타일도 이깁니다. (최신 명세에서 인라인 스타일은 명시도와 별도 단계로 먼저 비교되지만, 결과 순서는 같습니다.)",
     "modelAnswer": "CSS는 선택자의 명시도로 우선순위를 정하는데, style 속성으로 준 인라인 스타일이 가장 세고, 그다음 id, class, 태그 순입니다. 이건 자릿수처럼 비교해서 class를 여러 개 붙여도 id 하나를 못 이기고, 명시도가 같으면 나중에 선언한 규칙이 적용됩니다. !important를 붙이면 이 순서를 무시하고 우선 적용되지만, 남발하면 나중에 덮어쓰기가 어려워져서 라이브러리 스타일을 고칠 때처럼 꼭 필요할 때만 씁니다. 스타일이 안 먹으면 개발자 도구에서 취소선이 그어진 규칙을 보고 어떤 선택자가 이겼는지 확인합니다.",
     "keywordGroups": [
       [
@@ -1546,19 +1546,19 @@
         "correct": true
       },
       {
-        "text": "hidden은 화면에 안 보이고 전송되며, readonly·disabled 입력도 똑같이 값이 전송된다",
-        "correct": false
-      },
-      {
         "text": "hidden은 화면에 안 보이지만 같이 전송되고, password는 전송 전에 브라우저가 해시해 준다",
         "correct": false
       },
       {
-        "text": "hidden은 스크립트용 값이라 폼 제출에서 빠지고, password는 화면에서만 가린다",
+        "text": "hidden은 화면에 안 보이고 제출에서도 빠지며, password는 화면에서만 가려 준다",
+        "correct": false
+      },
+      {
+        "text": "hidden은 화면에 안 보이고 제출에서도 빠지며, password는 전송 전에 브라우저가 해시해 준다",
         "correct": false
       }
     ],
-    "choiceExplanation": "hidden 값은 화면에 보이지 않을 뿐 폼 제출 때 함께 전송되고, 개발자 도구로 쉽게 바꿀 수 있으므로 서버에서 다시 검증합니다. password는 화면에서만 가려질 뿐 브라우저가 해시하지 않고 그대로 전송하므로 HTTPS가 필요합니다. readonly 입력은 전송되지만 disabled 입력은 전송되지 않습니다.",
+    "choiceExplanation": "hidden 값은 화면에 보이지 않을 뿐 폼 제출 때 함께 전송되고, 개발자 도구로 쉽게 바꿀 수 있으므로 서버에서 다시 검증합니다. password는 화면에서만 가려질 뿐 브라우저가 해시하지 않고 그대로 전송하므로 HTTPS가 필요합니다.",
     "modelAnswer": "자주 쓰는 건 text, password, email, number, checkbox, radio, file, hidden, submit 정도입니다. password는 화면에 입력값을 가려 줄 뿐 전송할 때 암호화되는 건 아니라서 HTTPS가 필요하고, email이나 number는 브라우저 기본 검증과 모바일 키보드 모양이 바뀝니다. hidden은 화면에는 보이지 않지만 폼을 제출할 때 함께 전송돼서, 게시글 수정 폼에 글 번호를 넣어 두거나 CSRF 토큰을 담을 때 씁니다. 다만 hidden 값도 개발자 도구로 얼마든지 바꿀 수 있어서 서버에서 권한과 값을 다시 검증해야 합니다.",
     "keywordGroups": [
       [
@@ -1594,15 +1594,15 @@
         "correct": true
       },
       {
-        "text": "레이아웃 폭을 기기 너비로 맞추며, 빼도 미디어 쿼리는 실제 기기 폭으로 판단한다",
+        "text": "레이아웃 폭을 기기 너비로 맞추며, 빼면 기기 너비로 그리고 2배로 확대해 보여 준다",
         "correct": false
       },
       {
-        "text": "빼면 브라우저가 기기 너비로 그리되 처음 배율만 2배로 확대해 보여 준다",
+        "text": "레이아웃 폭을 물리 픽셀 수로 맞추며, 빼면 약 980px 폭으로 그린 뒤 축소해 보여 준다",
         "correct": false
       },
       {
-        "text": "width=device-width는 물리 픽셀 수로 폭을 맞춰 고해상도 폰에서 더 넓게 그린다",
+        "text": "레이아웃 폭을 물리 픽셀 수로 맞추며, 빼면 기기 너비로 그리고 2배로 확대해 보여 준다",
         "correct": false
       }
     ],
@@ -1644,19 +1644,19 @@
         "correct": true
       },
       {
-        "text": "인라인, 내부 style, 외부 link가 있고 @import도 병렬로 받아 주로 @import로 묶는다",
+        "text": "인라인, 내부 link 태그, 외부 파일 style이 있고 주로 외부 파일을 쓴다",
         "correct": false
       },
       {
-        "text": "인라인, 내부 style, 외부 link가 있고 내부 style도 캐시돼 주로 내부 style을 쓴다",
+        "text": "인라인, 내부 style 태그, 외부 파일 link가 있고 병렬로 받는 @import로 주로 묶는다",
         "correct": false
       },
       {
-        "text": "인라인, 내부 style, 외부 link가 있고 외부 규칙이 인라인보다 세서 외부 파일을 쓴다",
+        "text": "인라인, 내부 link 태그, 외부 파일 style이 있고 @import가 병렬로 받아져 그쪽으로 묶는다",
         "correct": false
       }
     ],
-    "choiceExplanation": "CSS를 적용하는 방법은 인라인 style 속성, head의 style 태그, link로 불러오는 외부 파일이 있고, 실무에서는 주로 외부 파일을 씁니다. CSS 안의 @import는 그 파일을 받아 해석한 뒤에야 요청이 시작돼 다운로드가 직렬로 이어지므로 link보다 느려지기 쉽습니다. 내부 style 태그는 HTML 문서의 일부라 따로 캐시되지 않고, 외부 파일만 여러 페이지에서 캐시를 공유합니다. 인라인 스타일은 선택자보다 명시도가 높아 외부 규칙이 덮어쓰려면 !important가 필요합니다.",
+    "choiceExplanation": "CSS를 적용하는 방법은 인라인 style 속성, head의 style 태그로 쓰는 내부 스타일, link 태그로 불러오는 외부 파일이 있고, 실무에서는 여러 페이지가 캐시를 공유하는 외부 파일을 주로 씁니다. 내부 스타일을 link 태그로, 외부 파일을 style 태그로 넣는다고 하면 태그 역할이 뒤바뀐 것입니다. CSS 안의 @import는 그 파일을 받아 해석한 뒤에야 요청이 시작돼 다운로드가 직렬로 이어지므로 병렬로 받는다는 설명은 틀리고, 묶는 용도로 주로 쓰면 link보다 느려지기 쉽습니다.",
     "modelAnswer": "세 가지가 있습니다. 태그에 style 속성으로 직접 쓰는 인라인 스타일, head 안에 style 태그로 쓰는 내부 스타일, 별도 .css 파일을 link 태그로 불러오는 외부 스타일입니다. 인라인은 우선순위가 높아서 나중에 덮어쓰기 어렵고 재사용도 안 되고, 내부 스타일은 그 페이지에서만 쓸 수 있습니다. 외부 파일은 여러 페이지에서 같이 쓰고 브라우저가 캐시도 해서 유지보수와 성능에 좋아서 기본으로 씁니다. React에서는 CSS 파일을 import하거나 CSS Modules를 쓰고, 동적으로 계산해야 하는 값만 style 속성으로 넣었습니다.",
     "keywordGroups": [
       [
@@ -1748,19 +1748,19 @@
         "correct": true
       },
       {
-        "text": "구조와 반복 컴포넌트를 나눠 바로 마크업하고, 빠진 상태는 그때그때 묻는다",
+        "text": "구조만 훑고 바로 마크업을 시작하며 빠진 상태는 디자이너에게 묻는다",
         "correct": false
       },
       {
-        "text": "간격·폰트·색 값을 변수로 먼저 뽑고, 컴포넌트 공통화는 만들면서 한다",
+        "text": "구조·반복 컴포넌트·간격/폰트/색 규칙부터 정리하고 빠진 상태가 추가되길 기다린다",
         "correct": false
       },
       {
-        "text": "빠진 hover·에러 상태가 시안에 추가될 때까지 기다린 뒤 구조를 정리한다",
+        "text": "구조만 훑고 바로 마크업을 시작하며 빠진 상태가 시안에 추가되길 기다린다",
         "correct": false
       }
     ],
-    "choiceExplanation": "코딩 전에 영역 구조, 반복 컴포넌트, 간격·폰트·색 규칙을 함께 파악해야 공통 클래스를 재사용하고 수정 비용이 줄어듭니다. 구조와 컴포넌트만 보고 바로 마크업하면 간격·폰트·색 규칙이 화면마다 달라지고, 빠진 상태를 그때그때 물으면 디자이너와 여러 번 오가게 되어 한 번에 정리해 묻는 편이 낫습니다. 값만 변수로 뽑고 공통화를 뒤로 미루면 화면마다 비슷한 컴포넌트가 따로 생겨 나중에 합치는 비용이 큽니다. 빠진 상태는 질문해 두고 그동안 구조 분석은 진행할 수 있으므로 기다리기만 할 이유가 없습니다.",
+    "choiceExplanation": "코딩 전에 영역 구조, 반복 컴포넌트, 간격·폰트·색 규칙을 함께 파악해야 공통 클래스를 재사용하고 수정 비용이 줄어들며, 시안에 빠진 상태는 정리해 디자이너에게 묻습니다. 구조만 보고 바로 마크업을 시작하면 반복 컴포넌트와 간격·폰트·색 규칙이 화면마다 따로 만들어져 나중에 합치는 비용이 큽니다. 빠진 상태는 질문해 두고 그동안 분석과 작업을 진행할 수 있으므로, 시안에 추가되기를 기다리기만 하면 일정만 밀립니다.",
     "modelAnswer": "바로 코딩하지 않고 먼저 시안 전체를 훑어서 header, lnb, content, footer 같은 영역 구조를 나눕니다. 그다음 버튼, 테이블, 검색 영역처럼 여러 화면에 반복되는 컴포넌트를 골라 공통 클래스로 만들 목록을 정하고, 간격이 8px 단위인지, 폰트 크기와 색상이 몇 가지로 정해져 있는지 규칙을 뽑습니다. 마지막으로 hover, disabled, 에러, 데이터 없음처럼 시안에 빠진 상태를 정리해서 디자이너에게 한 번에 질문합니다. 예를 들어 관리자 화면이면 목록 테이블과 페이징이 화면마다 반복되니 이걸 먼저 공통으로 만들어 두면 나머지 화면이 빨라집니다.",
     "keywordGroups": [
       [
@@ -1848,23 +1848,23 @@
     "interviewerQuestion": "시안에는 정상 화면만 있는데, 실제로 개발하다 보면 버튼 비활성화나 데이터 없음, 아주 긴 제목 같은 경우가 생기잖아요. 이런 건 어떻게 처리하시나요?",
     "choices": [
       {
-        "text": "필요한 상태를 뽑아 디자이너와 맞추고 그전엔 공통 규칙으로 처리한다",
+        "text": "필요한 상태를 체크리스트로 뽑아 디자이너와 맞추고, 그전엔 공통 규칙으로 임시 처리한다",
         "correct": true
       },
       {
-        "text": "긴 제목엔 text-overflow: ellipsis만 주고 나머지는 디자이너와 맞춘다",
+        "text": "필요한 상태를 체크리스트로 뽑아 디자이너와 맞추고, 답이 올 때까지 그 작업은 멈춘다",
         "correct": false
       },
       {
-        "text": "빠진 상태를 뽑아 디자이너에게 묻고, 답이 올 때까지 작업을 멈춘다",
+        "text": "긴 제목엔 text-overflow: ellipsis 한 속성만 주면 말줄임이 되니, 나머지는 디자이너와 맞춘다",
         "correct": false
       },
       {
-        "text": "disabled는 클래스로 회색만 입히고, 빈 화면·긴 제목은 디자이너와 맞춘다",
+        "text": "disabled엔 회색 클래스만 주면 클릭과 포커스도 막히니, 나머지는 디자이너와 맞춘다",
         "correct": false
       }
     ],
-    "choiceExplanation": "필요한 상태를 체크리스트로 뽑아 디자이너와 맞추고, 답이 오기 전까지는 공통 규칙으로 임시 처리해 작업을 이어 갑니다. text-overflow: ellipsis는 overflow: hidden과 white-space: nowrap이 함께 있어야 말줄임이 생깁니다. 답을 기다리며 작업을 멈추면 일정이 밀리므로 임시 규칙으로 진행하고 나중에 바꾸는 편이 낫습니다. 클래스로 색만 바꾼 disabled는 여전히 클릭과 포커스가 되고 스크린 리더에도 비활성으로 알려지지 않으므로 disabled 속성(또는 aria-disabled)을 함께 써야 합니다.",
+    "choiceExplanation": "필요한 상태를 체크리스트로 뽑아 디자이너와 맞추고, 답이 오기 전까지는 공통 규칙으로 임시 처리해 작업을 이어 갑니다. 답을 기다리며 작업을 멈추면 일정이 밀리므로 임시 규칙으로 진행하고 나중에 바꾸는 편이 낫습니다. text-overflow: ellipsis는 overflow: hidden과 white-space: nowrap이 함께 있어야 말줄임이 생깁니다. 클래스로 색만 바꾼 disabled는 여전히 클릭과 포커스가 되고 스크린 리더에도 비활성으로 알려지지 않으므로 disabled 속성(또는 aria-disabled)을 함께 써야 합니다.",
     "modelAnswer": "시안을 받으면 hover, focus, disabled, 에러 메시지, 검색 결과 없음, 로딩, 그리고 긴 텍스트나 숫자 자릿수가 커지는 경우를 체크리스트로 정리해서 디자이너에게 질문합니다. 답이 오기 전까지는 공통 규칙으로 임시 처리해 두는데, 예를 들어 disabled는 투명도를 낮추고 커서를 바꾸고, 긴 제목은 말줄임 처리하고, 테이블은 '조회된 데이터가 없습니다' 행을 넣어 둡니다. 특히 보안 솔루션 관리자 화면은 IP나 정책명처럼 긴 값이 많아서, 일부러 긴 더미 데이터를 넣어 레이아웃이 깨지는지 확인합니다.",
     "keywordGroups": [
       [
@@ -1956,19 +1956,19 @@
         "correct": true
       },
       {
-        "text": "section마다 h1을 쓰면 브라우저가 중첩으로 단계를 계산한다",
+        "text": "section마다 h1을 써 단계를 중첩으로 계산하게 하고 크기는 CSS로 맞춘다",
         "correct": false
       },
       {
-        "text": "구조 순서로 쓰되, 크기 차이가 크면 h2 다음에 h4로 건너뛴다",
+        "text": "단계를 건너뛰지 않고 구조 순서로 쓰며 크기는 시안에 맞는 태그로 고른다",
         "correct": false
       },
       {
-        "text": "div에 aria-level만 줘도 스크린 리더가 제목으로 읽는다",
+        "text": "section마다 h1을 써 단계를 중첩으로 계산하게 하고 크기는 태그로 고른다",
         "correct": false
       }
     ],
-    "choiceExplanation": "제목 태그는 문서의 목차 역할을 하므로 의미 순서대로 단계를 건너뛰지 않고 쓰고, 보이는 크기는 CSS로 따로 조절합니다. section 중첩으로 제목 단계를 계산하는 HTML5 아웃라인 알고리즘은 브라우저와 스크린 리더가 구현하지 않아 명세에서도 빠졌으므로, section 안의 h1도 1단계 제목으로 전달됩니다. 크기 때문에 h2 다음에 h4를 쓰면 제목 목록으로 탐색하는 사용자에게 중간 단계가 빠진 구조로 보입니다. aria-level은 role=\"heading\"과 함께 써야 의미가 있고, div에 aria-level만 주면 제목으로 인식되지 않습니다.",
+    "choiceExplanation": "제목 태그는 문서의 목차 역할을 하므로 의미 순서대로 단계를 건너뛰지 않고 쓰고, 보이는 크기는 CSS로 따로 조절합니다. 시안의 글자 크기에 맞춰 태그를 고르면 구조와 상관없는 단계가 붙어 제목 목록으로 탐색하는 사용자에게 엉뚱한 목차가 전달됩니다. section 중첩으로 제목 단계를 계산하는 HTML5 아웃라인 알고리즘은 브라우저와 스크린 리더가 구현하지 않아 명세에서도 빠졌으므로, section 안의 h1도 1단계 제목으로 전달됩니다.",
     "modelAnswer": "제목 태그는 글자 크기가 아니라 문서의 목차 구조를 나타내기 때문에, 페이지 주제를 h1으로 하고 그 아래 섹션은 h2, 그 안의 소제목은 h3처럼 단계를 건너뛰지 않고 씁니다. 시안에서 소제목이 크게 그려져 있더라도 구조상 h3이면 h3을 쓰고 크기는 CSS로 맞춥니다. 스크린 리더 사용자는 제목 목록만 뽑아서 페이지를 훑어보기 때문에, div에 굵은 글씨만 주면 그 탐색 기능을 쓸 수 없습니다. 실무에서는 h1은 보통 페이지당 하나로 두고, 관리자 화면이면 현재 메뉴 이름을 h2나 h3으로 두는 식으로 규칙을 정합니다.",
     "keywordGroups": [
       [
@@ -2006,19 +2006,19 @@
         "correct": true
       },
       {
-        "text": "행·열 데이터에 쓰고 머리글 칸은 td에 scope를 줘서 머리글로 알린다",
+        "text": "화면 레이아웃과 데이터 표에 쓰고 caption, th, scope를 넣는다",
         "correct": false
       },
       {
-        "text": "데이터 표에 쓰고 표 제목은 caption 대신 table의 summary 속성에 넣는다",
+        "text": "행·열 의미가 있는 데이터에만 쓰고 제목은 summary 속성, 머리글은 td에 scope를 준다",
         "correct": false
       },
       {
-        "text": "표 데이터도 반응형이 쉬운 div와 grid로 그리고 제목은 h3으로 붙인다",
+        "text": "화면 레이아웃과 데이터 표에 함께 쓰고 제목은 summary 속성, 머리글은 td에 scope를 준다",
         "correct": false
       }
     ],
-    "choiceExplanation": "table은 레이아웃이 아니라 행과 열이 의미를 갖는 데이터에 쓰고, caption으로 표 제목을, th와 scope로 머리글을 표시합니다. scope는 머리글 셀인 th에 주는 속성이며, td에 scope를 주는 방식은 HTML5에서 폐기되었습니다. table의 summary 속성도 HTML5에서 폐기되어 표 제목은 caption으로 넣습니다(화면에서 숨겨도 스크린 리더는 읽습니다). div와 grid로 표를 그리면 스크린 리더가 셀과 머리글의 관계를 알 수 없어 셀마다 머리글을 읽어 주지 못합니다.",
+    "choiceExplanation": "table은 레이아웃이 아니라 행과 열이 의미를 갖는 데이터에 쓰고, caption으로 표 제목을, th와 scope로 머리글을 표시합니다. 레이아웃을 table로 짜면 스크린 리더가 배치용 칸을 표로 읽어 의미가 틀리고 반응형으로 바꾸기도 어려워 레이아웃은 flex나 grid로 잡습니다. table의 summary 속성은 HTML5에서 폐기되어 표 제목은 caption으로 넣고, scope는 머리글 셀인 th에 주는 속성이며 td에 scope를 주는 방식도 HTML5에서 폐기되었습니다.",
     "modelAnswer": "table은 화면 배치용이 아니라 행과 열이 의미를 갖는 데이터, 예를 들어 관리자 화면의 정책 목록이나 로그 조회 결과에만 씁니다. 레이아웃을 table로 짜면 의미가 틀리고 반응형으로 바꾸기도 어려워서 레이아웃은 flex나 grid로 잡습니다. 데이터 표에는 caption으로 표 제목을 넣고(화면에 안 보이게 숨기기도 합니다), 머리글 셀은 td가 아니라 th로 만들고 scope=\"col\"이나 scope=\"row\"를 줍니다. 그러면 스크린 리더가 각 셀을 읽을 때 어떤 머리글에 속한 값인지 같이 알려 줍니다.",
     "keywordGroups": [
       [
@@ -2055,19 +2055,19 @@
         "correct": true
       },
       {
-        "text": "WCAG와 별개인 국내 지침으로 대체 텍스트·키보드·명도 대비를 본다",
+        "text": "WCAG와 별개 국내 지침으로 대체 텍스트·키보드·명도 대비를 본다",
         "correct": false
       },
       {
-        "text": "WCAG 기반 국내 지침으로, 일반 텍스트 명도 대비를 7:1 이상 맞춘다",
+        "text": "WCAG 기반 국내 지침으로 마크업 유효성과 CSS 문법 오류를 주로 본다",
         "correct": false
       },
       {
-        "text": "W3C 문법 검사 지침으로, 마크업 유효성과 CSS 오류를 주로 본다",
+        "text": "WCAG와 별개인 국내 지침으로 마크업 유효성과 CSS 문법 오류를 주로 본다",
         "correct": false
       }
     ],
-    "choiceExplanation": "KWCAG(한국형 웹 콘텐츠 접근성 지침)는 W3C의 WCAG를 기반으로 만든 국내 표준으로, 2.2 버전은 4개 원칙 아래 지침과 33개 검사항목으로 구성됩니다. WCAG와 별개로 만든 것이 아니라 WCAG를 바탕으로 국내 상황에 맞게 정리한 지침입니다. 명도 대비는 일반 텍스트 4.5:1 이상이 기준이고, 7:1은 WCAG의 더 높은 단계(AAA) 기준입니다. 마크업 문법 검사는 웹 표준 검사이고 접근성 지침은 대체 텍스트, 키보드 사용, 명도 대비처럼 사용자가 실제로 이용할 수 있는지를 봅니다.",
+    "choiceExplanation": "KWCAG(한국형 웹 콘텐츠 접근성 지침)는 W3C의 WCAG를 기반으로 만든 국내 표준으로, 2.2 버전은 4개 원칙 아래 지침과 33개 검사항목으로 구성됩니다. WCAG와 별개로 만든 것이 아니라 WCAG를 바탕으로 국내 상황에 맞게 정리한 지침입니다. KWCAG 2.2에도 마크업 오류 방지 항목이 하나 있지만, 마크업 유효성과 CSS 문법 검사는 주로 웹 표준 검사의 몫이고, 접근성 지침은 대체 텍스트, 키보드 사용, 명도 대비처럼 사용자가 실제로 이용할 수 있는지를 중심으로 봅니다.",
     "modelAnswer": "KWCAG는 W3C의 WCAG를 바탕으로 만든 한국형 웹 콘텐츠 접근성 지침이고, 현재 2.2 버전은 인식의 용이성, 운용의 용이성, 이해의 용이성, 견고성 4가지 원칙과 33개 검사항목으로 되어 있습니다. 웹 접근성 품질인증, 흔히 인증마크라고 부르는 심사도 이 지침을 기준으로 진행되는 것으로 알고 있습니다. 퍼블리싱에서 특히 챙기는 건 이미지 대체 텍스트, 입력 요소와 label 연결, 마우스 없이 키보드만으로 모든 기능 사용, 포커스 표시, 일반 텍스트 기준 4.5:1 이상의 명도 대비, 건너뛰기 링크, 표의 제목과 머리글입니다. 정확한 항목과 기준은 프로젝트 때 지침 원문과 체크리스트로 다시 확인합니다.",
     "keywordGroups": [
       [
@@ -2158,19 +2158,19 @@
         "correct": true
       },
       {
-        "text": "둘 다 브라우저 기본 스타일 차이를 줄이는데, normalize는 box-sizing: border-box를 전역으로 지정해 준다",
+        "text": "둘 다 브라우저 기본 스타일시트를 끄고 적용하는데, reset은 대부분 지우고 normalize는 유용한 기본값은 남긴다",
         "correct": false
       },
       {
-        "text": "reset은 대부분 지우고 normalize는 기본값을 남기는데, 둘 다 브라우저의 기본 스타일시트를 꺼서 적용한다",
+        "text": "둘 다 브라우저 기본 스타일 차이를 줄이는데, normalize는 대부분 지우고 reset은 기본값을 남긴다",
         "correct": false
       },
       {
-        "text": "둘 다 브라우저 기본 스타일 차이를 줄이는데, 서로 보완하는 파일이라 한 프로젝트에 둘을 함께 넣어야 한다",
+        "text": "둘 다 브라우저 기본 스타일시트를 끄고 적용하는데, normalize는 대부분 지우고 reset은 유용한 기본값은 남긴다",
         "correct": false
       }
     ],
-    "choiceExplanation": "브라우저마다 기본 스타일(user agent stylesheet)이 조금씩 달라서 이를 맞추는 게 목적입니다. reset은 margin, padding, 목록 스타일 등을 거의 다 없애는 쪽이고, normalize는 기본값을 유지하되 브라우저 간 차이만 고칩니다. normalize.css는 box-sizing을 전역으로 바꾸지 않아서 box-sizing: border-box는 보통 common.css에 따로 넣습니다. 두 파일 모두 기본 스타일시트를 끄는 것이 아니라 그 위에 CSS를 덮어써서 맞추는 방식입니다. 목적이 같은 파일이라 보통 둘 중 하나를 골라 씁니다.",
+    "choiceExplanation": "브라우저마다 기본 스타일(user agent stylesheet)이 조금씩 달라서 이를 맞추는 게 목적입니다. 두 파일 모두 기본 스타일시트를 끄는 것이 아니라 그 위에 CSS를 덮어써서 맞추는 방식입니다. reset은 margin, padding, 목록 스타일 등을 거의 다 없애는 쪽이고, normalize는 유용한 기본값을 유지하되 브라우저 간 차이만 고치는 쪽이라 두 파일의 역할을 바꿔 말하면 틀립니다.",
     "modelAnswer": "브라우저마다 제목 크기, margin, 목록 스타일 같은 기본 스타일이 조금씩 달라서, 같은 시안을 어디서 봐도 똑같이 보이게 출발점을 맞추려고 씁니다. reset.css는 margin과 padding, list-style 같은 기본값을 대부분 지워서 백지에서 시작하는 방식이고, normalize.css는 유용한 기본값은 남겨 두고 브라우저 간에 다른 부분만 보정하는 방식입니다. 실무에서는 리셋을 먼저 넣고 그 위에 box-sizing: border-box, 기본 폰트, blind 클래스, 공통 버튼처럼 프로젝트 전체에 쓰는 규칙을 common.css로 따로 두는 경우가 많습니다.",
     "keywordGroups": [
       [
@@ -2209,19 +2209,19 @@
         "correct": true
       },
       {
-        "text": ":root의 --변수는 @media 조건의 너비 값에도 var()로 쓸 수 있다",
+        "text": "CSS 맨 위에 $변수로 선언해 var()로 쓰면 한곳만 고치면 된다",
         "correct": false
       },
       {
-        "text": ":root의 --변수는 하위 요소에서 다시 선언해도 값이 바뀌지 않는다",
+        "text": ":root에 --변수로 선언해 var()로 쓰면 빌드 때 실제 값으로 치환된다",
         "correct": false
       },
       {
-        "text": "--변수도 Sass 변수처럼 빌드할 때 실제 값으로 치환되어 전달된다",
+        "text": "CSS 파일 맨 위에 $변수로 선언해 var()로 쓰면 빌드 때 실제 값으로 치환된다",
         "correct": false
       }
     ],
-    "choiceExplanation": "CSS 커스텀 프로퍼티는 :root에 선언해 var()로 가져다 쓰며, 브라우저가 직접 해석하고 상속됩니다. var()는 속성 값 안에서만 쓸 수 있어 @media (min-width: var(--bp)) 같은 미디어 쿼리 조건에는 쓸 수 없습니다. 상속되는 값이라 특정 영역 클래스에서 같은 이름으로 다시 선언하면 그 하위 요소에서는 새 값이 쓰입니다. Sass 변수는 빌드 때 값으로 치환되지만 CSS 변수는 var()가 그대로 브라우저에 전달되므로, 런타임에 JS나 클래스로 값을 바꿔 테마를 전환할 수 있습니다.",
+    "choiceExplanation": "CSS 커스텀 프로퍼티는 :root에 --이름으로 선언해 var()로 가져다 쓰며, 값을 한곳에서 관리할 수 있습니다. $변수는 Sass 문법이라 일반 CSS 파일에서는 동작하지 않고 var()로 참조할 수도 없습니다. Sass 변수는 빌드 때 값으로 치환되지만 CSS 변수는 var()가 그대로 브라우저에 전달되어 런타임에 해석되고 상속되므로, JS나 클래스로 값을 바꿔 테마를 전환할 수 있습니다.",
     "modelAnswer": "시안에서 반복되는 색상, 폰트 크기, 간격을 뽑아서 :root에 --color-primary: #1a5cff처럼 CSS 변수로 선언하고, 쓰는 곳에서는 color: var(--color-primary)로 가져다 씁니다. 그러면 브랜드 색이 바뀌어도 변수 한 줄만 고치면 되고, 디자이너와 같은 토큰 이름을 쓰면 소통도 편합니다. Sass 변수는 빌드 때 값으로 치환되지만 CSS 변수는 브라우저가 직접 해석하고 상속되기 때문에, 특정 영역 클래스에서 값을 덮어쓰거나 자바스크립트로 바꿔 테마를 전환할 수도 있습니다.",
     "keywordGroups": [
       [
@@ -2259,19 +2259,19 @@
         "correct": true
       },
       {
-        "text": "한 줄은 overflow·nowrap·ellipsis를, 여러 줄은 max-height와 ellipsis를 쓴다",
-        "correct": false
-      },
-      {
-        "text": "한 줄은 inline span에 overflow·nowrap·ellipsis를, 여러 줄은 line-clamp를 쓴다",
-        "correct": false
-      },
-      {
         "text": "한 줄은 overflow·nowrap·text-overflow: clip을, 여러 줄은 line-clamp를 쓴다",
+        "correct": false
+      },
+      {
+        "text": "한 줄은 overflow·nowrap·ellipsis를, 여러 줄은 max-height를 쓴다",
+        "correct": false
+      },
+      {
+        "text": "한 줄은 text-overflow: clip과 nowrap을, 여러 줄은 높이를 max-height로 제한해 처리한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "한 줄 말줄임은 너비가 정해진 블록에 overflow: hidden, white-space: nowrap, text-overflow: ellipsis를 함께 줍니다. text-overflow는 한 줄이 가로로 넘칠 때 동작하므로 max-height로 여러 줄을 자르면 잘리기만 하고 '...'은 생기지 않습니다. overflow와 text-overflow는 블록 컨테이너에 적용되는 속성이라 inline인 span에 주면 효과가 없고 display: block이나 inline-block과 너비가 필요합니다. text-overflow: clip은 넘친 부분을 그냥 자르는 기본값이라 '...'이 붙지 않습니다. 여러 줄은 display: -webkit-box, -webkit-box-orient: vertical, -webkit-line-clamp 조합이 널리 쓰입니다.",
+    "choiceExplanation": "한 줄 말줄임은 너비가 정해진 블록에 overflow: hidden, white-space: nowrap, text-overflow: ellipsis를 함께 줍니다. text-overflow: clip은 넘친 부분을 그냥 자르는 기본값이라 '...'이 붙지 않습니다. text-overflow는 한 줄이 가로로 넘칠 때 동작하므로 max-height로 여러 줄을 자르면 잘리기만 하고 '...'은 생기지 않습니다. 여러 줄은 display: -webkit-box, -webkit-box-orient: vertical, -webkit-line-clamp 조합이 널리 쓰입니다.",
     "modelAnswer": "한 줄 말줄임은 width가 있는 블록에 overflow: hidden, white-space: nowrap, text-overflow: ellipsis 세 개를 같이 줘야 합니다. 하나라도 빠지면 줄이 바뀌거나 그냥 잘려서 점이 안 생깁니다. 두세 줄은 display: -webkit-box, -webkit-box-orient: vertical, -webkit-line-clamp: 2에 overflow: hidden을 함께 쓰는 방식이 가장 널리 쓰입니다. flex 아이템 안에서 말줄임이 안 될 때는 아이템에 min-width: 0을 줘야 줄어들 수 있다는 점도 자주 겪는 부분입니다.",
     "keywordGroups": [
       [
@@ -2415,19 +2415,19 @@
         "correct": true
       },
       {
-        "text": "input은 visibility: hidden으로 숨기고 label::before로 그려 포커스를 둔다",
+        "text": "input은 display: none으로 숨기고 label::before로 꾸미며 포커스는 label에 둔다",
         "correct": false
       },
       {
-        "text": "실제 input은 살려 두고 appearance: none으로 꾸미며 outline은 없앤다",
+        "text": "실제 input은 살려 두고 appearance: none으로 꾸미며 outline은 지운다",
         "correct": false
       },
       {
-        "text": "input은 display: none으로 두고 label의 for로 클릭과 포커스를 살린다",
+        "text": "input은 display: none으로 숨기고 label::before로 꾸미며 outline은 지워 둔다",
         "correct": false
       }
     ],
-    "choiceExplanation": "네이티브 input을 살려 두고 appearance: none으로 직접 그리거나, 시각적으로만 숨긴 뒤 label로 모양을 그리며 :focus-visible로 포커스를 보이게 하는 것이 핵심입니다. visibility: hidden과 display: none은 요소를 포커스 순서와 접근성 트리에서 빼므로 Tab으로 갈 수 없고 스크린 리더도 체크 상태를 알려 주지 못합니다. label을 for로 연결하면 글자 클릭으로는 체크되지만, 숨겨진 input에는 키보드 포커스가 가지 않습니다. outline을 없애고 대신할 포커스 스타일을 주지 않으면 키보드 사용자가 현재 위치를 볼 수 없습니다.",
+    "choiceExplanation": "네이티브 input을 살려 두고 appearance: none으로 직접 그리거나, 시각적으로만 숨긴 뒤 label로 모양을 그리며 :focus-visible로 포커스를 보이게 하는 것이 핵심입니다. display: none은 input을 포커스 순서와 접근성 트리에서 빼므로 Tab으로 갈 수 없고 스크린 리더도 체크 상태를 알려 주지 못하며, label은 포커스를 받는 요소가 아니라 포커스를 대신 둘 수 없습니다. outline을 지우고 대신할 포커스 스타일을 주지 않으면 키보드 사용자가 현재 위치를 볼 수 없습니다.",
     "modelAnswer": "핵심은 진짜 input을 없애지 않는 겁니다. input에 appearance: none을 주고 직접 테두리와 배경을 그리거나, input은 blind처럼 시각적으로만 숨기고 바로 뒤 span이나 label::before로 모양을 그린 뒤 :checked + span 선택자로 체크 상태를 표시합니다. label은 for와 id로 연결해서 글자를 눌러도 체크되게 하고, :focus-visible 스타일을 줘서 키보드로 이동할 때 포커스가 보이게 합니다. input을 display: none으로 숨기거나 div로 만들면 Tab과 스페이스 키, 폼 전송, 스크린 리더의 '선택됨' 안내가 다 사라져서 피합니다.",
     "keywordGroups": [
       [
@@ -2466,19 +2466,19 @@
         "correct": true
       },
       {
-        "text": "table에 width 없이 table-layout: fixed만 주고 셀은 말줄임 처리한다",
+        "text": "table-layout: auto로 두고 col 너비로 고정하며 말줄임 처리한다",
         "correct": false
       },
       {
-        "text": "table-layout: fixed를 주고 두 번째 행 td 너비로 열을 정해 말줄임한다",
+        "text": "table-layout: fixed와 두 번째 행 td 너비로 고정하고 셀은 말줄임 처리한다",
         "correct": false
       },
       {
-        "text": "td마다 max-width를 주면 auto 레이아웃에서도 너비가 고정된다",
+        "text": "table-layout: auto로 두고 두 번째 행 td 너비로 고정하며 셀은 말줄임 처리한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "기본값인 table-layout: auto는 셀 내용에 따라 열 너비를 다시 계산해서 지정한 width가 밀릴 수 있습니다. fixed는 col이나 첫 행의 셀 너비로 열 너비를 정해 내용에 흔들리지 않습니다. 다만 fixed는 table의 width가 auto가 아닐 때 적용되므로 width: 100% 같은 너비를 함께 줘야 합니다. 두 번째 행 이후의 셀 너비는 열 너비 계산에 쓰이지 않습니다. 표 셀에서 max-width의 동작은 CSS 명세에 정의되어 있지 않아 auto 레이아웃의 열 너비를 고정하는 방법이 되지 못합니다.",
+    "choiceExplanation": "기본값인 table-layout: auto는 셀 내용에 따라 열 너비를 다시 계산해서 col에 지정한 너비도 긴 내용에 밀릴 수 있습니다. fixed는 col이나 첫 행의 셀 너비로 열 너비를 정해 내용에 흔들리지 않으며, table에 width: 100% 같은 너비를 함께 줘야 적용됩니다. 두 번째 행 이후의 셀 너비는 열 너비 계산에 쓰이지 않습니다.",
     "modelAnswer": "기본값인 table-layout: auto는 셀 내용 길이에 맞춰 열 너비를 다시 계산하기 때문에 긴 IP나 파일명이 들어오면 시안 너비가 무너집니다. 그래서 table에 width: 100%와 table-layout: fixed를 주고, colgroup 안의 col에 열 너비를 지정해서 내용과 상관없이 너비를 고정합니다. 넘치는 셀은 말줄임을 주거나 overflow-wrap으로 줄바꿈하고, 테두리는 border-collapse: collapse로 겹쳐서 이중선이 생기지 않게 합니다. 고정 너비 열은 px, 나머지는 너비를 비워 남은 공간을 나눠 갖게 하는 식으로 자주 씁니다.",
     "keywordGroups": [
       [
@@ -2517,19 +2517,19 @@
         "correct": true
       },
       {
-        "text": "grid로 틀을 잡으면 그 안의 LNB에는 position: sticky를 쓸 수 없다",
+        "text": "큰 틀은 영역마다 position: absolute, 헤더는 sticky·fixed, 겹침도 position을 쓴다",
         "correct": false
       },
       {
-        "text": "헤더를 fixed로 두면 흐름에 남아 공간을 차지하니 콘텐츠 상단은 그대로 둔다",
+        "text": "큰 틀은 grid나 flex, 헤더는 fixed여도 자리를 차지해 콘텐츠 여백은 그대로 둔다",
         "correct": false
       },
       {
-        "text": "flex로 LNB와 콘텐츠를 나누면 두 영역 높이가 따로 정해져 height를 맞춘다",
+        "text": "큰 틀은 영역마다 position: absolute, 헤더는 fixed로 두면 자리를 차지해 여백은 그대로 둔다",
         "correct": false
       }
     ],
-    "choiceExplanation": "큰 틀은 grid나 flex로 잡고, 헤더는 sticky나 fixed로 고정하며, 겹쳐 띄우는 것만 position을 씁니다. grid 아이템에도 position: sticky를 쓸 수 있고, 아이템이 늘어나 있으면 align-self: start를 주어 붙는 범위를 확보합니다. fixed는 요소를 문서 흐름에서 빼므로 아래 콘텐츠에 헤더 높이만큼 여백을 줘야 가려지지 않습니다. flex 컨테이너의 기본값 align-items: stretch로 LNB와 콘텐츠 높이가 같아지므로 height를 따로 맞출 필요가 없습니다.",
+    "choiceExplanation": "큰 틀은 grid나 flex로 잡고, 헤더는 sticky나 fixed로 고정하며, 툴팁처럼 겹쳐 띄우는 것만 position을 씁니다. 영역마다 position: absolute로 틀을 잡으면 요소가 문서 흐름에서 빠져 콘텐츠 길이에 따라 높이가 맞지 않고 겹치며, 화면 크기가 바뀔 때마다 좌표를 다시 맞춰야 합니다. fixed는 요소를 문서 흐름에서 빼므로 자리를 차지하지 않고, 아래 콘텐츠에 헤더 높이만큼 여백을 줘야 가려지지 않습니다.",
     "modelAnswer": "큰 틀은 grid로 grid-template-columns: 240px 1fr처럼 LNB 고정 너비와 나머지 콘텐츠를 나누거나, flex로 LNB에 flex: 0 0 240px, 콘텐츠에 flex: 1을 줍니다. 이렇게 하면 콘텐츠 길이와 상관없이 LNB와 콘텐츠의 높이가 자동으로 같아져서 예전처럼 높이를 맞추는 꼼수가 필요 없습니다. 헤더는 스크롤해도 보이도록 position: sticky와 top: 0을 주거나, fixed로 두고 아래 영역에 헤더 높이만큼 여백을 줍니다. 그 안의 검색 영역, 버튼 그룹 같은 한 줄 정렬은 flex로 하고, 툴팁이나 드롭다운처럼 겹쳐 띄우는 것만 position: absolute를 씁니다.",
     "keywordGroups": [
       [
@@ -2573,15 +2573,15 @@
         "correct": false
       },
       {
-        "text": "푸터에 position: sticky와 bottom: 0을 줘 화면 맨 아래에 붙인다",
+        "text": "세로 flex 래퍼에 min-height: 100vh, 푸터에 sticky와 bottom: 0을 준다",
         "correct": false
       },
       {
-        "text": "body에 grid와 grid-template-rows: auto 1fr auto만 지정한다",
+        "text": "세로 flex 래퍼에 height: 100vh, 푸터에 sticky와 bottom: 0을 준다",
         "correct": false
       }
     ],
-    "choiceExplanation": "이 요구는 '최소 화면 높이를 채우되 내용이 길면 늘어나기'라서 래퍼에 min-height: 100vh를 주고 본문이 남은 공간을 채우게(flex: 1 또는 grid의 1fr 행) 합니다. height: 100vh로 고정하면 내용이 길 때 래퍼가 늘어나지 못해 내용이 푸터 밖으로 넘칩니다. position: sticky는 스크롤할 때 붙는 속성이라, 짧은 페이지에서는 푸터가 원래 자리(내용 바로 아래)에 그대로 있고 긴 페이지에서는 화면 아래에 붙어 내용을 가립니다. grid로 행을 나눠도 body에 min-height가 없으면 body 높이가 내용 높이와 같아 1fr 행이 채울 남은 공간이 없습니다.",
+    "choiceExplanation": "이 요구는 '최소 화면 높이를 채우되 내용이 길면 늘어나기'라서 래퍼에 min-height: 100vh를 주고 본문이 남은 공간을 채우게(flex: 1 또는 grid의 1fr 행) 합니다. height: 100vh로 고정하면 내용이 길 때 래퍼가 늘어나지 못해 내용이 푸터 밖으로 넘칩니다. 본문이 남은 공간을 채우지 않은 채 푸터에 position: sticky와 bottom: 0을 주면, 짧은 페이지에서는 푸터가 원래 자리(내용 바로 아래)에 그대로 있고 긴 페이지에서는 화면 아래에 붙어 내용을 가립니다.",
     "modelAnswer": "이걸 스티키 푸터라고 하는데, 전체를 감싼 wrap에 display: flex, flex-direction: column, min-height: 100vh를 주고, 본문 main에 flex: 1을 줍니다. 그러면 내용이 짧을 때는 main이 남은 높이를 채워 푸터가 화면 맨 아래에 붙고, 내용이 길면 자연스럽게 내용 뒤로 밀려납니다. 푸터에 position: fixed를 주면 긴 페이지에서 내용을 가리기 때문에 이 경우엔 맞지 않습니다. grid로 grid-template-rows: auto 1fr auto를 줘도 같은 결과를 얻을 수 있습니다.",
     "keywordGroups": [
       [
@@ -2618,19 +2618,19 @@
         "correct": true
       },
       {
+        "text": "스프라이트는 레티나에서도 1배 이미지로 선명하고, SVG는 벡터라 선명하고 색 변경이 쉽다",
+        "correct": false
+      },
+      {
         "text": "스프라이트는 요청 수를 줄이고, SVG는 img로 넣어도 CSS fill로 색을 바꾼다",
         "correct": false
       },
       {
-        "text": "스프라이트는 레티나에서도 1배로 선명하고, SVG는 색 변경이 쉽다",
-        "correct": false
-      },
-      {
-        "text": "스프라이트는 요청 수를 줄이고, SVG는 사진 같은 이미지도 PNG보다 가볍다",
+        "text": "스프라이트는 레티나에서도 1배로 선명하고, SVG는 img로 넣어도 fill로 색을 바꾼다",
         "correct": false
       }
     ],
-    "choiceExplanation": "스프라이트는 여러 이미지를 한 파일로 합쳐 background-position으로 잘라 보여 주는 방식이라 요청 수를 줄이고, SVG는 벡터라 해상도와 무관하게 선명합니다. img 태그로 넣은 SVG는 별도 문서로 그려져 페이지 CSS의 fill이나 currentColor가 닿지 않으므로, 색을 CSS로 바꾸려면 인라인 SVG로 넣어야 합니다. 스프라이트는 비트맵이라 레티나 화면에서는 2배 이미지가 있어야 흐려지지 않습니다. SVG는 도형으로 그리는 아이콘에 맞고, 사진처럼 색이 복잡한 이미지는 경로가 많아져 PNG나 JPG보다 무거워집니다.",
+    "choiceExplanation": "스프라이트는 여러 이미지를 한 파일로 합쳐 background-position으로 잘라 보여 주는 방식이라 요청 수를 줄이고, SVG는 벡터라 해상도와 무관하게 선명합니다. 스프라이트는 비트맵이라 레티나 화면에서는 2배 이미지가 있어야 흐려지지 않습니다. img 태그로 넣은 SVG는 별도 문서로 그려져 페이지 CSS의 fill이나 currentColor가 닿지 않으므로, 색을 CSS로 바꾸려면 인라인 SVG로 넣어야 합니다.",
     "modelAnswer": "이미지 스프라이트는 여러 아이콘 PNG를 한 장으로 합쳐 두고 background-position으로 필요한 부분만 보여 주는 방식이라 요청 수를 줄일 수 있지만, 아이콘이 바뀔 때마다 이미지와 좌표를 다시 맞춰야 하고 레티나 대응으로 2배 이미지가 필요합니다. SVG 아이콘은 벡터라서 크기를 키워도 선명하고, 인라인으로 넣으면 fill에 currentColor를 써서 hover 색상을 CSS로 바꾸기도 쉬워서 요즘은 단색 아이콘은 SVG를 우선 씁니다. 어느 방식이든 배경 이미지나 장식용 SVG는 스크린 리더가 의미를 모르니, 의미 있는 아이콘 버튼에는 blind 텍스트나 aria-label을 붙입니다.",
     "keywordGroups": [
       [
@@ -2722,19 +2722,19 @@
         "correct": true
       },
       {
-        "text": "지원 범위를 정해 실기기로 보고, Autoprefixer로 알려진 프리픽스를 다 붙인다",
+        "text": "크롬으로 확인하고 모바일은 기기 모드로 대신하며 프리픽스는 도구에 맡긴다",
         "correct": false
       },
       {
-        "text": "지원 범위를 정해 확인하고, 프리픽스는 @supports 안에 쓰면 브라우저가 붙인다",
+        "text": "지원 범위를 정해 Can I use와 실기기로 확인하고 프리픽스는 @supports로 붙이게 한다",
         "correct": false
       },
       {
-        "text": "크롬으로 확인하고 모바일은 개발자 도구 기기 모드로 대신하며 프리픽스는 도구에 맡긴다",
+        "text": "크롬과 기기 모드로만 확인하고, 프리픽스는 @supports 블록에 넣어 브라우저가 붙이게 한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "크로스 브라우징은 지원 범위를 먼저 정하고 Can I use나 MDN 호환성 표와 실제 브라우저·기기로 확인하는 것이 기본입니다. Autoprefixer는 browserslist에 적은 지원 범위를 기준으로 필요한 프리픽스만 붙이고, 더 이상 필요 없는 프리픽스는 지우기도 합니다. @supports는 브라우저가 해당 속성을 지원하는지 조건으로 검사하는 문법일 뿐 프리픽스를 추가하지 않습니다. 개발자 도구의 기기 모드는 크롬 엔진으로 화면 크기만 흉내 내므로 iOS 사파리(WebKit)에서 생기는 차이는 실기기나 사파리로 확인해야 합니다.",
+    "choiceExplanation": "크로스 브라우징은 지원 범위를 먼저 정하고 Can I use나 MDN 호환성 표와 실제 브라우저·기기로 확인하는 것이 기본이며, 프리픽스는 browserslist 기준으로 Autoprefixer 같은 도구가 필요한 것만 붙이게 합니다. 개발자 도구의 기기 모드는 크롬 엔진으로 화면 크기만 흉내 내므로 iOS 사파리(WebKit)에서 생기는 차이는 실기기나 사파리로 확인해야 합니다. @supports는 브라우저가 해당 속성을 지원하는지 조건으로 검사하는 문법일 뿐 프리픽스를 추가하지 않습니다.",
     "modelAnswer": "먼저 프로젝트에서 지원할 브라우저 범위를 정하는 게 시작입니다. 고객사가 사내망에서 특정 브라우저만 쓰는 경우도 있어서 이걸 먼저 확인하고, 새 CSS 속성을 쓸 때는 Can I use나 MDN 호환성 표로 지원 여부를 봅니다. 결과물은 크롬, 엣지, 파이어폭스, 사파리와 모바일 기기에서 직접 열어 확인합니다. 벤더 프리픽스는 브라우저가 실험 기능에 붙이던 접두사인데, 지금은 필요한 경우가 많이 줄었고 직접 다 붙이기보다 빌드에서 Autoprefixer로 지원 범위에 맞게 자동으로 붙이는 편입니다. 목표는 모든 브라우저에서 픽셀까지 같게가 아니라 기능과 정보가 동등하게 전달되는 것입니다.",
     "keywordGroups": [
       [

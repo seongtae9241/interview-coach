@@ -69,7 +69,7 @@
         "correct": true
       },
       {
-        "text": "GC Root에서 참조를 따라 도달할 수 없는 객체를 수거하고, 오래 산 객체일수록 곧 죽을 확률이 높다는 가설 때문에 Old를 더 자주 청소한다",
+        "text": "GC Root에서 참조를 따라 도달할 수 없는 객체를 수거 대상으로 보고, 오래 산 객체일수록 곧 죽는다는 가설 때문에 Old를 따로 자주 청소한다",
         "correct": false
       },
       {
@@ -77,11 +77,11 @@
         "correct": false
       },
       {
-        "text": "GC Root에서 도달할 수 없는 객체를 수거하고, 세대를 나누는 이유는 Old 영역을 GC 대상에서 제외해 오래 산 객체를 다시 검사하는 비용을 아끼기 위해서다",
+        "text": "참조 카운트가 0이 된 객체를 수거 대상으로 보고, 오래 산 객체일수록 곧 죽는다는 가설 때문에 Old를 따로 자주 청소한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "JVM의 GC는 참조 카운팅이 아니라 GC Root로부터의 도달 가능성으로 판단하므로, 서로만 참조하는 순환 참조도 Root에서 끊겨 있으면 수거됩니다. 세대를 나누는 근거는 대부분의 객체가 생성 직후 금방 쓸모없어진다는 약한 세대 가설이라, 새 객체가 몰리는 Young을 자주 청소하는 것이 효율적입니다. 오래 산 객체가 곧 죽는다는 가정은 이와 정반대입니다. Old 영역도 Major/Full GC의 대상이며, 세대 구분은 Old를 GC에서 빼는 장치가 아닙니다.",
+    "choiceExplanation": "JVM의 GC는 참조 카운팅이 아니라 GC Root로부터의 도달 가능성으로 판단하므로, 서로만 참조하는 순환 참조도 Root에서 끊겨 있으면 수거됩니다. 세대를 나누는 근거는 대부분의 객체가 생성 직후 금방 쓸모없어진다는 약한 세대 가설이라, 새 객체가 몰리는 Young을 자주 청소하는 것이 효율적입니다. 오래 산 객체일수록 곧 죽는다는 가정은 이와 정반대이고, Old는 Young보다 드물게 수집합니다.",
     "modelAnswer": "GC는 스택의 지역변수, static 변수 같은 GC Root에서 시작해 참조를 따라가 도달할 수 없는 객체를 garbage로 판단합니다. 그래서 참조 카운팅과 달리 순환 참조가 있어도 Root에서 끊겨 있으면 수거됩니다. 세대를 나누는 이유는 대부분의 객체가 생성 직후 금방 쓸모없어진다는 약한 세대 가설 때문인데, 새 객체는 Eden에 만들고 Minor GC를 살아남으면 Survivor를 거쳐 Old로 승격시킵니다. 이렇게 하면 작은 Young 영역만 자주 빠르게 청소하면 돼서 효율적입니다. 참고로 Java 9부터 서버급 환경의 기본 GC는 G1이고, 힙을 Region 단위로 나눠 관리하면서 Stop-the-world 시간을 예측 가능하게 줄이는 방식입니다.",
     "keywordGroups": [
       [
@@ -304,19 +304,19 @@
         "correct": true
       },
       {
-        "text": "추상 클래스는 필드는 가질 수 있지만 직접 생성할 수 없어 생성자도 둘 수 없고, 인터페이스는 다중 구현이 된다. 공통 상태가 필요하면 추상 클래스를 고른다",
+        "text": "추상 클래스는 필드는 갖지만 new로 못 만들어 생성자도 둘 수 없고, 인터페이스는 상태 없이 역할을 정의하며 다중 구현이 된다. 공통 상태 공유면 추상 클래스를 고른다",
         "correct": false
       },
       {
-        "text": "Java 8부터 인터페이스도 default 메서드로 구현체의 인스턴스 필드를 다룰 수 있어, 상태 공유까지 인터페이스로 처리하고 추상 클래스는 레거시 호환에만 쓴다",
+        "text": "추상 클래스는 필드와 생성자를 가질 수 있지만 단일 상속만 되고, 인터페이스는 다중 구현이 되며 같은 default 메서드가 겹치면 먼저 선언한 쪽이 쓰인다",
         "correct": false
       },
       {
-        "text": "추상 클래스는 필드와 생성자를 가질 수 있고 인터페이스는 다중 구현이 되는데, 두 인터페이스에 같은 default 메서드가 있으면 먼저 선언한 쪽이 쓰인다. 공통 상태면 추상 클래스다",
+        "text": "추상 클래스는 new로 못 만들어 생성자도 둘 수 없고, 인터페이스는 다중 구현이 되며 같은 default 메서드가 겹치면 먼저 선언한 쪽이 쓰인다",
         "correct": false
       }
     ],
-    "choiceExplanation": "추상 클래스는 인스턴스 필드와 생성자를 가질 수 있지만 단일 상속만 되고, 인터페이스는 상태 없이 역할을 정의하며 여러 개를 구현할 수 있어, 공통 상태와 흐름을 공유할 때 추상 클래스를 고릅니다. 추상 클래스는 new로 직접 만들 수 없을 뿐 생성자를 둘 수 있고, 하위 클래스 생성자가 super로 호출해 공통 필드를 초기화합니다. 인터페이스의 필드는 모두 public static final 상수라 default 메서드가 생겨도 구현체의 상태를 가질 수 없습니다. 두 인터페이스에 같은 시그니처의 default 메서드가 있으면 선언 순서로 고르지 않고 컴파일 오류가 나므로, 구현 클래스에서 오버라이드해 어느 쪽을 쓸지 정해야 합니다.",
+    "choiceExplanation": "추상 클래스는 인스턴스 필드와 생성자를 가질 수 있지만 단일 상속만 되고, 인터페이스는 상태 없이 역할을 정의하며 여러 개를 구현할 수 있어, 공통 상태와 흐름을 공유할 때 추상 클래스를 고릅니다. 추상 클래스는 new로 직접 만들 수 없을 뿐 생성자를 둘 수 있고, 하위 클래스 생성자가 super로 호출해 공통 필드를 초기화합니다. 두 인터페이스에 같은 시그니처의 default 메서드가 있으면 선언 순서로 고르지 않고 컴파일 오류가 나므로, 구현 클래스에서 오버라이드해 어느 쪽을 쓸지 정해야 합니다.",
     "modelAnswer": "가장 큰 차이는 추상 클래스는 인스턴스 필드와 생성자를 가질 수 있지만 단일 상속만 되고, 인터페이스는 상태 없이 역할을 정의하며 여러 개를 구현할 수 있다는 점입니다. Java 8 이후 인터페이스에도 default 메서드가 생겼지만 필드는 상수만 가능해서 여전히 상태는 못 가집니다. 그래서 저는 '무엇을 할 수 있는가'라는 역할이나 교체 가능한 구현을 표현할 때는 인터페이스를, 같은 계열 클래스들이 공통 상태와 흐름을 공유할 때는 추상 클래스를 씁니다. 예를 들어 AI 연동 기능에서 AiClient 인터페이스를 두고 Gemini 구현체와 Claude 구현체를 따로 만들어서, 서비스 코드는 인터페이스에만 의존하게 하고 설정으로 구현체를 바꿀 수 있게 했습니다.",
     "keywordGroups": [
       [
@@ -424,19 +424,19 @@
         "correct": true
       },
       {
-        "text": "hashCode로 버킷 인덱스를 정하고 충돌하면 연결 리스트로 잇되 8개를 넘으면 테이블 용량과 무관하게 바로 트리로 바꾸며, 개수가 용량×load factor를 넘으면 두 배로 늘린다",
-        "correct": false
-      },
-      {
-        "text": "hashCode로 버킷을 정하고, 같은 버킷에서 hashCode가 같은 키를 만나면 equals 비교 없이 같은 키로 보고 덮어쓰며, 개수가 용량×load factor를 넘으면 두 배로 늘린다",
-        "correct": false
-      },
-      {
         "text": "hashCode로 버킷 인덱스를 정하고 충돌하면 다음 빈 버킷을 차례로 찾아 넣는 개방 주소법을 쓰며, 개수가 용량×load factor를 넘으면 배열을 두 배로 늘린다",
+        "correct": false
+      },
+      {
+        "text": "hashCode로 버킷 인덱스를 정하고 충돌하면 같은 버킷에 연결 리스트로 잇되 길어지면 트리로 바꾸며, 용량×load factor를 넘으면 버킷만 뒤에 덧붙인다",
+        "correct": false
+      },
+      {
+        "text": "hashCode로 버킷 인덱스를 정하고 충돌하면 다음 빈 버킷을 차례로 찾아 넣는 개방 주소법을 쓰며, 용량×load factor를 넘으면 버킷만 뒤에 덧붙인다",
         "correct": false
       }
     ],
-    "choiceExplanation": "자바 HashMap은 Separate Chaining 방식이라 충돌한 키를 같은 버킷에 연결 리스트로 잇고, 다음 빈 칸을 찾는 개방 주소법은 쓰지 않습니다. Java 8부터 한 버킷의 노드 수가 임계값(TREEIFY_THRESHOLD=8)을 넘어도 테이블 용량이 64 미만이면 트리 대신 리사이즈를 먼저 하고, 64 이상일 때 Red-Black 트리로 바꿉니다. hashCode가 같아도 다른 키일 수 있으므로 equals로 실제 키를 비교해 같을 때만 값을 덮어씁니다. 저장 개수가 용량×load factor(기본 0.75)를 넘으면 배열을 두 배로 늘립니다.",
+    "choiceExplanation": "HashMap은 hashCode를 섞은 값으로 버킷을 정하고, 충돌한 키는 같은 버킷에 연결 리스트로 잇는 Separate Chaining 방식이라 다음 빈 칸을 찾는 개방 주소법은 쓰지 않습니다. Java 8부터 한 버킷의 노드가 많아지고(8개 초과) 테이블 용량이 64 이상이면 Red-Black 트리로 바꿉니다. 저장 개수가 용량×load factor(기본 0.75)를 넘으면 두 배 크기의 새 배열을 만들고 기존 노드를 새 배열로 재배치하며, 기존 배열 뒤에 버킷만 덧붙이는 방식이 아닙니다.",
     "modelAnswer": "HashMap은 내부에 Node 배열을 갖고 있고, put을 하면 키의 hashCode를 한 번 더 섞은 값으로 배열 인덱스, 즉 버킷을 결정해 저장합니다. 다른 키가 같은 버킷에 들어가는 해시 충돌이 나면 그 버킷에 연결 리스트로 이어 붙이는 체이닝 방식을 쓰고, Java 8부터는 한 버킷의 노드가 8개를 넘어가고 테이블 용량이 64 이상이면 Red-Black 트리로 바꿔서 최악 조회를 O(log n)으로 줄입니다. 조회할 때는 hashCode로 버킷을 찾은 뒤 equals로 실제 키를 비교합니다. 그리고 저장된 개수가 용량 곱하기 load factor 0.75를 넘으면 배열을 두 배로 늘리고 재배치하기 때문에, 들어갈 개수를 대략 알면 초기 용량을 지정해 두는 편입니다. 멀티스레드 환경에서는 HashMap 대신 ConcurrentHashMap을 사용합니다.",
     "keywordGroups": [
       [
@@ -489,19 +489,19 @@
         "correct": true
       },
       {
-        "text": "ArrayList는 배열 기반이라 조회가 O(1)이지만, 양쪽 끝에서 넣고 빼는 큐 용도라면 노드만 잇는 LinkedList가 ArrayDeque보다 빨라 큐에는 LinkedList를 쓴다",
+        "text": "ArrayList는 용량이 차면 새 배열 조각을 뒤에 이어 붙여 늘고, LinkedList는 노드를 따라가야 해 조회가 O(n)이라 대부분 ArrayList가 더 빠르다",
         "correct": false
       },
       {
-        "text": "ArrayList는 배열 기반이라 조회가 O(1)이고, LinkedList는 add(index, e)로 중간에 넣는 작업이 탐색 없이 O(1)이라 중간 삽입이 잦으면 LinkedList가 낫다",
+        "text": "ArrayList는 배열 기반이라 인덱스 조회가 O(1)이고 캐시 지역성이 좋으며, LinkedList는 add(index, e)가 바로 붙어 O(1)이라 중간 삽입에 빠르다",
         "correct": false
       },
       {
-        "text": "ArrayList는 용량이 차면 새 배열 조각을 뒤에 연결하는 방식으로 늘어나 기존 원소는 제자리에 머물고, LinkedList는 조회가 O(n)이라 대부분 ArrayList가 더 빠르다",
+        "text": "ArrayList는 용량이 차면 새 배열 조각을 뒤에 이어 붙여 늘고, LinkedList는 add(index, e)가 그 위치에 바로 붙어 O(1)이라 중간 삽입에 빠르다",
         "correct": false
       }
     ],
-    "choiceExplanation": "ArrayList는 동적 배열이라 인덱스 조회가 O(1)이고, 용량이 차면 약 1.5배 큰 새 배열을 만들어 기존 원소를 복사합니다. LinkedList는 노드를 따라가야 해서 조회가 O(n)이고, add(index, e)도 그 위치까지 탐색하는 데 O(n)이 들어 중간 삽입이 잦다는 이유만으로 빨라지지 않습니다. 큐나 스택 용도로도 자바 문서는 ArrayDeque가 LinkedList보다 빠를 가능성이 높다고 안내하며, 노드 객체가 흩어진 LinkedList는 캐시 효율이 떨어져 대부분의 상황에서 ArrayList나 ArrayDeque가 유리합니다.",
+    "choiceExplanation": "ArrayList는 동적 배열이라 인덱스 조회가 O(1)이고, 용량이 차면 약 1.5배 큰 새 배열을 만들어 기존 원소를 복사하므로 배열 조각을 이어 붙이는 구조가 아닙니다. LinkedList는 노드를 따라가야 해서 조회가 O(n)이고, add(index, e)도 그 위치까지 탐색하는 데 O(n)이 들어 중간 삽입이 잦다는 이유만으로 빨라지지 않습니다. 노드 객체가 흩어진 LinkedList는 캐시 효율도 떨어져 대부분의 상황에서 ArrayList가 유리합니다.",
     "modelAnswer": "ArrayList는 내부적으로 동적 배열을 쓰기 때문에 인덱스로 조회하면 O(1)이고, 용량이 차면 더 큰 배열로 복사해 늘립니다. LinkedList는 노드들이 앞뒤 참조로 연결된 이중 연결 리스트라 인덱스 조회가 O(n)이고, 노드를 이미 알고 있으면 삽입 삭제가 O(1)입니다. 하지만 실제로는 중간에 넣으려 해도 그 위치까지 순회해야 하고, 노드 객체가 흩어져 있어서 CPU 캐시 효율이 떨어지기 때문에 대부분의 상황에서 ArrayList가 더 빠릅니다. 그래서 저는 기본적으로 ArrayList를 쓰고, 양쪽 끝에서 넣고 빼는 큐나 스택이 필요하면 ArrayDeque를 사용합니다.",
     "keywordGroups": [
       [
@@ -606,19 +606,19 @@
         "correct": true
       },
       {
-        "text": "final 변수는 재할당을 막아 final List에도 add할 수 없고, final 메서드는 오버라이딩, final 클래스는 상속을 막으며, static 멤버는 클래스에 속해 공유된다",
-        "correct": false
-      },
-      {
         "text": "final 변수는 재할당, final 메서드는 오버라이딩과 오버로딩, final 클래스는 상속을 막고, static 멤버는 인스턴스가 아닌 클래스에 속해 모든 인스턴스가 공유한다",
         "correct": false
       },
       {
-        "text": "static 멤버는 클래스에 속해 공유되고 static 메서드도 자식에서 같은 시그니처로 정의하면 오버라이딩되어 다형성이 적용되며, final은 재할당·오버라이딩·상속을 막는다",
+        "text": "final 변수는 재할당, final 메서드는 오버라이딩, final 클래스는 상속을 막고, static 메서드는 자식이 재정의하면 오버라이딩돼 다형성이 적용된다",
+        "correct": false
+      },
+      {
+        "text": "final 변수는 재할당, final 메서드는 오버라이딩과 오버로딩, final 클래스는 상속을 막고, static 메서드는 자식이 재정의하면 오버라이딩돼 다형성이 적용된다",
         "correct": false
       }
     ],
-    "choiceExplanation": "final 변수는 참조의 재할당만 막을 뿐 참조하는 객체의 내부 상태 변경은 막지 않으므로 final List에도 add가 됩니다. final 메서드는 오버라이딩만 막고, 같은 이름에 매개변수가 다른 오버로딩은 할 수 있습니다. static 메서드는 인스턴스가 아니라 클래스에 속해서 자식이 같은 시그니처로 정의하면 오버라이딩이 아니라 숨김(hiding)이 되고, 호출할 메서드가 변수의 선언 타입으로 정해져 다형성이 적용되지 않습니다. static 멤버는 클래스 단위로 하나만 존재해 모든 인스턴스가 공유합니다.",
+    "choiceExplanation": "final 변수는 재할당, final 메서드는 오버라이딩, final 클래스는 상속을 막습니다. final 메서드라도 같은 이름에 매개변수가 다른 오버로딩은 할 수 있습니다. static 멤버는 클래스 단위로 하나만 존재해 모든 인스턴스가 공유하며, static 메서드는 자식이 같은 시그니처로 정의하면 오버라이딩이 아니라 숨김(hiding)이 되고 호출할 메서드가 변수의 선언 타입으로 정해져 다형성이 적용되지 않습니다.",
     "modelAnswer": "final은 변수에 붙으면 한 번 할당한 뒤 재할당을 막고, 메서드에 붙으면 오버라이딩을, 클래스에 붙으면 상속을 막습니다. 주의할 점은 참조 변수에 final을 붙여도 참조만 고정될 뿐 객체 내부는 바뀔 수 있어서, final List에도 add는 된다는 겁니다. static은 인스턴스가 아니라 클래스에 속하는 멤버라 모든 인스턴스가 공유하고, 객체 생성 없이 클래스 이름으로 접근합니다. 그래서 static 메서드에서는 인스턴스 필드를 쓸 수 없습니다. 실무에서는 생성자 주입받는 의존성 필드를 private final로 선언해 불변을 보장하고, 상수는 static final로 관리합니다.",
     "keywordGroups": [
       [
@@ -839,19 +839,19 @@
         "correct": true
       },
       {
-        "text": "filter·map 같은 중간 연산은 최종 연산 전까지 미뤄지고, sorted가 끼어 있어도 각 요소가 다음 단계까지 하나씩 끝까지 흘러가며, 람다 안의 외부 상태 변경은 피해야 한다",
+        "text": "filter·map 같은 중간 연산은 최종 연산 전까지 미뤄지고 sorted가 있어도 요소가 하나씩 끝까지 흐르며, Stream은 한 번만 소비하고 부작용은 피한다",
         "correct": false
       },
       {
-        "text": "중간 연산은 최종 연산이 호출될 때까지 실행되지 않으며, parallelStream은 요청마다 별도 ForkJoinPool을 만들어 쓰므로 웹 서버에서도 다른 요청에 영향이 없다",
+        "text": "filter·map 같은 중간 연산은 최종 연산이 호출될 때까지 실행되지 않으며, Stream은 한 번만 소비할 수 있고 람다 안에서 바깥 지역 변수에 새 값을 대입해 누적할 수 있다",
         "correct": false
       },
       {
-        "text": "중간 연산은 최종 연산이 호출될 때까지 실행되지 않으며, Stream은 한 번만 소비할 수 있고, 람다 안에서는 바깥 지역 변수에 새 값을 대입해 누적할 수 있다",
+        "text": "filter·map 같은 중간 연산은 최종 연산 전까지 미뤄지고 sorted가 있어도 요소가 하나씩 끝까지 흐르며, 람다 안에서 바깥 지역 변수에 새 값을 대입해 누적할 수 있다",
         "correct": false
       }
     ],
-    "choiceExplanation": "Stream은 최종 연산이 있어야 파이프라인이 실행되는 지연 연산이고, 보통은 요소 단위로 파이프라인을 통과하지만 sorted 같은 상태 있는 중간 연산은 모든 요소를 받은 뒤에야 다음 단계로 넘깁니다. 한 번 소비한 Stream을 다시 쓰면 IllegalStateException이 납니다. 람다가 쓰는 바깥 지역 변수는 effectively final이어야 해서 새 값을 대입하면 컴파일 에러가 납니다. parallelStream은 요청마다 풀을 만들지 않고 공용 ForkJoinPool을 쓰므로 웹 서버에서는 다른 요청과 스레드를 나눠 쓰게 됩니다.",
+    "choiceExplanation": "Stream은 최종 연산이 있어야 파이프라인이 실행되는 지연 연산이고, 보통은 요소 단위로 파이프라인을 통과하지만 sorted 같은 상태 있는 중간 연산은 모든 요소를 받은 뒤에야 다음 단계로 넘기므로 요소가 하나씩 끝까지 흐르지 않습니다. 한 번 소비한 Stream을 다시 쓰면 IllegalStateException이 납니다. 람다가 쓰는 바깥 지역 변수는 effectively final이어야 해서 새 값을 대입하면 컴파일 에러가 나며, 외부 상태를 바꾸는 부작용은 피합니다.",
     "modelAnswer": "Stream의 중간 연산인 filter나 map은 호출해도 바로 실행되지 않고, collect 같은 최종 연산이 호출될 때 요소 하나씩 파이프라인을 통과하며 실행되는데 이걸 지연 연산이라고 합니다. 덕분에 findFirst나 limit 같은 연산과 함께 쓰면 필요한 만큼만 처리하고 멈출 수 있습니다. 주의하는 점은 Stream은 한 번만 소비할 수 있다는 것, 람다 안에서 외부 리스트에 add하는 식의 부작용을 만들지 않는 것, 그리고 parallelStream은 공용 ForkJoinPool을 쓰기 때문에 웹 서버에서 함부로 쓰지 않는 것입니다. 또 가독성이 오히려 떨어지는 복잡한 로직은 for문이 나을 때도 있어서, 엔티티 리스트를 DTO로 변환하는 것처럼 선언적으로 표현하기 좋은 곳에 주로 씁니다.",
     "keywordGroups": [
       [
@@ -1009,19 +1009,19 @@
         "correct": true
       },
       {
-        "text": "객체를 바이트나 문자열로 바꾸는 것이며, serialVersionUID만 고정해 두면 필드 타입이 바뀌어도 기본 직렬화가 안전하게 복원되지만 언어 호환성 때문에 JSON을 쓴다",
+        "text": "객체를 저장·전송 가능한 바이트나 문자열로 바꾸는 것이며, serialVersionUID만 고정하면 필드 타입이 바뀌어도 복원되지만 자바끼리만 호환돼 JSON을 많이 쓴다",
         "correct": false
       },
       {
-        "text": "객체를 저장·전송 가능한 형태로 바꾸는 것이며, JSON은 클래스 타입 정보를 함께 담아 역직렬화할 때 원래 구현 클래스로 복원되고, 그래서 다형성 객체 저장에 유리해 많이 쓴다",
+        "text": "객체를 저장·전송 가능한 바이트나 문자열로 바꾸는 것이며, 자바 기본 직렬화는 보안에 취약하고 JSON은 클래스 타입 정보를 함께 담아 원래 클래스로 복원돼 많이 쓴다",
         "correct": false
       },
       {
-        "text": "객체를 바이트로 바꾸는 것이며, 자바 기본 직렬화는 transient 필드에 마지막으로 저장된 값을 그대로 복원해 민감 정보가 남기 쉬워 보안상 JSON을 많이 쓴다",
+        "text": "객체를 저장·전송 가능한 바이트나 문자열로 바꾸는 것이며, serialVersionUID만 고정하면 필드 타입이 바뀌어도 복원되고 JSON은 타입 정보를 담아 원래 클래스로 복원된다",
         "correct": false
       }
     ],
-    "choiceExplanation": "직렬화는 객체를 저장·전송할 수 있는 바이트나 문자열로 바꾸는 것이고, 자바 기본 직렬화는 자바끼리만 읽을 수 있으며 클래스 구조 변경과 신뢰할 수 없는 데이터 역직렬화에 취약해 언어 중립적인 JSON을 많이 씁니다. serialVersionUID를 고정하면 필드 추가 같은 호환 가능한 변경은 견디지만, 필드 타입 변경처럼 호환되지 않는 변경은 여전히 InvalidClassException 등으로 실패합니다. 일반 JSON에는 클래스 타입 정보가 없어서 Jackson에서 다형성 객체를 복원하려면 @JsonTypeInfo 같은 설정을 따로 해야 합니다. transient 필드는 직렬화 대상에서 빠지고 역직렬화 시 null이나 0 같은 기본값이 됩니다.",
+    "choiceExplanation": "직렬화는 객체를 저장·전송할 수 있는 바이트나 문자열로 바꾸는 것이고, 자바 기본 직렬화는 자바끼리만 읽을 수 있으며 클래스 구조 변경과 신뢰할 수 없는 데이터 역직렬화에 취약해 언어 중립적인 JSON을 많이 씁니다. serialVersionUID를 고정하면 필드 추가 같은 호환 가능한 변경은 견디지만, 필드 타입 변경처럼 호환되지 않는 변경은 여전히 InvalidClassException 등으로 실패합니다. 일반 JSON에는 클래스 타입 정보가 없어서 Jackson에서 다형성 객체를 복원하려면 @JsonTypeInfo 같은 설정을 따로 해야 하므로, 타입 정보를 담는다는 것은 JSON을 쓰는 이유가 아닙니다.",
     "modelAnswer": "직렬화는 메모리에 있는 객체를 파일이나 네트워크로 보낼 수 있도록 바이트 스트림이나 문자열 형태로 바꾸는 것이고, 역직렬화는 그 반대입니다. 자바 기본 직렬화는 Serializable을 구현하면 쓸 수 있지만, 자바 애플리케이션끼리만 읽을 수 있고, 클래스 필드가 바뀌면 serialVersionUID 불일치로 역직렬화가 깨지기 쉬우며, 신뢰할 수 없는 데이터를 역직렬화할 때 원격 코드 실행 같은 보안 취약점도 있습니다. 그래서 요즘은 언어와 무관하고 사람이 읽을 수 있는 JSON을 주로 쓰고, 스프링에서는 Jackson이 HTTP 메시지 컨버터로 자동 처리해 줍니다. 제 프로젝트에서도 REST API는 물론 Redis 같은 캐시에 객체를 저장할 때도 JSON 직렬화를 사용했습니다.",
     "keywordGroups": [
       [
@@ -1126,19 +1126,19 @@
         "correct": true
       },
       {
-        "text": "필드를 private final로 두고 setter를 없애면 클래스가 final이 아니어도 하위 클래스가 불변성을 깰 수 없으므로, 가변 필드만 방어적 복사하면 동기화 없이 공유된다",
+        "text": "필드를 private final로 두고 setter를 없애면 하위 클래스도 불변성을 못 깨니 클래스는 열어 두고, 가변 필드는 방어적 복사한다. 그러면 동기화 없이 안전하게 공유된다",
         "correct": false
       },
       {
-        "text": "필드를 private final로 두고 setter를 없애며 List 필드는 Collections.unmodifiableList로 감싸 두면, 생성자에 넘긴 원본 리스트를 밖에서 바꿔도 객체 안의 값은 그대로다",
+        "text": "클래스를 final로, 필드를 private final로 두고 setter를 없애며 가변 필드는 방어적 복사한다. 다만 덜 초기화된 값이 다른 스레드에 보일 수 있어 getter를 동기화한다",
         "correct": false
       },
       {
-        "text": "클래스와 필드를 final로 두고 setter를 없애며 가변 필드는 방어적 복사한다. 다만 불변 객체도 다른 스레드에 덜 초기화된 값이 보일 수 있어 getter에 synchronized를 붙인다",
+        "text": "필드를 private final로 두고 setter를 없애면 하위 클래스도 불변성을 못 깨니 클래스는 열어 둔다. 다만 덜 초기화된 값이 다른 스레드에 보일 수 있어 getter를 동기화한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "클래스를 final로, 필드를 private final로 두고 setter를 없애며, 가변 필드는 생성자와 getter에서 방어적 복사나 List.copyOf 같은 불변 컬렉션으로 다루면 상태가 바뀌지 않아 동기화 없이 공유할 수 있습니다. 클래스가 final이 아니면 하위 클래스가 메서드를 오버라이드하고 가변 상태를 추가해, 상위 타입으로 쓰는 쪽에서 값이 바뀌는 객체가 될 수 있습니다. Collections.unmodifiableList는 원본을 감싼 읽기 전용 뷰라서 원본 리스트가 바뀌면 그대로 따라 바뀌므로, 먼저 복사한 뒤 감싸거나 List.copyOf를 써야 합니다. final 필드는 생성자가 정상적으로 끝나면 다른 스레드에도 초기화된 값이 보이도록 자바 메모리 모델이 보장하므로 getter에 동기화를 걸 필요가 없습니다.",
+    "choiceExplanation": "클래스를 final로, 필드를 private final로 두고 setter를 없애며, 가변 필드는 생성자와 getter에서 방어적 복사나 List.copyOf 같은 불변 컬렉션으로 다루면 상태가 바뀌지 않아 동기화 없이 공유할 수 있습니다. 클래스가 final이 아니면 하위 클래스가 메서드를 오버라이드하고 가변 상태를 추가해, 상위 타입으로 쓰는 쪽에서 값이 바뀌는 객체가 될 수 있습니다. final 필드는 생성자가 정상적으로 끝나면 다른 스레드에도 초기화된 값이 보이도록 자바 메모리 모델이 보장하므로 getter를 동기화할 필요가 없습니다.",
     "modelAnswer": "불변 객체를 만들려면 클래스를 상속 못 하게 final로 하고, 모든 필드를 private final로 두고, setter 같은 상태 변경 메서드를 없앱니다. 여기서 많이 놓치는 게 List나 Date 같은 가변 객체를 필드로 가질 때인데, 생성자에서 받을 때와 getter로 내줄 때 방어적 복사를 하거나 List.copyOf 같은 불변 컬렉션으로 감싸야 진짜 불변이 됩니다. 장점은 상태가 바뀌지 않으니 여러 스레드가 동기화 없이 공유해도 안전하고, 객체를 어디에 넘겨도 바뀔 걱정이 없어 디버깅이 쉬우며, HashMap 키로도 안전하게 쓸 수 있다는 점입니다. 요즘은 record로 DTO를 만들면 대부분 해결되지만, record도 컴포넌트가 List면 compact 생성자에서 List.copyOf를 해 주는 식으로 처리했습니다.",
     "keywordGroups": [
       [
@@ -1183,19 +1183,19 @@
         "correct": true
       },
       {
-        "text": "javac가 소스를 바이트코드로 컴파일하고, 클래스 로더가 이를 올려 인터프리터로 실행하다가, JIT가 한 번 컴파일을 마치면 인터프리터는 프로세스가 끝날 때까지 꺼진다",
+        "text": "javac가 소스를 바이트코드로 컴파일하고, 클래스 로더가 시작 시 클래스를 전부 올리면 인터프리터로 실행하다가 자주 쓰는 코드는 JIT가 네이티브 코드로 바꾼다",
         "correct": false
       },
       {
-        "text": "javac가 소스를 바이트코드로 컴파일하고, 애플리케이션을 시작할 때 클래스 로더가 classpath의 클래스를 전부 한 번에 올린 뒤 인터프리터와 JIT로 실행한다",
+        "text": "javac가 소스를 바이트코드로 컴파일하고, 클래스 로더가 이를 메모리에 올리면 실행 엔진이 인터프리터로 실행하다가 JIT가 한 번 컴파일하면 인터프리터는 프로세스 끝까지 꺼진다",
         "correct": false
       },
       {
-        "text": "javac가 소스를 바이트코드로 컴파일하면서 자주 쓰일 메서드는 JIT가 미리 네이티브 코드로 바꿔 .class에 넣고, 나머지는 실행 엔진이 인터프리터로 실행한다",
+        "text": "javac가 소스를 바이트코드로 컴파일하고, 클래스 로더가 시작 시 클래스를 전부 올리면 인터프리터로 실행하다가 JIT가 한 번 컴파일을 마치면 인터프리터는 꺼진다",
         "correct": false
       }
     ],
-    "choiceExplanation": "javac의 결과물은 플랫폼 독립적인 바이트코드이고, 기계어로의 변환은 실행 시점에 JVM이 담당합니다. 클래스 로더는 시작할 때 모든 클래스를 올리지 않고 클래스가 처음 필요해질 때 로딩합니다. JIT는 실행 중에 자주 호출되는 핫스팟만 골라 컴파일해 메모리의 코드 캐시에 두며 .class 파일을 바꾸지 않습니다. JIT로 컴파일되지 않은 코드는 계속 인터프리터로 실행되고, 최적화 가정이 깨지면 컴파일된 코드를 버리고 인터프리터로 되돌아가기도 하므로 인터프리터가 꺼지지 않습니다.",
+    "choiceExplanation": "javac의 결과물은 플랫폼 독립적인 바이트코드이고, 기계어로의 변환은 실행 시점에 JVM이 담당합니다. 클래스 로더는 시작할 때 모든 클래스를 올리지 않고 클래스가 처음 필요해질 때 로딩합니다. JIT는 실행 중에 자주 호출되는 핫스팟만 골라 컴파일해 코드 캐시에 두며, 컴파일되지 않은 코드는 계속 인터프리터로 실행되고 최적화 가정이 깨지면 인터프리터로 되돌아가기도 하므로 인터프리터가 꺼지지 않습니다.",
     "modelAnswer": "자바는 컴파일과 인터프리트를 함께 쓰는 방식으로 실행됩니다. 먼저 javac가 .java 소스를 플랫폼에 독립적인 바이트코드인 .class 파일로 컴파일하고, 실행하면 JVM의 클래스 로더가 필요한 클래스를 로딩, 링크, 초기화해서 메서드 영역과 힙 같은 런타임 데이터 영역에 올립니다. 그다음 실행 엔진이 바이트코드를 인터프리터로 한 줄씩 해석해 바로 실행을 시작하고, 반복해서 호출되는 메서드나 루프는 JIT 컴파일러가 네이티브 코드로 컴파일해 캐시해 두고 재사용합니다. 그래서 같은 .class 파일이 OS와 상관없이 JVM만 있으면 돌아가고, 서버를 막 띄운 직후보다 어느 정도 트래픽을 받은 뒤에 응답이 빨라지는 워밍업 현상도 이 JIT 때문입니다.",
     "keywordGroups": [
       [
@@ -1240,19 +1240,19 @@
         "correct": true
       },
       {
-        "text": "String은 불변이라 바꿀 때마다 새 객체가 생기고, 가변인 둘 중 StringBuilder가 synchronized라 스레드 안전하지만 락 비용이 있어 단일 스레드에선 StringBuffer가 빠르다",
+        "text": "String은 불변이라 바꿀 때마다 새 객체가 생기고, 가변인 둘 중 StringBuilder가 synchronized라 스레드 안전하나 락 비용이 있어 단일 스레드에선 StringBuffer가 빠르다",
         "correct": false
       },
       {
-        "text": "String은 불변이라 바꿀 때마다 새 객체가 생기고, StringBuilder는 처음 정한 용량을 넘겨 append하면 예외가 나서 길이를 모를 때는 크기가 늘어나는 StringBuffer를 쓴다",
+        "text": "String도 += 하면 기존 객체 내부 배열을 고쳐 쓰고, 가변인 둘 중 StringBuffer는 synchronized라 스레드 안전하지만 락 비용이 있어 단일 스레드에선 StringBuilder가 빠르다",
         "correct": false
       },
       {
-        "text": "String은 불변이라 바꿀 때마다 새 객체가 생기고, StringBuffer는 synchronized라 여러 스레드가 length()로 확인한 뒤 append하는 복합 동작까지 하나로 묶어 보호한다",
+        "text": "String도 += 하면 기존 객체 내부 배열을 고쳐 쓰고, 가변인 둘 중 StringBuilder가 synchronized라 스레드 안전하지만 락 비용이 있어 단일 스레드에선 StringBuffer가 빠르다",
         "correct": false
       }
     ],
-    "choiceExplanation": "StringBuffer가 메서드마다 synchronized가 걸린 쪽이고 StringBuilder는 동기화가 없어 단일 스레드에서 더 가볍습니다. 둘 다 용량이 차면 내부 버퍼를 늘리므로 StringBuilder도 길이를 몰라도 쓸 수 있습니다. StringBuffer의 동기화는 메서드 하나 단위라서, length()로 확인한 뒤 append하는 것처럼 여러 호출을 묶은 동작은 원자적이지 않아 외부에서 따로 동기화해야 합니다.",
+    "choiceExplanation": "String은 불변이라 += 같은 연산은 기존 객체를 고치지 않고 새 String 객체를 만듭니다. StringBuilder와 StringBuffer는 내부 버퍼를 늘려 가며 이어 붙이는 가변 객체이고, 메서드마다 synchronized가 걸린 쪽은 StringBuffer입니다. StringBuilder는 동기화가 없어 단일 스레드에서 더 가볍기 때문에, 둘의 역할을 바꿔 말하면 틀립니다.",
     "modelAnswer": "String은 불변 객체라서 문자열을 바꾸면 기존 객체를 수정하는 게 아니라 새 객체가 만들어지고, StringBuilder와 StringBuffer는 내부 버퍼를 직접 늘려 가며 이어 붙이는 가변 객체입니다. 둘의 차이는 스레드 안전성인데, StringBuffer는 append 같은 메서드에 synchronized가 걸려 있어 여러 스레드가 같은 객체를 써도 안전하지만 매번 락을 잡는 비용이 있습니다. StringBuilder는 동기화가 없어서 단일 스레드에서는 성능이 더 좋고, 대부분의 문자열 조립은 메서드 안의 지역변수로 하기 때문에 다른 스레드와 공유될 일이 없습니다. 그래서 실무에서는 반복문에서 문자열을 조립할 때 거의 항상 StringBuilder를 쓰고, StringBuffer는 정말 하나의 버퍼를 여러 스레드가 공유해야 하는 드문 경우에만 고려합니다.",
     "keywordGroups": [
       [
@@ -1298,19 +1298,19 @@
         "correct": true
       },
       {
-        "text": "객체지향은 상태와 행동을 가진 객체들의 협력으로 프로그램을 구성하고, 캡슐화와 정보 은닉은 접근 제어자로 필드를 감추는 같은 개념의 두 이름이다",
+        "text": "객체지향은 상태와 행동을 가진 객체들의 협력으로 프로그램을 구성하는 방식이고, 캡슐화와 정보 은닉은 접근 제어자로 필드를 감추는 같은 개념이다",
         "correct": false
       },
       {
-        "text": "객체지향은 객체들의 협력으로 프로그램을 구성하고, 캡슐화는 데이터와 행동을 묶는 것, 정보 은닉은 private 필드에만 해당해 인터페이스로 구현을 감추는 것과는 다르다",
+        "text": "객체지향은 데이터만 담는 클래스와 처리 로직만 담은 서비스를 나눠 구성하고, 캡슐화는 데이터와 행동을 묶는 것, 정보 은닉은 구현을 감추는 것이다",
         "correct": false
       },
       {
-        "text": "객체지향은 데이터만 담는 클래스와 그 데이터를 처리하는 서비스 클래스를 나눠 구성하는 방식이고, 캡슐화는 데이터와 행동을 묶는 것, 정보 은닉은 구현을 감추는 것이다",
+        "text": "객체지향은 데이터만 담는 클래스와 처리 로직만 담은 서비스를 나눠 구성하고, 캡슐화와 정보 은닉은 필드를 감추는 같은 개념의 두 이름이다",
         "correct": false
       }
     ],
-    "choiceExplanation": "객체지향은 데이터와 그 데이터를 다루는 행동을 한 객체에 두고 객체들이 협력하게 하는 방식입니다. 데이터만 담은 클래스와 처리 로직만 담은 서비스로 나누는 것은 데이터와 함수를 분리하는 절차지향 구조에 가깝습니다. 캡슐화는 데이터와 행동을 하나의 단위로 묶는 것이고, 정보 은닉은 그 내부 구현을 외부에서 모르게 감추는 원칙이라 서로 다른 개념입니다. 정보 은닉은 private 필드뿐 아니라 인터페이스 뒤에 구현 클래스를 감추는 것처럼 설계 전반에 적용됩니다.",
+    "choiceExplanation": "객체지향은 데이터와 그 데이터를 다루는 행동을 한 객체에 두고 객체들이 협력하게 하는 방식입니다. 데이터만 담은 클래스와 처리 로직만 담은 서비스로 나누는 것은 데이터와 함수를 분리하는 절차지향 구조에 가깝습니다. 캡슐화는 데이터와 행동을 하나의 단위로 묶는 것이고, 정보 은닉은 그 내부 구현을 외부에서 모르게 감추는 원칙이라 같은 개념이 아닙니다. 정보 은닉은 private 필드뿐 아니라 인터페이스 뒤에 구현 클래스를 감추는 것처럼 설계 전반에 적용됩니다.",
     "modelAnswer": "객체지향 프로그래밍은 프로그램을 데이터와 행동을 함께 가진 객체들의 협력으로 바라보는 방식이고, 절차지향은 데이터와 그 데이터를 처리하는 함수를 분리해 순서대로 흐름을 짜는 방식입니다. 절차지향은 흐름이 단순할 때 직관적이지만 데이터 구조가 바뀌면 그걸 쓰는 함수들을 다 고쳐야 하는 반면, 객체지향은 책임을 객체에 나눠서 변경의 영향을 해당 객체 안에 가두는 데 유리합니다. 캡슐화는 데이터와 그 데이터를 다루는 메서드를 하나의 단위로 묶는 것이고, 정보 은닉은 그 내부 구현을 외부에서 모르게 감추는 것이라 캡슐화가 정보 은닉을 이루는 수단에 가깝습니다. 예를 들어 주문 엔티티에 status setter를 여는 대신 order.cancel() 메서드를 두면, 취소 규칙이 바뀌어도 호출하는 쪽 코드는 그대로 둘 수 있습니다.",
     "keywordGroups": [
       [
@@ -1355,19 +1355,19 @@
         "correct": true
       },
       {
-        "text": "클래스는 설계도, 객체는 힙에 만들어진 실체이고, 인스턴스는 그 객체를 가리키며 스택에 놓인 참조 변수를 따로 부르는 말이다",
+        "text": "클래스는 설계도, 객체는 그 설계도로 만든 실체이고, 인스턴스는 그 객체를 가리키며 스택에 놓인 참조 변수를 따로 부르는 말이다",
         "correct": false
       },
       {
-        "text": "클래스는 설계도이고, 객체는 클래스가 로딩되어 메서드 영역에 올라간 상태를, 인스턴스는 그 클래스로 new해 힙에 만든 실체를 말한다",
+        "text": "클래스는 설계도, 객체는 클래스가 로딩되어 메서드 영역에 올라간 상태이고, 인스턴스는 그 클래스로 new해 만든 실체를 관계를 강조해 부르는 말이다",
         "correct": false
       },
       {
-        "text": "클래스는 설계도, 객체는 그 설계도로 만든 실체이고, 인스턴스는 싱글톤처럼 클래스당 하나만 만들어진 객체를 특별히 구분해 부르는 말이다",
+        "text": "클래스는 설계도, 객체는 클래스가 로딩되어 메서드 영역에 올라간 상태이고, 인스턴스는 싱글톤처럼 클래스당 하나만 만들어진 객체를 부르는 말이다",
         "correct": false
       }
     ],
-    "choiceExplanation": "클래스는 틀이고 객체와 인스턴스는 그 틀로 new해서 힙에 만든 실체라는 점에서 같은 대상을 가리키지만, 인스턴스는 어느 클래스의 실체인지 관계를 강조하는 표현입니다. 객체를 가리키는 참조 변수는 인스턴스가 아니라 인스턴스의 주소를 담은 변수입니다. 클래스가 로딩되어 메서드 영역에 올라간 것은 클래스 정보이지 객체를 부르는 말이 아닙니다. 인스턴스는 개수와 상관없는 용어라 하나의 클래스로 여러 인스턴스를 만들 수 있고, 싱글톤은 인스턴스를 하나만 두는 설계 방식입니다.",
+    "choiceExplanation": "클래스는 틀이고 객체와 인스턴스는 그 틀로 new해서 힙에 만든 실체라는 점에서 같은 대상을 가리키지만, 인스턴스는 어느 클래스의 실체인지 관계를 강조하는 표현입니다. 클래스가 로딩되어 메서드 영역에 올라간 것은 클래스 정보이지 객체를 부르는 말이 아닙니다. 객체를 가리키는 참조 변수는 인스턴스가 아니라 인스턴스의 주소를 담은 변수입니다. 인스턴스는 개수와 상관없는 용어라 하나의 클래스로 여러 인스턴스를 만들 수 있고, 싱글톤은 인스턴스를 하나만 두는 설계 방식입니다.",
     "modelAnswer": "클래스는 객체를 만들기 위한 설계도로, 어떤 필드와 메서드를 가질지 정의만 해 둔 것입니다. 객체는 그 설계도를 바탕으로 new를 통해 실제로 메모리의 힙에 만들어진 실체이고, 인스턴스는 그 객체를 특정 클래스와의 관계로 부를 때 쓰는 말입니다. 그래서 예를 들어 Member member = new Member()라고 하면 member는 객체이면서 Member 클래스의 인스턴스라고 말합니다. 실무 대화에서는 객체와 인스턴스를 거의 같은 뜻으로 쓰지만, 스프링 빈을 설명할 때 이 빈은 싱글톤이라 인스턴스가 하나만 만들어진다처럼 어느 클래스로부터 몇 개가 만들어졌는지를 말할 때 인스턴스라는 표현을 주로 씁니다.",
     "keywordGroups": [
       [
@@ -1472,19 +1472,19 @@
         "correct": true
       },
       {
-        "text": "println은 락과 블로킹 I/O로 병목이 되어 SLF4J·Logback을 쓰고, log.debug(\"값=\" + obj)도 debug가 꺼져 있으면 문자열 연결을 건너뛴다",
-        "correct": false
-      },
-      {
-        "text": "println은 락을 잡고 블로킹 I/O로 써서 병목이 되고, Logback의 AsyncAppender로 바꾸면 큐가 가득 차거나 서버가 죽어도 로그가 하나도 유실되지 않는다",
+        "text": "println은 락을 잡고 블로킹 I/O로 콘솔에 써서 병목이 되고, Logback의 AsyncAppender로 바꾸면 큐가 가득 차거나 서버가 죽어도 로그가 유실되지 않는다",
         "correct": false
       },
       {
         "text": "println 자체는 락 없이 콘솔에 바로 쓰여 성능 문제는 없고, 로그 레벨·포맷·파일 롤링이 없어 SLF4J·Logback 같은 로깅 프레임워크를 쓴다",
         "correct": false
+      },
+      {
+        "text": "println 자체는 락 없이 콘솔에 바로 쓰여 병목이 되지 않고, SLF4J로 log.debug(\"값=\" + obj)처럼 써도 debug가 꺼져 있으면 문자열 연결을 건너뛴다",
+        "correct": false
       }
     ],
-    "choiceExplanation": "System.out.println은 PrintStream의 락(전통적으로 synchronized, 최신 JDK에선 내부 락 객체) 안에서 표준 출력에 바로 쓰기 때문에 동시 요청이 많으면 스레드가 서로 기다리게 됩니다. log.debug(\"값=\" + obj)처럼 쓰면 메서드를 호출하기 전에 인자의 문자열 연결이 먼저 실행되므로, 레벨이 꺼져 있을 때 비용을 아끼려면 log.debug(\"값={}\", obj) 같은 플레이스홀더를 씁니다. AsyncAppender는 기본 설정에서 큐가 80% 이상 차면 TRACE·DEBUG·INFO 이벤트를 버리고, 프로세스가 갑자기 죽으면 큐에 남은 로그도 잃을 수 있습니다.",
+    "choiceExplanation": "System.out.println은 PrintStream의 락(전통적으로 synchronized, 최신 JDK에선 내부 락 객체) 안에서 표준 출력에 바로 쓰기 때문에 동시 요청이 많으면 스레드가 서로 기다리게 되고, 로그 레벨·포맷·파일 롤링도 없어 SLF4J·Logback을 씁니다. 그래서 println에 락이 없어 성능 문제가 없다는 설명은 틀립니다. AsyncAppender는 기본 설정에서 큐가 80% 이상 차면 TRACE·DEBUG·INFO 이벤트를 버리고, 프로세스가 갑자기 죽으면 큐에 남은 로그도 잃을 수 있습니다. log.debug(\"값=\" + obj)처럼 쓰면 메서드를 호출하기 전에 인자의 문자열 연결이 먼저 실행되므로, 레벨이 꺼져 있을 때 비용을 아끼려면 log.debug(\"값={}\", obj) 같은 플레이스홀더를 씁니다.",
     "modelAnswer": "가장 큰 이유는 성능과 운영 기능입니다. System.out.println은 내부적으로 PrintStream 단위의 락을 잡고 콘솔에 블로킹 I/O로 쓰기 때문에, 요청이 몰리는 서버에서 여러 스레드가 출력할 때마다 서로 기다리게 되어 응답이 느려질 수 있습니다. 또 로그 레벨이 없어서 운영에서 디버그 출력만 끄는 게 불가능하고, 시간이나 스레드 이름 같은 정보, 파일 저장과 롤링, 외부 수집 연동도 직접 해야 합니다. 그래서 저는 SLF4J를 API로 쓰고 구현체로 Logback을 쓰는데, log.info(\"주문 생성 orderId={}\", id)처럼 플레이스홀더를 쓰면 해당 레벨이 꺼져 있을 때 문자열을 만드는 비용도 아낄 수 있습니다. 운영 환경은 프로파일별로 INFO 이상만 남기고, 요청 ID를 MDC에 넣어서 한 요청의 로그를 묶어 볼 수 있게 했습니다.",
     "keywordGroups": [
       [
@@ -1535,15 +1535,15 @@
         "correct": false
       },
       {
-        "text": "8은 람다·Stream·Optional을 도입했고, 10의 var로 지역 변수가 동적 타입이 되어 한 변수에 다른 타입 값도 넣을 수 있으며, 17·21 LTS를 거쳐 부트 3는 17 이상을 요구한다",
+        "text": "8은 람다·Stream·Optional·java.time을 도입했고, 17은 record·sealed 등을 갖춘 LTS, 21은 가상 스레드가 정식인 LTS이며, 스프링 부트 3는 자바 11 이상이면 실행된다",
         "correct": false
       },
       {
-        "text": "8은 람다·Stream·Optional·java.time을 도입했고, 17은 record·sealed 등을 갖춘 LTS, 21은 가상 스레드가 정식인 LTS이며, 스프링 부트 3는 자바 11 이상이면 실행된다",
+        "text": "8은 람다·Stream·Optional·java.time을 도입했고, 17은 record·sealed·텍스트 블록에 가상 스레드까지 정식으로 갖춘 LTS이며, 스프링 부트 3는 자바 11에서도 실행된다",
         "correct": false
       }
     ],
-    "choiceExplanation": "람다, Stream, Optional, java.time은 자바 8에서 도입되었습니다. 10의 var는 컴파일러가 초기값으로 타입을 추론할 뿐 정적 타입이라, 한 번 정해진 타입과 다른 값을 넣으면 컴파일 에러가 납니다. record는 16, sealed 클래스는 17에서 정식이 되었고 가상 스레드는 21에서 정식 기능이 되었습니다. 스프링 부트 3와 스프링 6는 자바 17을 최소 버전으로 요구하므로 버전 선택이 프레임워크 선택과 직결됩니다.",
+    "choiceExplanation": "람다, Stream, Optional, java.time은 자바 8에서 도입되었습니다. record는 16, sealed 클래스는 17에서 정식이 되었고, 가상 스레드는 17이 아니라 21에서 정식 기능이 되었습니다. 스프링 부트 3와 스프링 6는 자바 17을 최소 버전으로 요구하므로 자바 11에서는 실행되지 않고, 버전 선택이 프레임워크 선택과 직결됩니다.",
     "modelAnswer": "최근 프로젝트는 스프링 부트 3를 쓰기 위해 자바 17 이상, 그중에서도 21을 사용했습니다. 자바 8은 람다와 Stream, Optional, 그리고 Date를 대체하는 java.time이 들어오면서 코드 스타일이 크게 바뀐 버전이고, 이후 10에서 지역 변수 타입 추론 var가, 11에서 표준 HttpClient와 String의 isBlank나 strip 같은 편의 메서드가 생겼습니다. 그리고 12부터 16 사이에 switch 표현식(14), 텍스트 블록(15), record와 instanceof 패턴 매칭(16)이 차례로 정식이 되고 17에서 sealed 클래스까지 더해져 17 LTS에서 이 기능들을 모두 쓸 수 있게 되었는데, 저는 DTO를 record로 짧게 정의하고 AI에 보낼 긴 프롬프트를 텍스트 블록으로 관리한 게 가장 체감이 컸습니다. 21에서는 가상 스레드와 switch 패턴 매칭, 순서가 있는 컬렉션을 다루는 SequencedCollection이 들어왔고, 2025년에는 다음 LTS인 25도 나와서 업그레이드 시점에는 LTS 버전 위주로 검토합니다.",
     "keywordGroups": [
       [
@@ -1701,19 +1701,19 @@
         "correct": true
       },
       {
-        "text": "오토박싱은 new Integer를 호출해 매번 새 객체를 만들고, 127까지는 컴파일러가 상수로 바꿔 값 비교를 해서 true, 128부터는 참조 비교라 false가 된다",
+        "text": "오토박싱은 new Integer를 호출하는데 127까지는 컴파일러가 같은 상수 객체로 묶고 128은 새 객체를 만들어서, 참조를 비교하는 ==가 false가 된다",
         "correct": false
       },
       {
-        "text": "-128~127은 캐시된 같은 객체라 true지만, 같은 원리로 Integer a = 128과 int b = 128을 ==로 비교해도 참조 비교가 되어 false가 나온다",
+        "text": "오토박싱은 Integer.valueOf를 쓰는데 -128~127은 캐시된 같은 객체를 돌려주고, Integer 128과 int 128을 ==로 비교해도 참조 비교라 false가 된다",
         "correct": false
       },
       {
-        "text": "오토박싱은 Integer.valueOf를 쓰는데 캐시 범위는 -128~127로 고정이라 JVM 옵션으로도 못 바꾸고, 128은 새 객체라 ==가 false가 된다",
+        "text": "오토박싱은 new Integer를 호출하는데 127까지는 컴파일러가 같은 상수 객체로 묶고, Integer 128과 int 128을 ==로 비교해도 참조 비교라 false가 된다",
         "correct": false
       }
     ],
-    "choiceExplanation": "컴파일러는 Integer a = 127을 Integer.valueOf(127)로 바꾸고, valueOf는 -128~127 범위에서 캐시된 같은 객체를 돌려주지만 128은 새 객체를 만들기 때문에, 참조를 비교하는 ==가 false가 됩니다. 오토박싱은 new Integer가 아니라 valueOf를 쓰며, 127 이하도 값 비교가 아니라 같은 캐시 객체라서 true가 나오는 것입니다. Integer와 int를 ==로 비교하면 Integer가 언박싱되어 값 비교가 되므로 128이어도 true입니다. 캐시 상한은 -XX:AutoBoxCacheMax 옵션으로 늘릴 수 있습니다.",
+    "choiceExplanation": "컴파일러는 Integer a = 127을 Integer.valueOf(127)로 바꾸고, valueOf는 -128~127 범위에서 캐시된 같은 객체를 돌려주지만 128은 새 객체를 만들기 때문에, 참조를 비교하는 ==가 false가 됩니다. 오토박싱은 new Integer가 아니라 valueOf를 쓰며, 127 이하가 true인 것도 컴파일러가 상수로 묶거나 값 비교로 바꿔서가 아니라 valueOf가 같은 캐시 객체를 돌려주기 때문입니다. Integer와 int를 ==로 비교하면 Integer가 언박싱되어 값 비교가 되므로 128이어도 true입니다.",
     "modelAnswer": "컴파일러가 Integer a = 127을 Integer.valueOf(127)로 바꿔 주는데, valueOf는 자주 쓰이는 -128부터 127까지의 Integer 객체를 미리 캐시해 두고 같은 객체를 돌려줍니다. 그래서 127끼리는 같은 객체를 가리켜 ==가 true지만, 128은 캐시 범위 밖이라 매번 새 객체가 만들어지고 ==는 값이 아니라 참조를 비교하기 때문에 false가 됩니다. 결국 래퍼 타입은 값 비교를 할 때 반드시 equals를 쓰거나 int로 바꿔서 비교해야 합니다. 실무에서 비슷하게 겪을 수 있는 문제가 JPA 엔티티의 Long id를 ==로 비교하는 건데, 테스트 데이터의 id가 작을 때는 통과하다가 운영에서 id가 커지면 실패하는 버그가 생길 수 있습니다. 그리고 null인 Integer를 int로 언박싱하면 NullPointerException이 나기 때문에, DB에서 null일 수 있는 값을 기본형 필드로 받는 것도 주의합니다.",
     "keywordGroups": [
       [
@@ -1761,15 +1761,15 @@
         "correct": false
       },
       {
-        "text": "for-each는 내부적으로 Iterator를 쓰는데 순회 중 리스트를 직접 remove하면 modCount가 어긋나 예외가 나므로, 리스트를 Collections.synchronizedList로 감싼 뒤 순회한다",
+        "text": "for-each는 배열처럼 인덱스로 순회하는데 remove로 크기가 줄면 마지막 인덱스가 범위를 벗어나 예외가 나므로, removeIf나 Iterator.remove를 써서 순회 중에 지운다",
         "correct": false
       },
       {
-        "text": "for-each는 배열처럼 인덱스로 순회하는데 remove로 크기가 줄면 마지막 인덱스가 범위를 벗어나 예외가 나므로, removeIf나 Iterator.remove를 써서 순회 중에 지운다",
+        "text": "for-each는 배열처럼 인덱스로 순회하는데 remove로 크기가 줄면 마지막 인덱스가 범위를 벗어나 예외가 나므로, 리스트를 Collections.synchronizedList로 감싼 뒤 순회한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "for-each는 컴파일되면 Iterator를 쓰고, ArrayList는 구조가 바뀔 때마다 modCount를 올립니다. Iterator는 next 호출 때 처음 기억한 값과 비교해 다르면 ConcurrentModificationException을 던지는 fail-fast 방식이라 단일 스레드에서도 예외가 납니다. 인덱스 for문으로 앞에서부터 remove(i)를 하면 예외는 없지만 뒤 원소가 당겨져 바로 다음 원소를 건너뛰게 됩니다. synchronizedList는 다른 스레드의 접근을 막을 뿐 같은 스레드의 구조 변경 검사에는 영향을 주지 않습니다. removeIf나 Iterator.remove를 쓰면 됩니다.",
+    "choiceExplanation": "for-each는 컴파일되면 Iterator를 쓰고, ArrayList는 구조가 바뀔 때마다 modCount를 올립니다. Iterator는 next 호출 때 처음 기억한 값과 비교해 다르면 ConcurrentModificationException을 던지는 fail-fast 방식이라 단일 스레드에서도 예외가 나며, 인덱스가 범위를 벗어나서 나는 예외가 아닙니다. 인덱스 for문으로 앞에서부터 remove(i)를 하면 예외는 없지만 뒤 원소가 당겨져 바로 다음 원소를 건너뛰게 됩니다. synchronizedList는 다른 스레드의 접근을 막을 뿐 같은 스레드의 구조 변경 검사에는 영향을 주지 않습니다. removeIf나 Iterator.remove를 쓰면 됩니다.",
     "modelAnswer": "이름에 Concurrent가 들어가지만 단일 스레드에서도 순회 중에 컬렉션 구조를 바꾸면 발생합니다. for-each는 컴파일되면 Iterator를 쓰는데, ArrayList는 add나 remove가 일어날 때마다 modCount를 올리고 Iterator는 next를 호출할 때 처음 기억한 expectedModCount와 비교해서 다르면 바로 예외를 던지는 fail-fast 방식이기 때문입니다. 고치는 방법은 Iterator를 직접 받아 iterator.remove()를 쓰거나, 자바 8부터 있는 list.removeIf(조건)을 쓰거나, Stream filter로 새 리스트를 만드는 것인데 저는 보통 removeIf를 씁니다. 여러 스레드가 동시에 읽고 쓰는 상황이라면 읽기가 훨씬 많을 때는 CopyOnWriteArrayList처럼 순회 시점의 스냅샷을 쓰는 동시성 컬렉션을 고려합니다.",
     "keywordGroups": [
       [
@@ -1820,11 +1820,11 @@
         "correct": false
       },
       {
-        "text": "enum은 별도 타입이라 잘못된 값을 컴파일 시점에 막고 필드·메서드도 가지지만, 역직렬화된 상수는 원래 상수와 다른 객체가 되어 ==가 아닌 equals로 비교한다",
+        "text": "enum 상수는 컴파일 시 int 값으로 치환되어 int 매개변수 자리에도 넘길 수 있고, 상수마다 다른 동작은 enum 밖 서비스의 switch 문으로 나눠 구현한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "int 상수는 같은 int 타입이라 서로 다른 그룹의 값을 섞어도 컴파일러가 막지 못하지만, enum은 별도 클래스 타입이라 int 자리에 넘길 수 없고 정해진 상수만 들어갑니다. enum은 생성자, 필드, 메서드를 가질 수 있고 상수마다 몸체를 두어 추상 메서드를 다르게 구현할 수 있으므로 switch 없이도 상수별 동작을 둘 수 있습니다. enum 상수는 JVM 안에서 하나씩만 존재하도록 보장되고 역직렬화해도 같은 상수 객체로 복원되므로 ==로 비교해도 안전합니다.",
+    "choiceExplanation": "int 상수는 같은 int 타입이라 서로 다른 그룹의 값을 섞어도 컴파일러가 막지 못하지만, enum은 별도 클래스 타입이라 int로 치환되지 않고 int 자리에 넘길 수도 없으며 정해진 상수만 들어갑니다. enum은 생성자, 필드, 메서드를 가질 수 있고 상수마다 몸체를 두어 추상 메서드를 다르게 구현할 수 있으므로, 상수별 동작을 enum 밖 switch 문에 맡기지 않고 enum 안에 모을 수 있습니다.",
     "modelAnswer": "int 상수는 결국 같은 int라서 주문 상태 자리에 결제 수단 상수를 넣어도 컴파일러가 못 잡는데, enum은 각각 별도 타입이라 정해진 값 말고는 들어갈 수 없어서 타입 안전성이 생깁니다. 또 enum은 클래스라서 생성자와 필드, 메서드를 가질 수 있어서, 상수마다 표시 이름이나 코드값을 같이 두고 상수별로 다른 동작을 추상 메서드나 람다로 구현할 수 있습니다. 예를 들어 결제 수단별 수수료 계산 로직을 if-else로 서비스에 흩어 두는 대신 PaymentType enum이 각자 계산 함수를 갖게 했더니, 새 결제 수단이 추가될 때 enum 하나만 수정하면 되고 빠뜨린 분기도 없어졌습니다. JPA로 저장할 때는 상수 순서가 바뀌면 데이터 의미가 꼬이는 ORDINAL 대신 @Enumerated(EnumType.STRING)을 쓰고, enum끼리는 싱글톤이 보장되니 ==로 비교해도 안전합니다.",
     "keywordGroups": [
       [
@@ -1994,11 +1994,11 @@
         "correct": false
       },
       {
-        "text": "고정 풀은 크기·큐·거절 정책을 직접 정하고, CompletableFuture.get에 타임아웃을 주면 시간이 초과될 때 실행 중인 HTTP 호출 스레드도 함께 중단된다",
+        "text": "newFixedThreadPool은 큐가 스레드 수만큼으로 제한되어 그대로 쓰고, supplyAsync의 기본 실행기는 요청마다 새로 만드는 ForkJoinPool이라 블로킹 호출도 격리된다",
         "correct": false
       }
     ],
-    "choiceExplanation": "Executors.newFixedThreadPool은 무제한 LinkedBlockingQueue를 써서 작업이 계속 쌓일 수 있으므로 운영에서는 ThreadPoolExecutor로 크기, 큐, 거절 정책을 정합니다. supplyAsync는 Executor를 지정하지 않으면 새 풀을 만들지 않고 ForkJoinPool.commonPool을 쓰기 때문에, 블로킹 호출이 공용 풀을 막아 다른 작업까지 느려집니다. get(timeout)은 기다리는 쪽에 TimeoutException을 던질 뿐 실행 중인 작업을 멈추지 않으므로, 호출 자체에도 HTTP 클라이언트 타임아웃을 함께 걸어야 합니다.",
+    "choiceExplanation": "Executors.newFixedThreadPool은 무제한 LinkedBlockingQueue를 써서 작업이 거절되지 않고 계속 쌓일 수 있으므로, 운영에서는 ThreadPoolExecutor로 크기, 큐, 거절 정책을 정합니다. supplyAsync는 Executor를 지정하지 않으면 새 풀을 만들지 않고 ForkJoinPool.commonPool을 쓰기 때문에, 블로킹 호출이 공용 풀을 막아 다른 작업까지 느려집니다. 그래서 전용 Executor를 넘기고 orTimeout 등으로 타임아웃을 겁니다.",
     "modelAnswer": "ExecutorService는 스레드를 미리 만들어 재사용하는 스레드 풀 인터페이스인데, Executors.newFixedThreadPool은 작업 큐가 사실상 무제한이라 외부 API가 느려지면 작업이 계속 쌓여 메모리가 터질 수 있어서, 운영 코드에서는 ThreadPoolExecutor나 스프링의 ThreadPoolTaskExecutor로 코어 수, 최대 수, 큐 크기, 거절 정책을 명시합니다. Future는 get을 호출하면 결과가 나올 때까지 블로킹되고 조합이 어려운데, CompletableFuture는 thenApply, thenCombine, allOf 같은 메서드로 여러 비동기 결과를 조합하고 exceptionally나 handle로 예외를 처리할 수 있습니다. 주의할 점은 supplyAsync에 Executor를 안 넘기면 기본적으로 CPU 코어 수보다 하나 적은 크기의 공용 ForkJoinPool을 쓰는데, 거기서 HTTP 호출 같은 블로킹 작업을 하면 공용 풀이 막혀 다른 병렬 스트림까지 느려진다는 점입니다. 그래서 상품 정보, 리뷰, 추천을 동시에 조회하는 API에서 전용 Executor를 넘기고 orTimeout으로 각 호출에 타임아웃을 걸어, 하나가 느려도 전체 응답이 무한정 늦어지지 않게 했습니다.",
     "keywordGroups": [
       [
@@ -2057,11 +2057,11 @@
         "correct": false
       },
       {
-        "text": "세 메시지는 각각 힙, Metaspace, OS 스레드 한도 부족을 뜻하고, 캐시용 HashMap은 키를 밖에서 더 쓰지 않으면 GC가 엔트리를 정리해 누수는 리스너 미해제에서 주로 난다",
+        "text": "heap space는 객체가 최대 힙을 넘을 때, Metaspace는 힙의 Old 영역에 클래스 정보가 쌓일 때 나고, native thread는 힙이 부족할 때라 -Xmx를 늘려 대응한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "Java heap space는 살아 있는 객체가 -Xmx를 넘을 때, Metaspace는 클래스 메타데이터가 계속 늘 때, unable to create native thread는 OS의 스레드 수·메모리 한도에 걸릴 때 나며, GC Root에서 도달 가능한 참조가 남아 있으면 쓰지 않는 객체도 회수되지 않아 누수가 됩니다. Metaspace는 Java 8부터 힙이 아닌 네이티브 메모리에 있어 Old 영역과 무관하고 MaxMetaspaceSize로 제한합니다. native thread 오류는 힙이 아니라 OS 자원 문제라 -Xmx를 늘리면 오히려 스레드에 쓸 네이티브 메모리가 줄 수 있습니다. 키가 밖에서 안 쓰일 때 엔트리가 정리되는 것은 WeakHashMap의 동작이고, 일반 HashMap은 키와 값을 강하게 참조해 지우지 않으면 계속 남습니다.",
+    "choiceExplanation": "Java heap space는 살아 있는 객체가 -Xmx를 넘을 때, Metaspace는 클래스 메타데이터가 계속 늘 때, unable to create native thread는 OS의 스레드 수·메모리 한도에 걸릴 때 나며, GC Root에서 도달 가능한 참조가 남아 있으면 쓰지 않는 객체도 회수되지 않아 누수가 됩니다. Metaspace는 Java 8부터 힙이 아닌 네이티브 메모리에 있어 Old 영역과 무관하고 MaxMetaspaceSize로 제한합니다. native thread 오류는 힙이 아니라 OS 자원 문제라 -Xmx를 늘리면 오히려 스레드에 쓸 네이티브 메모리가 줄 수 있습니다.",
     "modelAnswer": "OOM은 어떤 메모리가 부족한지에 따라 메시지가 다르고 대응도 달라집니다. Java heap space는 살아 있는 객체가 -Xmx로 정한 힙을 넘었다는 뜻이라 누수나 대량 데이터 적재를 의심하고, GC overhead limit exceeded는 GC를 계속 돌려도 거의 회수가 안 되는 상태입니다. Metaspace는 Java 8부터 힙 밖의 네이티브 메모리에 클래스 메타데이터를 두는 영역이라 동적 프록시나 클래스 로더 누수로 클래스가 계속 생길 때 나고, unable to create native thread는 힙이 아니라 OS의 스레드 수나 메모리 한도에 걸린 것이라 스레드를 무제한으로 만드는 코드를 찾아야 합니다. 누수 패턴으로는 static Map을 캐시처럼 쓰면서 지우지 않는 경우, 스레드 풀에서 ThreadLocal을 remove하지 않는 경우, 리스너나 콜백을 등록만 하고 해제하지 않는 경우, 무제한 큐에 작업이 계속 쌓이는 경우가 대표적입니다. 그래서 캐시는 최대 크기와 만료가 있는 Caffeine 같은 라이브러리를 쓰고, 스레드 풀과 큐에는 항상 상한을 둡니다.",
     "keywordGroups": [
       [
@@ -2327,19 +2327,19 @@
         "correct": true
       },
       {
-        "text": "static 멤버는 스레드마다 하나씩 생겨 공유되고, main은 객체 없이 JVM이 호출해야 해서 static이다",
+        "text": "static 멤버는 스레드마다 따로 생겨 각 스레드가 자기 값을 쓰고, main은 객체 없이 JVM이 호출해야 해서 static이다",
         "correct": false
       },
       {
-        "text": "static 멤버는 하나만 생겨 공유되고, main을 static으로 두는 건 초기화 순서상 가장 먼저 실행되게 하려는 것이다",
+        "text": "static 멤버는 클래스에 하나만 생겨 공유되고, main을 static으로 두는 건 초기화 순서상 가장 먼저 실행되게 하려는 것이다",
         "correct": false
       },
       {
-        "text": "static 멤버는 클래스에 하나만 생겨 공유되고, main은 static이어도 같은 클래스의 인스턴스 메서드를 바로 부른다",
+        "text": "static 멤버는 스레드마다 따로 생겨 각 스레드가 자기 값을 쓰고, main을 static으로 두는 건 초기화 순서상 가장 먼저 실행되게 하려는 것이다",
         "correct": false
       }
     ],
-    "choiceExplanation": "static 멤버는 스레드와 상관없이 클래스 단위로 하나만 존재해 모든 인스턴스와 스레드가 공유하며, 스레드마다 따로 값을 두려면 ThreadLocal을 씁니다. main이 static인 이유는 실행 순서가 아니라 프로그램 시작 시점에 아직 객체가 없으니 JVM이 객체 없이 클래스 이름으로 호출할 수 있어야 하기 때문입니다. static 메서드에는 this가 없으므로 main 안에서 인스턴스 메서드를 쓰려면 먼저 객체를 만들어야 합니다.",
+    "choiceExplanation": "static 멤버는 스레드와 상관없이 클래스 단위로 하나만 존재해 모든 인스턴스와 스레드가 공유하며, 스레드마다 따로 값을 두려면 ThreadLocal을 씁니다. main이 static인 이유는 실행 순서가 아니라 프로그램 시작 시점에 아직 객체가 없으니 JVM이 객체 없이 클래스 이름으로 호출할 수 있어야 하기 때문입니다.",
     "modelAnswer": "static이 붙은 멤버는 객체가 아니라 클래스에 속해서, 클래스가 로딩될 때 메서드 영역에 하나만 만들어지고 모든 인스턴스가 그 하나를 공유합니다. 반대로 static이 없는 인스턴스 멤버는 객체를 만들 때마다 힙에 따로 생기기 때문에 객체마다 다른 값을 가집니다. main 메서드가 static인 이유는 프로그램이 시작될 때는 아직 어떤 객체도 없으니, JVM이 객체를 만들지 않고 클래스 이름만으로 바로 호출할 수 있어야 하기 때문입니다. 같은 이유로 static 메서드에는 this가 없어서 인스턴스 필드나 메서드를 직접 쓸 수 없습니다. 실무에서는 상태가 없는 유틸리티 메서드나 상수에만 static을 쓰고, 값이 바뀌는 static 필드는 여러 스레드가 공유하는 전역 상태가 되어 동시성 문제와 테스트하기 어려운 코드를 만들기 때문에 피합니다.",
     "keywordGroups": [
       [
@@ -2485,19 +2485,19 @@
         "correct": true
       },
       {
-        "text": "ExecutorService로 동시 호출한 뒤 latch.await() 대신 Thread.sleep(3000)으로 충분히 기다렸다가 검증하며, 테스트엔 트랜잭션을 걸지 않는다",
+        "text": "ExecutorService로 동시 호출 후 CountDownLatch로 모두 끝날 때까지 await하고 검증하며, countDown은 try 끝에 두고 테스트엔 트랜잭션을 걸지 않는다",
         "correct": false
       },
       {
-        "text": "ExecutorService로 동시 호출 후 CountDownLatch로 모두 끝날 때까지 await하고 검증하며, countDown은 try 블록 끝에 두고 테스트엔 트랜잭션을 걸지 않는다",
+        "text": "ExecutorService로 동시 호출 후 CountDownLatch로 모두 끝날 때까지 await하고 검증하며, countDown은 finally에 두고 테스트엔 @Transactional을 붙여 롤백한다",
         "correct": false
       },
       {
-        "text": "ExecutorService로 동시 호출 후 CountDownLatch로 기다려 검증하며, 테스트 메서드에 @Transactional을 붙여 각 스레드의 변경이 끝나면 롤백되게 정리한다",
+        "text": "ExecutorService로 동시 호출 후 CountDownLatch로 모두 끝날 때까지 await하고 검증하며, countDown은 try 끝에 두고 테스트엔 @Transactional을 붙여 롤백한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "ExecutorService로 여러 스레드에서 동시에 호출하고, CountDownLatch로 모든 작업이 끝날 때까지 await한 뒤 재고와 성공 건수를 검증합니다. Thread.sleep은 작업이 그 시간 안에 끝난다는 보장이 없어 환경에 따라 결과가 들쭉날쭉한 불안정한 테스트가 됩니다. countDown을 try 블록 마지막에 두면 중간에 예외가 났을 때 호출되지 않아 await가 영원히 기다리므로 finally에 둡니다. 테스트의 @Transactional은 테스트 스레드에만 묶여 다른 스레드와 공유되지 않아, 다른 스레드가 준비 데이터를 못 보거나 변경이 따로 커밋되는 등 결과가 왜곡됩니다.",
+    "choiceExplanation": "ExecutorService로 여러 스레드에서 동시에 호출하고, CountDownLatch로 모든 작업이 끝날 때까지 await한 뒤 재고와 성공 건수를 검증합니다. countDown을 try 블록 끝에 두면 중간에 예외가 났을 때 호출되지 않아 await가 영원히 기다리므로 finally에 둡니다. 테스트의 @Transactional은 테스트 스레드에만 묶여 다른 스레드와 공유되지 않아, 다른 스레드가 준비 데이터를 못 보거나 변경이 따로 커밋되는 등 결과가 왜곡되므로 롤백으로 정리할 수 없습니다.",
     "modelAnswer": "여러 스레드에서 같은 메서드를 동시에 호출해 경쟁 상태를 만들어야 해서, ExecutorService로 스레드 풀을 만들고 요청 수만큼 CountDownLatch를 초기화한 뒤 각 작업이 끝날 때 countDown을 호출하게 합니다. 메인 스레드는 await로 모든 작업이 끝날 때까지 기다렸다가 재고가 정확히 0인지, 성공 건수가 맞는지를 검증합니다. 흔한 실수는 await 없이 바로 검증해서 작업이 끝나기 전에 assert가 실행되는 것, 예외가 나면 countDown이 호출되지 않아 테스트가 영원히 멈추는 것인데, 그래서 countDown은 finally에 둡니다. 또 테스트 메서드에 @Transactional을 붙이면 트랜잭션이 테스트 스레드에만 묶여서 다른 스레드가 준비 데이터를 못 보거나 결과가 커밋되지 않아 엉뚱하게 실패하므로, 데이터는 별도로 저장하고 테스트 후에 직접 정리합니다. 이렇게 락이 없는 코드에서 실패하는 걸 먼저 확인한 뒤 비관적 락이나 분산 락을 적용해서 테스트가 통과하는지 비교했습니다.",
     "keywordGroups": [
       [
@@ -2538,19 +2538,19 @@
         "correct": true
       },
       {
-        "text": "JVM은 바이트코드 실행기, JRE는 JVM과 표준 라이브러리, JDK는 개발 도구를 더한 것인데, 11부터 JRE가 사라져 운영 서버에도 JDK 전체를 설치한다",
+        "text": "JVM은 바이트코드 실행기, JRE는 JVM과 표준 라이브러리, JDK는 개발 도구를 더한 것인데, 11부터 JRE가 사라져 서버에도 JDK를 설치한다",
         "correct": false
       },
       {
-        "text": "JVM은 OS와 무관한 하나의 바이너리라 어디서나 같은 파일로 돌고, JRE는 JVM과 표준 라이브러리, JDK는 개발 도구를 더한 것이다",
+        "text": "JVM은 바이트코드 실행기, JRE는 JVM에 javac 컴파일러까지 묶은 실행 환경, JDK는 여기에 디버거 등을 더한 것이고 실행만 하는 서버엔 런타임이면 된다",
         "correct": false
       },
       {
-        "text": "JVM은 바이트코드 실행기, JRE는 JVM에 javac 컴파일러까지 묶은 실행 환경이라 소스 빌드도 할 수 있고, JDK는 여기에 디버거 같은 도구를 더한 것이다",
+        "text": "JVM은 바이트코드 실행기, JRE는 JVM에 javac 컴파일러까지 묶은 실행 환경, JDK는 디버거 등을 더한 것인데, 11부터 운영 서버에도 JDK 전체를 설치한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "포함 관계는 JDK가 가장 크고 JRE, JVM 순이며, javac는 JDK에만 있는 개발 도구입니다. 바이트코드는 플랫폼 독립적이지만 JVM 자체는 OS와 CPU별로 따로 빌드된 프로그램입니다. 자바 11부터 오라클이 JRE를 따로 배포하지 않게 되었을 뿐, jlink로 필요한 모듈만 담은 런타임을 만들 수 있고 Temurin 같은 배포판은 JRE 이미지를 계속 제공하므로 이미 빌드된 jar를 실행하는 서버에는 런타임만 있으면 됩니다.",
+    "choiceExplanation": "포함 관계는 JDK가 가장 크고 JRE, JVM 순이며, javac 컴파일러는 JRE가 아니라 JDK에만 있는 개발 도구입니다. 자바 11부터 오라클이 JRE를 따로 배포하지 않게 되었을 뿐, jlink로 필요한 모듈만 담은 런타임을 만들 수 있고 Temurin 같은 배포판은 JRE 이미지를 계속 제공하므로, 이미 빌드된 jar를 실행하는 서버에는 JDK 전체가 아니라 런타임만 있으면 됩니다.",
     "modelAnswer": "JVM은 .class 바이트코드를 읽어서 OS에 맞게 실행해 주는 가상 머신이고, JRE는 이 JVM에 자바 표준 라이브러리를 더한 실행 환경이며, JDK는 JRE에 javac 컴파일러, 디버거, jcmd 같은 개발과 진단 도구를 더한 개발 키트입니다. 그래서 포함 관계는 JDK가 JRE를, JRE가 JVM을 포함하는 구조이고, 코드를 빌드할 때는 JDK가, 이미 빌드된 jar를 실행만 할 때는 런타임만 있으면 됩니다. 참고로 자바 11부터 오라클은 JRE를 따로 배포하지 않고 jlink로 필요한 모듈만 담은 런타임을 만들 수 있게 바꿨고, Temurin 같은 배포판은 여전히 JRE 이미지를 제공합니다. 실무에서는 Docker 멀티스테이지 빌드로 빌드 단계에서는 JDK를 쓰고 최종 이미지는 JRE 기반으로 만들어 크기를 줄이는데, 대신 운영 중 스레드 덤프 같은 진단이 필요할 때 도구가 없을 수 있다는 점도 고려합니다.",
     "keywordGroups": [
       [
@@ -2593,19 +2593,19 @@
         "correct": true
       },
       {
-        "text": "세 키워드 중 finally는 try에서 return하면 건너뛰는 블록이고, final은 재할당·재정의·상속을 막으며, finalize는 호출 시점이 불확실해 deprecated됐다",
+        "text": "final은 변수가 참조하는 객체의 내부 상태까지 고정하고, finally는 예외와 관계없이 실행되며, finalize를 대신하는 Cleaner는 GC 직후 실행 시점이 보장된다",
         "correct": false
       },
       {
-        "text": "final은 재할당과 오버라이딩, 상속을 막는 키워드, finally는 예외가 나든 말든 도는 블록이고, finalize 대신 쓰는 Cleaner는 GC 직후 정리 시점을 보장한다",
+        "text": "final은 재할당·오버라이딩·상속을 막고, finally는 try에서 return하면 건너뛰며, finalize를 대신하는 Cleaner는 GC 직후 실행 시점이 보장된다",
         "correct": false
       },
       {
-        "text": "final 변수는 참조하는 객체의 내부 상태까지 고정하고, finally는 예외가 나도 실행되며, finalize는 GC가 언제 부를지 몰라 Java 9에서 deprecated됐다",
+        "text": "final은 변수가 참조하는 객체의 내부 상태까지 고정하고, finally는 try에서 return하면 건너뛰며, finalize는 호출 시점이 보장되지 않아 deprecated되었다",
         "correct": false
       }
     ],
-    "choiceExplanation": "finally는 try에서 return하거나 catch에서 예외를 다시 던져도 실행되며, System.exit처럼 JVM이 종료되는 경우에만 실행되지 않습니다. final 변수는 재할당만 막을 뿐 객체 내부 상태 변경은 막지 않습니다. finalize는 GC가 언제 돌지 모르므로 호출 시점이 보장되지 않아 Java 9에서 deprecated, Java 18의 JEP 421에서 제거 예정으로 지정되었습니다. 대안인 Cleaner도 GC가 객체를 수거할 때에 의존하므로 실행 시점이 보장되지 않아, 자원 정리는 try-with-resources를 기본으로 하고 Cleaner는 안전망으로만 씁니다.",
+    "choiceExplanation": "final은 변수의 재할당, 메서드 오버라이딩, 클래스 상속을 막지만, final 변수는 참조만 고정할 뿐 객체 내부 상태 변경은 막지 않습니다. finally는 try에서 return하거나 catch에서 예외를 다시 던져도 실행되며, System.exit처럼 JVM이 종료되는 경우에만 실행되지 않습니다. finalize는 GC가 언제 돌지 모르므로 호출 시점이 보장되지 않아 Java 9에서 deprecated, Java 18의 JEP 421에서 제거 예정으로 지정되었습니다. 대안인 Cleaner도 GC가 객체를 수거할 때에 의존하므로 실행 시점이 보장되지 않아, 자원 정리는 try-with-resources를 기본으로 하고 Cleaner는 안전망으로만 씁니다.",
     "modelAnswer": "세 개는 이름만 비슷하고 역할이 전혀 다릅니다. final은 변수에 붙이면 재할당을, 메서드에 붙이면 오버라이딩을, 클래스에 붙이면 상속을 막는 키워드인데, final 리스트도 원소 추가는 가능하듯 참조만 고정할 뿐 객체 내부까지 불변으로 만들지는 않습니다. finally는 try 블록에서 예외가 나든 안 나든 실행되는 블록이라 자원 해제나 락 해제에 쓰고, System.exit처럼 JVM 자체가 종료되는 경우가 아니면 실행됩니다. finalize는 Object의 메서드로 GC가 객체를 수거하기 전에 호출되던 것인데, GC가 언제 돌지 몰라 호출 시점이 보장되지 않고 성능 저하나 보안 문제도 있어서 Java 9에서 deprecated되었고 Java 18의 JEP 421에서 제거 예정으로 지정되었습니다. 그래서 자원 정리는 try-with-resources를 기본으로 하고, 네이티브 자원처럼 꼭 안전망이 필요할 때만 Cleaner를 씁니다.",
     "keywordGroups": [
       [
@@ -2649,7 +2649,7 @@
         "correct": true
       },
       {
-        "text": "GC 로그에서 Young GC는 애플리케이션을 멈추지 않으니 Full GC 시점만 지연과 비교하고, 균형이면 G1을, 짧은 정지가 중요하면 ZGC를 고른다",
+        "text": "G1의 Young GC는 애플리케이션과 동시에 돌아가니 Full GC 시점만 지연과 비교하고, 균형이 필요하면 G1을, 큰 힙에서 짧은 정지가 중요하면 ZGC를 쓴다",
         "correct": false
       },
       {
@@ -2657,11 +2657,11 @@
         "correct": false
       },
       {
-        "text": "힙을 키우면 GC 횟수가 줄어 정지 시간도 줄어드니, 지연이 튀면 로그를 보기 전에 -Xmx부터 늘리고 G1과 ZGC는 그다음에 비교한다",
+        "text": "G1의 Young GC는 애플리케이션과 동시에 돌아가니 Full GC 시점만 지연과 비교하고, ZGC는 지원 힙이 작아 큰 힙에선 G1을, 작은 힙에선 ZGC를 쓴다",
         "correct": false
       }
     ],
-    "choiceExplanation": "먼저 GC 로그나 jvm.gc.pause 같은 메트릭으로 Stop-the-world 정지가 응답 지연 시점과 겹치는지 확인하고, 균형이 필요하면 기본 GC인 G1을, 큰 힙에서도 짧은 정지가 중요하면 ZGC를 부하 테스트로 비교합니다. Young GC(Minor GC)도 대부분의 GC에서 애플리케이션 스레드를 멈추는 Stop-the-world 작업이라 지연 원인이 될 수 있습니다. ZGC는 테라바이트급 큰 힙에서도 짧은 정지를 유지하는 것을 목표로 설계되어 힙 크기가 작다는 제약은 맞지 않습니다. 힙을 무작정 키우면 GC 빈도는 줄어도 한 번의 정지가 길어질 수 있어, 원인 확인 없이 -Xmx부터 늘리는 것은 순서가 거꾸로입니다.",
+    "choiceExplanation": "먼저 GC 로그나 jvm.gc.pause 같은 메트릭으로 Stop-the-world 정지가 응답 지연 시점과 겹치는지 확인하고, 균형이 필요하면 기본 GC인 G1을, 큰 힙에서도 짧은 정지가 중요하면 ZGC를 부하 테스트로 비교합니다. Young GC(Minor GC)도 대부분의 GC에서 애플리케이션 스레드를 멈추는 Stop-the-world 작업이라 Full GC만 볼 것이 아니라 함께 지연 원인으로 확인해야 합니다. ZGC는 테라바이트급 큰 힙에서도 짧은 정지를 유지하는 것을 목표로 설계되어 힙 크기가 작다는 제약은 맞지 않습니다.",
     "modelAnswer": "먼저 -Xlog:gc* 옵션으로 남긴 GC 로그나 Micrometer의 jvm.gc.pause 같은 메트릭을 보고, 응답 시간이 튄 시점과 Stop-the-world 정지가 길었던 시점이 겹치는지 확인합니다. 겹친다면 Full GC가 일어났는지, Old 영역이 계속 차오르는지를 보고, 메모리 누수나 큰 객체를 한 번에 만드는 코드가 있는지부터 의심합니다. GC 선택은 Java 9부터 서버급 환경의 기본인 G1이 처리량과 정지 시간의 균형을 목표로 해서 대부분의 서비스에 무난하고, ZGC는 힙이 커도 정지 시간을 매우 짧게 유지하는 걸 목표로 대부분의 작업을 애플리케이션과 동시에 처리하는 대신 CPU를 더 쓰는 경향이 있습니다. 참고로 세대별 ZGC는 Java 21에서 JEP 439로 옵션으로 들어왔고, Java 23(JEP 474)에서 ZGC의 기본 모드가 되었으며 Java 24(JEP 490)에서는 비세대 모드가 제거되었습니다. 그래서 저는 GC를 바꾸기 전에 원인 코드부터 확인하고, 그래도 지연 요구사항을 못 맞출 때 부하 테스트로 G1과 ZGC의 지연 분포와 처리량을 비교해서 고르겠습니다.",
     "keywordGroups": [
       [
@@ -2866,19 +2866,19 @@
         "correct": true
       },
       {
-        "text": "OS 독립 실행과 GC를 얻는 대신 시작이 느리고, GraalVM 네이티브 이미지로 빌드해도 JIT가 동작해 워밍업 뒤에 성능이 더 오른다",
+        "text": "OS 독립 실행과 GC를 얻고 JIT가 시작 때 전체를 컴파일해 워밍업이 생략되는 대신 시작 시간과 메모리가 단점이며, 코틀린 같은 언어도 JVM에서 실행된다",
         "correct": false
       },
       {
-        "text": "OS 독립 실행, GC, JIT 최적화가 장점이고, 코틀린도 JVM에서 돌지만 바이트코드 형식이 달라 자바 라이브러리를 호출하려면 JNI를 거쳐야 한다",
+        "text": "OS 독립 실행, GC, JIT 최적화를 얻는 대신 시작 시간과 워밍업, 메모리가 단점이고, 코틀린은 바이트코드 형식이 달라 자바 라이브러리를 JNI로 호출한다",
         "correct": false
       },
       {
-        "text": "JIT는 시작 시 바이트코드 전체를 기계어로 한 번에 컴파일해 두는 방식이라, 시작 시간은 길지만 워밍업 구간 없이 처음부터 최고 성능이 난다",
+        "text": "OS 독립 실행과 GC를 얻고 JIT가 시작 때 전체를 컴파일해 워밍업이 생략되는 대신 시작 시간이 단점이며, 코틀린은 자바 라이브러리를 JNI로 호출한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "JVM은 같은 바이트코드를 OS와 상관없이 실행하고 GC와 JIT 최적화를 제공하는 대신, 시작 시간과 워밍업 구간, 런타임 메모리가 단점이며, 코틀린·스칼라처럼 바이트코드로 컴파일되는 언어도 같은 JVM에서 실행됩니다. GraalVM 네이티브 이미지는 빌드할 때 미리 기계어로 컴파일(AOT)해 JIT 없이 실행되므로 시작은 빠르지만 실행 중 프로파일 기반 최적화는 받지 않습니다. 코틀린은 같은 형식의 JVM 바이트코드로 컴파일되어 자바 라이브러리를 JNI 없이 직접 호출합니다. JIT는 실행 중 자주 쓰이는 코드를 골라 컴파일하는 방식이라 워밍업 구간이 생기며, 시작 시 전체를 컴파일하는 것은 AOT입니다.",
+    "choiceExplanation": "JVM은 같은 바이트코드를 OS와 상관없이 실행하고 GC와 JIT 최적화를 제공하는 대신, 시작 시간과 워밍업 구간, 런타임 메모리가 단점이며, 코틀린·스칼라처럼 바이트코드로 컴파일되는 언어도 같은 JVM에서 실행됩니다. JIT는 실행 중 자주 쓰이는 코드를 골라 컴파일하는 방식이라 워밍업 구간이 생기며, 시작 시 전체를 미리 컴파일하는 것은 AOT입니다. 코틀린은 같은 형식의 JVM 바이트코드로 컴파일되어 자바 라이브러리를 JNI 없이 직접 호출합니다.",
     "modelAnswer": "JVM 위에서 돌리면 같은 바이트코드를 OS와 상관없이 실행할 수 있고, GC가 메모리를 관리해 주며, JIT 컴파일러가 실제로 자주 실행되는 코드를 실행 중에 프로파일링해서 최적화해 준다는 장점이 있습니다. 대신 JVM을 띄우고 클래스를 로딩하는 시작 시간과 JIT가 최적화되기 전의 워밍업 구간이 있고, 런타임 자체가 쓰는 메모리도 있어서 서버리스나 짧게 떴다 내려가는 작업에서는 불리합니다. JVM은 자바 소스가 아니라 바이트코드를 실행하기 때문에 코틀린, 스칼라, 그루비처럼 바이트코드로 컴파일되는 언어도 같은 JVM에서 돌고 자바 라이브러리를 그대로 씁니다. 반대로 시작 시간이 중요하면 GraalVM 네이티브 이미지로 미리 기계어로 컴파일할 수 있고 스프링 부트 3도 이를 지원하지만, 리플렉션이나 동적 프록시에 추가 설정이 필요하고 빌드가 오래 걸리는 트레이드오프가 있습니다.",
     "keywordGroups": [
       [
@@ -3140,15 +3140,15 @@
         "correct": false
       },
       {
-        "text": "==는 참조를 비교하는데 리터럴도 쓸 때마다 새 객체라 \"abc\"끼리도 false다",
+        "text": "==는 같은 객체인지(참조)를, String의 equals는 intern한 String Pool 참조가 같은지를 비교한다",
         "correct": false
       },
       {
-        "text": "==도 내용을 비교하지만 null이 섞이면 예외가 나서 equals를 쓴다",
+        "text": "==는 해시코드가 같은지를, String의 equals는 intern한 String Pool 참조가 같은지를 비교한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "==는 참조형에서 두 참조가 같은 객체를 가리키는지 비교하고, String의 equals는 내용을 비교하도록 재정의되어 있습니다. 해시코드는 다른 문자열끼리도 같을 수 있어 ==의 비교 기준이 아닙니다. 리터럴은 String Pool의 같은 객체를 재사용하므로 \"abc\"끼리는 ==도 true지만, new String이나 실행 중에 만들어진 문자열은 별도 객체라 false가 됩니다. ==는 null과 비교해도 예외가 나지 않고, null인 변수에서 equals를 호출하면 NullPointerException이 나므로 \"ADMIN\".equals(role)이나 Objects.equals를 씁니다.",
+    "choiceExplanation": "==는 참조형에서 두 참조가 같은 객체를 가리키는지 비교하고, String의 equals는 내용을 비교하도록 재정의되어 있습니다. 해시코드는 다른 문자열끼리도 같을 수 있어 ==의 비교 기준이 아닙니다. String의 equals는 intern으로 풀의 참조를 찾는 방식이 아니라 길이와 문자를 차례로 직접 비교하므로, 실행 중에 만든 문자열도 내용이 같으면 true입니다.",
     "modelAnswer": "==는 두 참조가 같은 객체를 가리키는지 비교하고, String의 equals는 문자 내용이 같은지 비교하기 때문에 문자열 비교에는 equals를 써야 합니다. 리터럴 \"abc\"끼리는 String Pool의 같은 객체를 써서 ==도 true가 나오지만, new String(\"abc\")이나 요청 파라미터처럼 실행 중에 만들어진 문자열은 별도 객체라 내용이 같아도 ==가 false입니다. 실무에서는 \"ADMIN\".equals(role)처럼 상수 쪽에서 equals를 호출하는데, role이 null이어도 NullPointerException이 나지 않기 때문입니다. 양쪽 다 null일 수 있으면 Objects.equals(a, b)를 씁니다.",
     "keywordGroups": [
       [
@@ -3241,19 +3241,19 @@
         "correct": true
       },
       {
-        "text": "기본형은 값을 담고 null이 안 되며, null인 Integer를 int에 대입하면 기본값 0으로 바뀌어 담긴다",
+        "text": "기본형은 값을 담고, null인 Integer를 int에 넣으면 0이 되며, 래퍼는 객체라 null이 되고 제네릭에 담는다",
         "correct": false
       },
       {
-        "text": "래퍼는 객체라 null이 될 수 있고, Java 17부터는 List<int>처럼 기본형도 제네릭 타입 인자로 쓸 수 있다",
+        "text": "기본형은 값을 담고 null이 안 되며, 래퍼는 객체라 null이 되고, 17부터 List<int>도 쓸 수 있다",
         "correct": false
       },
       {
-        "text": "래퍼는 기본형을 감싼 객체이고, Integer끼리 ==로 비교하면 자동 언박싱되어 값 비교가 된다",
+        "text": "기본형은 값을 담고, null인 Integer를 int에 넣으면 0이 되며, 17부터 List<int>도 쓸 수 있다",
         "correct": false
       }
     ],
-    "choiceExplanation": "기본형(int, long, boolean 등 8가지)은 값 자체를 담고 null이 될 수 없으며, 래퍼 클래스는 객체라 null이 가능하고 제네릭은 객체 타입만 받으므로 컬렉션에는 래퍼를 씁니다. null인 Integer를 int에 대입하면 언박싱 과정에서 0이 아니라 NullPointerException이 납니다. Java 17에서도 제네릭 타입 인자로 기본형을 쓸 수 없어 List<Integer>처럼 래퍼를 써야 합니다. 래퍼끼리 ==를 쓰면 언박싱하지 않고 참조를 비교하므로 값 비교는 equals로 합니다.",
+    "choiceExplanation": "기본형(int, long, boolean 등 8가지)은 값 자체를 담고 null이 될 수 없으며, 래퍼 클래스는 객체라 null이 가능하고 제네릭은 객체 타입만 받으므로 컬렉션에는 래퍼를 씁니다. null인 Integer를 int에 대입하면 언박싱 과정에서 0이 아니라 NullPointerException이 납니다. Java 17에서도 제네릭 타입 인자로 기본형을 쓸 수 없어 List<Integer>처럼 래퍼를 써야 합니다.",
     "modelAnswer": "자바에는 int, long, double, boolean 등 8가지 기본형이 있고, 기본형은 값 자체를 담으며 null이 될 수 없습니다. Integer, Long 같은 래퍼 클래스는 기본형을 감싼 객체라 null을 가질 수 있고, 제네릭은 객체만 받기 때문에 List<Integer>처럼 컬렉션에는 래퍼를 써야 합니다. 둘 사이는 컴파일러가 오토박싱과 언박싱으로 자동 변환해 주지만, null인 Integer를 int로 언박싱하면 NullPointerException이 납니다. 그래서 계산용 지역 변수는 기본형을 쓰고, DB 컬럼처럼 값이 비어 있을 수 있는 DTO나 엔티티 필드는 Long, Integer 같은 래퍼를 씁니다.",
     "keywordGroups": [
       [
@@ -3449,19 +3449,19 @@
         "correct": true
       },
       {
-        "text": "filter는 조건에 맞는 요소만 남기고, map은 요소 하나를 여러 개로 펼치며, collect는 모은다",
+        "text": "filter는 조건에 맞는 요소만 남기고, map은 요소 하나를 여러 개로 펼치며, collect는 결과를 모은다",
         "correct": false
       },
       {
-        "text": "filter로 걸러 map으로 바꾼 뒤, 짧게 toList()로 모으면 add가 되는 ArrayList를 돌려받는다",
+        "text": "filter는 안 맞는 요소를 원본에서 지우고, map은 요소를 변환하며, collect는 결과를 모은다",
         "correct": false
       },
       {
-        "text": "filter는 조건에 맞지 않는 요소를 원본 리스트에서 지우고, map은 요소를 바꾸고, collect는 결과를 모은다",
+        "text": "filter는 안 맞는 요소를 원본에서 지우고, map은 요소 하나를 여러 개로 펼치며, collect는 결과를 모은다",
         "correct": false
       }
     ],
-    "choiceExplanation": "filter는 조건(Predicate)에 맞는 요소만 통과시키고, map은 요소를 1:1로 변환합니다. 요소 하나를 여러 요소로 펼치는 것은 flatMap입니다. Stream은 원본 컬렉션을 바꾸지 않고 새 결과를 만들며, collect 같은 최종 연산을 해야 실제로 실행됩니다. Java 16의 Stream.toList()는 수정할 수 없는 리스트를 돌려주므로 add를 하면 UnsupportedOperationException이 납니다.",
+    "choiceExplanation": "filter는 조건(Predicate)에 맞는 요소만 통과시키고, map은 요소를 1:1로 변환하며, collect는 결과를 컬렉션으로 모읍니다. 요소 하나를 여러 요소로 펼치는 것은 flatMap입니다. Stream은 원본 컬렉션을 바꾸지 않고 새 결과를 만들므로 filter가 원본에서 요소를 지우지 않으며, collect 같은 최종 연산을 해야 실제로 실행됩니다.",
     "modelAnswer": "users.stream().filter(u -> u.isActive()).map(User::getName).collect(Collectors.toList())처럼 씁니다. filter는 조건에 맞는 요소만 남기고, map은 각 요소를 다른 값으로 바꾸고, collect는 최종 결과를 리스트 같은 컬렉션으로 모읍니다. Stream은 원본 리스트를 바꾸지 않고 새 결과를 만들며, Java 16부터는 collect 대신 toList()로 더 짧게 쓸 수 있습니다. 실무에서는 엔티티 목록을 DTO 목록으로 바꿀 때 map을 가장 많이 썼습니다.",
     "keywordGroups": [
       [
@@ -3603,7 +3603,7 @@
         "correct": true
       },
       {
-        "text": "기본 생성자는 생성자가 없을 때 생기고, this()와 super()는 한 생성자에서 함께 호출 가능",
+        "text": "생성자가 없을 때만 기본 생성자가 생기며 this()와 super()는 한 생성자에서 함께 호출 가능",
         "correct": false
       },
       {
@@ -3611,11 +3611,11 @@
         "correct": false
       },
       {
-        "text": "기본 생성자는 생성자가 없을 때 생기고, super()를 생략하면 부모 생성자는 실행 안 됨",
+        "text": "매개변수 있는 생성자만 있어도 기본 생성자가 생기며 this()와 super()는 함께 호출 가능",
         "correct": false
       }
     ],
-    "choiceExplanation": "기본 생성자는 생성자를 하나도 정의하지 않았을 때만 자동 추가되고, 매개변수 있는 생성자를 하나라도 만들면 생기지 않습니다. 한 생성자에서 다른 생성자를 명시적으로 부르는 것은 this()나 super() 중 하나만 할 수 있습니다. 자식 객체를 만들면 부모 생성자가 먼저 실행되며, super()를 쓰지 않으면 컴파일러가 super()를 넣어 줍니다.",
+    "choiceExplanation": "기본 생성자는 생성자를 하나도 정의하지 않았을 때만 자동 추가되고, 매개변수 있는 생성자를 하나라도 만들면 생기지 않습니다. this()는 같은 클래스의 다른 생성자를, super()는 부모 생성자를 호출하는데, 둘 다 생성자의 첫 문장이어야 해서 한 생성자에서 둘 중 하나만 명시적으로 부를 수 있습니다.",
     "modelAnswer": "생성자는 new로 객체를 만들 때 호출되어 필드를 초기화하는 특별한 메서드로, 클래스 이름과 같고 반환 타입이 없습니다. 생성자를 하나도 정의하지 않으면 컴파일러가 매개변수 없는 기본 생성자를 넣어 주지만, 매개변수 있는 생성자를 하나라도 만들면 기본 생성자는 자동으로 생기지 않습니다. this()는 같은 클래스의 다른 생성자를 호출해 중복을 줄이고, super()는 부모 생성자를 호출하는데, 직접 쓰지 않으면 컴파일러가 super()를 넣어서 부모가 먼저 초기화됩니다. 실무에서 JPA 엔티티에 매개변수 있는 생성자만 만들었다가 기본 생성자가 없어 에러가 난 경우가 있어서, @NoArgsConstructor(access = PROTECTED)를 붙여 해결했습니다.",
     "keywordGroups": [
       [
@@ -3654,19 +3654,19 @@
         "correct": true
       },
       {
-        "text": "배열은 크기가 고정되고 length로 구하며, ArrayList는 크기가 늘고 int도 박싱 없이 그대로 담는다",
-        "correct": false
-      },
-      {
         "text": "배열은 크기가 고정되고 기본형도 담으며 length()로, ArrayList는 크기가 늘고 size()로 구한다",
         "correct": false
       },
       {
-        "text": "배열은 length로 길이를 구하고, ArrayList는 add할 때마다 한 칸 큰 새 배열로 복사해 늘린다",
+        "text": "배열은 크기가 고정되고 기본형도 담으며 length로, ArrayList는 add마다 한 칸 큰 배열로 옮기고 size()로 구한다",
+        "correct": false
+      },
+      {
+        "text": "배열은 크기가 고정되고 기본형도 담으며 length()로, ArrayList는 add마다 한 칸 큰 배열로 옮기고 size()로 구한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "배열은 생성 시 크기가 고정되고 int[]처럼 기본형을 직접 담을 수 있으며, 메서드가 아닌 length 필드로 길이를 얻습니다. 문자열 길이가 length() 메서드입니다. ArrayList는 제네릭 컬렉션이라 객체만 담으므로 int는 Integer로 박싱되고, size()로 개수를 얻습니다. 내부 배열이 꽉 찼을 때만 약 1.5배 큰 배열로 옮겨 늘리므로 add마다 복사하지 않습니다.",
+    "choiceExplanation": "배열은 생성 시 크기가 고정되고 int[]처럼 기본형을 직접 담을 수 있으며, 메서드가 아닌 length 필드로 길이를 얻습니다. length() 메서드는 문자열의 길이를 구할 때 씁니다. ArrayList는 size()로 개수를 얻고, 내부 배열이 꽉 찼을 때만 약 1.5배 큰 배열로 옮겨 늘리므로 add마다 복사하지 않습니다.",
     "modelAnswer": "배열은 생성할 때 크기가 고정되고 int[]처럼 기본형을 바로 담을 수 있으며, 길이는 length 필드로 구합니다. ArrayList는 내부적으로 배열을 쓰지만 공간이 차면 더 큰 배열로 복사해 자동으로 크기를 늘려 주고, 제네릭 컬렉션이라 객체만 담기 때문에 int는 Integer로 박싱되어 들어가며, 개수는 size()로 구합니다. 참고로 문자열 길이는 length() 메서드라서 배열은 length, 문자열은 length(), 컬렉션은 size()로 구분해 기억하면 됩니다. 실무에서는 개수가 정해지지 않는 조회 결과는 거의 ArrayList를 쓰고, 크기가 고정된 값이나 성능이 중요한 기본형 계산에는 배열을 씁니다.",
     "keywordGroups": [
       [
@@ -3754,19 +3754,19 @@
         "correct": true
       },
       {
-        "text": "익명 클래스를 짧게 쓰는 문법으로, 컴파일하면 람다마다 Outer$1.class 같은 내부 클래스 파일이 생긴다",
+        "text": "메서드를 하나의 식으로 줄여 쓴 익명 함수로, default 메서드가 있으면 추상 메서드가 둘이어도 쓴다",
         "correct": false
       },
       {
-        "text": "익명 클래스와 같은 함수 객체라서, 람다 본문의 this도 익명 클래스처럼 람다 자신을 가리킨다",
+        "text": "익명 클래스를 줄여 쓴 문법으로 람다마다 .class 파일이 생기며, 함수형 인터페이스 자리에 쓴다",
         "correct": false
       },
       {
-        "text": "메서드를 식으로 줄인 익명 함수로, default 메서드가 있으면 추상 메서드가 둘이어도 쓸 수 있다",
+        "text": "익명 클래스를 줄여 쓴 문법으로 람다마다 .class 파일이 생기며, default가 있으면 추상 메서드가 둘이어도 쓴다",
         "correct": false
       }
     ],
-    "choiceExplanation": "람다식은 메서드를 (a, b) -> a + b처럼 하나의 식으로 줄인 익명 함수이고, 추상 메서드가 딱 하나인 함수형 인터페이스 자리에 씁니다. 람다는 익명 클래스처럼 람다마다 .class 파일을 만들지 않고, invokedynamic으로 실행 시점에 구현 객체를 만듭니다. 람다 안의 this는 람다 자신이 아니라 람다를 감싼 바깥 클래스의 인스턴스를 가리킵니다. default 메서드는 추상 메서드 개수에 포함되지 않지만, 추상 메서드가 둘 이상이면 여전히 함수형 인터페이스가 아니어서 람다를 쓸 수 없습니다.",
+    "choiceExplanation": "람다식은 메서드를 (a, b) -> a + b처럼 하나의 식으로 줄인 익명 함수이고, 추상 메서드가 딱 하나인 함수형 인터페이스 자리에 씁니다. 람다는 익명 클래스처럼 람다마다 .class 파일을 만들지 않고, invokedynamic으로 실행 시점에 구현 객체를 만듭니다. default 메서드는 추상 메서드 개수에 포함되지 않지만, 추상 메서드가 둘 이상이면 여전히 함수형 인터페이스가 아니어서 람다를 쓸 수 없습니다.",
     "modelAnswer": "람다식은 메서드를 (a, b) -> a + b처럼 하나의 식으로 간단히 표현한 익명 함수입니다. 추상 메서드가 하나뿐인 함수형 인터페이스 자리에만 쓸 수 있고, Comparator, Runnable, Predicate 같은 것이 대표적입니다. 예전에는 정렬 기준 하나를 넘기려고 익명 클래스를 만들어 메서드를 오버라이드하는 긴 코드를 써야 했는데, 람다를 쓰면 list.sort((a, b) -> a.getAge() - b.getAge())처럼 한 줄로 끝납니다. 더 줄여서 User::getName 같은 메서드 참조로 쓰기도 하고, Stream의 filter나 map에 조건과 변환 로직을 넘길 때 가장 많이 씁니다.",
     "keywordGroups": [
       [
@@ -3857,19 +3857,19 @@
         "correct": true
       },
       {
-        "text": "배열은 toString을 재정의하지 않아 해시값이 찍히고, int[][]도 Arrays.toString으로 안쪽 값까지 본다",
+        "text": "배열은 toString을 재정의하지 않아 타입과 해시값이 찍히므로, int[][]도 Arrays.toString으로 본다",
         "correct": false
       },
       {
-        "text": "배열 변수의 메모리 주소가 @ 뒤에 그대로 찍히므로, 내용은 Arrays.toString으로 본다",
+        "text": "@ 뒤에 배열 변수의 메모리 주소가 그대로 찍히므로 내용은 Arrays.toString으로 본다",
         "correct": false
       },
       {
-        "text": "println이 배열을 Object로 받아 해시값이 찍히므로, String.valueOf(arr)로 바꿔 넘긴다",
+        "text": "@ 뒤에 배열 변수의 메모리 주소가 찍히므로, int[][]도 Arrays.toString으로 본다",
         "correct": false
       }
     ],
-    "choiceExplanation": "배열은 Object의 toString을 그대로 물려받아 '타입 기호@해시코드' 형태가 출력되고, @ 뒤 값은 실제 메모리 주소가 아니라 해시코드입니다. String.valueOf(arr)도 내부에서 같은 toString을 부르므로 결과가 같습니다. Arrays.toString은 1차원 배열의 원소만 풀어 주어서 int[][]에 쓰면 안쪽 배열이 다시 해시값으로 찍히고, 이때는 Arrays.deepToString을 씁니다.",
+    "choiceExplanation": "배열은 Object의 toString을 그대로 물려받아 '타입 기호@해시코드' 형태가 출력되고, @ 뒤 값은 실제 메모리 주소가 아니라 해시코드입니다. 1차원 배열의 내용은 Arrays.toString으로 보지만, 이 메서드는 원소만 한 단계 풀어 주어서 int[][]에 쓰면 안쪽 배열이 다시 해시값으로 찍히므로 Arrays.deepToString을 씁니다.",
     "modelAnswer": "자바 배열은 Object의 toString을 재정의하지 않아서 println에 바로 넘기면 [I 같은 타입 기호와 @ 뒤의 해시코드가 찍힙니다. [I는 int 배열이라는 뜻이고, 뒤의 값은 메모리 주소가 아니라 해시코드입니다. 내용을 보려면 Arrays.toString(arr)을 쓰면 [1, 2, 3]처럼 나오고, int[][] 같은 2차원 배열은 Arrays.toString을 쓰면 안쪽 배열이 다시 해시값으로 찍히니까 Arrays.deepToString을 씁니다. List는 toString이 재정의돼 있어서 그냥 출력해도 내용이 보입니다.",
     "keywordGroups": [
       [
@@ -3958,19 +3958,19 @@
         "correct": true
       },
       {
-        "text": "char는 숫자라서 c - 'a'의 결과도 char로 남아, 배열 인덱스로 쓰려면 (int) 형변환을 해야 한다",
+        "text": "char는 내부적으로 숫자라서 c - 'a'도 char로 남아 (int) 형변환 후 'a'는 0, 'b'는 1 같은 인덱스로 쓸 수 있다",
         "correct": false
       },
       {
-        "text": "char는 내부적으로 숫자라서 c - 'a'로 0~25 인덱스를 얻고, 같은 원리로 char d = c + 1;도 형변환 없이 컴파일된다",
+        "text": "char는 내부적으로 숫자라서 c - 'a'는 int가 되어 'a'는 1, 'b'는 2 같은 인덱스로 쓰고 배열 크기를 27로 잡는다",
         "correct": false
       },
       {
-        "text": "c - 'a'는 c가 알파벳에서 몇 번째인지 1부터 세어 'a'는 1, 'b'는 2가 되므로 count 배열 크기를 27로 잡는다",
+        "text": "char는 숫자라서 c - 'a'도 char로 남아 (int) 형변환 후 'a'는 1, 'b'는 2 같은 인덱스로 쓴다",
         "correct": false
       }
     ],
-    "choiceExplanation": "char는 유니코드 값을 가진 정수 타입이라 뺄셈이 가능하고, 산술 연산의 결과는 int로 승격됩니다. 그래서 별도 변환 없이 바로 배열 인덱스로 쓸 수 있고, 'a' - 'a'가 0이므로 'a'는 0, 'z'는 25가 되어 크기 26 배열이면 됩니다. 반대로 c + 1도 int라서 char 변수에 넣으려면 (char) (c + 1)처럼 형변환해야 합니다.",
+    "choiceExplanation": "char는 유니코드 값을 가진 정수 타입이라 뺄셈이 가능하고, 산술 연산의 결과는 char로 남지 않고 int로 승격됩니다. 그래서 별도 형변환 없이 바로 배열 인덱스로 쓸 수 있고, 'a' - 'a'가 0이므로 'a'는 0, 'b'는 1, 'z'는 25가 되어 크기 26 배열이면 됩니다.",
     "modelAnswer": "char는 내부적으로 유니코드 값을 가진 정수 타입이라 산술 연산이 됩니다. c - 'a'를 하면 결과가 int로 바뀌어서 'a'는 0, 'b'는 1, 'z'는 25가 되므로 int[26] 배열의 인덱스로 바로 쓸 수 있습니다. 숫자 문자도 같은 원리로 '7' - '0'을 하면 정수 7이 나와서 문자열 숫자의 각 자리를 더할 때 씁니다. 반대로 숫자를 문자로 바꿀 때는 (char) ('a' + 2)처럼 형변환이 필요합니다. 문자열에서 문자를 꺼낼 때는 charAt(i)나 toCharArray()를 씁니다.",
     "keywordGroups": [
       [
@@ -4010,19 +4010,19 @@
         "correct": true
       },
       {
-        "text": "컴파일러가 반복문 밖에 StringBuilder를 하나 만들어 +=를 append로 바꿔 주므로 그대로 둔다",
+        "text": "String은 불변이라 매번 새 문자열이 만들어져 길어질수록 느려지므로, +=를 concat으로 바꿔 기존 문자열 뒤에 복사 없이 붙인다",
         "correct": false
       },
       {
-        "text": "String은 불변이라 매번 새 문자열이 만들어지므로, 같은 내용을 Pool에서 재사용하게 answer.intern()을 함께 쓴다",
+        "text": "중간 문자열이 String Pool에 계속 등록되어 Pool이 차므로 StringBuilder의 append를 쓴다",
         "correct": false
       },
       {
-        "text": "String은 불변이라 매번 새 문자열이 만들어지므로, 단일 스레드 코드라도 스레드 안전한 StringBuffer의 append를 쓴다",
+        "text": "중간 문자열이 String Pool에 계속 등록되어 Pool이 차므로, 단일 스레드라도 동기화된 StringBuffer의 append를 쓴다",
         "correct": false
       }
     ],
-    "choiceExplanation": "String은 불변 객체라서 +=마다 새 문자열을 만들고 기존 내용을 복사하므로 반복 횟수가 많으면 전체가 O(n²)에 가까워집니다. 컴파일러의 문자열 연결 최적화는 한 식 단위로 적용되어 반복문에서는 매번 새로 연결하므로 반복을 넘어 하나의 버퍼로 합쳐 주지 않습니다. intern은 Pool에 등록할 뿐 복사 비용을 줄이지 않습니다. StringBuffer도 동작은 하지만 동기화 비용이 있어 단일 스레드에서는 StringBuilder의 append를 씁니다.",
+    "choiceExplanation": "String은 불변 객체라서 +=마다 새 문자열을 만들고 기존 내용을 복사하므로 반복 횟수가 많으면 전체가 O(n²)에 가까워집니다. concat도 매번 새 String을 만들어 내용을 복사하므로 +=와 다르지 않습니다. 실행 중에 이어붙여 만든 문자열은 intern을 호출하지 않는 한 String Pool에 등록되지 않는 일반 힙 객체라, 문제는 Pool이 차는 것이 아니라 반복되는 복사 비용입니다. StringBuffer도 동작은 하지만 동기화 비용이 있어 단일 스레드에서는 StringBuilder의 append를 씁니다.",
     "modelAnswer": "String은 불변 객체라서 answer += c를 할 때마다 기존 내용을 복사한 새 문자열 객체가 만들어집니다. 길이가 n인 결과를 만들면 복사량이 1 + 2 + ... + n이 되어 O(n²)에 가까워지고, 입력이 크면 시간 초과가 날 수 있습니다. 그래서 반복문에서는 StringBuilder를 만들어 append로 붙이고 마지막에 toString()으로 꺼냅니다. 문자열 뒤집기도 new StringBuilder(s).reverse().toString()으로 간단히 할 수 있습니다. StringBuffer는 동기화가 붙어 있어서 단일 스레드에서는 StringBuilder를 씁니다.",
     "keywordGroups": [
       [
@@ -4112,19 +4112,19 @@
         "correct": true
       },
       {
-        "text": "Integer.MIN_VALUE로 초기화한다. 어떤 원소와 비교해도 Math.min이 원소 쪽을 골라 주기 때문이다",
+        "text": "MAX_VALUE나 첫 원소로 초기화한다. 0으로 두면 음수만 있을 때 답이 0으로 잘못 나온다",
         "correct": false
       },
       {
-        "text": "첫 원소 arr[0]으로 초기화하는데, 빈 배열이면 arr[0]이 기본값 0이 되어 그대로 0을 답으로 낸다",
+        "text": "MIN_VALUE로 초기화해 원소와 비교한다. 0으로 두면 양수만 있을 때 답이 0으로 잘못 나온다",
         "correct": false
       },
       {
-        "text": "MAX_VALUE로 초기화한다. 0으로 두면 음수만 있을 때 0이 답이 되고, 양수만 있을 때는 문제없다",
+        "text": "MIN_VALUE로 초기화해 원소와 비교한다. 0으로 두면 음수만 있을 때 답이 0으로 잘못 나온다",
         "correct": false
       }
     ],
-    "choiceExplanation": "최솟값은 Integer.MAX_VALUE나 첫 원소에서 출발해야 하며, 0으로 시작하면 원소가 모두 양수일 때 어떤 값도 0보다 작지 않아 0이 답이 됩니다. MIN_VALUE는 어떤 원소보다도 작아서 Math.min이 계속 MIN_VALUE를 고르므로 최댓값을 찾을 때의 초기값입니다. 빈 배열에서 arr[0]에 접근하면 기본값이 나오는 게 아니라 ArrayIndexOutOfBoundsException이 나므로 길이를 먼저 확인해야 합니다. 0으로 시작해도 음수만 있으면 더 작은 음수가 계속 골라져 답이 맞고, 틀리는 경우는 양수만 있을 때입니다.",
+    "choiceExplanation": "최솟값은 Integer.MAX_VALUE나 첫 원소에서 출발해야 하며, 0으로 시작하면 원소가 모두 양수일 때 어떤 값도 0보다 작지 않아 0이 답이 됩니다. 음수만 있을 때는 더 작은 음수가 계속 골라져 답이 맞습니다. MIN_VALUE는 어떤 원소보다도 작아서 Math.min이 계속 MIN_VALUE를 고르므로 최댓값을 찾을 때의 초기값입니다.",
     "modelAnswer": "최솟값을 찾을 때는 min을 Integer.MAX_VALUE로 두거나 배열의 첫 원소로 초기화합니다. 0으로 시작하면 원소가 모두 양수일 때 어떤 값도 0보다 작지 않아서 최솟값이 0으로 잘못 나옵니다. 최댓값은 반대로 Integer.MIN_VALUE에서 시작합니다. 비교는 Math.min, Math.max로 하고 거리 계산에는 Math.abs를 쓰는데, Math.abs(Integer.MIN_VALUE)는 int 범위를 넘어서 음수가 그대로 나온다는 함정이 있습니다. 지역 변수는 초기화하지 않으면 컴파일 오류가 납니다.",
     "keywordGroups": [
       [
@@ -4267,19 +4267,19 @@
         "correct": true
       },
       {
-        "text": "ArrayDeque도 내부가 Vector처럼 동기화되어 성능은 Stack과 비슷하지만, 인터페이스가 깔끔해 push, pop으로 쓰는 게 권장된다",
+        "text": "Stack은 동기화된 Vector를 상속한 오래된 클래스라 ArrayDeque를 쓰되, null을 push해 두고 null로 바닥을 확인한다",
         "correct": false
       },
       {
-        "text": "Stack은 동기화된 Vector를 상속해 무겁고, ArrayDeque는 null을 push하면 빈 칸으로 저장해 두어 null로 바닥을 확인한다",
+        "text": "ArrayDeque도 Vector처럼 동기화되어 성능은 Stack과 비슷하지만, 인터페이스가 깔끔해 push, pop으로 쓰는 게 권장된다",
         "correct": false
       },
       {
-        "text": "Stack은 오래된 클래스라 ArrayDeque를 쓰되, ArrayDeque의 push는 맨 뒤에 넣고 pop은 맨 앞에서 꺼내 큐처럼 쓰인다",
+        "text": "ArrayDeque도 Vector처럼 동기화되어 Stack과 성능이 비슷하고, null을 push해 바닥을 표시한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "Stack은 지금도 있지만 Vector를 상속해 모든 메서드가 동기화되어 있고, 자바 문서도 Deque 구현체를 권장합니다. ArrayDeque는 동기화가 없어 단일 스레드에서 Stack보다 빠릅니다. ArrayDeque의 push와 pop은 둘 다 맨 앞(head)에서 넣고 빼므로 후입선출로 동작합니다. ArrayDeque는 null 원소를 허용하지 않아 push(null)을 하면 NullPointerException이 나므로, 비었는지는 isEmpty로 확인합니다.",
+    "choiceExplanation": "Stack은 지금도 있지만 Vector를 상속해 모든 메서드가 동기화되어 있고, 자바 문서도 Deque 구현체를 권장합니다. ArrayDeque는 동기화가 없어 단일 스레드에서 Stack보다 빠릅니다. ArrayDeque는 null 원소를 허용하지 않아 push(null)을 하면 NullPointerException이 나므로, 비었는지는 isEmpty로 확인합니다.",
     "modelAnswer": "Stack은 Vector를 상속한 오래된 클래스라서 모든 메서드에 동기화가 걸려 있고, 중간 인덱스 접근 같은 스택에 필요 없는 기능까지 열려 있습니다. 자바 문서도 스택이 필요하면 Deque 인터페이스 구현체를 쓰라고 권장해서 Deque<Integer> stack = new ArrayDeque<>()로 만들고 push로 넣고 pop으로 꺼내고 peek로 맨 위를 봅니다. 비어 있을 때 pop을 하면 NoSuchElementException이 나므로 isEmpty로 먼저 확인합니다. ArrayDeque는 null을 넣을 수 없다는 점도 알아 둡니다.",
     "keywordGroups": [
       [
@@ -4324,15 +4324,15 @@
         "correct": false
       },
       {
-        "text": "offer, poll은 실패 시 false나 null을 주고, 빈 큐에서 int x = q.poll()로 받으면 0이 들어간다",
+        "text": "offer, poll은 큐가 차거나 비면 자리가 날 때까지 기다리고, add, remove는 예외를 던진다",
         "correct": false
       },
       {
-        "text": "offer, poll은 큐가 차거나 비면 자리가 날 때까지 기다리고, add, remove는 예외를 던진다",
+        "text": "offer, poll은 큐가 차거나 비면 자리가 날 때까지 기다리고, peek과 element는 비면 null을 준다",
         "correct": false
       }
     ],
-    "choiceExplanation": "Queue 인터페이스는 같은 동작을 두 벌로 제공합니다. 실패 시 특수값(false, null)을 돌려주는 offer, poll, peek와 예외를 던지는 add, remove, element입니다. 그래서 element는 빈 큐에서 NoSuchElementException을 던집니다. poll이 돌려준 null을 int로 받으면 언박싱 중 NullPointerException이 나므로 isEmpty로 먼저 확인합니다. 자리가 날 때까지 기다리는 것은 BlockingQueue의 put, take이고 offer, poll은 바로 결과를 돌려줍니다.",
+    "choiceExplanation": "Queue 인터페이스는 같은 동작을 두 벌로 제공합니다. 실패 시 특수값(false, null)을 돌려주는 offer, poll, peek와 예외를 던지는 add, remove, element입니다. 그래서 element는 빈 큐에서 null이 아니라 NoSuchElementException을 던집니다. 자리가 날 때까지 기다리는 것은 BlockingQueue의 put, take이고 offer, poll은 바로 결과를 돌려줍니다.",
     "modelAnswer": "Queue는 인터페이스라서 Queue<Integer> q = new ArrayDeque<>()나 LinkedList로 만듭니다. 같은 일을 하는 메서드가 두 벌인데, offer, poll, peek는 실패하거나 큐가 비었을 때 false나 null을 돌려주고 add, remove, element는 예외를 던집니다. 그래서 while (!q.isEmpty()) { int x = q.poll(); ... }처럼 쓰는 경우가 많습니다. poll이 null을 돌려줄 수 있어서 int로 바로 받으면 언박싱 중 NullPointerException이 날 수 있으니 비었는지 먼저 확인합니다. 우선순위대로 꺼내야 하면 PriorityQueue를 씁니다.",
     "keywordGroups": [
       [
@@ -4426,15 +4426,15 @@
         "correct": false
       },
       {
-        "text": "split은 정규식을 받아 .이 모든 문자로 해석되므로 빈 배열이 나오고, \"[.]\"도 같은 이유로 실패해 \"\\\\.\"만 쓴다",
+        "text": "split은 정규식을 받아 .이 모든 문자가 되므로 빈 배열이 나오고, \"[.]\"도 실패해 \"\\\\.\"만 쓴다",
         "correct": false
       },
       {
-        "text": "split은 한 글자 구분자를 정규식이 아닌 일반 문자로 보는 최적화가 있어 \".\"로 자르면 4개가 나온다",
+        "text": "split은 정규식을 받아 .이 모든 문자로 해석되므로 빈 문자열 12개짜리 배열이 나오고, \"[.]\"도 실패해 \"\\\\.\"만 쓴다",
         "correct": false
       }
     ],
-    "choiceExplanation": "split의 인자는 정규식이라 .은 '아무 문자 하나'입니다. 모든 문자가 구분자가 되어 빈 문자열만 남고, split은 끝쪽 빈 문자열을 제거하므로 길이 0인 배열이 됩니다. 한 글자 구분자를 정규식 엔진 없이 처리하는 최적화는 정규식 특수문자가 아닌 글자에만 적용되어 점은 해당하지 않습니다. 문자 클래스 안의 점은 일반 문자이므로 split(\"[.]\")도 \"\\\\.\"나 Pattern.quote(\".\")처럼 점으로 잘라 줍니다.",
+    "choiceExplanation": "split의 인자는 정규식이라 .은 '아무 문자 하나'입니다. 모든 문자가 구분자가 되어 빈 문자열만 남고, split은 끝쪽 빈 문자열을 제거하므로 빈 문자열이 남은 배열이 아니라 길이 0인 배열이 됩니다. 문자 클래스 안의 점은 일반 문자이므로 split(\"[.]\")도 \"\\\\.\"나 Pattern.quote(\".\")처럼 점으로 잘라 줍니다.",
     "modelAnswer": "split의 인자는 정규식이라서 점(.)은 아무 문자 하나를 뜻합니다. 그래서 모든 문자가 구분자가 되어 빈 문자열만 남고, split은 끝에 붙은 빈 문자열을 지우기 때문에 길이 0인 빈 배열이 나옵니다. 점으로 자르려면 split(\"\\\\.\")처럼 이스케이프하거나 Pattern.quote(\".\")를 씁니다. |, +, * 같은 문자도 마찬가지입니다. 또 공백이 여러 칸 있는 문장을 split(\" \")으로 자르면 빈 문자열이 섞이므로 trim().split(\"\\\\s+\")를 씁니다.",
     "keywordGroups": [
       [
@@ -4478,11 +4478,11 @@
         "correct": false
       },
       {
-        "text": "배열 전체를 먼저 HashSet에 넣고 target - 현재값이 있는지 보면, 같은 원소를 두 번 쓰는 경우도 따로 처리할 필요가 없다",
+        "text": "배열 전체를 먼저 HashSet에 넣고 target - 현재값을 확인하면, 같은 원소를 두 번 쓰는 경우도 처리 없이 O(n)으로 줄어든다",
         "correct": false
       },
       {
-        "text": "이미 본 값을 ArrayList에 모아 두고 contains로 target - 현재값을 찾으면 반복이 한 번이라 O(n)으로 줄일 수 있다",
+        "text": "이미 본 값을 ArrayList에 저장하고 contains로 target - 현재값을 확인하면, 반복이 한 번이라 전체가 O(n)이 된다",
         "correct": false
       }
     ],
@@ -4527,19 +4527,19 @@
         "correct": true
       },
       {
-        "text": "x좌표와 y좌표 각각에서 세 값 중 최댓값을 골라, 그 x와 y를 합친 점이 남은 꼭짓점이다",
-        "correct": false
-      },
-      {
-        "text": "세 점 중 직각을 이루는 꼭짓점을 찾은 뒤, 나머지 두 점의 좌표를 더한 값이 넷째 점이다",
+        "text": "x좌표와 y좌표는 각각 두 값이 두 번씩 나오므로, 세 개 중 두 번 나온 x와 y가 답이다",
         "correct": false
       },
       {
         "text": "x좌표 세 개를 XOR하면 두 번 나온 값이 남으므로, y도 같은 방식으로 구해 답으로 쓴다",
         "correct": false
+      },
+      {
+        "text": "x좌표와 y좌표 각각에서 세 값 중 최댓값을 골라, 그 x와 y를 합친 점이 남은 꼭짓점이다",
+        "correct": false
       }
     ],
-    "choiceExplanation": "변이 축에 평행하면 네 꼭짓점의 x좌표는 두 종류가 정확히 두 번씩, y좌표도 마찬가지이므로 세 점에서 한 번만 나온 값이 빠진 점의 좌표입니다. 최댓값은 빠진 점이 어느 쪽이냐에 따라 맞기도 하고 틀리기도 합니다. 직각 꼭짓점을 A, 나머지를 B, C라 하면 넷째 점은 B + C - A이므로 A를 빼야 합니다. 같은 수를 XOR하면 0이 되어 두 번 나온 값은 지워지고 한 번 나온 값이 남습니다.",
+    "choiceExplanation": "변이 축에 평행하면 네 꼭짓점의 x좌표는 두 종류가 정확히 두 번씩, y좌표도 마찬가지이므로 세 점에서 한 번만 나온 값이 빠진 점의 좌표입니다. 세 점에서 두 번 나온 값은 이미 짝이 채워진 좌표라 답이 아닙니다. 같은 수를 XOR하면 0이 되어 두 번 나온 값은 지워지고 한 번 나온 값이 남습니다. 최댓값은 빠진 점이 어느 쪽이냐에 따라 맞기도 하고 틀리기도 합니다.",
     "modelAnswer": "변이 x축, y축과 평행한 직사각형이라 네 꼭짓점의 x좌표는 두 종류뿐이고 각각 정확히 두 번씩 나옵니다. y좌표도 마찬가지입니다. 그래서 주어진 세 점에서 x좌표 중 한 번만 나온 값, y좌표 중 한 번만 나온 값이 나머지 점입니다. 코드는 if 문으로 두 값이 같으면 나머지 하나를 고르면 되고, 같은 수를 XOR하면 0이 되는 성질을 이용해 x = v[0][0] ^ v[1][0] ^ v[2][0]처럼 한 줄로도 풀 수 있습니다. 입력 크기가 고정이라 O(1)입니다.",
     "keywordGroups": [
       [
@@ -4579,19 +4579,19 @@
         "correct": true
       },
       {
-        "text": "Collections.sort(list)에 reverseOrder()를 넘기면 내림차순이지만 같은 값의 순서가 섞인다",
+        "text": "Collections.sort(list) 뒤 reverseOrder(list)를 부르면 내림차순이다",
         "correct": false
       },
       {
-        "text": "list.sort(null)은 NPE라 Collections.sort(list)를 쓰고, reverseOrder()로 내림차순한다",
+        "text": "list.sort(null)은 NPE라 Collections.sort를 쓰고 reverseOrder()를 넘겨 내림차순한다",
         "correct": false
       },
       {
-        "text": "Collections.sort(list) 뒤에 Collections.reverseOrder(list)를 부르면 내림차순이 된다",
+        "text": "list.sort(null)은 NPE라 Collections.sort를 쓰고 reverseOrder(list)로 내림차순한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "Collections.sort와 List.sort는 원본 리스트를 직접 정렬하고 반환값이 void입니다. 객체 리스트 정렬은 안정 정렬이라 같은 값의 원래 순서가 유지됩니다. list.sort(null)은 예외 없이 자연 순서로 정렬합니다. reverseOrder()는 리스트를 받는 메서드가 아니라 역순 Comparator를 돌려주는 메서드라서 Collections.sort(list, Collections.reverseOrder())처럼 넘기고, 이미 정렬된 리스트를 뒤집을 때는 Collections.reverse(list)를 씁니다.",
+    "choiceExplanation": "Collections.sort와 List.sort는 원본 리스트를 직접 정렬하고 반환값이 void이며, list.sort(null)은 예외 없이 자연 순서로 정렬합니다. reverseOrder()는 리스트를 받는 메서드가 아니라 역순 Comparator를 돌려주는 메서드라서 Collections.sort(list, Collections.reverseOrder())처럼 넘기고, 이미 정렬된 리스트를 뒤집을 때는 Collections.reverse(list)를 씁니다.",
     "modelAnswer": "리스트는 Collections.sort(list)나 list.sort(null)로 정렬하고, 둘 다 원본을 직접 바꾸며 반환값은 void입니다. 내림차순은 Collections.reverseOrder()나 Comparator.reverseOrder()를 Comparator로 넘깁니다. 문자열은 사전 순으로 정렬되고, 길이순처럼 기준을 바꾸려면 list.sort(Comparator.comparingInt(String::length))처럼 씁니다. 객체 정렬은 안정 정렬이라 기준이 같은 원소는 원래 순서가 유지됩니다.",
     "keywordGroups": [
       [
