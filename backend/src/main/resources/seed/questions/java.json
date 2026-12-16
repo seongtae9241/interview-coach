@@ -3791,5 +3791,833 @@
       "람다 안에서 바깥 지역 변수를 바꿀 수 없는 이유는 뭘까요?"
     ],
     "source": "웹 조사: WeareSoft/tech-interview 자바 (https://github.com/WeareSoft/tech-interview/blob/master/contents/java.md) / 웹 조사: Oracle Lambda Expressions 튜토리얼 (https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html)"
+  },
+  {
+    "code": "JAVA-069",
+    "category": "JAVA",
+    "topic": "코딩테스트: Arrays.sort와 내림차순 정렬",
+    "difficulty": 1,
+    "interviewerQuestion": "코딩테스트에서 int 배열을 정렬할 때 Arrays.sort를 많이 쓰는데요, int[]를 내림차순으로 정렬하려면 어떻게 하시나요?",
+    "choices": [
+      {
+        "text": "int[]는 Comparator를 못 받으니 Integer[]로 바꿔 reverseOrder()를 쓰거나 정렬 후 뒤에서부터 읽는다",
+        "correct": true
+      },
+      {
+        "text": "Arrays.sort(arr, Collections.reverseOrder())를 int[]에 그대로 넘기면 기본형 배열도 내림차순으로 바로 정렬된다",
+        "correct": false
+      },
+      {
+        "text": "Arrays.sort에 두 번째 인자로 false를 넘기면 정렬 방향이 뒤집혀서 int[]도 내림차순으로 정렬할 수 있다",
+        "correct": false
+      },
+      {
+        "text": "Arrays.sort는 원본을 바꾸지 않고 정렬된 새 배열을 반환하므로 반환값을 뒤집어서 다시 변수에 담아야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Arrays.sort(int[])는 Comparator를 받는 오버로드가 없어서 Collections.reverseOrder()를 넘기면 컴파일 오류가 납니다. Arrays.sort는 원본 배열을 직접 정렬하고 반환값이 void입니다.",
+    "modelAnswer": "Arrays.sort는 원본 배열을 그 자리에서 정렬하고 반환값은 void입니다. int[] 같은 기본형 배열은 오름차순만 지원하고 Comparator를 넘길 수 없습니다. 그래서 내림차순이 필요하면 Integer[]처럼 래퍼 타입 배열로 바꾼 뒤 Arrays.sort(arr, Collections.reverseOrder())를 쓰거나, 간단하게는 오름차순으로 정렬한 다음 for 문을 뒤에서부터 돌려 읽습니다. 기본형 배열 정렬은 듀얼 피벗 퀵정렬, 객체 배열 정렬은 팀소트를 쓰고, 둘 다 평균 O(n log n)입니다.",
+    "keywordGroups": [
+      [
+        "arrays.sort"
+      ],
+      [
+        "void",
+        "원본"
+      ],
+      [
+        "comparator",
+        "reverseorder"
+      ],
+      [
+        "integer[]",
+        "래퍼"
+      ],
+      [
+        "o(n log n)",
+        "nlogn"
+      ]
+    ],
+    "followUps": [
+      "기본형 배열과 객체 배열의 정렬 알고리즘이 다른 이유는 뭘까요?",
+      "배열의 일부 구간만 정렬하려면 어떻게 하나요?"
+    ],
+    "source": "Oracle Java 21 API: Arrays (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html) / Collections.reverseOrder (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collections.html)"
+  },
+  {
+    "code": "JAVA-070",
+    "category": "JAVA",
+    "topic": "코딩테스트: 배열 출력과 Arrays.toString",
+    "difficulty": 1,
+    "interviewerQuestion": "디버깅하려고 System.out.println(arr)로 int 배열을 찍었더니 [I@1b6d3586 같은 값이 나왔다고 해 볼게요. 왜 그렇고, 배열 내용을 보려면 어떻게 하시나요?",
+    "choices": [
+      {
+        "text": "배열은 toString을 재정의하지 않아 타입과 해시값이 찍히므로 Arrays.toString을 쓴다",
+        "correct": true
+      },
+      {
+        "text": "배열이 비어 있거나 초기화되지 않았을 때만 이런 값이 찍히고, 값이 들어 있으면 println이 자동으로 내용을 보여 준다",
+        "correct": false
+      },
+      {
+        "text": "JVM이 배열 내용을 보안상 숨기기 때문이며, 배열 내용을 출력하려면 반드시 for 문으로 원소를 하나씩 찍는 방법밖에 없다",
+        "correct": false
+      },
+      {
+        "text": "배열의 메모리 주소가 그대로 출력되는 것이므로, 이 값을 이용하면 C 언어처럼 포인터 연산으로 원소에 접근할 수 있다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "배열은 Object의 toString을 그대로 물려받아 '타입 기호@해시코드' 형태가 출력됩니다. 값이 있어도 마찬가지이고, 실제 메모리 주소가 아니라 해시코드입니다. Arrays.toString이나 deepToString으로 내용을 볼 수 있습니다.",
+    "modelAnswer": "자바 배열은 Object의 toString을 재정의하지 않아서 println에 바로 넘기면 [I 같은 타입 기호와 @ 뒤의 해시코드가 찍힙니다. [I는 int 배열이라는 뜻이고, 뒤의 값은 메모리 주소가 아니라 해시코드입니다. 내용을 보려면 Arrays.toString(arr)을 쓰면 [1, 2, 3]처럼 나오고, int[][] 같은 2차원 배열은 Arrays.toString을 쓰면 안쪽 배열이 다시 해시값으로 찍히니까 Arrays.deepToString을 씁니다. List는 toString이 재정의돼 있어서 그냥 출력해도 내용이 보입니다.",
+    "keywordGroups": [
+      [
+        "arrays.tostring"
+      ],
+      [
+        "deeptostring",
+        "2차원"
+      ],
+      [
+        "해시코드",
+        "해시"
+      ],
+      [
+        "tostring",
+        "재정의"
+      ]
+    ],
+    "followUps": [
+      "두 배열의 내용이 같은지 비교할 때 == 대신 무엇을 써야 하나요?",
+      "List를 println하면 내용이 바로 보이는 이유는 뭘까요?"
+    ],
+    "source": "Oracle Java 21 API: Arrays.toString / deepToString (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html) / Object.toString (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html)"
+  },
+  {
+    "code": "JAVA-071",
+    "category": "JAVA",
+    "topic": "코딩테스트: HashMap으로 개수 세기",
+    "difficulty": 1,
+    "interviewerQuestion": "문자열이나 배열에서 각 값이 몇 번 나왔는지 세는 문제가 자주 나오는데요, HashMap으로 개수를 셀 때 코드를 어떻게 작성하시나요?",
+    "choices": [
+      {
+        "text": "map.put(key, map.getOrDefault(key, 0) + 1)처럼 없으면 0을 기본값으로 꺼내 1을 더한다",
+        "correct": true
+      },
+      {
+        "text": "map.put(key, map.get(key) + 1)만 쓰면 처음 나온 키는 자동으로 0으로 취급되어 1이 저장되므로 따로 처리할 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "HashMap은 같은 키를 넣으면 값이 자동으로 1씩 늘어나도록 설계되어 있어서 map.put(key, 1)만 반복하면 개수가 세진다",
+        "correct": false
+      },
+      {
+        "text": "개수를 셀 때는 HashMap을 쓸 수 없고, 값이 숫자일 때만 쓸 수 있는 int 배열 카운팅만 코딩테스트에서 허용된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "처음 나온 키는 map.get(key)가 null이라서 +1을 하면 언박싱 중 NullPointerException이 납니다. put은 같은 키의 값을 덮어쓸 뿐 개수를 늘리지 않습니다. getOrDefault나 merge를 쓰면 됩니다.",
+    "modelAnswer": "HashMap으로 개수를 셀 때는 map.put(key, map.getOrDefault(key, 0) + 1)로 씁니다. 처음 나온 키는 get이 null을 돌려주기 때문에 그냥 get(key) + 1을 하면 언박싱 과정에서 NullPointerException이 나므로 getOrDefault로 기본값 0을 줍니다. 같은 일을 map.merge(key, 1, Integer::sum)으로 한 줄에 쓸 수도 있습니다. 값이 소문자 알파벳처럼 범위가 작으면 int[26] 배열에 count[c - 'a']++로 세는 게 더 빠르고 간단합니다. 해시맵의 put과 get은 평균 O(1)이라 전체는 O(n)입니다.",
+    "keywordGroups": [
+      [
+        "getordefault"
+      ],
+      [
+        "null",
+        "nullpointerexception"
+      ],
+      [
+        "merge"
+      ],
+      [
+        "int[26]",
+        "배열"
+      ],
+      [
+        "o(1)",
+        "o(n)"
+      ]
+    ],
+    "followUps": [
+      "개수를 센 뒤 가장 많이 나온 키를 찾으려면 어떻게 하나요?",
+      "키의 순서를 넣은 순서대로 유지하고 싶다면 어떤 Map을 쓰나요?"
+    ],
+    "source": "Oracle Java 21 API: Map.getOrDefault / merge (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html)"
+  },
+  {
+    "code": "JAVA-072",
+    "category": "JAVA",
+    "topic": "코딩테스트: char 연산 (c - 'a', c - '0')",
+    "difficulty": 1,
+    "interviewerQuestion": "문자열 문제에서 count[c - 'a']++ 같은 코드를 자주 보는데요, char에서 'a'를 빼면 무슨 일이 일어나고 어디에 쓰는지 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "char는 내부적으로 숫자라서 c - 'a'는 int가 되어 'a'는 0, 'b'는 1 같은 인덱스로 쓸 수 있다",
+        "correct": true
+      },
+      {
+        "text": "char에서 'a'를 빼면 해당 문자가 문자열에서 삭제된 새 문자열이 만들어지므로 특정 문자를 지울 때 사용한다",
+        "correct": false
+      },
+      {
+        "text": "char끼리의 뺄셈은 자바에서 컴파일 오류이므로 반드시 Character.getNumericValue로 변환한 뒤에만 계산할 수 있다",
+        "correct": false
+      },
+      {
+        "text": "c - 'a'의 결과는 char 타입이므로 배열 인덱스로 쓰려면 반드시 Integer.parseInt로 한 번 더 변환해야 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "char는 유니코드 값을 가진 정수 타입이라 뺄셈이 가능하고, 결과는 int로 승격됩니다. 그래서 별도 변환 없이 바로 배열 인덱스로 쓸 수 있습니다.",
+    "modelAnswer": "char는 내부적으로 유니코드 값을 가진 정수 타입이라 산술 연산이 됩니다. c - 'a'를 하면 결과가 int로 바뀌어서 'a'는 0, 'b'는 1, 'z'는 25가 되므로 int[26] 배열의 인덱스로 바로 쓸 수 있습니다. 숫자 문자도 같은 원리로 '7' - '0'을 하면 정수 7이 나와서 문자열 숫자의 각 자리를 더할 때 씁니다. 반대로 숫자를 문자로 바꿀 때는 (char) ('a' + 2)처럼 형변환이 필요합니다. 문자열에서 문자를 꺼낼 때는 charAt(i)나 toCharArray()를 씁니다.",
+    "keywordGroups": [
+      [
+        "유니코드",
+        "정수"
+      ],
+      [
+        "int"
+      ],
+      [
+        "인덱스"
+      ],
+      [
+        "- '0'",
+        "숫자"
+      ],
+      [
+        "charat",
+        "tochararray"
+      ]
+    ],
+    "followUps": [
+      "대문자와 소문자를 구분 없이 세려면 어떻게 하나요?",
+      "Character.isDigit이나 isLetter는 언제 쓰나요?"
+    ],
+    "source": "Oracle Java 튜토리얼: Primitive Data Types (https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html) / JLS 5.6 Numeric Contexts (https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.6)"
+  },
+  {
+    "code": "JAVA-073",
+    "category": "JAVA",
+    "topic": "코딩테스트: 반복문 문자열 이어붙이기와 StringBuilder",
+    "difficulty": 1,
+    "interviewerQuestion": "반복문 안에서 결과 문자열을 answer += c 식으로 계속 이어붙이는 코드를 보면 어떤 문제가 있다고 보시나요?",
+    "choices": [
+      {
+        "text": "String은 불변이라 매번 새 문자열이 만들어져 길어질수록 느려지므로 StringBuilder의 append를 쓴다",
+        "correct": true
+      },
+      {
+        "text": "String은 +=를 할 때마다 기존 문자열 객체의 내용을 직접 수정하므로 속도는 문제없지만 메모리가 조금 더 든다",
+        "correct": false
+      },
+      {
+        "text": "+= 연산은 자바에서 문자열에 쓸 수 없는 연산자이므로 반드시 concat 메서드를 써야 컴파일이 된다",
+        "correct": false
+      },
+      {
+        "text": "StringBuilder는 멀티스레드 환경에서만 쓰는 클래스라서 코딩테스트 같은 단일 스레드 코드에서는 오히려 느려진다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "String은 불변 객체라서 +=마다 새 문자열을 만들고 기존 내용을 복사합니다. 반복 횟수가 많으면 전체가 O(n²)에 가까워집니다. StringBuilder는 내부 버퍼에 이어 쓰므로 단일 스레드에서 쓰는 게 맞습니다.",
+    "modelAnswer": "String은 불변 객체라서 answer += c를 할 때마다 기존 내용을 복사한 새 문자열 객체가 만들어집니다. 길이가 n인 결과를 만들면 복사량이 1 + 2 + ... + n이 되어 O(n²)에 가까워지고, 입력이 크면 시간 초과가 날 수 있습니다. 그래서 반복문에서는 StringBuilder를 만들어 append로 붙이고 마지막에 toString()으로 꺼냅니다. 문자열 뒤집기도 new StringBuilder(s).reverse().toString()으로 간단히 할 수 있습니다. StringBuffer는 동기화가 붙어 있어서 단일 스레드에서는 StringBuilder를 씁니다.",
+    "keywordGroups": [
+      [
+        "불변"
+      ],
+      [
+        "stringbuilder"
+      ],
+      [
+        "append"
+      ],
+      [
+        "o(n²)",
+        "복사"
+      ],
+      [
+        "reverse"
+      ]
+    ],
+    "followUps": [
+      "한 줄짜리 a + b + c 같은 문자열 더하기도 StringBuilder로 바꿔야 하나요?",
+      "String.join은 언제 쓰면 편한가요?"
+    ],
+    "source": "Oracle Java 21 API: StringBuilder (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html) / String (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html)"
+  },
+  {
+    "code": "JAVA-074",
+    "category": "JAVA",
+    "topic": "코딩테스트: 숫자와 문자열 변환 (parseInt, valueOf)",
+    "difficulty": 1,
+    "interviewerQuestion": "문자열 \"123\"을 숫자로, 숫자 123을 문자열로 바꿀 때 어떤 메서드를 쓰시고, 변환할 때 주의할 점이 있다면 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "parseInt와 String.valueOf를 쓰고, 숫자가 아니면 NumberFormatException이 난다",
+        "correct": true
+      },
+      {
+        "text": "Integer.parseInt는 숫자가 아닌 문자가 섞여 있으면 그 문자를 무시하고 앞쪽 숫자만 읽어서 결과를 돌려준다",
+        "correct": false
+      },
+      {
+        "text": "문자열을 숫자로 바꿀 때는 (int) \"123\"처럼 형변환 연산자를 쓰는 것이 가장 빠르고 표준적인 방법이다",
+        "correct": false
+      },
+      {
+        "text": "Integer.parseInt는 앞뒤 공백이 있어도 자동으로 trim한 뒤 변환하므로 입력값을 따로 다듬을 필요가 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "parseInt는 \"12a\"나 \" 12\"처럼 숫자 형식이 아니면 NumberFormatException을 던지고, 공백을 자동으로 지우지 않습니다. 문자열을 (int)로 형변환하는 것은 컴파일 오류입니다.",
+    "modelAnswer": "문자열을 숫자로 바꿀 때는 Integer.parseInt(\"123\")을 쓰고 기본형 int가 나옵니다. Integer.valueOf는 같은 변환을 하지만 래퍼 객체 Integer를 돌려줍니다. 숫자를 문자열로 바꿀 때는 String.valueOf(123)이나 Integer.toString(123)을 씁니다. 주의할 점은 \"12a\"나 빈 문자열, 앞뒤 공백이 있는 \" 12\"는 NumberFormatException이 난다는 것입니다. 그래서 입력을 trim()하고 변환하며, 범위가 int를 넘는 숫자 문자열은 Long.parseLong을 씁니다.",
+    "keywordGroups": [
+      [
+        "parseint"
+      ],
+      [
+        "string.valueof",
+        "tostring"
+      ],
+      [
+        "numberformatexception"
+      ],
+      [
+        "trim",
+        "공백"
+      ],
+      [
+        "parselong",
+        "long"
+      ]
+    ],
+    "followUps": [
+      "숫자의 각 자리 합을 구할 때 문자열로 바꾸는 방법과 % 10으로 나누는 방법 중 무엇을 쓰시겠어요?",
+      "2진수 문자열을 정수로 바꾸려면 어떻게 하나요?"
+    ],
+    "source": "Oracle Java 21 API: Integer.parseInt / valueOf (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html) / String.valueOf (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html)"
+  },
+  {
+    "code": "JAVA-075",
+    "category": "JAVA",
+    "topic": "코딩테스트: 최솟값·최댓값 초기화와 Math 함수",
+    "difficulty": 1,
+    "interviewerQuestion": "배열에서 최솟값을 찾을 때 min 변수를 처음에 무엇으로 초기화하시나요? 0으로 시작하면 어떤 문제가 생기는지도 같이 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "MAX_VALUE나 첫 원소로 초기화한다. 0으로 두면 양수만 있을 때 답이 0으로 잘못 나온다",
+        "correct": true
+      },
+      {
+        "text": "최솟값은 항상 0으로 초기화해야 Math.min이 제대로 동작하며, 다른 값으로 초기화하면 비교 결과가 뒤집힌다",
+        "correct": false
+      },
+      {
+        "text": "Integer.MIN_VALUE로 초기화해야 어떤 값과 비교해도 Math.min이 그 값을 고르므로 최솟값을 찾을 때 쓰는 정석이다",
+        "correct": false
+      },
+      {
+        "text": "자바는 선언만 하고 초기화하지 않은 지역 변수를 자동으로 최솟값을 찾기 좋은 값으로 채워 주므로 초기화할 필요가 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "최솟값은 가장 큰 값(Integer.MAX_VALUE)이나 첫 원소에서 출발해야 합니다. 0으로 시작하면 양수만 있을 때 0이 답이 됩니다. MIN_VALUE는 최댓값을 찾을 때의 초기값이고, 지역 변수는 초기화하지 않으면 컴파일 오류가 납니다.",
+    "modelAnswer": "최솟값을 찾을 때는 min을 Integer.MAX_VALUE로 두거나 배열의 첫 원소로 초기화합니다. 0으로 시작하면 원소가 모두 양수일 때 어떤 값도 0보다 작지 않아서 최솟값이 0으로 잘못 나옵니다. 최댓값은 반대로 Integer.MIN_VALUE에서 시작합니다. 비교는 Math.min, Math.max로 하고 거리 계산에는 Math.abs를 쓰는데, Math.abs(Integer.MIN_VALUE)는 int 범위를 넘어서 음수가 그대로 나온다는 함정이 있습니다. 지역 변수는 초기화하지 않으면 컴파일 오류가 납니다.",
+    "keywordGroups": [
+      [
+        "integer.max_value",
+        "max_value"
+      ],
+      [
+        "첫 원소"
+      ],
+      [
+        "integer.min_value",
+        "min_value"
+      ],
+      [
+        "math.min",
+        "math.max"
+      ],
+      [
+        "math.abs"
+      ]
+    ],
+    "followUps": [
+      "Integer.MAX_VALUE에 1을 더하면 어떻게 되나요?",
+      "스트림으로 최솟값을 구하면 반환 타입이 왜 OptionalInt인가요?"
+    ],
+    "source": "Oracle Java 21 API: Math (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html) / Integer.MAX_VALUE (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html)"
+  },
+  {
+    "code": "JAVA-076",
+    "category": "JAVA",
+    "topic": "코딩테스트: int 오버플로와 long 형변환",
+    "difficulty": 2,
+    "interviewerQuestion": "좌표가 1 이상 10억 이하라고 할 때, 두 좌표 차이를 곱해서 직사각형 넓이를 구하는 코드에서 주의할 점이 있을까요?",
+    "choices": [
+      {
+        "text": "10억끼리 곱하면 int 범위를 넘어 오버플로가 나므로 (long) a * b처럼 곱하기 전에 long으로 바꾼다",
+        "correct": true
+      },
+      {
+        "text": "결과를 long 변수에 담기만 하면 int끼리 곱한 값도 자동으로 long으로 계산되므로 형변환은 필요 없다",
+        "correct": false
+      },
+      {
+        "text": "(long) (a * b)처럼 곱셈 전체를 괄호로 묶어 long으로 바꾸는 것이 오버플로를 막는 가장 안전한 방법이다",
+        "correct": false
+      },
+      {
+        "text": "자바는 int 계산이 범위를 넘으면 ArithmeticException을 던지므로 try-catch로 감싸 두면 문제를 잡을 수 있다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "int끼리 곱하면 int로 계산된 뒤 long에 담기므로 이미 넘친 값이 들어갑니다. (long)(a * b)도 곱셈이 끝난 뒤 바꾸므로 소용없습니다. 일반 + * 연산은 예외 없이 조용히 넘칩니다.",
+    "modelAnswer": "int의 최댓값은 약 21억(2,147,483,647)이라서 10억 × 10억 같은 곱셈은 범위를 넘습니다. 자바의 정수 연산은 넘쳐도 예외를 던지지 않고 값이 음수 등으로 조용히 바뀌는 오버플로가 일어납니다. 결과를 long 변수에 담아도 오른쪽이 int끼리의 곱이면 이미 넘친 값이 들어가므로, (long) a * b처럼 곱하기 전에 한쪽을 long으로 형변환해야 합니다. (long) (a * b)는 곱셈이 끝난 뒤 바꾸는 것이라 소용없습니다. 오버플로를 예외로 잡고 싶다면 Math.multiplyExact를 쓸 수 있습니다.",
+    "keywordGroups": [
+      [
+        "오버플로"
+      ],
+      [
+        "long"
+      ],
+      [
+        "21억",
+        "2,147,483,647"
+      ],
+      [
+        "형변환",
+        "(long)"
+      ],
+      [
+        "multiplyexact",
+        "예외"
+      ]
+    ],
+    "followUps": [
+      "합계를 구할 때도 long을 써야 하는 경우는 언제인가요?",
+      "long으로도 부족한 큰 수는 어떻게 다루나요?"
+    ],
+    "source": "Oracle Java 21 API: Math.multiplyExact (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html) / JLS 15.17.1 곱셈 연산자 (https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.17.1)"
+  },
+  {
+    "code": "JAVA-077",
+    "category": "JAVA",
+    "topic": "코딩테스트: List<Integer>를 int[]로 바꾸기",
+    "difficulty": 1,
+    "interviewerQuestion": "프로그래머스처럼 반환 타입이 int[]인데 중간 결과를 ArrayList에 모았다면, 마지막에 int 배열로 어떻게 바꾸시나요?",
+    "choices": [
+      {
+        "text": "stream().mapToInt(Integer::intValue).toArray()로 바꾸거나 for 문으로 옮긴다",
+        "correct": true
+      },
+      {
+        "text": "list.toArray()를 호출하면 Integer가 자동으로 언박싱되어 바로 int[] 타입으로 반환되므로 그대로 리턴하면 된다",
+        "correct": false
+      },
+      {
+        "text": "(int[]) list처럼 리스트 자체를 int 배열로 형변환하면 내부 배열이 그대로 꺼내져서 가장 빠르게 바꿀 수 있다",
+        "correct": false
+      },
+      {
+        "text": "ArrayList는 내부에 int[]를 저장하고 있으므로 list.getArray()로 내부 배열을 꺼내서 반환하면 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "list.toArray()는 Object[], toArray(new Integer[0])은 Integer[]를 돌려줄 뿐 int[]가 아닙니다. 리스트를 배열로 형변환할 수 없고, ArrayList 내부는 Object[]이며 getArray 메서드도 없습니다.",
+    "modelAnswer": "ArrayList는 제네릭이라 기본형 int를 담지 못하고 Integer 객체를 담습니다. 그래서 list.toArray()를 하면 Object[]나 Integer[]가 나오고 int[]가 바로 나오지 않습니다. 가장 짧은 방법은 list.stream().mapToInt(Integer::intValue).toArray()로 IntStream을 거쳐 언박싱하는 것이고, 크기가 정해진 int 배열을 만든 뒤 for 문으로 list.get(i)를 하나씩 옮겨도 됩니다. 처음부터 결과 크기를 알면 리스트 없이 int 배열에 바로 담는 게 제일 빠릅니다.",
+    "keywordGroups": [
+      [
+        "integer",
+        "래퍼"
+      ],
+      [
+        "maptoint"
+      ],
+      [
+        "언박싱"
+      ],
+      [
+        "toarray"
+      ],
+      [
+        "for 문",
+        "for"
+      ]
+    ],
+    "followUps": [
+      "반대로 int[]를 List<Integer>로 바꾸려면 어떻게 하나요?",
+      "Arrays.asList(intArray)가 기대대로 동작하지 않는 이유는 뭘까요?"
+    ],
+    "source": "Oracle Java 21 API: Collection.stream / IntStream.toArray (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/IntStream.html) / List.toArray (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html)"
+  },
+  {
+    "code": "JAVA-078",
+    "category": "JAVA",
+    "topic": "코딩테스트: 스택은 Stack 대신 ArrayDeque",
+    "difficulty": 2,
+    "interviewerQuestion": "괄호 짝 맞추기 같은 문제에서 스택을 쓸 때 Stack 클래스 대신 ArrayDeque를 쓰라는 말이 있는데요, 이유와 사용법을 설명해 주시겠어요?",
+    "choices": [
+      {
+        "text": "Stack은 동기화된 Vector를 상속한 오래된 클래스라 ArrayDeque를 push, pop으로 쓰는 게 권장된다",
+        "correct": true
+      },
+      {
+        "text": "Stack 클래스는 자바 17부터 삭제되어 컴파일이 되지 않으므로 어쩔 수 없이 ArrayDeque를 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "ArrayDeque는 큐 전용 클래스라서 push와 pop이 없고, 스택으로 쓰려면 add와 remove의 인덱스를 직접 계산해야 한다",
+        "correct": false
+      },
+      {
+        "text": "Stack은 후입선출이 아니라 선입선출로 동작하기 때문에 괄호 문제처럼 마지막 값을 꺼내야 하는 경우에는 쓸 수 없다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Stack은 지금도 있지만 Vector를 상속해 모든 메서드가 동기화되어 있고, 자바 문서도 Deque 구현체를 권장합니다. ArrayDeque는 push, pop, peek를 지원하며 Stack도 후입선출입니다.",
+    "modelAnswer": "Stack은 Vector를 상속한 오래된 클래스라서 모든 메서드에 동기화가 걸려 있고, 중간 인덱스 접근 같은 스택에 필요 없는 기능까지 열려 있습니다. 자바 문서도 스택이 필요하면 Deque 인터페이스 구현체를 쓰라고 권장해서 Deque<Integer> stack = new ArrayDeque<>()로 만들고 push로 넣고 pop으로 꺼내고 peek로 맨 위를 봅니다. 비어 있을 때 pop을 하면 NoSuchElementException이 나므로 isEmpty로 먼저 확인합니다. ArrayDeque는 null을 넣을 수 없다는 점도 알아 둡니다.",
+    "keywordGroups": [
+      [
+        "vector",
+        "동기화"
+      ],
+      [
+        "deque"
+      ],
+      [
+        "arraydeque"
+      ],
+      [
+        "push",
+        "pop",
+        "peek"
+      ],
+      [
+        "isempty",
+        "nosuchelementexception"
+      ]
+    ],
+    "followUps": [
+      "같은 ArrayDeque로 큐를 쓸 때는 어떤 메서드를 쓰나요?",
+      "괄호 짝 맞추기는 스택 없이 카운터 하나로도 풀 수 있는데, 어떤 경우에 스택이 꼭 필요한가요?"
+    ],
+    "source": "Oracle Java 21 API: Stack (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Stack.html) / ArrayDeque (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html)"
+  },
+  {
+    "code": "JAVA-079",
+    "category": "JAVA",
+    "topic": "코딩테스트: 큐 메서드 offer/poll과 add/remove",
+    "difficulty": 2,
+    "interviewerQuestion": "BFS나 순서대로 처리하는 문제에서 Queue를 쓸 때 offer와 add, poll과 remove 중 어떤 걸 쓰시나요? 둘은 무엇이 다른가요?",
+    "choices": [
+      {
+        "text": "offer, poll은 실패하거나 비었을 때 false나 null을 주고, add, remove는 예외를 던진다",
+        "correct": true
+      },
+      {
+        "text": "offer와 poll은 스레드 안전한 버전이고 add와 remove는 단일 스레드 전용이라서 코딩테스트에서는 add와 remove만 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "poll은 큐의 맨 뒤 원소를 꺼내고 remove는 맨 앞 원소를 꺼내므로, 선입선출을 지키려면 remove를 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "Queue는 인터페이스라서 new Queue<>()로 바로 만들고, offer와 add는 이름만 다를 뿐 실패 시 동작까지 완전히 같다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Queue 인터페이스는 같은 동작을 두 벌로 제공합니다. 실패 시 특수값(false, null)을 돌려주는 offer, poll, peek와 예외를 던지는 add, remove, element입니다. 둘 다 맨 앞에서 꺼내며 동기화와는 관계없습니다. Queue는 인터페이스라 new로 직접 만들 수 없습니다.",
+    "modelAnswer": "Queue는 인터페이스라서 Queue<Integer> q = new ArrayDeque<>()나 LinkedList로 만듭니다. 같은 일을 하는 메서드가 두 벌인데, offer, poll, peek는 실패하거나 큐가 비었을 때 false나 null을 돌려주고 add, remove, element는 예외를 던집니다. 그래서 while (!q.isEmpty()) { int x = q.poll(); ... }처럼 쓰는 경우가 많습니다. poll이 null을 돌려줄 수 있어서 int로 바로 받으면 언박싱 중 NullPointerException이 날 수 있으니 비었는지 먼저 확인합니다. 우선순위대로 꺼내야 하면 PriorityQueue를 씁니다.",
+    "keywordGroups": [
+      [
+        "offer",
+        "poll"
+      ],
+      [
+        "null",
+        "false"
+      ],
+      [
+        "예외"
+      ],
+      [
+        "isempty"
+      ],
+      [
+        "priorityqueue"
+      ]
+    ],
+    "followUps": [
+      "PriorityQueue를 최대 힙으로 쓰려면 어떻게 만드나요?",
+      "BFS에서 방문 체크를 큐에 넣을 때 하는 것과 꺼낼 때 하는 것은 어떤 차이가 있나요?"
+    ],
+    "source": "Oracle Java 21 API: Queue (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html) / PriorityQueue (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html)"
+  },
+  {
+    "code": "JAVA-080",
+    "category": "JAVA",
+    "topic": "코딩테스트: 2차원 배열 정렬과 Comparator 뺄셈 함정",
+    "difficulty": 2,
+    "interviewerQuestion": "int[][] 좌표 배열을 x좌표 기준으로 정렬할 때 Arrays.sort(arr, (a, b) -> a[0] - b[0])을 많이 쓰는데요, 이 코드에 숨은 위험이 있다면 무엇일까요?",
+    "choices": [
+      {
+        "text": "차이가 int 범위를 넘으면 오버플로로 부호가 뒤집혀 정렬이 틀리므로 Integer.compare가 안전하다",
+        "correct": true
+      },
+      {
+        "text": "2차원 배열은 Arrays.sort로 정렬할 수 없으므로 반드시 List<int[]>로 바꾼 뒤 Collections.sort를 써야 한다",
+        "correct": false
+      },
+      {
+        "text": "a[0] - b[0]은 내림차순 정렬이 되므로 오름차순으로 정렬하려면 b[0] - a[0]으로 순서를 바꿔야 한다",
+        "correct": false
+      },
+      {
+        "text": "Comparator 람다는 반드시 -1, 0, 1 중 하나만 반환해야 하므로 뺄셈 결과처럼 큰 수를 반환하면 예외가 발생한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Comparator는 음수, 0, 양수만 구분하면 되므로 뺄셈도 동작하지만, -20억과 20억처럼 차이가 int 범위를 넘으면 부호가 뒤집혀 정렬이 틀립니다. a[0] - b[0]은 오름차순이며, 2차원 배열도 Comparator를 넘겨 Arrays.sort로 정렬할 수 있습니다.",
+    "modelAnswer": "int[][]는 원소가 int[] 객체라서 Arrays.sort(arr, comparator)로 정렬할 수 있습니다. (a, b) -> a[0] - b[0]은 오름차순인데, Comparator는 음수, 0, 양수 부호만 보기 때문에 값에 큰 음수와 큰 양수가 섞여 차이가 int 범위를 넘으면 오버플로로 부호가 뒤집혀 정렬이 틀어집니다. 그래서 Integer.compare(a[0], b[0])을 쓰는 것이 안전합니다. x가 같으면 y로 비교하려면 a[0] != b[0] ? Integer.compare(a[0], b[0]) : Integer.compare(a[1], b[1])처럼 쓰거나 Comparator.comparingInt를 thenComparingInt로 이어 씁니다.",
+    "keywordGroups": [
+      [
+        "오버플로"
+      ],
+      [
+        "integer.compare"
+      ],
+      [
+        "comparator"
+      ],
+      [
+        "음수",
+        "부호"
+      ],
+      [
+        "thencomparingint",
+        "comparingint"
+      ]
+    ],
+    "followUps": [
+      "Arrays.sort로 객체 배열을 정렬하면 같은 값의 순서가 유지되나요?",
+      "정렬 기준을 클래스에 넣으려면 Comparable과 Comparator 중 무엇을 쓰나요?"
+    ],
+    "source": "Oracle Java 21 API: Comparator (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Comparator.html) / Integer.compare (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html)"
+  },
+  {
+    "code": "JAVA-081",
+    "category": "JAVA",
+    "topic": "코딩테스트: split의 정규식 함정",
+    "difficulty": 2,
+    "interviewerQuestion": "\"192.168.0.1\".split(\".\")를 실행하면 결과 배열 길이가 얼마일 것 같으세요? 그렇게 나오는 이유와 올바른 방법도 말씀해 주세요.",
+    "choices": [
+      {
+        "text": "split은 정규식을 받아 .이 모든 문자로 해석되므로 빈 배열이 나오고, \"\\\\.\"처럼 이스케이프해야 한다",
+        "correct": true
+      },
+      {
+        "text": "split은 단순 문자열 기준으로 자르므로 4개의 원소가 나오며, 정규식은 replaceAll에서만 쓰인다",
+        "correct": false
+      },
+      {
+        "text": "점은 split에 쓸 수 없는 문자라서 컴파일 오류가 나고, 점으로 자르려면 StringTokenizer만 쓸 수 있다",
+        "correct": false
+      },
+      {
+        "text": "결과는 4개지만 각 원소 앞뒤에 점이 붙어 있으므로 trim을 해 줘야 숫자만 남는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "split의 인자는 정규식이라 .은 '아무 문자 하나'입니다. 모든 문자가 구분자가 되어 빈 문자열만 남고, 끝쪽 빈 문자열이 제거되어 길이 0인 배열이 됩니다. \"\\\\.\"로 이스케이프하거나 Pattern.quote를 씁니다.",
+    "modelAnswer": "split의 인자는 정규식이라서 점(.)은 아무 문자 하나를 뜻합니다. 그래서 모든 문자가 구분자가 되어 빈 문자열만 남고, split은 끝에 붙은 빈 문자열을 지우기 때문에 길이 0인 빈 배열이 나옵니다. 점으로 자르려면 split(\"\\\\.\")처럼 이스케이프하거나 Pattern.quote(\".\")를 씁니다. |, +, * 같은 문자도 마찬가지입니다. 또 공백이 여러 칸 있는 문장을 split(\" \")으로 자르면 빈 문자열이 섞이므로 trim().split(\"\\\\s+\")를 씁니다.",
+    "keywordGroups": [
+      [
+        "정규식"
+      ],
+      [
+        "이스케이프",
+        "\\\\."
+      ],
+      [
+        "빈 배열",
+        "빈 문자열"
+      ],
+      [
+        "pattern.quote"
+      ],
+      [
+        "\\\\s+",
+        "trim"
+      ]
+    ],
+    "followUps": [
+      "split의 두 번째 인자 limit에 -1을 주면 무엇이 달라지나요?",
+      "문자열에서 특정 문자를 모두 지우려면 replace와 replaceAll 중 무엇을 쓰나요?"
+    ],
+    "source": "Oracle Java 21 API: String.split (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html) / Pattern.quote (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html)"
+  },
+  {
+    "code": "JAVA-082",
+    "category": "JAVA",
+    "topic": "코딩테스트: 이중 for문과 HashMap으로 시간 줄이기",
+    "difficulty": 2,
+    "interviewerQuestion": "배열에서 두 수를 더해 target이 되는 쌍을 찾는 문제를 이중 for문으로 풀었더니 시간 초과가 났다고 해 볼게요. 어떻게 개선하시겠어요?",
+    "choices": [
+      {
+        "text": "이미 본 값을 HashMap에 저장하고 target - 현재값이 있는지 확인하면 O(n²)을 O(n)으로 줄일 수 있다",
+        "correct": true
+      },
+      {
+        "text": "이중 for문의 안쪽 반복을 while 문으로 바꾸면 반복 구조가 단순해져서 시간 복잡도가 O(n)으로 줄어든다",
+        "correct": false
+      },
+      {
+        "text": "배열을 ArrayList로 바꾸고 contains로 찾으면 contains가 O(1)이라서 전체가 O(n)이 된다",
+        "correct": false
+      },
+      {
+        "text": "시간 초과는 출력 속도 문제이므로 System.out.println 대신 StringBuilder로 출력을 모으면 해결된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "반복문 종류를 바꿔도 비교 횟수는 같습니다. ArrayList.contains는 처음부터 훑는 O(n)이라 전체가 여전히 O(n²)입니다. 해시 조회가 평균 O(1)인 HashMap이나 HashSet을 써야 한 번의 순회로 끝납니다.",
+    "modelAnswer": "이중 for문은 모든 쌍을 비교하니까 O(n²)이고, n이 10만이면 약 50억 번 비교라 시간 초과가 납니다. 한 번만 돌면서 지금까지 본 값과 인덱스를 HashMap에 저장해 두고, 각 원소마다 target - 현재값이 맵에 있는지 확인하면 해시 조회가 평균 O(1)이라 전체가 O(n)이 됩니다. 존재 여부만 필요하면 HashSet을 씁니다. 메모리를 조금 더 쓰는 대신 시간을 줄이는 방법입니다. 다른 방법으로 정렬 후 양 끝에서 좁혀 오는 투 포인터를 쓰면 O(n log n)으로 풀 수 있습니다.",
+    "keywordGroups": [
+      [
+        "o(n²)",
+        "이중"
+      ],
+      [
+        "hashmap",
+        "hashset"
+      ],
+      [
+        "o(n)"
+      ],
+      [
+        "o(1)",
+        "해시"
+      ],
+      [
+        "투 포인터",
+        "정렬"
+      ]
+    ],
+    "followUps": [
+      "ArrayList.contains와 HashSet.contains의 시간 복잡도는 왜 다른가요?",
+      "입력 크기를 보고 어떤 시간 복잡도까지 허용되는지 어떻게 판단하시나요?"
+    ],
+    "source": "Oracle Java 21 API: HashMap (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html) / 웹 조사: 프로그래머스 코딩테스트 연습 (https://school.programmers.co.kr/learn/challenges)"
+  },
+  {
+    "code": "JAVA-083",
+    "category": "JAVA",
+    "topic": "코딩테스트: 직사각형의 나머지 한 점 찾기",
+    "difficulty": 1,
+    "interviewerQuestion": "축에 평행한 직사각형의 꼭짓점 세 개 좌표가 주어질 때 나머지 한 점을 구하는 문제가 있다면, 어떤 생각으로 푸시겠어요?",
+    "choices": [
+      {
+        "text": "x좌표와 y좌표는 각각 두 값이 두 번씩 나오므로, 세 개 중 한 번만 나온 x와 y가 답이다",
+        "correct": true
+      },
+      {
+        "text": "세 점의 x좌표와 y좌표의 평균을 각각 구하면 직사각형의 중심이 나오므로 그 값을 그대로 반환하면 된다",
+        "correct": false
+      },
+      {
+        "text": "세 점 사이의 거리를 모두 구해 가장 긴 변을 찾은 뒤 피타고라스 정리로 넷째 점의 좌표를 계산해야 한다",
+        "correct": false
+      },
+      {
+        "text": "세 점을 x좌표로 정렬한 뒤 마지막 점의 좌표에 1씩 더하면 항상 나머지 한 점이 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "변이 축에 평행하면 네 꼭짓점의 x좌표는 두 종류가 정확히 두 번씩, y좌표도 마찬가지입니다. 세 점에서 한 번만 나온 값이 빠진 점의 좌표입니다. if 문으로 비교하거나 XOR로 짝을 지울 수 있습니다.",
+    "modelAnswer": "변이 x축, y축과 평행한 직사각형이라 네 꼭짓점의 x좌표는 두 종류뿐이고 각각 정확히 두 번씩 나옵니다. y좌표도 마찬가지입니다. 그래서 주어진 세 점에서 x좌표 중 한 번만 나온 값, y좌표 중 한 번만 나온 값이 나머지 점입니다. 코드는 if 문으로 두 값이 같으면 나머지 하나를 고르면 되고, 같은 수를 XOR하면 0이 되는 성질을 이용해 x = v[0][0] ^ v[1][0] ^ v[2][0]처럼 한 줄로도 풀 수 있습니다. 입력 크기가 고정이라 O(1)입니다.",
+    "keywordGroups": [
+      [
+        "두 번",
+        "한 번"
+      ],
+      [
+        "x좌표",
+        "y좌표"
+      ],
+      [
+        "xor"
+      ],
+      [
+        "if 문",
+        "if"
+      ],
+      [
+        "o(1)"
+      ]
+    ],
+    "followUps": [
+      "XOR로 짝이 지워지는 원리를 조금 더 설명해 주시겠어요?",
+      "넓이를 구하는 문제로 바뀌면 자료형은 무엇을 쓰시겠어요?"
+    ],
+    "source": "사용자가 받은 코딩테스트 예시 문제 (직사각형의 나머지 한 점) / JLS 15.22.1 정수 비트 연산자 (https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.22.1)"
+  },
+  {
+    "code": "JAVA-084",
+    "category": "JAVA",
+    "topic": "코딩테스트: 리스트 정렬 (Collections.sort, list.sort)",
+    "difficulty": 1,
+    "interviewerQuestion": "ArrayList<Integer>나 문자열 리스트를 정렬할 때 어떤 메서드를 쓰시고, 내림차순은 어떻게 하시나요?",
+    "choices": [
+      {
+        "text": "Collections.sort(list)로 정렬하고, reverseOrder()를 넘기면 내림차순이다",
+        "correct": true
+      },
+      {
+        "text": "ArrayList는 정렬 기능이 없어서 반드시 배열로 바꿔 Arrays.sort로 정렬한 뒤 다시 리스트로 옮겨야 한다",
+        "correct": false
+      },
+      {
+        "text": "Collections.sort는 정렬된 새 리스트를 반환하므로 원본 리스트에 다시 대입하지 않으면 원본은 그대로 남는다",
+        "correct": false
+      },
+      {
+        "text": "내림차순으로 정렬하려면 Collections.sort(list, false)처럼 두 번째 인자에 false를 넘기면 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Collections.sort와 List.sort는 원본 리스트를 직접 정렬하고 반환값이 void입니다. 내림차순은 Comparator로 Collections.reverseOrder()나 Comparator.reverseOrder()를 넘깁니다.",
+    "modelAnswer": "리스트는 Collections.sort(list)나 list.sort(null)로 정렬하고, 둘 다 원본을 직접 바꾸며 반환값은 void입니다. 내림차순은 Collections.reverseOrder()나 Comparator.reverseOrder()를 Comparator로 넘깁니다. 문자열은 사전 순으로 정렬되고, 길이순처럼 기준을 바꾸려면 list.sort(Comparator.comparingInt(String::length))처럼 씁니다. 객체 정렬은 안정 정렬이라 기준이 같은 원소는 원래 순서가 유지됩니다.",
+    "keywordGroups": [
+      [
+        "collections.sort",
+        "list.sort"
+      ],
+      [
+        "void",
+        "원본"
+      ],
+      [
+        "reverseorder"
+      ],
+      [
+        "comparator",
+        "comparingint"
+      ],
+      [
+        "안정 정렬",
+        "원래 순서"
+      ]
+    ],
+    "followUps": [
+      "대소문자를 무시하고 문자열을 정렬하려면 어떻게 하나요?",
+      "정렬하면서 중복도 없애고 싶다면 어떤 자료구조를 쓰시겠어요?"
+    ],
+    "source": "Oracle Java 21 API: Collections.sort (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collections.html) / List.sort (https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html)"
   }
 ]

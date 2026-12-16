@@ -10,7 +10,7 @@ PC·모바일 브라우저 어디서나 같은 계정으로 이어서 공부할 
 | <img src="docs/screenshots/3-question.png" width="230"> | <img src="docs/screenshots/4-result.png" width="230"> | <img src="docs/screenshots/7-report.png" width="230"> |
 
 ## 주요 기능
-- **면접관 말투의 질문 1058개**: Java · Spring · JPA · DB · 네트워크 · OS · 자료구조 · OOP · 웹 · 보안 · HTML·CSS · JavaScript · TypeScript · React · 인프라 · 경험/인성 · **AI 활용 · 프로젝트/트레이드오프**
+- **면접관 말투의 질문 1074개**: Java · Spring · JPA · DB · 네트워크 · OS · 자료구조 · OOP · 웹 · 보안 · HTML·CSS · JavaScript · TypeScript · React · 인프라 · 경험/인성 · **AI 활용 · 프로젝트/트레이드오프**
 - **기초만 모드**: 모의 면접·질문 은행에서 난이도 1(★) 기초 질문만 골라 연습 (jQuery·JSP·서블릿·톰캣·MyBatis·QueryDSL·React Query·Jotai·Git·리눅스 기초 포함). 디자인 시안 퍼블리싱·JSP·jQuery 화면 구현·기존 백엔드에 API 기능 추가 실무 문항 포함
 - **오답 노트**: 객관식에서 틀렸거나 주관식 60점 미만이었던 질문을 모아 보고, 정답·해설·모범답안을 확인한 뒤 "오답 다시 풀기"로 그 질문들만 다시 출제 (다시 맞히면 목록에서 빠짐)
 - **객관식 → 주관식 승격 + 간격 반복**: 객관식을 맞히면 같은 질문이 주관식으로 바뀌고, 주관식 점수에 따라 1·3·7·14·30일 뒤 다시 출제 (못 답하면 10분 뒤)
