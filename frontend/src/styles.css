@@ -63,6 +63,8 @@ label input { margin-top: 0.25rem; color: var(--text); }
 .badge-normal { background: var(--normal-bg); color: var(--normal); }
 .badge-weak { background: var(--weak-bg); color: var(--weak); }
 .badge-muted { background: #eef1f5; color: var(--muted); }
+/* 분야·주제 배지는 이름이 길 수 있어(예: 알고리즘·코딩테스트 · 최대공약수·최소공배수) 좁은 화면에서 줄바꿈 허용 */
+.badge-muted { white-space: normal; max-width: 100%; border-radius: 12px; }
 .keyword-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0; }
 
 .chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
