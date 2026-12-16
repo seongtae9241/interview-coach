@@ -18,6 +18,8 @@ public enum QuestionCategory {
     NETWORK("네트워크", "CS"),
     OS("운영체제", "CS"),
     DATA_STRUCTURE("자료구조·알고리즘", "CS"),
+    /** 코딩테스트 문제 풀이 패턴(완전탐색, 그리디, DP, 구현 등). 이론 위주인 DATA_STRUCTURE 와 나눠 둔다. */
+    ALGORITHM("알고리즘·코딩테스트", "CS"),
     DESIGN_PATTERN("OOP·설계", "CS"),
     WEB("웹", "공통"),
     SECURITY("보안", "공통"),

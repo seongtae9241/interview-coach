@@ -94,6 +94,8 @@ label input { margin-top: 0.25rem; color: var(--text); }
 
 .data-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .data-table th, .data-table td { padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+/* 좁은 화면에서 머리글이 '객관/식'처럼 쪼개지지 않게, 'N/M문항 풀이' 도 한 줄로 */
+.data-table th, .data-table .muted.small { white-space: nowrap; }
 .plain-list { list-style: none; padding: 0; margin: 0; }
 .plain-list li { padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
 .plain-list li:last-child { border-bottom: none; }
@@ -134,6 +136,8 @@ label input { margin-top: 0.25rem; color: var(--text); }
   /* 오답 노트 문항 수 칩 4개를 한 줄에 */
   .retry-count-row { flex-wrap: nowrap; }
   .retry-count-row .chip { flex: 1; padding: 0.4rem 0.3rem; }
+  .data-table { font-size: 0.85rem; }
+  .data-table th, .data-table td { padding: 0.5rem 0.25rem; }
 }
 
 /* 회사 분석 */
