@@ -77,4 +77,16 @@ class SecurityIntegrationTest {
                 .noneMatch(component -> component.getName().toLowerCase().contains("correct")
                         || component.getName().toLowerCase().contains("modelanswer"));
     }
+
+    @Test
+    @DisplayName("IP(CF-Connecting-IP)를 바꿔 가며 같은 아이디로 로그인을 시도해도 11번째부터는 429 로 막힌다")
+    void loginBruteForceIsLimitedPerLoginId() throws Exception {
+        for (int attempt = 1; attempt <= 11; attempt++) {
+            mockMvc.perform(post("/api/auth/login").with(csrf())
+                            .header("CF-Connecting-IP", "203.0.113." + attempt)
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"loginId\":\"brute_target\",\"password\":\"wrong-password\"}"))
+                    .andExpect(attempt <= 10 ? status().isUnauthorized() : status().isTooManyRequests());
+        }
+    }
 }
