@@ -841,19 +841,19 @@
         "correct": true
       },
       {
-        "text": "낙관적 락은 조회 시점에 DB 행에 공유 락을 걸어 다른 트랜잭션이 읽지도 못하게 막는 방식이라, 충돌이 잦은 재고 차감 같은 곳에 적합하다",
+        "text": "낙관적 락은 조회 시 DB 행에 짧은 락을 걸었다가 커밋 때 버전을 올리며 풀어 충돌을 막는 방식으로 충돌이 드물 때, 비관적 락은 SELECT ... FOR UPDATE로 행 락을 걸어 충돌이 잦을 때 쓴다",
         "correct": false
       },
       {
-        "text": "@Version을 붙이면 충돌이 발생했을 때 JPA가 최신 버전을 다시 읽어 자동으로 재시도해서 최종적으로 항상 성공시키므로, 애플리케이션에서는 OptimisticLockException을 처리하거나 재시도 로직을 둘 필요가 전혀 없다",
+        "text": "낙관적 락은 @Version으로 충돌을 감지하면 JPA가 최신 버전을 다시 읽어 재시도해 주는 방식으로 충돌이 드물 때, 비관적 락은 SELECT ... FOR UPDATE로 행 락을 먼저 걸어 충돌이 잦을 때 쓴다",
         "correct": false
       },
       {
-        "text": "비관적 락은 애플리케이션 메모리에서 synchronized로 구현되므로 DB 락 없이도 동작하고, 서버가 여러 대여도 같은 엔티티에 대한 정합성이 보장된다",
+        "text": "낙관적 락은 @Version으로 UPDATE 시 버전을 비교하고, 비관적 락은 PESSIMISTIC_WRITE로 행 락을 걸면 다른 트랜잭션은 일반 SELECT로도 그 행을 읽지 못하므로 충돌이 잦을 때 쓴다",
         "correct": false
       }
     ],
-    "choiceExplanation": "낙관적 락은 DB 락 없이 애플리케이션 레벨에서 버전으로 충돌을 감지하며, 재시도는 개발자가 직접 구현해야 합니다. 비관적 락은 DB의 FOR UPDATE 등 실제 락을 사용합니다. synchronized는 단일 JVM 안에서만 유효해 다중 서버 환경의 동시성을 해결하지 못합니다.",
+    "choiceExplanation": "낙관적 락은 DB 락 없이 @Version 필드를 UPDATE의 WHERE 조건에 넣어 버전을 비교하고, 그 사이 다른 트랜잭션이 수정했으면 수정된 행이 0개가 되어 OptimisticLockException으로 충돌을 알립니다. JPA는 충돌을 감지만 할 뿐 재시도해 주지 않으므로, 재시도나 사용자 안내는 애플리케이션이 구현해야 합니다. 비관적 락은 SELECT ... FOR UPDATE로 실제 행 락을 걸어 다른 트랜잭션의 수정과 FOR UPDATE 조회를 기다리게 합니다. 다만 MySQL InnoDB나 PostgreSQL 같은 MVCC 데이터베이스에서 락 없는 일반 SELECT는 스냅샷을 읽으므로 기다리지 않습니다.",
     "modelAnswer": "낙관적 락은 충돌이 거의 없을 거라고 가정하고, 엔티티에 @Version 필드를 둬서 UPDATE할 때 WHERE 조건에 버전을 함께 비교합니다. 그 사이 다른 트랜잭션이 먼저 수정해 버전이 바뀌었으면 수정된 행이 0개가 되어 OptimisticLockException이 발생하고, 이후 재시도하거나 사용자에게 다시 시도하라고 안내하는 건 애플리케이션이 처리해야 합니다. 비관적 락은 충돌이 잦을 거라고 보고 @Lock(PESSIMISTIC_WRITE)로 SELECT FOR UPDATE를 날려 DB 행에 락을 먼저 잡기 때문에, 다른 트랜잭션은 대기하게 되어 정합성은 확실하지만 처리량이 떨어지고 데드락이나 타임아웃에 주의해야 합니다. 그래서 게시글 수정처럼 충돌이 드문 곳은 낙관적 락을, 재고 차감이나 좌석 예약처럼 동시에 몰리는 곳은 비관적 락을 고려합니다. 단순 카운트 증가는 UPDATE ... SET count = count + 1 같은 원자적 쿼리로 처리하는 것도 좋은 방법입니다.",
     "keywordGroups": [
       [
@@ -1263,19 +1263,19 @@
         "correct": true
       },
       {
-        "text": "spring.jpa.show-sql=true를 켜면 로깅 프레임워크를 통해 바인딩 파라미터 값까지 모두 채워진 완성된 SQL이 로그 파일에 레벨별로 기록되므로, 개발이든 운영이든 이 옵션 하나만 켜면 충분하다",
+        "text": "show-sql은 System.out으로 SQL만 찍으므로 org.hibernate.SQL 로거를 debug로 쓰고, 이 로거가 ? 자리 바인딩 값도 같은 줄에 채워 보여 주어 이것 하나로 확인한다",
         "correct": false
       },
       {
-        "text": "JPA는 SQL을 생성하지 않고 객체를 직렬화해 그대로 DB에 저장하는 방식이라 SQL 로그는 확인할 방법이 없고, DB 쪽 쿼리 로그로만 볼 수 있다",
+        "text": "show-sql은 System.out으로 SQL만 찍어 운영에 부적합하므로 org.hibernate.SQL 로거를 debug로 쓰고, ? 자리 값은 hibernate.format_sql을 켜면 채워져 나온다",
         "correct": false
       },
       {
-        "text": "운영 환경에서도 모든 SQL과 파라미터를 trace 레벨로 항상 남겨 두는 것이 장애 분석에 가장 좋고, 로그량이나 개인정보 노출은 크게 신경 쓸 필요가 없다",
+        "text": "show-sql은 로깅 프레임워크를 거쳐 레벨별로 로그 파일에 남으므로 운영에서도 그대로 켜 두고, ? 자리 바인딩 값은 바인딩 로거를 trace로 켜거나 p6spy를 붙여 본다",
         "correct": false
       }
     ],
-    "choiceExplanation": "show-sql은 표준 출력으로 SQL 문만 찍고 파라미터 값은 ?로 남습니다. JPA 구현체가 SQL을 생성해 JDBC로 실행하므로 로거로 확인할 수 있습니다. 모든 SQL과 파라미터를 운영에서 남기면 로그량이 폭증하고 개인정보가 노출될 수 있어 개발과 운영 설정을 분리해야 합니다.",
+    "choiceExplanation": "show-sql은 System.out으로 SQL 문만 찍으므로 로그 레벨 조절이나 파일 저장이 되지 않아, org.hibernate.SQL 로거를 debug로 켜서 로깅 프레임워크로 남깁니다. 이 로거도 SQL 문만 찍고 파라미터 값은 ?로 남으므로, 값은 하이버네이트 6 기준 org.hibernate.orm.jdbc.bind 로거를 trace로 켜거나 p6spy 같은 데이터소스 프록시로 봅니다. format_sql은 SQL을 줄바꿈과 들여쓰기로 보기 좋게 정리할 뿐 바인딩 값을 채우지 않습니다. 운영에서는 로그량과 개인정보 노출 때문에 이 로그들을 끄고 개발과 운영 설정을 분리합니다.",
     "modelAnswer": "저는 spring.jpa.show-sql 대신 logging.level.org.hibernate.SQL=debug로 SQL을 로거를 통해 남깁니다. show-sql은 System.out으로 바로 찍어서 로그 레벨 조절이나 파일 저장이 안 되기 때문이고, 보기 좋게 하려면 hibernate.format_sql도 같이 켭니다. ? 자리의 실제 값은 하이버네이트 6 기준으로 org.hibernate.orm.jdbc.bind 로거를 trace로 켜면 보이고, 쿼리와 값이 합쳐진 형태로 실행 시간까지 보고 싶을 때는 p6spy 같은 데이터소스 프록시 라이브러리를 개발 환경에만 붙입니다. 이렇게 API 하나를 호출할 때 쿼리가 몇 번 나가는지 보는 습관 덕분에 N+1이나 불필요한 select를 미리 잡을 수 있었고, 운영 프로파일에서는 개인정보 노출과 로그량 때문에 이 로그들을 끄고 슬로 쿼리 위주로만 모니터링합니다.",
     "keywordGroups": [
       [
@@ -2839,19 +2839,19 @@
         "correct": true
       },
       {
-        "text": "IDENTITY는 JPA가 메모리에서 UUID를 만들어 넣는 방식이라 DB 종류와 상관없이 같은 값이 나온다",
+        "text": "IDENTITY는 AUTO_INCREMENT에 맡기되 allocationSize만큼 id를 미리 받아 둔다",
         "correct": false
       },
       {
-        "text": "SEQUENCE는 MySQL 전용 전략이고, Oracle이나 PostgreSQL에서는 시퀀스가 없어 IDENTITY만 쓸 수 있다",
+        "text": "SEQUENCE는 INSERT 뒤에 시퀀스 현재 값을 조회해 id를 채우고, IDENTITY는 AUTO_INCREMENT다",
         "correct": false
       },
       {
-        "text": "AUTO를 쓰면 항상 MySQL의 AUTO_INCREMENT가 선택되므로 MySQL 프로젝트에서는 아무것도 지정하지 않아도 된다",
+        "text": "IDENTITY는 AUTO_INCREMENT에 맡기고, AUTO는 어느 DB에서든 하이버네이트가 TABLE 전략을 고르는 기본값이다",
         "correct": false
       }
     ],
-    "choiceExplanation": "IDENTITY는 키 생성을 DB의 자동 증가 컬럼에 맡기고, SEQUENCE는 시퀀스 객체에서 값을 받아 옵니다. AUTO(기본값)는 DB 방언과 하이버네이트 버전에 따라 고르므로, MySQL에서 AUTO_INCREMENT를 기대한다면 IDENTITY를 명시하는 편이 안전합니다.",
+    "choiceExplanation": "IDENTITY는 키 생성을 DB의 자동 증가 컬럼에 맡겨 INSERT를 해야 id를 알 수 있으므로, 값을 미리 받아 두는 allocationSize는 SEQUENCE(와 TABLE) 전략에만 적용됩니다. SEQUENCE는 INSERT 전에 시퀀스에서 다음 값을 받아 id를 채우고, allocationSize만큼 미리 받아 두어 호출을 줄입니다. AUTO(기본값)는 DB 방언과 하이버네이트 버전에 따라 고르므로 DB마다 결과가 다르고, MySQL에서 AUTO_INCREMENT를 기대한다면 IDENTITY를 명시하는 편이 안전합니다.",
     "modelAnswer": "IDENTITY는 기본 키 생성을 DB에 맡기는 전략으로 MySQL의 AUTO_INCREMENT가 대표적이고, 저도 MySQL에서는 @GeneratedValue(strategy = GenerationType.IDENTITY)를 씁니다. SEQUENCE는 Oracle이나 PostgreSQL의 시퀀스 객체에서 다음 값을 받아 쓰는 방식이고, AUTO는 기본값으로 DB 방언에 맞춰 하이버네이트가 골라 줍니다. 다만 AUTO는 버전에 따라 MySQL에서 시퀀스 흉내 테이블을 쓰는 경우도 있어서 의도대로 동작하게 전략을 명시하는 편입니다. 참고로 IDENTITY는 INSERT를 해야 id를 알 수 있어서 persist 시점에 바로 INSERT가 나갑니다.",
     "keywordGroups": [
       [
@@ -2889,19 +2889,19 @@
         "correct": true
       },
       {
-        "text": "JPQL은 SQL과 완전히 같은 문법이라 FROM 뒤에 실제 테이블 이름과 컬럼 이름을 그대로 써야 한다",
+        "text": "JPQL은 @Table에 지정한 테이블 이름과 엔티티 필드를 대상으로 쓰고, JPA가 SQL로 바꾼다",
         "correct": false
       },
       {
-        "text": "JPQL은 DB를 거치지 않고 영속성 컨텍스트 안에 있는 엔티티만 메모리에서 검색하는 쿼리 언어다",
+        "text": "JPQL은 엔티티와 필드를 대상으로 쓰고, DB가 바뀌어도 같은 SQL 문장으로 바꿔 실행한다",
         "correct": false
       },
       {
-        "text": "JPQL은 MySQL에서만 동작하는 전용 문법이라 DB를 바꾸면 모든 쿼리를 다시 작성해야 한다",
+        "text": "JPQL은 엔티티를 대상으로 쓰고, 먼저 영속성 컨텍스트에서 찾아 없을 때만 SQL을 실행한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "JPQL은 엔티티 이름과 필드 이름으로 작성하며, 하이버네이트가 방언(Dialect)에 맞춰 SQL로 번역해 DB에서 실행합니다. 그래서 DB 종속성이 줄어듭니다. 테이블 이름으로 직접 쓰려면 nativeQuery를 씁니다.",
+    "choiceExplanation": "JPQL은 테이블 이름이 아니라 엔티티 이름과 필드 이름으로 작성하며, 하이버네이트가 방언(Dialect)에 맞춰 SQL로 번역해 DB에서 실행합니다. 그래서 페이징 문법처럼 DB마다 다른 부분은 DB에 따라 다른 SQL로 바뀌고, 그 덕분에 DB 종속성이 줄어듭니다. JPQL은 1차 캐시를 먼저 뒤지는 em.find와 달리 항상 DB에 SQL을 보내며, 필요하면 그 전에 영속성 컨텍스트를 flush합니다. 테이블 이름으로 직접 쓰려면 nativeQuery를 씁니다.",
     "modelAnswer": "JPQL은 JPA가 제공하는 객체지향 쿼리 언어로, 테이블과 컬럼이 아니라 엔티티와 필드를 대상으로 씁니다. 예를 들어 select m from Member m where m.name = :name에서 Member는 클래스 이름, name은 필드 이름입니다. 실행하면 하이버네이트가 DB 방언에 맞는 SQL로 번역해서 실제 DB에 보내기 때문에, 페이징 문법처럼 DB마다 다른 부분도 JPA가 맞춰 줍니다. 그래서 DB 종속성이 줄어들지만, DB 고유 함수가 꼭 필요하면 nativeQuery = true로 진짜 SQL을 쓰기도 합니다.",
     "keywordGroups": [
       [
@@ -2990,19 +2990,19 @@
         "correct": true
       },
       {
-        "text": "Optional은 조회 결과를 캐시하기 위한 래퍼라서 get()으로 바로 꺼내 쓰는 것이 가장 안전한 방법이다",
+        "text": "id가 없을 수 있음을 타입으로 드러내려는 것이고, 기본 객체는 orElse(new Member())로 값이 없을 때만 만든다",
         "correct": false
       },
       {
-        "text": "findById는 결과가 없으면 null이 담긴 엔티티 객체를 돌려주므로 Optional을 따로 확인할 필요가 없다",
+        "text": "엔티티 대신 지연 로딩 프록시를 감싸 돌려주려는 것이라, get()으로 꺼낼 때 SELECT가 실행된다",
         "correct": false
       },
       {
-        "text": "Optional로 감싸면 지연 로딩이 즉시 로딩으로 바뀌므로, 성능을 위해 항상 getReferenceById를 써야 한다",
+        "text": "1차 캐시에 있어도 매번 SELECT로 최신 값을 읽어 오므로, 조회 실패 가능성을 Optional로 표현한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "Optional은 값이 없을 수 있다는 것을 반환 타입으로 표현해 null 체크 누락을 막습니다. 값이 없을 때 get()은 NoSuchElementException을 던지므로, orElseThrow로 의미 있는 예외를 던지는 방식이 일반적입니다.",
+    "choiceExplanation": "Optional은 값이 없을 수 있다는 것을 반환 타입으로 표현해 null 체크 누락을 막으며, 값이 없을 때 get()은 NoSuchElementException을 던지므로 orElseThrow로 의미 있는 예외를 던지는 방식이 일반적입니다. orElse의 인자는 메서드 호출 전에 먼저 평가되므로 new Member()는 값이 있어도 생성되고, 필요할 때만 만들려면 orElseGet을 씁니다. 지연 로딩 프록시를 돌려주는 것은 getReferenceById이고, findById는 호출 시점에 엔티티를 조회합니다. findById는 내부적으로 EntityManager.find를 쓰므로 1차 캐시에 엔티티가 있으면 SELECT 없이 그 엔티티를 돌려줍니다.",
     "modelAnswer": "findById는 그 id의 데이터가 없을 수도 있다는 걸 반환 타입으로 드러내려고 Optional을 돌려줍니다. 예전처럼 null을 반환하면 호출하는 쪽에서 null 체크를 빼먹어 NullPointerException이 나기 쉬운데, Optional이면 없는 경우를 처리하도록 자연스럽게 유도됩니다. 저는 서비스에서 memberRepository.findById(id).orElseThrow(() -> new MemberNotFoundException(id))처럼 없으면 의미 있는 예외를 던지고, 전역 예외 처리기에서 404로 응답하게 했습니다. 값이 없을 때 get()을 바로 부르면 NoSuchElementException이 나서 쓰지 않습니다.",
     "keywordGroups": [
       [

@@ -205,19 +205,19 @@
         "correct": true
       },
       {
-        "text": "나중에 선언된 마진이 앞의 마진을 덮어쓰는 캐스케이드 규칙 때문에 뒤에 선언된 30px만 남은 것이다",
+        "text": "세로 마진이 맞닿아 큰 값으로 합쳐진 것이고, 부모에 display: flow-root로 BFC를 만들면 피한다",
         "correct": false
       },
       {
-        "text": "가로·세로 마진이 모두 겹치는 현상이라 앞으로는 margin 대신 padding만으로 간격을 줘야 한다",
+        "text": "세로 마진이 겹친 것이고, 한쪽을 padding으로 바꿔도 패딩끼리 겹치니 gap을 써야 피할 수 있다",
         "correct": false
       },
       {
-        "text": "브라우저 기본 스타일 때문에 생기는 렌더링 버그라서 reset.css나 normalize.css를 넣으면 이런 현상이 자연스럽게 사라진다",
+        "text": "inline-block 요소도 세로 마진이 겹치니, 두 div를 inline-block으로 바꿔도 30px이 유지된다",
         "correct": false
       }
     ],
-    "choiceExplanation": "마진 겹침은 일반 블록 흐름에서 세로 방향 마진끼리 맞닿을 때 더 큰 값으로 합쳐지는 정상 동작입니다. 가로 마진은 겹치지 않고, flex·grid 아이템끼리는 마진이 겹치지 않습니다. 부모에 display: flow-root로 BFC를 만들거나 padding·border를 주는 방법은 부모와 첫·마지막 자식 사이의 겹침을 막을 뿐, 같은 부모 안 형제끼리의 겹침은 막지 못합니다. 선언 순서나 브라우저 버그와는 관계가 없습니다.",
+    "choiceExplanation": "마진 겹침은 일반 블록 흐름에서 세로 방향 마진끼리 맞닿을 때 더 큰 값으로 합쳐지는 정상 동작입니다. 부모에 display: flow-root로 BFC를 만들면 부모와 첫·마지막 자식 사이의 겹침은 막지만, 같은 BFC 안에 있는 형제끼리의 겹침은 그대로입니다. padding은 겹치지 않으므로 한쪽을 padding으로 바꾸면 두 값이 더해집니다. inline-block 요소와 flex·grid 아이템의 마진은 겹치지 않으므로, 부모를 flex나 grid로 만들고 gap을 쓰면 피할 수 있습니다.",
     "modelAnswer": "이건 마진 겹침, margin collapsing이라는 CSS의 정상 동작입니다. 일반 블록 흐름에서 세로 마진끼리 맞닿으면 더하지 않고 둘 중 큰 값 하나만 적용돼서 30px이 됩니다. 형제끼리뿐 아니라 부모에 border나 padding이 없을 때 첫 자식의 margin-top이 부모 밖으로 빠져나가는 경우도 같은 원리입니다. 형제끼리 겹치는 이 경우는 부모를 flex나 grid 컨테이너로 만들면 아이템 마진이 겹치지 않아서 피할 수 있고, 팀에서 margin을 한쪽 방향으로만 주는 규칙을 정하는 것도 방법입니다. 반면 부모-첫 자식 겹침은 부모에 display: flow-root로 BFC를 새로 만들거나 padding이나 border를 주면 막을 수 있는데, 이 방법으로는 같은 부모 안 형제끼리의 겹침은 사라지지 않는다는 점이 헷갈리기 쉽습니다. 실무에서는 목록 아이템 간격을 아예 부모의 flex와 gap으로 관리해서 이런 문제를 원천적으로 피하고 있습니다.",
     "keywordGroups": [
       [
@@ -850,19 +850,19 @@
         "correct": true
       },
       {
-        "text": "모든 이미지에 파일 이름을 alt로 넣어 두면 스크린 리더가 내용을 충분히 이해할 수 있다",
+        "text": "장식 이미지에도 alt에 모양을 설명해 넣고, label 연결, 키보드 포커스, 색 대비를 지킨다",
         "correct": false
       },
       {
-        "text": "placeholder가 label 역할을 대신하므로 입력 요소마다 별도의 label을 달 필요는 없다",
+        "text": "이미지엔 alt를 주고 label 대신 placeholder로 입력 안내를 하며, 키보드 포커스와 색 대비를 지킨다",
         "correct": false
       },
       {
-        "text": "outline은 디자인을 해치므로 전역으로 outline: none을 주고 마우스 사용자 위주로 설계한다",
+        "text": "의미 있는 이미지엔 alt를 주고 label 연결, 키보드 포커스를 지키며, 본문 색 대비는 3:1 이상으로 맞춘다",
         "correct": false
       }
     ],
-    "choiceExplanation": "alt는 이미지의 의미를 전달해야 하므로 파일 이름은 의미가 없고, 장식 이미지는 alt=\"\"로 건너뛰게 해야 합니다. placeholder는 입력하면 사라져 label을 대체할 수 없고, outline을 없애면 키보드 사용자가 현재 위치를 알 수 없습니다.",
+    "choiceExplanation": "의미 있는 이미지는 alt로 내용을 전달하고, 장식 이미지는 alt=\"\"로 두어 스크린 리더가 건너뛰게 해야 합니다. 장식 이미지에 설명을 넣으면 불필요한 정보를 읽어 탐색을 방해합니다. placeholder는 입력하면 사라지고 label처럼 입력 요소의 이름으로 쓰이지 않으므로 label을 연결해야 합니다. WCAG AA 기준은 일반 텍스트 4.5:1 이상이고, 3:1은 큰 글자에 적용되는 기준입니다.",
     "modelAnswer": "접근성은 보조 기술과 키보드 사용자도 같은 기능을 쓸 수 있게 하는 게 목표라서, 몇 가지 기본을 꼭 지키려고 합니다. 이미지는 의미가 있으면 alt에 내용을 설명하고, 순수 장식이면 alt를 빈 문자열로 둬서 스크린 리더가 건너뛰게 합니다. 폼은 placeholder만 두지 않고 label을 for와 id로 연결해서, 클릭 영역도 넓어지고 스크린 리더가 무슨 입력인지 읽을 수 있게 합니다. 키보드 사용자를 위해 클릭 가능한 건 div 대신 button이나 a를 쓰고, outline을 지우지 않고 :focus-visible로 포커스 스타일을 다듬었습니다. 색상은 텍스트와 배경의 색 대비를 WCAG AA 기준인 일반 텍스트 4.5:1 이상으로 맞추고, 에러를 빨간색만으로 표시하지 않고 문구도 같이 보여 줬습니다.",
     "keywordGroups": [
       [
@@ -1102,19 +1102,19 @@
         "correct": true
       },
       {
-        "text": "HTML 검증 속성을 걸어 두면 잘못된 값이 서버로 절대 전달되지 않으므로 서버 검증은 생략해도 된다",
+        "text": "pattern 속성은 부분 일치로 검사돼서 아이디 규칙에는 ^와 $를 붙여 전체 일치를 강제하고, 서버 검증도 한다",
         "correct": false
       },
       {
-        "text": "input의 type은 화면 모양만 바꾸는 속성이라서 모바일 키보드 종류나 입력값 검증에는 영향이 없다",
+        "text": "이름 칸은 required로 공백만 넣은 입력까지 거르고, 이메일은 type=email로 형식을 검증하며 서버 검증도 한다",
         "correct": false
       },
       {
-        "text": "form 태그는 제출 시 무조건 새로고침되므로 SPA에서는 div와 onClick만으로 폼을 만드는 것이 업계 표준이다",
+        "text": "form에 novalidate를 주면 브라우저 검증과 함께 type=email의 모바일 키보드도 꺼지니, 직접 검증할 땐 text로 둔다",
         "correct": false
       }
     ],
-    "choiceExplanation": "input type은 모바일 키보드와 기본 형식 검증, 자동완성에 영향을 주고, required·pattern 같은 제약 속성과 Constraint Validation API로 상당 부분을 처리할 수 있습니다. form의 submit은 preventDefault로 새로고침을 막으면 되고, 엔터 제출과 접근성 이점이 있습니다. 클라이언트 검증은 우회 가능하므로 서버 검증은 필수입니다.",
+    "choiceExplanation": "input type은 모바일 키보드와 기본 형식 검증, 자동완성에 영향을 주고, required·pattern 같은 제약 속성과 Constraint Validation API로 상당 부분을 처리할 수 있습니다. 클라이언트 검증은 우회할 수 있으므로 서버 검증은 필수입니다. pattern은 브라우저가 값 전체와 일치하는지 검사하므로 ^와 $를 따로 붙이지 않아도 됩니다. type=text의 required는 값이 비었는지만 보므로 공백만 넣어도 통과해, 공백 입력은 직접 걸러야 합니다. novalidate는 제출 시 검증만 끄고 type에 따른 모바일 키보드는 그대로 둡니다.",
     "modelAnswer": "HTML만으로도 꽤 많은 걸 할 수 있습니다. input type을 email, tel, number로 맞추면 모바일에서 알맞은 키보드가 뜨고 email 형식 같은 기본 검증도 브라우저가 해 줍니다. required, minlength, pattern 같은 속성으로 제약을 걸면 제출 시 브라우저가 막아 주고, :invalid 가상 클래스나 checkValidity 같은 Constraint Validation API로 직접 메시지를 다루는 것도 가능합니다. 그리고 div와 onClick 대신 form 태그와 onSubmit을 쓰면 엔터로 제출되고 스크린 리더도 폼으로 인식해서, preventDefault만 해 주면 SPA에서도 문제없습니다. 또 autocomplete 속성을 제대로 주면 비밀번호 관리자 자동완성이 잘 됩니다. 다만 클라이언트 검증은 사용자 편의일 뿐이라 서버에서도 반드시 다시 검증합니다.",
     "keywordGroups": [
       [
@@ -1203,19 +1203,19 @@
         "correct": true
       },
       {
-        "text": "FOIT와 FOUT는 폰트 파일이 손상됐을 때만 생기는 현상이라서 폰트를 받는 CDN을 바꾸면 해결된다",
+        "text": "font-display: swap은 웹 폰트가 올 때까지 글자를 숨겨 FOUT를 없애고, 서브셋·preload로 숨김 시간을 줄인다",
         "correct": false
       },
       {
-        "text": "font-display: swap을 쓰면 폰트가 교체되는 순간에도 레이아웃 이동(CLS)이 절대로 생기지 않는다",
+        "text": "첫 화면 폰트를 preload하면 렌더링 전에 폰트가 확보돼 FOIT·FOUT가 사라지고, 서브셋으로 용량을 줄인다",
         "correct": false
       },
       {
-        "text": "한글 폰트는 구조상 서브셋을 만들 수 없어서 모든 글자를 담은 원본 파일을 항상 그대로 쓸 수밖에 없다",
+        "text": "글자를 숨기면 FOIT이고, font-display: optional을 주면 폰트가 늦게 와도 도착 즉시 바꿔 그려서 FOUT가 길어진다",
         "correct": false
       }
     ],
-    "choiceExplanation": "FOIT는 폰트 로딩 중 텍스트가 보이지 않는 현상, FOUT는 대체 폰트로 보이다 바뀌는 현상입니다. font-display로 둘 사이를 선택할 수 있지만 swap은 폰트 메트릭 차이로 레이아웃 이동을 일으킬 수 있습니다. 한글 폰트는 용량이 커서 자주 쓰는 글자만 담는 서브셋과 woff2가 효과적입니다.",
+    "choiceExplanation": "FOIT는 폰트 로딩 중 텍스트가 보이지 않는 현상, FOUT는 대체 폰트로 보이다 바뀌는 현상입니다. font-display: swap은 글자를 숨기지 않고 대체 폰트로 바로 그렸다가 웹 폰트가 오면 바꾸므로 FOUT 쪽을 고르는 설정이고, 글자를 숨기는 것은 block입니다. preload는 폰트 요청을 앞당길 뿐 첫 렌더링 전에 도착을 보장하지 않아 font-display 설정이 여전히 필요합니다. optional은 짧은 시간 안에 폰트가 오지 않으면 그 페이지에서는 대체 폰트를 유지하므로 늦은 교체가 일어나지 않습니다. 한글 폰트는 용량이 커서 자주 쓰는 글자만 담는 서브셋과 woff2가 효과적입니다.",
     "modelAnswer": "웹 폰트를 내려받는 동안 브라우저가 글자를 숨기면 안 보이다 나타나는 FOIT가 되고, 대체 폰트로 먼저 그렸다가 바꾸면 모양이 바뀌는 FOUT가 됩니다. 브라우저 기본 동작은 짧은 시간 글자를 숨기는 쪽이라, font-display: swap을 주면 대체 폰트로 바로 보여 줘서 콘텐츠를 빨리 읽을 수 있습니다. 대신 swap은 폰트가 바뀔 때 글자 폭 차이로 레이아웃이 밀릴 수 있어서, 대체 폰트 크기를 비슷하게 맞추거나 중요하지 않은 폰트에는 optional을 쓰기도 합니다. 근본적으로는 폰트를 빨리 받는 게 중요해서, woff2 포맷을 쓰고 한글은 용량이 크니 자주 쓰는 글자만 담은 서브셋 폰트를 쓰고, 첫 화면에 쓰는 폰트는 preload했습니다. 실제로 Pretendard를 서브셋 woff2로 바꾸고 나서 폰트 용량이 크게 줄었습니다.",
     "keywordGroups": [
       [
@@ -1644,19 +1644,19 @@
         "correct": true
       },
       {
-        "text": "인라인 스타일은 우선순위가 가장 낮아서 외부 CSS 파일의 규칙에 항상 덮어써진다",
+        "text": "인라인, 내부 style, 외부 link가 있고 @import도 병렬로 받아 주로 @import로 묶는다",
         "correct": false
       },
       {
-        "text": "외부 CSS 파일은 브라우저가 캐시할 수 없어서 페이지를 열 때마다 매번 새로 받아야 한다",
+        "text": "인라인, 내부 style, 외부 link가 있고 내부 style도 캐시돼 주로 내부 style을 쓴다",
         "correct": false
       },
       {
-        "text": "style 태그는 반드시 body 맨 아래에 넣어야 하며 head에 넣으면 적용되지 않는다",
+        "text": "인라인, 내부 style, 외부 link가 있고 외부 규칙이 인라인보다 세서 외부 파일을 쓴다",
         "correct": false
       }
     ],
-    "choiceExplanation": "인라인 스타일은 명시도가 가장 높아 덮어쓰기 어렵고 재사용이 안 됩니다. 내부 스타일은 그 페이지에서만 쓰입니다. 외부 파일은 여러 페이지에서 공유되고 브라우저가 캐시할 수 있어 유지보수와 성능에 유리합니다.",
+    "choiceExplanation": "CSS를 적용하는 방법은 인라인 style 속성, head의 style 태그, link로 불러오는 외부 파일이 있고, 실무에서는 주로 외부 파일을 씁니다. CSS 안의 @import는 그 파일을 받아 해석한 뒤에야 요청이 시작돼 다운로드가 직렬로 이어지므로 link보다 느려지기 쉽습니다. 내부 style 태그는 HTML 문서의 일부라 따로 캐시되지 않고, 외부 파일만 여러 페이지에서 캐시를 공유합니다. 인라인 스타일은 선택자보다 명시도가 높아 외부 규칙이 덮어쓰려면 !important가 필요합니다.",
     "modelAnswer": "세 가지가 있습니다. 태그에 style 속성으로 직접 쓰는 인라인 스타일, head 안에 style 태그로 쓰는 내부 스타일, 별도 .css 파일을 link 태그로 불러오는 외부 스타일입니다. 인라인은 우선순위가 높아서 나중에 덮어쓰기 어렵고 재사용도 안 되고, 내부 스타일은 그 페이지에서만 쓸 수 있습니다. 외부 파일은 여러 페이지에서 같이 쓰고 브라우저가 캐시도 해서 유지보수와 성능에 좋아서 기본으로 씁니다. React에서는 CSS 파일을 import하거나 CSS Modules를 쓰고, 동적으로 계산해야 하는 값만 style 속성으로 넣었습니다.",
     "keywordGroups": [
       [
@@ -2517,19 +2517,19 @@
         "correct": true
       },
       {
-        "text": "모든 영역을 position: absolute와 좌표로 배치해야 시안과 픽셀 단위로 똑같이 맞는다",
+        "text": "grid로 틀을 잡으면 그 안의 LNB에는 position: sticky를 쓸 수 없다",
         "correct": false
       },
       {
-        "text": "float: left로 LNB와 콘텐츠를 나누는 방식만 브라우저에서 안정적으로 동작한다",
+        "text": "헤더를 fixed로 두면 흐름에 남아 공간을 차지하니 콘텐츠 상단은 그대로 둔다",
         "correct": false
       },
       {
-        "text": "LNB와 콘텐츠를 table의 두 칸으로 나누면 높이가 맞아서 가장 권장되는 방법이다",
+        "text": "flex로 LNB와 콘텐츠를 나누면 두 영역 높이가 따로 정해져 height를 맞춘다",
         "correct": false
       }
     ],
-    "choiceExplanation": "absolute로 전부 배치하면 내용 길이나 화면 크기가 바뀔 때 겹치고, float과 table 레이아웃은 예전 방식입니다. 큰 틀은 grid나 flex, 겹쳐 띄울 것만 position을 쓰는 게 일반적입니다.",
+    "choiceExplanation": "큰 틀은 grid나 flex로 잡고, 헤더는 sticky나 fixed로 고정하며, 겹쳐 띄우는 것만 position을 씁니다. grid 아이템에도 position: sticky를 쓸 수 있고, 아이템이 늘어나 있으면 align-self: start를 주어 붙는 범위를 확보합니다. fixed는 요소를 문서 흐름에서 빼므로 아래 콘텐츠에 헤더 높이만큼 여백을 줘야 가려지지 않습니다. flex 컨테이너의 기본값 align-items: stretch로 LNB와 콘텐츠 높이가 같아지므로 height를 따로 맞출 필요가 없습니다.",
     "modelAnswer": "큰 틀은 grid로 grid-template-columns: 240px 1fr처럼 LNB 고정 너비와 나머지 콘텐츠를 나누거나, flex로 LNB에 flex: 0 0 240px, 콘텐츠에 flex: 1을 줍니다. 이렇게 하면 콘텐츠 길이와 상관없이 LNB와 콘텐츠의 높이가 자동으로 같아져서 예전처럼 높이를 맞추는 꼼수가 필요 없습니다. 헤더는 스크롤해도 보이도록 position: sticky와 top: 0을 주거나, fixed로 두고 아래 영역에 헤더 높이만큼 여백을 줍니다. 그 안의 검색 영역, 버튼 그룹 같은 한 줄 정렬은 flex로 하고, 툴팁이나 드롭다운처럼 겹쳐 띄우는 것만 position: absolute를 씁니다.",
     "keywordGroups": [
       [
@@ -2773,19 +2773,19 @@
         "correct": true
       },
       {
-        "text": "브라우저 렌더링은 원래 조금씩 다르므로 2px 정도의 검수 의견은 반영하지 않아도 된다",
+        "text": "글자 높이 차이는 폰트 문제라 line-height로는 맞출 수 없다",
         "correct": false
       },
       {
-        "text": "시안 이미지를 화면 전체 배경으로 깔고 그 위에 요소를 absolute로 맞추면 차이가 없어진다",
+        "text": "Computed 값이 시안과 같으면 남은 차이는 디자이너 시안의 오류다",
         "correct": false
       },
       {
-        "text": "모든 값을 px로 고정하고 반응형을 포기하면 어떤 화면에서도 시안과 정확히 같아진다",
+        "text": "box-sizing을 content-box로 두면 padding이 너비 안에 포함된다",
         "correct": false
       }
     ],
-    "choiceExplanation": "검수 의견은 원인을 찾아 근거로 답해야 합니다. 행간, 폰트 렌더링, box-sizing 차이처럼 이유가 있는 경우가 많고, 반응형·접근성을 희생하는 방식의 픽셀 맞추기는 득보다 실이 큽니다.",
+    "choiceExplanation": "검수 의견은 개발자 도구로 실제 값을 확인해 원인을 찾고, 근거를 들어 허용 기준을 합의해야 합니다. 글자 박스 높이는 line-height로 정해지므로 CSS로 조정할 수 있습니다. Computed 값이 같아도 폰트 렌더링처럼 브라우저와 OS에 따라 달라지는 부분이 있어 시안 오류로 단정할 수 없습니다. padding과 border를 너비 안에 포함하는 것은 border-box이고, content-box에서는 padding이 너비에 더해집니다.",
     "modelAnswer": "먼저 개발자 도구의 요소 검사로 해당 요소의 박스 모델과 Computed 탭의 실제 값을 보고, 시안의 Inspect 수치와 비교해서 원인을 찾습니다. 이런 차이는 대개 line-height가 달라 글자 박스 높이가 다르거나, box-sizing 차이로 padding이 더해졌거나, 폰트 렌더링 차이에서 나옵니다. 원인이 마크업 쪽이면 고치고, 폰트 렌더링처럼 브라우저 차이라면 이유를 설명하고 허용 범위를 디자이너와 합의합니다. 저는 간격, 정렬, 색처럼 사용자가 체감하는 건 정확히 맞추되, 반응형과 접근성을 깨면서까지 픽셀을 맞추지는 않는다는 기준으로 일합니다.",
     "keywordGroups": [
       [
