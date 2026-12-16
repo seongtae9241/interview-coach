@@ -1,9 +1,11 @@
 package com.interviewcoach.domain.feedback.application;
 
+import com.interviewcoach.domain.aiusage.application.AiBudgetService;
+import com.interviewcoach.domain.aiusage.domain.AiFeature;
+import com.interviewcoach.domain.aiusage.domain.AiUsageMeter;
 import com.interviewcoach.domain.feedback.domain.AiFeedbackRepository;
 import com.interviewcoach.domain.feedback.dto.AiFeedbackResponse;
 import com.interviewcoach.domain.feedback.dto.AiStatusResponse;
-import com.interviewcoach.domain.feedback.infrastructure.AiProperties;
 import com.interviewcoach.domain.feedback.infrastructure.AiReviewClient;
 import com.interviewcoach.domain.feedback.infrastructure.AiReviewUnavailableException;
 import com.interviewcoach.domain.feedback.infrastructure.AnswerReviewInput;
@@ -19,7 +21,8 @@ import java.util.Optional;
 
 /**
  * 주관식 답변 AI 첨삭.
- * 흐름: 이미 첨삭했으면 저장본 반환 → 내 주관식 답변인지 확인 → 하루 한도 확인 → (트랜잭션 밖) Claude 호출 → 저장·복습 일정 보정
+ * 흐름: 이미 첨삭했으면 저장본 반환 → 내 주관식 답변인지 확인 → AI 예산에서 예상 비용 예약 → (트랜잭션 밖) Claude 호출
+ * → 실제 토큰으로 비용 정산 → 저장·복습 일정 보정
  */
 @Slf4j
 @Service
@@ -28,13 +31,12 @@ public class AiFeedbackService {
 
     private final AiFeedbackRepository aiFeedbackRepository;
     private final AiFeedbackTransactions aiFeedbackTransactions;
-    private final AiUsagePolicy aiUsagePolicy;
-    private final AiProperties aiProperties;
+    private final AiBudgetService aiBudgetService;
     private final Optional<AiReviewClient> aiReviewClient;
 
     @Transactional(readOnly = true)
     public AiStatusResponse getStatus(Long memberId) {
-        return new AiStatusResponse(aiReviewClient.isPresent(), aiUsagePolicy.remainingToday(memberId), aiProperties.dailyLimitPerMember());
+        return new AiStatusResponse(aiReviewClient.isPresent(), aiBudgetService.status(memberId));
     }
 
     @Transactional(readOnly = true)
@@ -50,14 +52,16 @@ public class AiFeedbackService {
         }
         AiReviewClient availableClient = aiReviewClient.orElseThrow(() -> new BusinessException(ErrorCode.AI_TEMPORARILY_UNAVAILABLE));
         AnswerReviewInput reviewInput = aiFeedbackTransactions.loadReviewInput(memberId, answerRecordId);
-        aiUsagePolicy.checkDailyLimit(memberId);
+        AiUsageMeter usageMeter = aiBudgetService.reserve(memberId, AiFeature.ANSWER_REVIEW); // 예산이 모자라면 여기서 거절
 
         AnswerReviewOutput reviewOutput;
         try {
-            reviewOutput = availableClient.reviewAnswer(reviewInput);
+            reviewOutput = availableClient.reviewAnswer(reviewInput, usageMeter);
         } catch (AiReviewUnavailableException aiUnavailable) {
             log.warn("AI 첨삭 실패 answerRecordId={}: {}", answerRecordId, aiUnavailable.getMessage());
             throw new BusinessException(ErrorCode.AI_TEMPORARILY_UNAVAILABLE);
+        } finally {
+            aiBudgetService.settle(usageMeter); // 실패해도 이미 과금된 토큰은 기록한다
         }
         return aiFeedbackTransactions.saveFeedback(memberId, answerRecordId, reviewOutput, availableClient.modelName());
     }

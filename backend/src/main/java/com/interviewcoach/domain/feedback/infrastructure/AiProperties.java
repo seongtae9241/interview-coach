@@ -16,11 +16,10 @@ import java.time.Duration;
  *
  * @param apiKey                 Claude API 키 (없으면 AI 첨삭 대신 키워드 기반 분석만 제공)
  * @param model                  사용할 모델 id
- * @param dailyLimitPerMember    회원당 하루 AI 호출 상한 (비용 보호)
  * @param requestTimeout         Claude API 호출 제한 시간
  */
 @ConfigurationProperties(prefix = "app.ai")
-public record AiProperties(String apiKey, String model, int dailyLimitPerMember, Duration requestTimeout) {
+public record AiProperties(String apiKey, String model, Duration requestTimeout) {
 
     public boolean isConfigured() {
         return apiKey != null && !apiKey.isBlank();
@@ -29,6 +28,6 @@ public record AiProperties(String apiKey, String model, int dailyLimitPerMember,
     @Override
     public String toString() {
         return "AiProperties[apiKey=" + (isConfigured() ? "****(설정됨)" : "(없음)") + ", model=" + model
-                + ", dailyLimitPerMember=" + dailyLimitPerMember + ", requestTimeout=" + requestTimeout + "]";
+                + ", requestTimeout=" + requestTimeout + "]";
     }
 }

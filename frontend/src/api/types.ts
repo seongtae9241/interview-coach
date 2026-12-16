@@ -113,7 +113,10 @@ export interface AiFeedback {
   createdAt: string
 }
 
-export interface AiStatus { available: boolean; remainingToday: number; dailyLimit: number }
+/** 계정별 AI 예산 (달러). period: TOTAL(계정당 한 번) / MONTHLY(매달 다시 채움) */
+export interface AiBudget { budgetUsd: number; usedUsd: number; remainingUsd: number; period: 'TOTAL' | 'MONTHLY' }
+
+export interface AiStatus { available: boolean; budget: AiBudget }
 
 export interface Dashboard {
   nickname: string
@@ -124,7 +127,7 @@ export interface Dashboard {
   totalAnswerCount: number
   inProgressInterviewCount: number
   aiAvailable: boolean
-  aiRemainingToday: number
+  aiRemainingUsd: number
 }
 
 export interface WeaknessReport {

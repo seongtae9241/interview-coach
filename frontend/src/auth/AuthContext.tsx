@@ -10,8 +10,10 @@ interface AuthState {
   member: Member | null
   checking: boolean
   login: (loginId: string, password: string) => Promise<void>
-  signUp: (loginId: string, password: string, nickname: string) => Promise<void>
+  signUp: (loginId: string, password: string, nickname: string, agreePrivacy: boolean) => Promise<void>
   logout: () => Promise<void>
+  /** 탈퇴: 서버가 기록을 지우고 쿠키를 만료시키면 화면의 로그인 상태도 비운다 */
+  deleteAccount: (password: string) => Promise<void>
 }
 
 const AuthContext = createContext<AuthState | null>(null)
@@ -31,8 +33,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setMember(await api.post<Member>('/api/auth/login', { loginId, password }))
   }, [])
 
-  const signUp = useCallback(async (loginId: string, password: string, nickname: string) => {
-    setMember(await api.post<Member>('/api/auth/signup', { loginId, password, nickname }))
+  const signUp = useCallback(async (loginId: string, password: string, nickname: string, agreePrivacy: boolean) => {
+    setMember(await api.post<Member>('/api/auth/signup', { loginId, password, nickname, agreePrivacy }))
   }, [])
 
   const logout = useCallback(async () => {
@@ -40,7 +42,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setMember(null)
   }, [])
 
-  return <AuthContext.Provider value={{ member, checking, login, signUp, logout }}>{children}</AuthContext.Provider>
+  const deleteAccount = useCallback(async (password: string) => {
+    await api.delete<void>('/api/auth/me', { password })
+    setMember(null)
+  }, [])
+
+  return <AuthContext.Provider value={{ member, checking, login, signUp, logout, deleteAccount }}>{children}</AuthContext.Provider>
 }
 
 export function useAuth(): AuthState {

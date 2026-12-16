@@ -2,7 +2,9 @@ package com.interviewcoach.domain.report.application;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.interviewcoach.domain.feedback.application.AiUsagePolicy;
+import com.interviewcoach.domain.aiusage.application.AiBudgetService;
+import com.interviewcoach.domain.aiusage.domain.AiFeature;
+import com.interviewcoach.domain.aiusage.domain.AiUsageMeter;
 import com.interviewcoach.domain.feedback.domain.StudyPlan;
 import com.interviewcoach.domain.feedback.domain.StudyPlanRepository;
 import com.interviewcoach.domain.feedback.infrastructure.AiReviewClient;
@@ -14,6 +16,7 @@ import com.interviewcoach.domain.report.dto.StudyPlanResponse;
 import com.interviewcoach.domain.report.dto.WeaknessReportResponse;
 import com.interviewcoach.global.error.BusinessException;
 import com.interviewcoach.global.error.ErrorCode;
+import com.interviewcoach.global.privacy.PersonalInfoMasker;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -42,7 +45,7 @@ public class StudyPlanService {
     private final WeaknessReportService weaknessReportService;
     private final StudyPlanRepository studyPlanRepository;
     private final AnswerRecordRepository answerRecordRepository;
-    private final AiUsagePolicy aiUsagePolicy;
+    private final AiBudgetService aiBudgetService;
     private final Optional<AiReviewClient> aiReviewClient;
     private final ObjectMapper objectMapper;
     private final Clock applicationClock;
@@ -64,11 +67,12 @@ public class StudyPlanService {
         if (recentPlan.isPresent()) {
             return recentPlan.get();
         }
-        aiUsagePolicy.checkDailyLimit(memberId);
+        StudyPlanInput studyPlanInput = buildStudyPlanInput(weaknessReport, memberId);
+        AiUsageMeter usageMeter = aiBudgetService.reserve(memberId, AiFeature.STUDY_PLAN); // 예산이 모자라면 여기서 거절
 
         try {
             AiReviewClient availableClient = aiReviewClient.get();
-            StudyPlanOutput planOutput = availableClient.createStudyPlan(buildStudyPlanInput(weaknessReport, memberId));
+            StudyPlanOutput planOutput = availableClient.createStudyPlan(studyPlanInput, usageMeter);
             StudyPlan savedPlan = studyPlanRepository.save(StudyPlan.create(memberId, objectMapper.writeValueAsString(planOutput), availableClient.modelName()));
             return toResponse(savedPlan);
         } catch (AiReviewUnavailableException aiUnavailable) {
@@ -76,6 +80,8 @@ public class StudyPlanService {
             throw new BusinessException(ErrorCode.AI_TEMPORARILY_UNAVAILABLE);
         } catch (JsonProcessingException serializationFailure) {
             throw new IllegalStateException("학습 계획 저장 실패", serializationFailure);
+        } finally {
+            aiBudgetService.settle(usageMeter);
         }
     }
 
@@ -94,7 +100,7 @@ public class StudyPlanService {
                 .limit(5)
                 .map(regretful -> answerRecordRepository.findByIdAndMemberId(regretful.answerRecordId(), memberId)
                         .map(answer -> new StudyPlanInput.WeakAnswer(regretful.topic(), answer.getQuestion().getInterviewerQuestion(),
-                                answer.getAnswerText(), regretful.score()))
+                                PersonalInfoMasker.mask(answer.getAnswerText()), regretful.score())) // 외부(AI)로 나가기 전에 연락처 등을 가린다
                         .orElse(null))
                 .filter(java.util.Objects::nonNull)
                 .toList();

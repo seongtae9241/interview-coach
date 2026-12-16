@@ -62,6 +62,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
 export const api = {
   get: <T>(path: string) => request<T>('GET', path),
   post: <T>(path: string, body?: unknown) => request<T>('POST', path, body),
+  delete: <T>(path: string, body?: unknown) => request<T>('DELETE', path, body),
 }
 
 /** 화면에 보여 줄 에러 문구 */

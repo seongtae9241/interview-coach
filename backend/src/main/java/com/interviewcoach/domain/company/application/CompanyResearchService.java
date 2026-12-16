@@ -15,11 +15,14 @@ import com.interviewcoach.domain.company.infrastructure.CompanyResearchFailedExc
 import com.interviewcoach.domain.company.infrastructure.CompanyResearchInput;
 import com.interviewcoach.domain.company.infrastructure.CompanyResearchOutput;
 import com.interviewcoach.domain.company.infrastructure.ResearchSource;
-import com.interviewcoach.domain.feedback.application.AiUsagePolicy;
+import com.interviewcoach.domain.aiusage.application.AiBudgetService;
+import com.interviewcoach.domain.aiusage.domain.AiFeature;
+import com.interviewcoach.domain.aiusage.domain.AiUsageMeter;
 import com.interviewcoach.domain.question.domain.QuestionCategory;
 import com.interviewcoach.domain.question.domain.QuestionRepository;
 import com.interviewcoach.global.error.BusinessException;
 import com.interviewcoach.global.error.ErrorCode;
+import com.interviewcoach.global.privacy.PersonalInfoMasker;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.task.AsyncTaskExecutor;
@@ -42,8 +45,8 @@ import java.util.stream.Collectors;
  * <p>웹 조사에 1~3분이 걸려, 요청은 바로 "조사 중" 기록만 만들고 돌려준다. 실제 조사는 백그라운드 스레드에서 하고,
  * 화면은 몇 초마다 결과를 다시 조회한다. (Render 앞단 Cloudflare 는 100초가 넘는 요청을 끊기 때문에 한 요청으로 기다릴 수 없다)
  *
- * <p>비용 보호: AI 하루 사용량(첨삭·학습 계획과 합산)에 1회로 세고, 회사 분석만 따로 하루 5회로 한 번 더 막는다.
- * 웹 검색이 여러 번 들어가 일반 첨삭보다 비싸기 때문이다.
+ * <p>비용 보호: 계정별 AI 예산(첨삭·학습 계획과 합산)에서 미리 비용을 잡아 두고, 끝나면 실제 토큰·검색 횟수로 정산한다.
+ * 웹 검색이 여러 번 들어가 일반 첨삭보다 비싸므로 회사 분석만 따로 하루 5회로 한 번 더 막는다.
  */
 @Slf4j
 @Service
@@ -54,19 +57,19 @@ public class CompanyResearchService {
 
     private final CompanyResearchRepository companyResearchRepository;
     private final QuestionRepository questionRepository;
-    private final AiUsagePolicy aiUsagePolicy;
+    private final AiBudgetService aiBudgetService;
     private final Optional<CompanyResearchClient> companyResearchClient;
     private final AsyncTaskExecutor backgroundExecutor;
     private final ObjectMapper objectMapper;
     private final Clock applicationClock;
 
     public CompanyResearchService(CompanyResearchRepository companyResearchRepository, QuestionRepository questionRepository,
-                                  AiUsagePolicy aiUsagePolicy, Optional<CompanyResearchClient> companyResearchClient,
+                                  AiBudgetService aiBudgetService, Optional<CompanyResearchClient> companyResearchClient,
                                   @Qualifier("applicationTaskExecutor") AsyncTaskExecutor backgroundExecutor,
                                   ObjectMapper objectMapper, Clock applicationClock) {
         this.companyResearchRepository = companyResearchRepository;
         this.questionRepository = questionRepository;
-        this.aiUsagePolicy = aiUsagePolicy;
+        this.aiBudgetService = aiBudgetService;
         this.companyResearchClient = companyResearchClient;
         this.backgroundExecutor = backgroundExecutor;
         this.objectMapper = objectMapper;
@@ -84,21 +87,29 @@ public class CompanyResearchService {
         if (companyResearchRepository.countByMemberIdAndCreatedAtGreaterThanEqual(memberId, LocalDate.now(applicationClock).atStartOfDay()) >= DAILY_RESEARCH_LIMIT) {
             throw new BusinessException(ErrorCode.COMPANY_RESEARCH_DAILY_LIMIT_EXCEEDED);
         }
-        aiUsagePolicy.checkDailyLimit(memberId);
+        AiUsageMeter usageMeter = aiBudgetService.reserve(memberId, AiFeature.COMPANY_RESEARCH); // 예산이 모자라면 여기서 거절
 
-        CompanyResearch savedResearch = companyResearchRepository.save(CompanyResearch.request(memberId,
-                request.companyName().strip(), blankToNull(request.positionName()), blankToNull(request.jobPosting()), blankToNull(request.myExperience())));
-        CompanyResearchInput researchInput = new CompanyResearchInput(savedResearch.getCompanyName(), savedResearch.getPositionName(),
-                savedResearch.getJobPosting(), savedResearch.getMyExperience(), categoryCatalog(), LocalDate.now(applicationClock).toString());
-        Long researchId = savedResearch.getId();
-        backgroundExecutor.execute(() -> runResearch(researchId, researchClient, researchInput));
-        return toResponse(savedResearch);
+        CompanyResearch savedResearch;
+        try {
+            savedResearch = companyResearchRepository.save(CompanyResearch.request(memberId,
+                    request.companyName().strip(), blankToNull(request.positionName()), blankToNull(request.jobPosting()), blankToNull(request.myExperience())));
+            // 공고·경험 글은 외부(AI·웹 검색)로 나가므로 이메일·전화번호 같은 연락처를 가려서 보낸다
+            CompanyResearchInput researchInput = new CompanyResearchInput(savedResearch.getCompanyName(), savedResearch.getPositionName(),
+                    PersonalInfoMasker.mask(savedResearch.getJobPosting()), PersonalInfoMasker.mask(savedResearch.getMyExperience()),
+                    categoryCatalog(), LocalDate.now(applicationClock).toString());
+            Long researchId = savedResearch.getId();
+            backgroundExecutor.execute(() -> runResearch(researchId, researchClient, researchInput, usageMeter));
+        } catch (RuntimeException notStarted) {
+            aiBudgetService.settle(usageMeter); // 조사를 시작하지도 못했으면 잡아 둔 예산을 돌려준다 (토큰 0 → 0달러로 확정)
+            throw notStarted;
+        }
+        return toResponse(savedResearch); // 여기부터는 백그라운드가 정산을 맡는다
     }
 
     /** 백그라운드: 조사 → 결과 저장. 어떤 실패든 기록을 FAILED 로 바꿔 화면이 무한히 기다리지 않게 한다 */
-    void runResearch(Long researchId, CompanyResearchClient researchClient, CompanyResearchInput researchInput) {
+    void runResearch(Long researchId, CompanyResearchClient researchClient, CompanyResearchInput researchInput, AiUsageMeter usageMeter) {
         try {
-            CompanyResearchResult researchResult = researchClient.research(researchInput);
+            CompanyResearchResult researchResult = researchClient.research(researchInput, usageMeter);
             String resultJson = objectMapper.writeValueAsString(researchResult.output());
             String sourcesJson = objectMapper.writeValueAsString(researchResult.sources());
             updateResearch(researchId, research -> research.complete(resultJson, sourcesJson, researchClient.modelName(), LocalDateTime.now(applicationClock)));
@@ -108,6 +119,8 @@ public class CompanyResearchService {
         } catch (Exception unexpectedFailure) {
             log.error("회사 분석 중 예상하지 못한 오류 researchId={}", researchId, unexpectedFailure);
             updateResearch(researchId, research -> research.fail("일시적인 오류로 분석하지 못했습니다. 다시 시도해 주세요.", LocalDateTime.now(applicationClock)));
+        } finally {
+            aiBudgetService.settle(usageMeter); // 성공·실패 모두 실제로 쓴 토큰과 검색 횟수로 정산
         }
     }
 

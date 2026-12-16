@@ -36,7 +36,7 @@ class AuditingTimeZoneTest {
         TimeZone originalTimeZone = TimeZone.getDefault();
         TimeZone.setDefault(TimeZone.getTimeZone("UTC")); // 운영 서버와 같은 조건
         try {
-            Member savedMember = memberRepository.save(Member.register("tz" + System.nanoTime() % 1_000_000, "hash", "시간대"));
+            Member savedMember = memberRepository.save(Member.register("tz" + System.nanoTime() % 1_000_000, "hash", "시간대", null));
             StudyPlan savedPlan = studyPlanRepository.save(StudyPlan.create(savedMember.getId(), "{}", "test-model"));
             // Member 도 BaseTimeEntity 라면 같은 기준이어야 한다
             assertThat(Duration.between(savedMember.getCreatedAt(), LocalDateTime.now(ZoneId.of("Asia/Seoul"))).abs()).isLessThan(Duration.ofMinutes(1));

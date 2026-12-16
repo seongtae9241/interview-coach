@@ -14,8 +14,10 @@ import jakarta.servlet.http.Cookie;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -47,7 +49,7 @@ class SecurityIntegrationTest {
     void signupIssuesHttpOnlyCookie() throws Exception {
         MockHttpServletResponse signupResponse = mockMvc.perform(post("/api/auth/signup").with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"loginId\":\"security_test\",\"password\":\"password123!\",\"nickname\":\"보안\"}"))
+                        .content("{\"loginId\":\"security_test\",\"password\":\"password123!\",\"nickname\":\"보안\",\"agreePrivacy\":true}"))
                 .andExpect(status().isOk())
                 .andReturn().getResponse();
 
@@ -88,5 +90,63 @@ class SecurityIntegrationTest {
                             .content("{\"loginId\":\"brute_target\",\"password\":\"wrong-password\"}"))
                     .andExpect(attempt <= 10 ? status().isUnauthorized() : status().isTooManyRequests());
         }
+    }
+
+    /** 테스트끼리 IP 당 가입 횟수 제한(1분 10번)을 나눠 쓰지 않도록 아이디마다 다른 IP 로 보낸다 */
+    private Cookie signUp(String loginId) throws Exception {
+        return mockMvc.perform(post("/api/auth/signup").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                        .header("CF-Connecting-IP", "198.51.100." + Math.floorMod(loginId.hashCode(), 250))
+                        .content("{\"loginId\":\"" + loginId + "\",\"password\":\"password123!\",\"nickname\":\"보안\",\"agreePrivacy\":true}"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getCookie("IC_SESSION");
+    }
+
+    @Test
+    @DisplayName("개인정보 처리방침에 동의하지 않으면 가입할 수 없다")
+    void signupRequiresPrivacyConsent() throws Exception {
+        mockMvc.perform(post("/api/auth/signup").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"loginId\":\"no_consent\",\"password\":\"password123!\",\"nickname\":\"동의\",\"agreePrivacy\":false}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    @DisplayName("로그아웃하면 그 전에 받은 토큰은 쿠키를 다시 넣어도 거절된다 (유출된 쿠키 무효화)")
+    void logoutRevokesIssuedTokens() throws Exception {
+        Cookie stolenCookie = signUp("logout_test");
+        mockMvc.perform(get("/api/dashboard").cookie(stolenCookie)).andExpect(status().isOk());
+
+        mockMvc.perform(post("/api/auth/logout").with(csrf()).cookie(stolenCookie)).andExpect(status().isNoContent());
+
+        mockMvc.perform(get("/api/dashboard").cookie(stolenCookie)).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @DisplayName("탈퇴는 비밀번호를 확인한 뒤에만 되고, 탈퇴하면 토큰과 로그인이 모두 막힌다")
+    void deleteAccountRemovesMember() throws Exception {
+        Cookie loginCookie = signUp("delete_test");
+
+        mockMvc.perform(delete("/api/auth/me").with(csrf()).cookie(loginCookie).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"password\":\"wrong-password1\"}"))
+                .andExpect(status().isBadRequest());
+        mockMvc.perform(get("/api/dashboard").cookie(loginCookie)).andExpect(status().isOk());
+
+        mockMvc.perform(delete("/api/auth/me").with(csrf()).cookie(loginCookie).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"password\":\"password123!\"}"))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(get("/api/dashboard").cookie(loginCookie)).andExpect(status().isUnauthorized());
+        mockMvc.perform(post("/api/auth/login").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"loginId\":\"delete_test\",\"password\":\"password123!\"}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @DisplayName("API 응답은 브라우저 캐시에 남지 않고, 쓰지 않는 브라우저 기능은 막는다")
+    void privacyHeadersArePresent() throws Exception {
+        Cookie loginCookie = signUp("header_test");
+        mockMvc.perform(get("/api/dashboard").cookie(loginCookie))
+                .andExpect(header().string("Cache-Control", org.hamcrest.Matchers.containsString("no-store")))
+                .andExpect(header().string("Permissions-Policy", org.hamcrest.Matchers.containsString("camera=()")))
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"));
     }
 }

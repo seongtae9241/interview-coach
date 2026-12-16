@@ -28,6 +28,7 @@ public class JwtTokenProvider {
 
     private static final int MINIMUM_SECRET_BYTES = 32;
     private static final String NICKNAME_CLAIM = "nickname";
+    private static final String TOKEN_VERSION_CLAIM = "ver";
 
     private final JwtProperties jwtProperties;
     private final Clock applicationClock;
@@ -43,20 +44,24 @@ public class JwtTokenProvider {
         this.signingKey = Keys.hmacShaKeyFor(secretBytes);
     }
 
-    public String issueAccessToken(Long memberId, String nickname) {
+    public String issueAccessToken(Long memberId, String nickname, int tokenVersion) {
         Date issuedAt = Date.from(applicationClock.instant());
         Date expiresAt = Date.from(applicationClock.instant().plus(jwtProperties.accessTokenTtl()));
         return Jwts.builder()
                 .subject(String.valueOf(memberId))
                 .claim(NICKNAME_CLAIM, nickname)
+                .claim(TOKEN_VERSION_CLAIM, tokenVersion)
                 .issuedAt(issuedAt)
                 .expiration(expiresAt)
                 .signWith(signingKey)
                 .compact();
     }
 
-    /** 서명·만료가 올바른 토큰이면 LoginMember 를, 아니면 빈 값을 돌려준다 (예외를 밖으로 던지지 않는다) */
-    public Optional<LoginMember> parseLoginMember(String accessToken) {
+    /**
+     * 서명·만료가 올바른 토큰이면 로그인 회원과 토큰 버전을, 아니면 빈 값을 돌려준다 (예외를 밖으로 던지지 않는다).
+     * 토큰 버전이 DB 의 현재 값과 같은지는 JwtAuthenticationFilter 가 확인한다.
+     */
+    public Optional<VerifiedToken> parseToken(String accessToken) {
         try {
             Claims tokenClaims = Jwts.parser()
                     .verifyWith(signingKey)
@@ -64,7 +69,12 @@ public class JwtTokenProvider {
                     .build()
                     .parseSignedClaims(accessToken)
                     .getPayload();
-            return Optional.of(new LoginMember(Long.valueOf(tokenClaims.getSubject()), tokenClaims.get(NICKNAME_CLAIM, String.class)));
+            Integer tokenVersion = tokenClaims.get(TOKEN_VERSION_CLAIM, Integer.class);
+            if (tokenVersion == null) {
+                return Optional.empty(); // 버전이 없는 예전 토큰은 무효 처리 → 다시 로그인
+            }
+            LoginMember loginMember = new LoginMember(Long.valueOf(tokenClaims.getSubject()), tokenClaims.get(NICKNAME_CLAIM, String.class));
+            return Optional.of(new VerifiedToken(loginMember, tokenVersion));
         } catch (JwtException | IllegalArgumentException invalidToken) {
             return Optional.empty();
         }
@@ -90,6 +100,10 @@ public class JwtTokenProvider {
                 .path("/")
                 .maxAge(0)
                 .build();
+    }
+
+    /** 서명 확인을 통과한 토큰의 내용 */
+    public record VerifiedToken(LoginMember loginMember, int tokenVersion) {
     }
 
     public String getCookieName() {

@@ -10,6 +10,7 @@ public record DashboardResponse(
         long totalAnswerCount,
         long inProgressInterviewCount,
         boolean aiAvailable,
-        int aiRemainingToday
+        /** 이 계정에 남은 AI 예산 (달러) */
+        java.math.BigDecimal aiRemainingUsd
 ) {
 }

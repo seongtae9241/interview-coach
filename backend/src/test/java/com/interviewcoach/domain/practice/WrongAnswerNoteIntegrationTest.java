@@ -122,7 +122,7 @@ class WrongAnswerNoteIntegrationTest {
 
     private Cookie signUp(String loginId) throws Exception {
         return mockMvc.perform(post("/api/auth/signup").with(csrf()).contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"loginId\":\"" + loginId + "\",\"password\":\"password123!\",\"nickname\":\"오답\"}"))
+                        .content("{\"loginId\":\"" + loginId + "\",\"password\":\"password123!\",\"nickname\":\"오답\",\"agreePrivacy\":true}"))
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getCookie("IC_SESSION");
     }

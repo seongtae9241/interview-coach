@@ -42,6 +42,6 @@ public class DashboardService {
                 answerRecordRepository.countByMemberId(memberId),
                 interviewSessionRepository.countByMemberIdAndStatus(memberId, SessionStatus.IN_PROGRESS),
                 aiStatus.available(),
-                aiStatus.remainingToday());
+                aiStatus.budget().remainingUsd());
     }
 }

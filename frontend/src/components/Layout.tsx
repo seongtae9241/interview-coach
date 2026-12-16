@@ -25,7 +25,7 @@ export function Layout() {
           <NavLink to="/questions">질문 은행</NavLink>
         </nav>
         <div className="member-area">
-          <span className="nickname">{member?.nickname}님</span>
+          <NavLink to="/account" className="nickname">{member?.nickname}님</NavLink>
           <button className="link-button" onClick={handleLogout}>로그아웃</button>
         </div>
       </header>

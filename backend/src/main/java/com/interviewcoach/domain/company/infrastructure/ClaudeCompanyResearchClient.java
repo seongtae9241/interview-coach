@@ -18,7 +18,9 @@ import com.anthropic.models.messages.TextBlock;
 import com.anthropic.models.messages.UserLocation;
 import com.anthropic.models.messages.WebFetchTool20260318;
 import com.anthropic.models.messages.WebSearchTool20260318;
+import com.interviewcoach.domain.aiusage.domain.AiUsageMeter;
 import com.interviewcoach.domain.feedback.infrastructure.AiProperties;
+import com.interviewcoach.domain.feedback.infrastructure.ClaudeUsageRecorder;
 import lombok.extern.slf4j.Slf4j;
 
 import java.time.Duration;
@@ -68,10 +70,11 @@ public class ClaudeCompanyResearchClient implements CompanyResearchClient {
     }
 
     @Override
-    public CompanyResearchResult research(CompanyResearchInput researchInput) {
+    public CompanyResearchResult research(CompanyResearchInput researchInput, AiUsageMeter usageMeter) {
         try {
-            ResearchMemo researchMemo = collectResearchMemo(researchInput);
-            CompanyResearchOutput output = summarize(researchInput, researchMemo);
+            ResearchMemo researchMemo = collectResearchMemo(researchInput, usageMeter);
+            stopIfOverBudget(usageMeter);
+            CompanyResearchOutput output = summarize(researchInput, researchMemo, usageMeter);
             return new CompanyResearchResult(output, researchMemo.sources());
         } catch (UnauthorizedException invalidKey) {
             log.error("[회사 분석] Claude API 키가 거부되었습니다. ANTHROPIC_API_KEY 환경변수를 확인하세요.");
@@ -89,7 +92,14 @@ public class ClaudeCompanyResearchClient implements CompanyResearchClient {
     }
 
     /** 1단계: 웹 검색으로 조사 메모 + 출처 목록 */
-    private ResearchMemo collectResearchMemo(CompanyResearchInput researchInput) {
+    /** 남은 AI 예산을 다 썼으면 다음 API 호출을 하지 않고 멈춘다 */
+    private static void stopIfOverBudget(AiUsageMeter usageMeter) {
+        if (usageMeter.isOverLimit()) {
+            throw new CompanyResearchFailedException("이 계정의 AI 사용량 한도에 도달해 분석을 멈췄습니다.");
+        }
+    }
+
+    private ResearchMemo collectResearchMemo(CompanyResearchInput researchInput, AiUsageMeter usageMeter) {
         List<MessageParam> conversation = new ArrayList<>();
         conversation.add(MessageParam.ofUser(CompanyResearchPrompts.buildResearchRequest(researchInput)));
 
@@ -113,6 +123,7 @@ public class ClaudeCompanyResearchClient implements CompanyResearchClient {
                 requestBuilder.container(containerId); // 웹 도구의 결과 거르기 단계가 쓰는 컨테이너를 이어서 쓴다
             }
             Message response = anthropicClient.messages().create(requestBuilder.build());
+            ClaudeUsageRecorder.record(usageMeter, response.usage());
             containerId = response.container().map(Container::id).orElse(containerId);
             collectTextAndSources(response, memoText, sourcesByUrl, searchResultsByUrl);
 
@@ -124,6 +135,7 @@ public class ClaudeCompanyResearchClient implements CompanyResearchClient {
                 if (resumeCount >= MAX_PAUSE_RESUMES) {
                     throw new CompanyResearchFailedException("조사가 너무 길어져 멈췄습니다. 잠시 후 다시 시도해 주세요.");
                 }
+                stopIfOverBudget(usageMeter);
                 conversation.add(response.toParam()); // 멈춘 응답을 그대로 붙여 보내면 서버가 이어서 진행한다
                 continue;
             }
@@ -181,7 +193,7 @@ public class ClaudeCompanyResearchClient implements CompanyResearchClient {
     }
 
     /** 2단계: 메모를 화면용 구조로 정리 */
-    private CompanyResearchOutput summarize(CompanyResearchInput researchInput, ResearchMemo researchMemo) {
+    private CompanyResearchOutput summarize(CompanyResearchInput researchInput, ResearchMemo researchMemo, AiUsageMeter usageMeter) {
         StructuredMessageCreateParams<CompanyResearchOutput> summaryRequest = MessageCreateParams.builder()
                 .model(modelName)
                 .maxTokens(SUMMARY_MAX_TOKENS)
@@ -190,6 +202,7 @@ public class ClaudeCompanyResearchClient implements CompanyResearchClient {
                 .addUserMessage(CompanyResearchPrompts.buildSummaryRequest(researchInput, researchMemo.text(), researchMemo.sources()))
                 .build();
         StructuredMessage<CompanyResearchOutput> summaryResponse = anthropicClient.messages().create(summaryRequest);
+        ClaudeUsageRecorder.record(usageMeter, summaryResponse.usage());
         Optional<StopReason> stopReason = summaryResponse.stopReason();
         if (stopReason.isPresent() && StopReason.REFUSAL.equals(stopReason.get())) {
             throw new CompanyResearchFailedException("AI 가 이 요청을 처리하지 않았습니다. 입력 내용을 확인해 주세요.");

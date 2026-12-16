@@ -11,6 +11,7 @@ import com.interviewcoach.domain.practice.domain.QuestionProgressRepository;
 import com.interviewcoach.domain.question.domain.Question;
 import com.interviewcoach.global.error.BusinessException;
 import com.interviewcoach.global.error.ErrorCode;
+import com.interviewcoach.global.privacy.PersonalInfoMasker;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,7 +49,7 @@ public class AiFeedbackTransactions {
                 .map(keywordGroup -> keywordGroup.get(0))
                 .toList();
         return new AnswerReviewInput(question.getCategory().getDisplayName(), question.getTopic(), question.getInterviewerQuestion(),
-                question.getModelAnswer(), keyConcepts, answerRecord.getAnswerText());
+                question.getModelAnswer(), keyConcepts, PersonalInfoMasker.mask(answerRecord.getAnswerText())); // 외부(AI)로 나가기 전에 연락처 등을 가린다
     }
 
     @Transactional

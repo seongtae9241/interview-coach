@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, errorMessage } from '../api/client'
 import type { AiFeedback, AiStatus } from '../api/types'
+import { formatUsd } from '../api/format'
 import { ScoreBadge } from './ScoreBadge'
 
 /**
@@ -66,7 +67,8 @@ export function AiFeedbackPanel({ answerRecordId }: { answerRecordId: number }) 
       <button className="primary" onClick={requestFeedback} disabled={requesting}>
         {requesting ? '분석 중…' : 'AI 첨삭 받기'}
       </button>
-      {aiStatus && <span className="muted small"> 오늘 남은 횟수 {aiStatus.remainingToday}/{aiStatus.dailyLimit}</span>}
+      {aiStatus && <span className="muted small"> 남은 AI 사용량 {formatUsd(aiStatus.budget.remainingUsd)} / {formatUsd(aiStatus.budget.budgetUsd)}</span>}
+      <p className="muted small">답변은 AI 분석을 위해 Anthropic(미국)으로 전송됩니다. 이메일·전화번호처럼 보이는 값은 가린 뒤 보냅니다.</p>
       {errorText && <p className="error-text">{errorText}</p>}
     </section>
   )

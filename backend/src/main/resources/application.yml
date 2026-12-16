@@ -37,8 +37,17 @@ app:
   ai:
     api-key: ${ANTHROPIC_API_KEY:}       # 비어 있으면 AI 기능만 꺼지고 나머지는 정상 동작
     model: ${AI_MODEL:claude-opus-5-5}
-    daily-limit-per-member: ${AI_DAILY_LIMIT:30}
     request-timeout: ${AI_TIMEOUT:PT90S}
+    budget:
+      per-member-usd: ${AI_BUDGET_PER_MEMBER_USD:1.00}     # 회원 한 명이 쓸 수 있는 AI 비용 (달러)
+      period: ${AI_BUDGET_PERIOD:TOTAL}                    # TOTAL: 계정당 한 번만, MONTHLY: 매달 1일에 다시 채움
+      service-daily-usd: ${AI_SERVICE_DAILY_USD:10.00}     # 서비스 전체 하루 상한 (계정을 여러 개 만들어 쓰는 경우까지 막는 안전장치)
+      pricing:                                             # 모델 단가 (달러). AI_MODEL 을 바꾸면 이 값도 바꿔야 예산이 정확하다
+        input-per-million-tokens: ${AI_PRICE_INPUT:4.00}
+        output-per-million-tokens: ${AI_PRICE_OUTPUT:20.00}
+        cache-write-per-million-tokens: ${AI_PRICE_CACHE_WRITE:5.00}
+        cache-read-per-million-tokens: ${AI_PRICE_CACHE_READ:0.20}
+        web-search-per-thousand-requests: ${AI_PRICE_WEB_SEARCH:10.00}
 
 logging:
   level:

@@ -6,6 +6,7 @@ import com.interviewcoach.global.security.CsrfCookieFilter;
 import com.interviewcoach.global.security.JsonAuthenticationEntryPoint;
 import com.interviewcoach.global.security.JwtAuthenticationFilter;
 import com.interviewcoach.global.security.JwtTokenProvider;
+import com.interviewcoach.global.security.TokenVersionLookup;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -21,6 +22,7 @@ import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfFilter;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
+import org.springframework.security.web.header.writers.StaticHeadersWriter;
 
 /**
  * 보안 설정의 중심.
@@ -28,7 +30,9 @@ import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWrite
  * <ol>
  *   <li>세션을 쓰지 않는다(STATELESS). 로그인 상태는 HttpOnly 쿠키의 JWT 로만 판단.</li>
  *   <li>CSRF: 쿠키 인증이므로 켠다. XSRF-TOKEN 쿠키 값을 X-XSRF-TOKEN 헤더로 되돌려 보내야 POST 가 통과한다.</li>
- *   <li>보안 헤더: CSP(외부 스크립트 금지), 클릭재킹 방지, HSTS, Referrer 최소화.</li>
+ *   <li>보안 헤더: CSP(외부 스크립트 금지), 클릭재킹 방지, HSTS, Referrer 최소화, 브라우저 기능(카메라·위치 등) 차단.
+ *       API 응답에는 스프링 시큐리티 기본값으로 Cache-Control: no-store 가 붙어, 공용 PC 브라우저 캐시에 개인 기록이 남지 않는다.</li>
+ *   <li>로그인 토큰: 요청마다 토큰 버전을 DB 와 대조해, 로그아웃·탈퇴 뒤의 토큰은 바로 거절한다.</li>
  *   <li>요청 제한: 로그인 무차별 대입, AI API 비용 폭주를 RateLimitFilter 로 막는다.</li>
  * </ol>
  * 프런트(React 빌드 결과)는 같은 서버에서 서빙하므로 CORS 를 열 필요가 없다 → 다른 출처의 호출은 브라우저가 막는다.
@@ -42,6 +46,7 @@ public class SecurityConfig {
                     + "font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
 
     private final JwtTokenProvider jwtTokenProvider;
+    private final TokenVersionLookup tokenVersionLookup;
     private final JsonAuthenticationEntryPoint jsonAuthenticationEntryPoint;
     private final ObjectMapper objectMapper;
 
@@ -66,7 +71,12 @@ public class SecurityConfig {
                         .contentSecurityPolicy(csp -> csp.policyDirectives(CONTENT_SECURITY_POLICY))
                         .frameOptions(frameOptions -> frameOptions.deny())
                         .referrerPolicy(referrer -> referrer.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
-                        .httpStrictTransportSecurity(hsts -> hsts.includeSubDomains(true).maxAgeInSeconds(31_536_000)))
+                        .httpStrictTransportSecurity(hsts -> hsts.includeSubDomains(true).maxAgeInSeconds(31_536_000))
+                        // 이 앱은 카메라·마이크·위치·결제 기능을 쓰지 않으므로 브라우저 기능 자체를 꺼 둔다
+                        .addHeaderWriter(new StaticHeadersWriter("Permissions-Policy",
+                                "camera=(), microphone=(), geolocation=(), payment=(), usb=()"))
+                        // 다른 사이트가 window.open 으로 이 창을 붙잡고 조작하지 못하게 한다
+                        .addHeaderWriter(new StaticHeadersWriter("Cross-Origin-Opener-Policy", "same-origin")))
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(HttpMethod.POST, "/api/auth/signup", "/api/auth/login", "/api/auth/logout").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/csrf", "/api/health").permitAll()
@@ -75,7 +85,7 @@ public class SecurityConfig {
                 .exceptionHandling(exceptions -> exceptions
                         .authenticationEntryPoint(jsonAuthenticationEntryPoint)
                         .accessDeniedHandler(jsonAuthenticationEntryPoint))
-                .addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(new JwtAuthenticationFilter(jwtTokenProvider, tokenVersionLookup), UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(new RateLimitFilter(objectMapper), JwtAuthenticationFilter.class)
                 .addFilterAfter(new CsrfCookieFilter(), CsrfFilter.class);
 

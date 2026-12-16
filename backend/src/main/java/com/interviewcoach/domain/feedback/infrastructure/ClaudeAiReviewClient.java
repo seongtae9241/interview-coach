@@ -6,6 +6,7 @@ import com.anthropic.errors.AnthropicIoException;
 import com.anthropic.errors.AnthropicServiceException;
 import com.anthropic.errors.RateLimitException;
 import com.anthropic.errors.UnauthorizedException;
+import com.interviewcoach.domain.aiusage.domain.AiUsageMeter;
 import com.anthropic.models.messages.MessageCreateParams;
 import com.anthropic.models.messages.StopReason;
 import com.anthropic.models.messages.StructuredMessage;
@@ -41,7 +42,7 @@ public class ClaudeAiReviewClient implements AiReviewClient {
     }
 
     @Override
-    public AnswerReviewOutput reviewAnswer(AnswerReviewInput reviewInput) {
+    public AnswerReviewOutput reviewAnswer(AnswerReviewInput reviewInput, AiUsageMeter usageMeter) {
         StructuredMessageCreateParams<AnswerReviewOutput> reviewRequest = MessageCreateParams.builder()
                 .model(modelName)
                 .maxTokens(ANSWER_REVIEW_MAX_TOKENS)
@@ -49,11 +50,11 @@ public class ClaudeAiReviewClient implements AiReviewClient {
                 .outputConfig(AnswerReviewOutput.class)
                 .addUserMessage(ReviewPromptTemplates.buildAnswerReviewMessage(reviewInput))
                 .build();
-        return callStructured(reviewRequest, "답변 첨삭");
+        return callStructured(reviewRequest, "답변 첨삭", usageMeter);
     }
 
     @Override
-    public StudyPlanOutput createStudyPlan(StudyPlanInput studyPlanInput) {
+    public StudyPlanOutput createStudyPlan(StudyPlanInput studyPlanInput, AiUsageMeter usageMeter) {
         StructuredMessageCreateParams<StudyPlanOutput> studyPlanRequest = MessageCreateParams.builder()
                 .model(modelName)
                 .maxTokens(STUDY_PLAN_MAX_TOKENS)
@@ -61,7 +62,7 @@ public class ClaudeAiReviewClient implements AiReviewClient {
                 .outputConfig(StudyPlanOutput.class)
                 .addUserMessage(ReviewPromptTemplates.buildStudyPlanMessage(studyPlanInput))
                 .build();
-        return callStructured(studyPlanRequest, "학습 계획");
+        return callStructured(studyPlanRequest, "학습 계획", usageMeter);
     }
 
     @Override
@@ -70,9 +71,10 @@ public class ClaudeAiReviewClient implements AiReviewClient {
     }
 
     /** 요청을 보내고, 거절·잘림을 확인한 뒤 첫 번째 구조화 텍스트 블록을 꺼낸다 */
-    private <T> T callStructured(StructuredMessageCreateParams<T> structuredRequest, String purpose) {
+    private <T> T callStructured(StructuredMessageCreateParams<T> structuredRequest, String purpose, AiUsageMeter usageMeter) {
         try {
             StructuredMessage<T> structuredResponse = anthropicClient.messages().create(structuredRequest);
+            ClaudeUsageRecorder.record(usageMeter, structuredResponse.usage()); // 거절·잘림이어도 토큰은 과금되므로 먼저 기록
             Optional<StopReason> stopReason = structuredResponse.stopReason();
             if (stopReason.isPresent() && StopReason.REFUSAL.equals(stopReason.get())) {
                 throw new AiReviewUnavailableException(purpose + ": 모델이 요청을 거절했습니다");

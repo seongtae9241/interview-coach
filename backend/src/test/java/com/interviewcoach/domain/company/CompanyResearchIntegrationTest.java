@@ -48,7 +48,8 @@ class CompanyResearchIntegrationTest {
         CompanyResearchClient fakeCompanyResearchClient() {
             return new CompanyResearchClient() {
                 @Override
-                public CompanyResearchResult research(com.interviewcoach.domain.company.infrastructure.CompanyResearchInput researchInput) {
+                public CompanyResearchResult research(com.interviewcoach.domain.company.infrastructure.CompanyResearchInput researchInput,
+                                                      com.interviewcoach.domain.aiusage.domain.AiUsageMeter usageMeter) {
                     if (researchInput.companyName().equals("실패회사")) {
                         throw new CompanyResearchFailedException("회사 정보를 찾지 못했습니다.");
                     }
@@ -73,7 +74,7 @@ class CompanyResearchIntegrationTest {
 
     private Cookie signUp(String loginId) throws Exception {
         return mockMvc.perform(post("/api/auth/signup").with(csrf()).contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"loginId\":\"" + loginId + "\",\"password\":\"password123!\",\"nickname\":\"회사\"}"))
+                        .content("{\"loginId\":\"" + loginId + "\",\"password\":\"password123!\",\"nickname\":\"회사\",\"agreePrivacy\":true}"))
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getCookie("IC_SESSION");
     }

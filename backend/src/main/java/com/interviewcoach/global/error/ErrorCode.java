@@ -17,6 +17,7 @@ public enum ErrorCode {
     LOGIN_FAILED(HttpStatus.UNAUTHORIZED, "아이디 또는 비밀번호가 올바르지 않습니다."),
     AUTHENTICATION_REQUIRED(HttpStatus.UNAUTHORIZED, "로그인이 필요합니다."),
     ACCESS_DENIED(HttpStatus.FORBIDDEN, "접근 권한이 없습니다."),
+    PASSWORD_MISMATCH(HttpStatus.BAD_REQUEST, "비밀번호가 올바르지 않습니다."),
 
     QUESTION_NOT_FOUND(HttpStatus.NOT_FOUND, "질문을 찾을 수 없습니다."),
     SESSION_NOT_FOUND(HttpStatus.NOT_FOUND, "면접 세션을 찾을 수 없습니다."),
@@ -29,7 +30,8 @@ public enum ErrorCode {
     ANSWER_NOT_FOUND(HttpStatus.NOT_FOUND, "답변 기록을 찾을 수 없습니다."),
 
     TOO_MANY_REQUESTS(HttpStatus.TOO_MANY_REQUESTS, "요청이 너무 잦습니다. 잠시 후 다시 시도해 주세요."),
-    AI_DAILY_LIMIT_EXCEEDED(HttpStatus.TOO_MANY_REQUESTS, "오늘 사용할 수 있는 AI 첨삭 횟수를 모두 썼습니다. 내일 다시 이용해 주세요."),
+    AI_BUDGET_EXCEEDED(HttpStatus.TOO_MANY_REQUESTS, "이 계정에 배정된 AI 사용량을 모두 썼습니다. 키워드 분석과 해설은 계속 이용할 수 있습니다."),
+    AI_SERVICE_BUDGET_EXCEEDED(HttpStatus.TOO_MANY_REQUESTS, "오늘 서비스 전체의 AI 사용량이 한도에 도달했습니다. 내일 다시 이용해 주세요."),
     AI_TEMPORARILY_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "AI 첨삭을 잠시 사용할 수 없습니다. 키워드 기반 분석 결과를 먼저 확인해 주세요."),
 
     COMPANY_RESEARCH_NOT_FOUND(HttpStatus.NOT_FOUND, "회사 분석 기록을 찾을 수 없습니다."),

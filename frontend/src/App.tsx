@@ -8,7 +8,9 @@ import { DashboardPage } from './pages/DashboardPage'
 import { HistoryPage } from './pages/HistoryPage'
 import { InterviewRoomPage } from './pages/InterviewRoomPage'
 import { InterviewSetupPage } from './pages/InterviewSetupPage'
+import { AccountPage } from './pages/AccountPage'
 import { LoginPage } from './pages/LoginPage'
+import { PrivacyPage } from './pages/PrivacyPage'
 import { QuestionBankPage } from './pages/QuestionBankPage'
 import { WrongAnswerNotePage } from './pages/WrongAnswerNotePage'
 import { ReportPage } from './pages/ReportPage'
@@ -27,6 +29,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
           <Route element={<RequireLogin><Layout /></RequireLogin>}>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/interview/new" element={<InterviewSetupPage />} />
@@ -39,6 +42,7 @@ export default function App() {
             <Route path="/questions" element={<QuestionBankPage />} />
             <Route path="/company" element={<CompanyResearchPage />} />
             <Route path="/company/:researchId" element={<CompanyResearchPage />} />
+            <Route path="/account" element={<AccountPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

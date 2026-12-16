@@ -151,3 +151,17 @@ label input { margin-top: 0.25rem; color: var(--text); }
 .expected-question { border-top: 1px solid var(--line); padding: 0.6rem 0; }
 .expected-question summary { cursor: pointer; font-weight: 600; }
 .expected-question p { margin: 0.4rem 0 0; }
+
+/* 동의 체크박스: 체크박스와 안내 문장을 한 줄로 */
+label.consent { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.85rem; }
+label.consent input { margin-top: 0.2rem; width: auto; flex: none; }
+
+/* 내 계정: AI 사용량 막대, 탈퇴 영역 */
+.usage-bar { height: 0.6rem; background: var(--line); border-radius: 999px; overflow: hidden; margin: 0.4rem 0; }
+.usage-bar > div { height: 100%; background: var(--navy-light); }
+.danger-zone { border-color: var(--weak); }
+button.danger { background: var(--weak); color: #fff; border: none; border-radius: var(--radius); padding: 0.55rem 1rem; cursor: pointer; }
+button.danger:disabled { opacity: 0.5; cursor: not-allowed; }
+.privacy-page { max-width: 760px; margin: 0 auto; }
+.privacy-page ul { padding-left: 1.2rem; }
+.member-area a.nickname { color: inherit; text-decoration: none; }

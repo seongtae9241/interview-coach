@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * AI 첨삭 API.
  * <pre>
- * GET  /api/ai/status                          AI 사용 가능 여부, 오늘 남은 횟수
+ * GET  /api/ai/status                          AI 사용 가능 여부, 이 계정의 남은 AI 예산
  * GET  /api/answers/{id}/ai-feedback           저장된 첨삭 (없으면 204)
  * POST /api/answers/{id}/ai-feedback           첨삭 요청 (이미 있으면 저장본)
  * </pre>
