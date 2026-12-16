@@ -4,6 +4,7 @@ import { api, errorMessage } from '../api/client'
 import { formatUsd } from '../api/format'
 import type { AiStatus } from '../api/types'
 import { useAuth } from '../auth/AuthContext'
+import { PageLoading } from '../components/ProgressBar'
 
 /** 내 계정: AI 사용량 확인, 개인정보 안내, 회원 탈퇴 */
 export function AccountPage() {
@@ -62,7 +63,7 @@ export function AccountPage() {
             </p>
           </>
         ) : (
-          <p className="muted">불러오는 중…</p>
+          <PageLoading />
         )}
       </section>
 

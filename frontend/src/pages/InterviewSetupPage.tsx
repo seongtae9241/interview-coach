@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
 import type { Category, InterviewSession } from '../api/types'
 import { DIFFICULTY_LABELS } from '../components/QuestionMeta'
+import { EstimatedProgress } from '../components/ProgressBar'
 
 /** 모의 면접 설정: 분야와 질문 수를 고른다 */
 export function InterviewSetupPage() {
@@ -116,6 +117,7 @@ export function InterviewSetupPage() {
       <button className="primary wide" onClick={startInterview} disabled={starting}>
         {starting ? '면접관 입장 중…' : '면접 시작'}
       </button>
+      <EstimatedProgress active={starting} expectedSeconds={3} label="질문을 고르고 면접을 준비하는 중" />
     </>
   )
 }

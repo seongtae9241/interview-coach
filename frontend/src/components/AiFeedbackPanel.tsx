@@ -3,6 +3,7 @@ import { api, errorMessage } from '../api/client'
 import type { AiFeedback, AiStatus } from '../api/types'
 import { formatUsd } from '../api/format'
 import { ScoreBadge } from './ScoreBadge'
+import { EstimatedProgress } from './ProgressBar'
 
 /**
  * 주관식 답변 하나에 대한 AI 첨삭.
@@ -67,6 +68,7 @@ export function AiFeedbackPanel({ answerRecordId }: { answerRecordId: number }) 
       <button className="primary" onClick={requestFeedback} disabled={requesting}>
         {requesting ? '분석 중…' : 'AI 첨삭 받기'}
       </button>
+      <EstimatedProgress active={requesting} expectedSeconds={30} label="AI 면접관이 답변을 읽고 첨삭하는 중" />
       {aiStatus && <span className="muted small"> 남은 AI 사용량 {formatUsd(aiStatus.budget.remainingUsd)} / {formatUsd(aiStatus.budget.budgetUsd)}</span>}
       <p className="muted small">답변은 AI 분석을 위해 Anthropic(미국)으로 전송됩니다. 이메일·전화번호처럼 보이는 값은 가린 뒤 보냅니다.</p>
       {errorText && <p className="error-text">{errorText}</p>}

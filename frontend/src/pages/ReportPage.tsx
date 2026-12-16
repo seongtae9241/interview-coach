@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
 import type { StudyPlan, WeaknessReport } from '../api/types'
 import { ScoreBadge } from '../components/ScoreBadge'
+import { EstimatedProgress, PageLoading } from '../components/ProgressBar'
 
 /** 약점 분석: 분야별 실력, 자주 빠뜨린 개념, 아쉬웠던 답변, 그리고 학습 계획 */
 export function ReportPage() {
@@ -28,7 +29,7 @@ export function ReportPage() {
     }
   }
 
-  if (!report) return errorText ? <p className="error-text">{errorText}</p> : <p className="muted">분석 중…</p>
+  if (!report) return errorText ? <p className="error-text">{errorText}</p> : <PageLoading text="약점 분석 중…" />
 
   const practicedCategories = report.categoryStats.filter((stat) => stat.multipleChoiceAttempts + stat.subjectiveAttempts > 0)
 
@@ -103,6 +104,7 @@ export function ReportPage() {
           <h2>학습 계획</h2>
           <button className="primary" onClick={createPlan} disabled={planLoading}>{planLoading ? '계획 세우는 중…' : studyPlan ? '새로 만들기' : '학습 계획 만들기'}</button>
         </div>
+        <EstimatedProgress active={planLoading} expectedSeconds={40} label="약점 기록을 분석해 학습 계획을 세우는 중" />
         {errorText && <p className="error-text">{errorText}</p>}
         {studyPlan && (
           <>

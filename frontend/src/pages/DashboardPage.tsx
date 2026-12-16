@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
 import type { Dashboard, SessionListItem } from '../api/types'
+import { PageLoading } from '../components/ProgressBar'
 
 /** 첫 화면: 오늘 복습할 것, 진행 상황, 이어하기 */
 export function DashboardPage() {
@@ -15,7 +16,7 @@ export function DashboardPage() {
   }, [])
 
   if (errorText) return <p className="error-text">{errorText}</p>
-  if (!dashboard) return <p className="muted">불러오는 중…</p>
+  if (!dashboard) return <PageLoading />
 
   const progressPercent = Math.round((dashboard.seenQuestionCount / Math.max(dashboard.totalQuestionCount, 1)) * 100)
   const inProgressSession = recentSessions.find((session) => session.status === 'IN_PROGRESS')

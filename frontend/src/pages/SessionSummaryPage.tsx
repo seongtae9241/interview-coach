@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
 import type { SessionSummary } from '../api/types'
 import { CorrectBadge, ScoreBadge } from '../components/ScoreBadge'
+import { PageLoading } from '../components/ProgressBar'
 
 /** 면접이 끝난 뒤 한눈에 보는 결과표 */
 export function SessionSummaryPage() {
@@ -15,7 +16,7 @@ export function SessionSummaryPage() {
   }, [sessionId])
 
   if (errorText) return <p className="error-text">{errorText}</p>
-  if (!summary) return <p className="muted">불러오는 중…</p>
+  if (!summary) return <PageLoading />
 
   return (
     <>

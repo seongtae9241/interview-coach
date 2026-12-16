@@ -4,6 +4,7 @@ import { api, errorMessage } from '../api/client'
 import type { AnswerDetail } from '../api/types'
 import { AiFeedbackPanel } from '../components/AiFeedbackPanel'
 import { CorrectBadge, ScoreBadge } from '../components/ScoreBadge'
+import { PageLoading } from '../components/ProgressBar'
 
 /** 답변 하나를 자세히: 내 답 vs 모범답안, 빠뜨린 키워드, AI 첨삭 */
 export function AnswerDetailPage() {
@@ -16,7 +17,7 @@ export function AnswerDetailPage() {
   }, [answerRecordId])
 
   if (errorText) return <p className="error-text">{errorText}</p>
-  if (!answerDetail) return <p className="muted">불러오는 중…</p>
+  if (!answerDetail) return <PageLoading />
 
   const isMultipleChoice = answerDetail.answerMode === 'MULTIPLE_CHOICE'
   return (

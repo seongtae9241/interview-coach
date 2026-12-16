@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
 import type { InterviewSession, WrongAnswerNote } from '../api/types'
+import { EstimatedProgress } from '../components/ProgressBar'
 
 /**
  * 오답 노트: 객관식에서 틀렸거나 주관식 60점 미만이었던 질문을 모아 본다.
@@ -69,6 +70,7 @@ export function WrongAnswerNotePage() {
           <button className="primary wide" onClick={startRetry} disabled={starting || unresolvedInFilter === 0}>
             {starting ? '면접관 입장 중…' : `오답 다시 풀기${categoryFilter ? ' (선택한 분야)' : ''}`}
           </button>
+          <EstimatedProgress active={starting} expectedSeconds={3} label="틀린 질문을 모아 면접을 준비하는 중" />
           <p className="muted small">틀렸던 방식 그대로 다시 묻습니다. 객관식을 틀렸으면 객관식, 주관식 점수가 낮았으면 주관식으로 나옵니다.</p>
         </section>
       )}

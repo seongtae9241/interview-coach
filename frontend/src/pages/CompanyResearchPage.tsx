@@ -1,11 +1,28 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
 import type { CompanyResearch, CompanyResearchListItem, CompanyResearchProgress, InterviewSession } from '../api/types'
+import { EstimatedProgress, PageLoading, ProgressBar } from '../components/ProgressBar'
 
 /** 조사 중일 때 결과를 다시 물어보는 간격 */
 const POLL_INTERVAL_MS = 2500
+/** 정리 단계에서 보통 받는 글자 수 (정리 단계 진행률 계산용 대략값) */
+const TYPICAL_SUMMARY_CHARS = 9000
+
+/**
+ * 회사 분석 진행률(%). 서버가 알려 준 실제 진행으로 계산한다.
+ * 1단계 준비 0~5% · 2단계 웹 조사 5~65% (웹 검색 횟수 / 최대 횟수) · 3단계 정리 65~97% (받은 글자 수 / 보통 분량).
+ * 검색을 최대 횟수까지 다 하지 않고 끝내는 경우도 있어서, 단계가 넘어가면 그 단계의 시작 값으로 바로 올라간다.
+ * 끝(100%)은 결과가 저장됐을 때만 찍는다.
+ */
+function researchPercent(progress: CompanyResearchProgress | null): number {
+  if (!progress) return 2
+  if (progress.step <= 1) return 3
+  if (progress.step === 2) return 5 + 60 * Math.min(1, progress.searchCount / Math.max(1, progress.maxSearches))
+  return 65 + 32 * Math.min(1, progress.summaryChars / TYPICAL_SUMMARY_CHARS)
+}
+
 /** 진행 단계 이름 (서버 CompanyResearchProgressTracker 의 1~3단계와 같은 순서) */
 const RESEARCH_STEPS = ['조사 준비', '웹 조사', '면접 자료 정리']
 const INTERVIEW_QUESTION_COUNTS = [10, 20, 30, 50]
@@ -122,7 +139,7 @@ function CompanyResearchResultView({ researchId }: { researchId: string }) {
   }, [research?.status, loadResearch])
 
   if (errorText && !research) return <p className="error-text">{errorText}</p>
-  if (!research) return <p className="muted">불러오는 중…</p>
+  if (!research) return <PageLoading />
 
   return (
     <>
@@ -157,6 +174,9 @@ function PendingNotice({ createdAt, progress }: { createdAt: string; progress: C
   const elapsedText = elapsedSeconds >= 60 ? `${Math.floor(elapsedSeconds / 60)}분 ${elapsedSeconds % 60}초` : `${elapsedSeconds}초`
   const currentStep = progress?.step ?? 1
   const recentActivities = (progress?.activities ?? []).slice(-6).reverse() // 최신이 위로
+  // 진행률은 뒤로 가지 않게 지금까지의 최댓값을 쓴다 (폴링 응답 순서가 뒤바뀌어도 막대가 줄지 않게)
+  const highestPercentRef = useRef(0)
+  highestPercentRef.current = Math.max(highestPercentRef.current, researchPercent(progress))
 
   return (
     <section className="card research-progress" aria-busy="true">
@@ -172,6 +192,9 @@ function PendingNotice({ createdAt, progress }: { createdAt: string; progress: C
           )
         })}
       </ol>
+
+      <ProgressBar value={highestPercentRef.current} label="회사 분석 진행률"
+                   detail="웹 검색 횟수와 정리한 분량으로 계산한 진행률이에요. 검색을 일찍 끝내면 정리 단계로 바로 넘어갑니다." />
 
       <div className="progress-now">
         <span className="spinner" aria-hidden="true" />
@@ -297,6 +320,7 @@ function ResearchReport({ research }: { research: CompanyResearch }) {
             <button className="primary" onClick={startInterview} disabled={starting || selectedCategories.length === 0}>
               {starting ? '면접 준비 중…' : '선택한 분야로 모의 면접 시작'}
             </button>
+            <EstimatedProgress active={starting} expectedSeconds={3} label="추천 분야에서 질문을 고르는 중" />
           </>
         )}
       </section>
