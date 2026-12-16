@@ -30,6 +30,9 @@
 - `code`: `<CATEGORY>-<3자리 번호>`, 파일 안에서 유일.
 - `category`: JAVA, SPRING, JPA, DATABASE, NETWORK, OS, DATA_STRUCTURE, DESIGN_PATTERN, WEB, HTML_CSS, JAVASCRIPT, TYPESCRIPT, REACT, SECURITY, INFRA, EXPERIENCE, AI_USAGE, PROJECT 중 하나.
 - `difficulty`: 1(기본) · 2(1~3년차 필수) · 3(심화/꼬리질문 수준).
+- `importance`: 면접 출제 빈도. 3 단골 · 2 자주 · 1 가끔. 모의 면접에서 4:2:1 가중치로 뽑힌다.
+- `importanceBasis`: 중요도의 근거. `PUBLIC_SOURCES`(공개 질문 모음 등장 횟수) · `AI_ESTIMATE`(자료 부족으로 AI 추정). 자세한 기준은 [importance.md](importance.md).
+- `frequencySources`: 이 질문이 실린 공개 기술면접 질문 모음 GitHub 저장소(`owner/repo`) 목록.
 - `interviewerQuestion`: 면접관이 면접자에게 말하듯 존댓말 구어체. "~에 대해 설명해 주시겠어요?", "~해 보신 적 있으세요? 있다면…" 등. 질문만 던지는 문제집 말투 금지.
 - `choices`: 정확히 4개, `correct: true`는 정확히 1개. 오답은 실제로 헷갈리는 흔한 오해로 만든다. 정답 위치는 서버가 섞으므로 신경 쓰지 않아도 된다.
 - `keywordGroups`: 좋은 주관식 답변이라면 반드시 들어가야 할 개념 3~6개. 한 그룹 안은 같은 뜻의 표기(한글/영문/약어)로, 소문자로 쓴다. 부분 문자열로 비교하므로 너무 짧은 표기(예: "io")는 피한다.

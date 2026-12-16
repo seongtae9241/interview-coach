@@ -10,6 +10,10 @@ public record SeedQuestion(
         int difficulty,
         /** 3 단골 · 2 자주 · 1 가끔 (없으면 2로 본다) */
         Integer importance,
+        /** 중요도의 근거: PUBLIC_SOURCES · AI_ESTIMATE (없으면 AI_ESTIMATE) */
+        String importanceBasis,
+        /** 이 질문이 실린 공개 기술면접 질문 모음 "owner/repo" 목록 */
+        List<String> frequencySources,
         String interviewerQuestion,
         List<SeedChoiceItem> choices,
         String choiceExplanation,

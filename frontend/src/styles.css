@@ -198,3 +198,4 @@ button.danger:disabled { opacity: 0.5; cursor: not-allowed; }
 .activity-log li { display: flex; gap: 0.6rem; align-items: baseline; color: var(--muted); overflow-wrap: anywhere; }
 .activity-log li time { flex: none; font-variant-numeric: tabular-nums; }
 .activity-log .activity-latest { color: inherit; font-weight: 600; }
+.importance-basis { font-weight: 500; opacity: 0.8; margin-left: 0.15rem; }

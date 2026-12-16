@@ -4,7 +4,9 @@
     "category": "ALGORITHM",
     "topic": "입력 크기로 허용 시간복잡도 판단",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "코딩테스트 문제를 받으면 제한 사항에 N의 범위가 나오잖아요. 예를 들어 N이 10만인데 이중 for문으로 풀면 어떻게 될지, 그리고 N의 범위를 보고 어떤 복잡도까지 괜찮은지 어떻게 판단하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -63,6 +65,10 @@
     "topic": "완전탐색을 먼저 고려하는 기준",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "devSquad-study/2023-CS-Study"
+    ],
     "interviewerQuestion": "프로그래머스 '모의고사'나 '소수 찾기'처럼 완전탐색 유형이 자주 나오는데요, 어떤 경우에 '그냥 다 해 보자'는 완전탐색을 먼저 선택하시고, 그 판단은 어떻게 하시나요?",
     "choices": [
       {
@@ -117,6 +123,12 @@
     "topic": "순열·조합 백트래킹 구현",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Seogeurim/CS-study",
+      "WooVictory/Ready-For-Tech-Interview",
+      "gyoogle/tech-interview-for-developer"
+    ],
     "interviewerQuestion": "1부터 N까지 수 중에서 M개를 골라 나열하는 '순열'과, 순서 상관없이 고르는 '조합'을 자바로 직접 구현해야 한다면 어떻게 짜시겠어요?",
     "choices": [
       {
@@ -170,7 +182,12 @@
     "category": "ALGORITHM",
     "topic": "백트래킹 가지치기 (N-Queen)",
     "difficulty": 2,
-    "importance": 1,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Seogeurim/CS-study",
+      "boospeak-study/CS-Interview-Study"
+    ],
     "interviewerQuestion": "N×N 체스판에 퀸 N개를 서로 공격하지 못하게 놓는 N-Queen 문제를 백트래킹으로 푼다고 할 때, 어떻게 가지치기를 해서 탐색을 줄이시겠어요?",
     "choices": [
       {
@@ -222,7 +239,16 @@
     "category": "ALGORITHM",
     "topic": "그리디 선택의 정당성과 반례 찾기",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "boospeak-study/CS-Interview-Study",
+      "devSquad-study/2023-CS-Study"
+    ],
     "interviewerQuestion": "그리디로 풀었는데 제출하면 몇 개 케이스가 틀리는 경우가 있잖아요. 동전이 500원, 400원, 100원일 때 800원을 거슬러 주는 예처럼, 그리디가 맞는지 코딩테스트 중에 어떻게 확인하시나요?",
     "choices": [
       {
@@ -275,6 +301,8 @@
     "topic": "회의실 배정 (구간 스케줄링)",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "회의마다 시작 시간과 끝나는 시간이 주어지고, 한 회의실에서 겹치지 않게 최대한 많은 회의를 잡는 문제가 있다면 어떤 기준으로 정렬해서 푸시겠어요?",
     "choices": [
       {
@@ -327,7 +355,19 @@
     "category": "ALGORITHM",
     "topic": "DP 설계 순서 (계단 오르기)",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "boospeak-study/CS-Interview-Study",
+      "brave-people/brave-tech-interview",
+      "gyoogle/tech-interview-for-developer",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "계단 오르기 문제처럼 한 번에 1칸이나 2칸씩 오르되 연속 세 칸은 밟을 수 없을 때 점수 합의 최댓값을 구하는 문제가 있는데요, DP로 푼다면 어떤 순서로 설계하시겠어요?",
     "choices": [
       {
@@ -381,6 +421,10 @@
     "topic": "Top-down 메모이제이션 vs Bottom-up 테이블",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "같은 DP 문제를 재귀와 메모이제이션으로 짜는 탑다운 방식과, 반복문으로 표를 채우는 보텀업 방식으로 짤 수 있는데요, 자바로 코딩테스트를 볼 때 어느 쪽을 선호하시고 주의할 점은 무엇인가요?",
     "choices": [
       {
@@ -436,6 +480,10 @@
     "topic": "0/1 배낭 문제",
     "difficulty": 3,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "Seogeurim/CS-study"
+    ],
     "interviewerQuestion": "무게 제한이 K인 배낭에 물건 최대 100개 중 일부를 담아 가치 합을 최대로 하는 문제인데, 물건은 하나씩만 있습니다. 어떻게 푸시겠고, 1차원 배열로 줄인다면 주의할 점이 무엇인가요?",
     "choices": [
       {
@@ -491,6 +539,8 @@
     "topic": "LCS (최장 공통 부분 수열)",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "두 문자열 ACAYKP와 CAPCAK가 있을 때, 순서는 유지하되 연속하지 않아도 되는 공통 부분 수열 중 가장 긴 것의 길이를 구하려면 어떻게 하시겠어요?",
     "choices": [
       {
@@ -543,6 +593,10 @@
     "topic": "누적합으로 구간합 O(1)",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "Seogeurim/CS-study"
+    ],
     "interviewerQuestion": "N개 수가 있고 'i번째부터 j번째까지 합'을 묻는 질의가 10만 번 들어온다면, 질의마다 for문으로 더하면 어떻게 되고 어떻게 개선하시겠어요?",
     "choices": [
       {
@@ -595,6 +649,8 @@
     "topic": "2차원 누적합",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "N×N 표에서 (x1, y1)부터 (x2, y2)까지 직사각형 영역의 합을 묻는 질의가 많이 들어온다면, 2차원 누적합을 어떻게 만들고 질의는 어떻게 계산하시겠어요?",
     "choices": [
       {
@@ -649,6 +705,8 @@
     "topic": "파라메트릭 서치 (답을 이분 탐색)",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "프로그래머스 입국심사처럼 사람이 최대 10억 명, 심사관마다 걸리는 시간이 다를 때 모든 사람이 심사를 받는 최소 시간을 구하는 문제는 어떻게 접근하시겠어요?",
     "choices": [
       {
@@ -702,6 +760,10 @@
     "topic": "lower bound / upper bound 직접 구현",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "VSFe/Tech-Interview"
+    ],
     "interviewerQuestion": "정렬된 배열에서 x 이상이 처음 나오는 위치인 lower bound와 x 초과가 처음 나오는 upper bound를 직접 구현해 보라고 하면 어떻게 짜시고, 무한 루프나 off-by-one을 어떻게 피하시나요?",
     "choices": [
       {
@@ -754,6 +816,8 @@
     "topic": "단조 스택 (다음 큰 수, 주식가격)",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "프로그래머스 '주식가격'이나 '뒤에 있는 큰 수 찾기'처럼 각 원소마다 오른쪽에서 자기보다 크거나 작은 첫 원소를 찾는 문제가 있는데요, N이 10만이면 어떻게 푸시겠어요?",
     "choices": [
       {
@@ -806,6 +870,8 @@
     "topic": "힙을 반복 사용하는 문제 (더 맵게)",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "프로그래머스 '더 맵게'처럼 가장 작은 값 두 개를 꺼내 섞은 결과를 다시 넣는 걸 모든 값이 K 이상이 될 때까지 반복하는 문제가 있다면, 어떤 자료구조로 어떻게 푸시겠어요?",
     "choices": [
       {
@@ -858,6 +924,10 @@
     "topic": "크기 K 최소 힙으로 K번째 큰 수 유지",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "kjsu0209/Tech-Interview"
+    ],
     "interviewerQuestion": "프로그래머스 '명예의 전당'처럼 점수가 하나씩 들어올 때마다 지금까지 상위 K개 중 가장 낮은 점수, 즉 K번째로 큰 점수를 매번 출력해야 한다면 어떻게 구현하시겠어요?",
     "choices": [
       {
@@ -910,7 +980,12 @@
     "category": "ALGORITHM",
     "topic": "격자(미로) BFS 최단거리",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview",
+      "boospeak-study/CS-Interview-Study"
+    ],
     "interviewerQuestion": "N×M 미로에서 (0,0)부터 도착점까지 지나야 하는 최소 칸 수를 구하는 문제가 나왔다고 해볼게요. 어떤 방법으로, 어떻게 구현하시겠어요?",
     "choices": [
       {
@@ -969,7 +1044,9 @@
     "category": "ALGORITHM",
     "topic": "DFS로 연결 요소(섬) 개수 세기",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "0과 1로 된 지도에서 1이 이어진 덩어리, 즉 섬의 개수를 세라는 문제가 있다면 어떻게 푸시겠어요? 지도가 아주 클 때 주의할 점도 말씀해 주세요.",
     "choices": [
       {
@@ -1029,6 +1106,13 @@
     "topic": "그래프 입력을 인접 리스트로 만들기",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "\"N개 컴퓨터와 연결 정보 [a, b] 목록\"처럼 간선 목록으로 그래프가 주어지면, 자바로 탐색하기 좋은 형태로 어떻게 바꾸시나요?",
     "choices": [
       {
@@ -1085,6 +1169,12 @@
     "topic": "플로이드-워셜 (모든 쌍 최단거리)",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Seogeurim/CS-study",
+      "boospeak-study/CS-Interview-Study",
+      "kjsu0209/Tech-Interview"
+    ],
     "interviewerQuestion": "도시가 100개 이하이고, 모든 도시 쌍 사이의 최단거리를 구해야 하는 문제라면 어떤 알고리즘을 쓰시겠어요? 이유도 말씀해 주세요.",
     "choices": [
       {
@@ -1144,6 +1234,11 @@
     "topic": "벨만-포드와 음수 간선",
     "difficulty": 3,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Seogeurim/CS-study",
+      "VSFe/Tech-Interview"
+    ],
     "interviewerQuestion": "간선 비용이 음수일 수도 있는 그래프에서 한 정점으로부터의 최단거리를 구하라고 하면 어떻게 하시겠어요? 다익스트라를 쓰면 안 되는 이유도 같이 설명해 주세요.",
     "choices": [
       {
@@ -1202,6 +1297,11 @@
     "topic": "에라토스테네스의 체",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "boospeak-study/CS-Interview-Study"
+    ],
     "interviewerQuestion": "1부터 100만까지의 수 중에서 소수를 모두 구해야 하는 문제라면 어떻게 구현하시겠어요? 하나씩 소수 판별하는 것과 비교해서도 말씀해 주세요.",
     "choices": [
       {
@@ -1256,6 +1356,11 @@
     "topic": "최대공약수·최소공배수 (유클리드 호제법)",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "WooVictory/Ready-For-Tech-Interview",
+      "gyoogle/tech-interview-for-developer"
+    ],
     "interviewerQuestion": "두 수의 최대공약수와 최소공배수를 구하는 문제가 나오면 어떻게 구현하시나요? 수가 클 때 주의할 점도 있을까요?",
     "choices": [
       {
@@ -1313,6 +1418,8 @@
     "topic": "모듈러 연산 (1,000,000,007로 나눈 나머지)",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "문제에 \"답이 매우 클 수 있으니 1,000,000,007로 나눈 나머지를 반환하라\"고 되어 있으면, 코드에서 무엇을 조심하시나요?",
     "choices": [
       {
@@ -1370,6 +1477,8 @@
     "topic": "빠른 거듭제곱 (분할 정복 거듭제곱)",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "a의 b제곱을 1,000,000,007로 나눈 나머지를 구하는데 b가 10^18까지 들어온다면, 어떻게 계산하시겠어요?",
     "choices": [
       {
@@ -1428,6 +1537,8 @@
     "topic": "구현·시뮬레이션 문제 접근",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "로봇이 지도 위에서 방향을 바꾸고 이동하며 규칙대로 움직이는 시뮬레이션 문제를 받으면, 어떤 순서로 코드를 짜시나요?",
     "choices": [
       {
@@ -1483,6 +1594,8 @@
     "topic": "2차원 배열 90도 회전",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "N×M 2차원 배열을 시계 방향으로 90도 돌린 배열을 만들어야 한다면, 인덱스를 어떻게 계산하시겠어요?",
     "choices": [
       {
@@ -1538,6 +1651,8 @@
     "topic": "회문(팰린드롬) 판별과 투 포인터",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "문자열이 팰린드롬인지 확인하는 코드를 짜 보신다면 어떻게 하시겠어요? 가장 긴 팰린드롬 부분 문자열을 구하라고 하면요?",
     "choices": [
       {
@@ -1597,6 +1712,8 @@
     "topic": "정렬 기준 설계: 이어 붙여 가장 큰 수 만들기",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "[3, 30, 34, 5, 9] 같은 정수들을 이어 붙여 만들 수 있는 가장 큰 수를 문자열로 반환하는 문제라면, 정렬 기준을 어떻게 잡으시겠어요?",
     "choices": [
       {
@@ -1654,6 +1771,8 @@
     "topic": "접두어 판별: 전화번호 목록 유형",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "전화번호가 최대 100만 개 주어지고, 어떤 번호가 다른 번호의 접두어인지 확인하는 문제라면 어떻게 푸시겠어요?",
     "choices": [
       {
@@ -1714,6 +1833,8 @@
     "topic": "진법 변환",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "10진수 n을 k진수 문자열로 바꾸거나, 반대로 k진수 문자열을 10진수로 바꿔야 하는 문제가 나오면 자바로 어떻게 하시나요?",
     "choices": [
       {
@@ -1769,6 +1890,8 @@
     "topic": "멀티 소스 BFS (여러 시작점 동시 탐색)",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "익은 토마토가 여러 칸에 있고 하루마다 인접 칸으로 퍼질 때, 전부 익는 데 며칠이 걸리는지 구하는 문제라면 어떻게 푸시겠어요?",
     "choices": [
       {
@@ -1824,6 +1947,8 @@
     "topic": "제출 전 엣지 케이스 점검 습관",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "코딩테스트에서 예제는 다 맞았는데 제출하니 몇 개가 틀리는 경우가 있잖아요. 제출 전에 어떤 것들을 점검하시나요?",
     "choices": [
       {

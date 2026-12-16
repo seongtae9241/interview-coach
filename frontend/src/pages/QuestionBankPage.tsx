@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, errorMessage } from '../api/client'
 import type { Category, QuestionStudy } from '../api/types'
-import { DifficultyBadge, ImportanceBadge } from '../components/QuestionMeta'
+import { DifficultyBadge, ImportanceBadge, TOTAL_FREQUENCY_SOURCES } from '../components/QuestionMeta'
 
 /** 질문 은행: 면접 전에 모범답안·핵심 개념·꼬리질문을 훑어보는 공부용 화면 */
 export function QuestionBankPage() {
@@ -52,7 +52,8 @@ export function QuestionBankPage() {
               <span className="question-meta">
                 <span className="muted small">{question.code}</span>
                 <DifficultyBadge difficulty={question.difficulty} />
-                <ImportanceBadge importance={question.importance} />
+                <ImportanceBadge importance={question.importance} sourceCount={question.frequencySources.length}
+                                 estimated={question.importanceBasis === 'AI_ESTIMATE'} />
               </span>
               <strong>{question.topic}</strong>
               <span>{question.interviewerQuestion}</span>
@@ -65,6 +66,16 @@ export function QuestionBankPage() {
                 <h4>꼬리질문</h4>
                 <ul className="follow-up-list">{question.followUpQuestions.map((followUp) => <li key={followUp}>{followUp}</li>)}</ul>
                 {question.source && <p className="muted small">출처·참고: {question.source}</p>}
+                <p className="muted small">
+                  {question.importanceBasis === 'AI_ESTIMATE'
+                    ? '중요도: 공개 면접 질문 모음에 자료가 부족해 AI 가 추정했습니다.'
+                    : question.frequencySources.length === 0
+                      ? `중요도: 살펴본 공개 기술면접 질문 모음 ${TOTAL_FREQUENCY_SOURCES}곳 중 실린 곳이 없습니다.`
+                      : `중요도: 공개 기술면접 질문 모음 ${TOTAL_FREQUENCY_SOURCES}곳 중 ${question.frequencySources.length}곳에 실렸습니다 — `}
+                  {question.importanceBasis === 'PUBLIC_SOURCES' && question.frequencySources.map((repository, index) => (
+                    <span key={repository}>{index > 0 && ', '}<a href={`https://github.com/${repository}`} target="_blank" rel="noopener noreferrer">{repository}</a></span>
+                  ))}
+                </p>
               </div>
             )}
           </li>

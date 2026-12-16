@@ -90,7 +90,8 @@ export function InterviewRoomPage() {
         <span className="muted">질문 {session.currentSequence} / {session.totalQuestionCount}</span>
         <span className="badge badge-muted">{currentQuestion.categoryDisplayName} · {currentQuestion.topic}</span>
         <DifficultyBadge difficulty={currentQuestion.difficulty} />
-        <ImportanceBadge importance={currentQuestion.importance} />
+        <ImportanceBadge importance={currentQuestion.importance} sourceCount={currentQuestion.frequencySourceCount}
+                         estimated={currentQuestion.importanceBasis === 'AI_ESTIMATE'} />
         <span className={`badge ${isMultipleChoice ? 'badge-normal' : 'badge-good'}`}>{isMultipleChoice ? '객관식' : '주관식'}</span>
         <button className="link-button" onClick={finishNow}>면접 끝내기</button>
       </div>

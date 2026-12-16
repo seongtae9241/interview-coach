@@ -4,7 +4,12 @@
     "category": "HTML_CSS",
     "topic": "시맨틱 태그",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "baeharam/Must-Know-About-Frontend",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "HTML을 짤 때 div만으로도 화면은 다 만들 수 있잖아요. 그런데도 header, nav, main, article 같은 시맨틱 태그를 쓰라고 하는 이유가 뭐라고 생각하시나요?",
     "choices": [
       {
@@ -54,7 +59,15 @@
     "category": "HTML_CSS",
     "topic": "DOCTYPE과 표준 모드",
     "difficulty": 1,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Sh031224/technical-interview",
+      "baeharam/Must-Know-About-Frontend",
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "HTML 파일 맨 위에 <!DOCTYPE html>을 항상 쓰잖아요. 이게 정확히 무슨 역할을 하고, 빼먹으면 어떤 일이 생기는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -103,6 +116,15 @@
     "topic": "block·inline·inline-block",
     "difficulty": 1,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "Sh031224/technical-interview",
+      "baeharam/Must-Know-About-Frontend",
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "CSS display 속성에서 block, inline, inline-block이 어떻게 다른지, 예를 들어 span에 width를 줬는데 적용이 안 되는 이유와 같이 설명해 주시겠어요?",
     "choices": [
       {
@@ -152,7 +174,14 @@
     "category": "HTML_CSS",
     "topic": "박스 모델과 box-sizing",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "baeharam/Must-Know-About-Frontend",
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions"
+    ],
     "interviewerQuestion": "CSS 박스 모델을 설명해 주시고, width: 200px에 padding 20px을 줬을 때 실제 너비가 어떻게 되는지, box-sizing 값에 따라 나눠서 말씀해 주시겠어요?",
     "choices": [
       {
@@ -203,6 +232,12 @@
     "topic": "마진 겹침과 BFC",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "baeharam/Must-Know-About-Frontend",
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions"
+    ],
     "interviewerQuestion": "위아래로 붙은 두 div에 각각 margin-bottom 20px, margin-top 30px을 줬는데 간격이 50px이 아니라 30px이 나왔다면 왜 그런 걸까요? 이걸 피하는 방법도 같이 말씀해 주시겠어요?",
     "choices": [
       {
@@ -253,7 +288,13 @@
     "category": "HTML_CSS",
     "topic": "position 속성",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "CSS position 속성의 static, relative, absolute, fixed, sticky가 각각 무엇을 기준으로 배치되는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -307,6 +348,12 @@
     "topic": "z-index와 쌓임 맥락",
     "difficulty": 3,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "baeharam/Must-Know-About-Frontend",
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions"
+    ],
     "interviewerQuestion": "모달에 z-index: 9999를 줬는데도 헤더 아래로 깔리는 문제가 있었다고 해 볼게요. 숫자를 더 키워도 안 된다면 원인이 뭘까요?",
     "choices": [
       {
@@ -357,7 +404,14 @@
     "category": "HTML_CSS",
     "topic": "Flexbox vs Grid",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "baeharam/Must-Know-About-Frontend",
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "레이아웃을 잡을 때 Flexbox와 Grid 중에 어떤 기준으로 선택하시나요? 둘의 차이를 설명해 주시고 실제로 어디에 무엇을 쓰셨는지도 말씀해 주시겠어요?",
     "choices": [
       {
@@ -407,7 +461,11 @@
     "category": "HTML_CSS",
     "topic": "가운데 정렬",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "baeharam/Must-Know-About-Frontend"
+    ],
     "interviewerQuestion": "요소 하나를 부모 안에서 가로, 세로 모두 가운데에 두고 싶을 때 어떤 방법들을 쓰시는지 몇 가지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -457,7 +515,14 @@
     "category": "HTML_CSS",
     "topic": "명시도와 캐스케이드",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Sh031224/technical-interview",
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "CSS를 분명히 작성했는데 스타일이 적용되지 않을 때가 있잖아요. 여러 규칙이 충돌하면 브라우저가 어떤 순서로 이기는 규칙을 정하는지, 명시도를 중심으로 설명해 주시겠어요?",
     "choices": [
       {
@@ -507,7 +572,13 @@
     "category": "HTML_CSS",
     "topic": "CSS 단위",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "CSS에서 px, em, rem, %, vw 같은 단위를 쓰는데요, 각각 무엇을 기준으로 크기가 정해지는지, 그리고 폰트 크기에는 어떤 단위를 주로 쓰시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -557,7 +628,13 @@
     "category": "HTML_CSS",
     "topic": "반응형 웹과 모바일 퍼스트",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "반응형 웹을 만들 때 미디어 쿼리를 쓰실 텐데요, 모바일 퍼스트로 작성한다는 게 무슨 뜻이고 데스크톱 퍼스트와 비교해 어떤 장점이 있는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -607,7 +684,16 @@
     "category": "HTML_CSS",
     "topic": "애니메이션 성능과 렌더링 단계",
     "difficulty": 3,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Sh031224/technical-interview",
+      "baeharam/Must-Know-About-Frontend",
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/javascript-interview-questions"
+    ],
     "interviewerQuestion": "사이드 메뉴가 열리는 애니메이션이 저사양 모바일에서 뚝뚝 끊긴다는 리포트를 받았다고 해 볼게요. 어떤 CSS 속성을 애니메이션하고 있는지가 왜 중요하고, 어떻게 개선하시겠어요?",
     "choices": [
       {
@@ -661,6 +747,11 @@
     "topic": "CSS-in-JS vs CSS Modules vs Tailwind",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Sh031224/technical-interview",
+      "boospeak-study/CS-Interview-Study"
+    ],
     "interviewerQuestion": "React 프로젝트에서 스타일링 방식으로 styled-components 같은 CSS-in-JS, CSS Modules, Tailwind CSS 중 무엇을 쓰셨고, 왜 그걸 선택하셨는지 장단점과 함께 말씀해 주시겠어요?",
     "choices": [
       {
@@ -711,6 +802,10 @@
     "topic": "BEM과 CSS 방법론",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "JaeYeopHan/Interview_Question_for_Beginner"
+    ],
     "interviewerQuestion": "CSS 클래스 이름을 짓는 규칙으로 BEM을 들어 보셨을 텐데요, BEM이 무엇이고 어떤 문제를 해결하려고 나온 건지 설명해 주시겠어요?",
     "choices": [
       {
@@ -761,6 +856,11 @@
     "topic": "가상 클래스와 가상 요소",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions"
+    ],
     "interviewerQuestion": "CSS에서 :hover 같은 가상 클래스와 ::before 같은 가상 요소가 있는데요, 둘이 어떻게 다른지 예시와 함께 설명해 주시겠어요?",
     "choices": [
       {
@@ -810,7 +910,12 @@
     "category": "HTML_CSS",
     "topic": "요소 숨기기 방법 비교",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "요소를 화면에서 숨길 때 display: none, visibility: hidden, opacity: 0을 쓸 수 있는데요, 셋이 레이아웃과 클릭 이벤트, 스크린 리더 측면에서 어떻게 다른지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -860,7 +965,13 @@
     "category": "HTML_CSS",
     "topic": "웹 접근성 기본",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "웹 접근성을 위해 평소에 지키시는 것들이 있다면 말씀해 주시겠어요? 이미지, 폼, 키보드 사용자, 색상 측면으로 나눠서 들어 보고 싶습니다.",
     "choices": [
       {
@@ -914,6 +1025,11 @@
     "topic": "div 버튼과 ARIA 사용 원칙",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions"
+    ],
     "interviewerQuestion": "코드 리뷰를 하다가 <div onClick={...}>으로 만든 버튼을 발견했다고 해 볼게요. 어떤 문제가 있고, role=\"button\" 같은 ARIA 속성을 붙이면 해결되는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -964,6 +1080,13 @@
     "topic": "SEO 메타 태그와 Open Graph",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Sh031224/technical-interview",
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "React SPA로 만든 서비스 링크를 카카오톡이나 슬랙에 공유했더니 미리보기에 제목과 이미지가 페이지마다 다르게 안 나오고 다 똑같이 나온다고 해 볼게요. 왜 그렇고 어떻게 해결하시겠어요?",
     "choices": [
       {
@@ -1014,7 +1137,13 @@
     "category": "HTML_CSS",
     "topic": "script async와 defer",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "baeharam/Must-Know-About-Frontend",
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "script 태그를 head에 넣을 때 async와 defer 속성을 쓸 수 있는데요, 아무것도 안 붙였을 때와 비교해서 각각 어떻게 동작하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1065,6 +1194,13 @@
     "topic": "이미지 최적화 (lazy loading, srcset, picture)",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "brave-people/brave-tech-interview",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "jobhope/TechnicalNote"
+    ],
     "interviewerQuestion": "상품 이미지가 많은 목록 페이지가 느리다고 해 볼게요. HTML 차원에서 이미지 로딩을 최적화하는 방법들을 말씀해 주시겠어요? loading=\"lazy\", srcset, picture를 각각 언제 쓰는지 궁금합니다.",
     "choices": [
       {
@@ -1118,6 +1254,10 @@
     "topic": "폼 요소와 네이티브 유효성 검사",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "sudheerj/javascript-interview-questions"
+    ],
     "interviewerQuestion": "회원가입 폼을 만든다고 할 때, React 라이브러리를 쓰기 전에 HTML 자체가 제공하는 기능으로 어디까지 할 수 있는지 궁금한데요. input type이나 required 같은 속성을 어떻게 활용하시나요?",
     "choices": [
       {
@@ -1171,6 +1311,12 @@
     "topic": "렌더 블로킹 CSS와 주요 렌더링 경로",
     "difficulty": 3,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "첫 화면이 하얗게 오래 보인다는 문제가 있어서 Lighthouse를 돌렸더니 '렌더링 차단 리소스 제거' 항목이 떴다고 해 볼게요. CSS가 왜 렌더링을 막는지, 어떻게 개선하시겠어요?",
     "choices": [
       {
@@ -1221,6 +1367,10 @@
     "topic": "웹 폰트와 FOUT·FOIT",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study"
+    ],
     "interviewerQuestion": "한글 웹 폰트를 적용했더니 처음에 글자가 안 보이다가 나타나거나, 다른 폰트로 보였다가 바뀌는 현상이 있다고 해 볼게요. 이게 왜 생기고 어떻게 최적화하시겠어요?",
     "choices": [
       {
@@ -1274,6 +1424,8 @@
     "topic": "id, class, name 속성",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "HTML 요소에 id, class, name 속성을 쓰는데요, 세 가지가 각각 어떤 용도이고 어떻게 다른지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1326,6 +1478,8 @@
     "topic": "id 중복 시 동작",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "실수로 한 페이지에 같은 id를 두 요소에 줬다고 해 볼게요. 화면이 깨지나요? 그리고 자바스크립트로 그 id를 찾으면 어떻게 되나요?",
     "choices": [
       {
@@ -1374,6 +1528,8 @@
     "topic": "radio, checkbox와 name 그룹",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "회원가입에서 성별을 radio 버튼으로 받는데 두 개가 동시에 선택된다면 무엇을 확인하시겠어요? 그리고 checkbox는 같은 name을 쓰면 어떻게 전송되나요?",
     "choices": [
       {
@@ -1423,6 +1579,8 @@
     "topic": "label과 for 속성",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "input 옆에 label 태그를 쓰잖아요. label의 for 속성은 무엇과 연결되고, 왜 쓰는 게 좋은지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1471,7 +1629,14 @@
     "category": "HTML_CSS",
     "topic": "CSS 선택자 우선순위 기초",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Sh031224/technical-interview",
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "같은 요소에 CSS가 여러 개 걸렸을 때 어떤 게 적용되는지, 인라인 스타일, id, class, 태그 선택자의 우선순위를 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1523,6 +1688,21 @@
     "topic": "form 전송 GET과 POST",
     "difficulty": 1,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "jobhope/TechnicalNote",
+      "kjsu0209/Tech-Interview",
+      "ksundong/backend-interview-question"
+    ],
     "interviewerQuestion": "HTML form에서 method를 GET으로 할 때와 POST로 할 때 데이터가 서버로 어떻게 다르게 전송되는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1571,6 +1751,8 @@
     "topic": "자주 쓰는 input type",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "input 태그의 type 중에 자주 쓰시는 것들을 말씀해 주시고, hidden이나 password 타입은 어떤 때 쓰는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1620,6 +1802,8 @@
     "topic": "meta viewport",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "HTML head에 <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">을 넣잖아요. 이게 무슨 역할이고, 빼면 모바일에서 어떻게 보이나요?",
     "choices": [
       {
@@ -1671,6 +1855,10 @@
     "topic": "CSS를 적용하는 세 가지 방법",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study"
+    ],
     "interviewerQuestion": "HTML에 CSS를 적용하는 방법이 몇 가지 있는데요, 각각 무엇이고 실무에서는 주로 어떤 방식을 쓰시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1724,6 +1912,10 @@
     "topic": "자손 선택자와 자식 선택자",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "CSS에서 div p처럼 띄어 쓴 선택자와 div > p처럼 꺾쇠를 쓴 선택자는 어떻게 다른가요? 자주 쓰는 다른 선택자도 몇 가지 말씀해 주세요.",
     "choices": [
       {
@@ -1777,6 +1969,8 @@
     "topic": "디자인 시안 분석 순서",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "디자이너한테 피그마 시안을 받았다고 해 볼게요. 바로 코딩을 시작하시나요, 아니면 먼저 무엇을 확인하시나요?",
     "choices": [
       {
@@ -1829,6 +2023,8 @@
     "topic": "Figma·Zeplin에서 값 읽기",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "피그마 Dev Mode나 제플린에서 폰트 크기, 행간, 자간, 간격 같은 값을 읽어서 CSS로 옮길 때 주의하시는 점이 있나요?",
     "choices": [
       {
@@ -1883,6 +2079,8 @@
     "topic": "시안에 없는 상태 처리",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "시안에는 정상 화면만 있는데, 실제로 개발하다 보면 버튼 비활성화나 데이터 없음, 아주 긴 제목 같은 경우가 생기잖아요. 이런 건 어떻게 처리하시나요?",
     "choices": [
       {
@@ -1937,6 +2135,8 @@
     "topic": "button과 a 태그 구분",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "클릭하는 요소를 만들 때 button 태그를 쓸지 a 태그를 쓸지 어떤 기준으로 정하시나요?",
     "choices": [
       {
@@ -1989,6 +2189,8 @@
     "topic": "제목 태그 계층",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "h1부터 h6까지 제목 태그가 있는데요, 글자 크기가 시안과 맞는 걸로 골라 쓰면 될까요? 제목 태그는 어떤 기준으로 쓰시나요?",
     "choices": [
       {
@@ -2040,6 +2242,8 @@
     "topic": "데이터 표 마크업",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "예전에는 table로 화면 레이아웃을 짜기도 했잖아요. 지금은 table을 언제 쓰고, 데이터 표를 만들 때 꼭 넣는 요소가 있다면 무엇인가요?",
     "choices": [
       {
@@ -2090,6 +2294,8 @@
     "topic": "KWCAG와 웹 접근성 인증",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "공공기관이나 기업 납품 프로젝트에서는 웹 접근성 인증을 요구하는 경우가 있는데요. KWCAG가 무엇인지, 퍼블리싱 단계에서 특히 챙기시는 항목을 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2142,6 +2348,10 @@
     "topic": "건너뛰기 링크와 숨김 텍스트",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "h5bp/Front-end-Developer-Interview-Questions"
+    ],
     "interviewerQuestion": "국내 사이트 소스를 보면 맨 위에 '본문 바로가기' 링크가 있고, 화면에 안 보이는 텍스트용 blind 같은 클래스를 쓰는데요. 각각 왜 쓰고 어떻게 숨기시나요?",
     "choices": [
       {
@@ -2195,6 +2405,12 @@
     "topic": "reset.css와 normalize.css",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "baeharam/Must-Know-About-Frontend",
+      "h5bp/Front-end-Developer-Interview-Questions"
+    ],
     "interviewerQuestion": "퍼블리싱을 시작할 때 보통 reset.css나 common.css 같은 걸 먼저 넣잖아요. reset.css와 normalize.css는 왜 쓰고 둘은 어떻게 다른가요?",
     "choices": [
       {
@@ -2247,6 +2463,10 @@
     "topic": "CSS 변수로 디자인 토큰 관리",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study"
+    ],
     "interviewerQuestion": "시안에 메인 컬러나 폰트 크기가 정해져 있으면 CSS에서 어떻게 관리하시나요? CSS 변수, 커스텀 프로퍼티를 써 보셨나요?",
     "choices": [
       {
@@ -2298,6 +2518,8 @@
     "topic": "말줄임 처리 (한 줄·여러 줄)",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "게시판 제목이 길면 끝에 '...'으로 줄이라는 시안이 많은데요. 한 줄일 때와 두세 줄일 때 각각 CSS를 어떻게 쓰시나요?",
     "choices": [
       {
@@ -2350,6 +2572,8 @@
     "topic": "한글 줄바꿈과 긴 URL 처리",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "한글 문장이 줄바꿈될 때 단어 중간에서 끊기거나, 긴 URL이 박스 밖으로 삐져나오는 걸 보신 적 있으실 텐데요. CSS로 어떻게 처리하시나요?",
     "choices": [
       {
@@ -2402,6 +2626,8 @@
     "topic": "레이어 팝업 구조",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "jQuery로 레이어 팝업을 많이 만들게 될 텐데요. 배경 딤과 팝업 박스를 마크업과 CSS로 어떻게 구성하시고, 열고 닫을 때 신경 쓰는 점은 무엇인가요?",
     "choices": [
       {
@@ -2457,6 +2683,8 @@
     "topic": "커스텀 체크박스·라디오",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "시안에서 체크박스와 라디오를 브라우저 기본 모양이 아니라 디자인된 모양으로 그려 왔다고 해 볼게요. 접근성을 해치지 않고 어떻게 만드시나요?",
     "choices": [
       {
@@ -2509,6 +2737,8 @@
     "topic": "테이블 너비 고정과 스타일링",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "관리자 화면 목록 테이블에서 시안대로 칸 너비를 고정했는데 긴 데이터가 들어오면 칸이 늘어나서 깨진다고 해 볼게요. 어떻게 잡으시나요?",
     "choices": [
       {
@@ -2561,6 +2791,8 @@
     "topic": "관리자 화면 레이아웃 잡기",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "보안 솔루션 관리자 화면처럼 위에 헤더, 왼쪽에 LNB 메뉴, 오른쪽에 콘텐츠가 있는 레이아웃을 받으면 어떤 CSS로 틀을 잡으시겠어요?",
     "choices": [
       {
@@ -2614,6 +2846,8 @@
     "topic": "스티키 푸터",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "내용이 짧은 페이지에서 푸터가 화면 중간에 떠 버리는 경우가 있는데요. 내용이 짧으면 화면 맨 아래에, 길면 내용 뒤에 오게 하려면 어떻게 하시나요?",
     "choices": [
       {
@@ -2664,6 +2898,8 @@
     "topic": "아이콘 처리: SVG와 이미지 스프라이트",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "시안에 아이콘이 많을 때 PNG로 하나씩 자르시나요, 아니면 다른 방법을 쓰시나요? 이미지 스프라이트와 SVG 아이콘을 비교해서 말씀해 주세요.",
     "choices": [
       {
@@ -2720,6 +2956,8 @@
     "topic": "object-fit으로 썸네일 비율 맞추기",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "목록 썸네일을 시안처럼 가로세로 같은 크기로 맞췄더니, 업로드된 이미지 비율이 제각각이라 찌그러진다고 해 볼게요. 어떻게 해결하시겠어요?",
     "choices": [
       {
@@ -2770,6 +3008,13 @@
     "topic": "크로스 브라우징과 벤더 프리픽스",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "퍼블리싱 결과물을 여러 브라우저에서 확인하는 크로스 브라우징은 어떻게 하시나요? -webkit- 같은 벤더 프리픽스는 지금도 직접 붙이시나요?",
     "choices": [
       {
@@ -2822,6 +3067,8 @@
     "topic": "시안 검수와 개발자 도구",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "퍼블리싱이 끝나고 디자이너가 '시안이랑 2px 다르다'고 검수 의견을 줬다고 해 볼게요. 픽셀 퍼펙트를 어디까지 맞추시고, 차이를 어떻게 확인하시나요?",
     "choices": [
       {

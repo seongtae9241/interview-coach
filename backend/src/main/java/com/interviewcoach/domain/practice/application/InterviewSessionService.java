@@ -215,7 +215,8 @@ public class InterviewSessionService {
         }
         return new InterviewQuestionResponse(sessionItem.getSequence(), sessionItem.getAnswerMode().name(), question.getId(),
                 question.getCategory().name(), question.getCategory().getDisplayName(), question.getTopic(),
-                question.getDifficulty(), question.getImportance(), question.getInterviewerQuestion(), choiceOptions);
+                question.getDifficulty(), question.getImportance(),
+                question.getFrequencySources().size(), question.getImportanceBasis(), question.getInterviewerQuestion(), choiceOptions);
     }
 
     private AnswerResultResponse toAnswerResult(AnswerRecord answerRecord, Question question, QuestionProgress progress) {

@@ -4,7 +4,13 @@
     "category": "JPA",
     "topic": "영속성 컨텍스트",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview",
+      "devSquad-study/2023-CS-Study",
+      "ksundong/backend-interview-question"
+    ],
     "interviewerQuestion": "JPA를 쓰셨다면 영속성 컨텍스트라는 말을 많이 들으셨을 텐데요, 영속성 컨텍스트가 무엇이고 어떤 이점을 주는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -67,6 +73,10 @@
     "topic": "1차 캐시와 동일성 보장",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "devSquad-study/2023-CS-Study"
+    ],
     "interviewerQuestion": "같은 트랜잭션 안에서 em.find로 같은 ID의 엔티티를 두 번 조회하면 SQL이 몇 번 나가고, 두 객체를 ==로 비교하면 결과가 어떻게 될까요? JPQL로 조회했을 때는 어떻게 다른지도 말씀해 주세요.",
     "choices": [
       {
@@ -123,7 +133,12 @@
     "category": "JPA",
     "topic": "변경 감지(Dirty Checking)",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer"
+    ],
     "interviewerQuestion": "JPA에서는 엔티티를 수정할 때 update 메서드를 따로 호출하지 않아도 DB에 반영되잖아요. 변경 감지가 어떤 원리로 동작하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -180,6 +195,10 @@
     "topic": "쓰기 지연",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "devSquad-study/2023-CS-Study"
+    ],
     "interviewerQuestion": "트랜잭션 안에서 persist를 여러 번 호출해도 SQL이 바로 나가지 않는 경우가 있는데요, 쓰기 지연이 뭔지, 그리고 IDENTITY 전략에서는 어떻게 다르게 동작하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -239,6 +258,10 @@
     "topic": "엔티티 생명주기",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "devSquad-study/2023-CS-Study"
+    ],
     "interviewerQuestion": "JPA 엔티티의 생명주기에는 어떤 상태들이 있는지, 그리고 각 상태로 어떻게 전환되는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -296,7 +319,13 @@
     "category": "JPA",
     "topic": "N+1 문제",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview",
+      "devSquad-study/2023-CS-Study",
+      "ksundong/backend-interview-question"
+    ],
     "interviewerQuestion": "JPA 하면 빠지지 않는 질문인데요, N+1 문제가 무엇이고 왜 발생하는지, 그리고 어떻게 해결하셨는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -359,6 +388,8 @@
     "topic": "fetch join과 페이징",
     "difficulty": 3,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "일대다 컬렉션을 fetch join하면서 페이징을 걸면 문제가 생긴다고 하는데요, 어떤 문제가 생기고 어떻게 해결하시는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -421,7 +452,11 @@
     "category": "JPA",
     "topic": "지연 로딩과 즉시 로딩",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "devSquad-study/2023-CS-Study"
+    ],
     "interviewerQuestion": "연관관계의 fetch 전략으로 지연 로딩과 즉시 로딩이 있는데요, 실무에서는 어떤 걸 기본으로 쓰시는지, 그리고 그 이유를 말씀해 주시겠어요?",
     "choices": [
       {
@@ -484,6 +519,8 @@
     "topic": "연관관계의 주인과 mappedBy",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "양방향 연관관계를 만들 때 연관관계의 주인을 정해야 하는데요, 연관관계의 주인이 무엇이고 어떤 기준으로 정하는지, mappedBy는 어떤 의미인지 설명해 주시겠어요?",
     "choices": [
       {
@@ -546,6 +583,8 @@
     "topic": "cascade와 orphanRemoval",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "cascade와 orphanRemoval 옵션을 써 보셨나요? 두 옵션이 각각 무슨 일을 하는지, 그리고 사용할 때 주의할 점이 뭔지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -608,6 +647,8 @@
     "topic": "OSIV",
     "difficulty": 3,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "스프링 부트를 띄우면 spring.jpa.open-in-view 관련 경고 로그가 나오는데요, OSIV가 무엇이고 켜고 끌 때 각각 어떤 장단점이 있는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -668,6 +709,8 @@
     "topic": "JPA 프록시",
     "difficulty": 3,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "지연 로딩을 하면 실제 엔티티 대신 프록시 객체가 들어간다고 하는데요, 프록시 객체의 특징과 em.find와 em.getReference의 차이, 그리고 프록시 때문에 주의할 점을 말씀해 주시겠어요?",
     "choices": [
       {
@@ -727,6 +770,10 @@
     "topic": "flush와 commit",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "devSquad-study/2023-CS-Study"
+    ],
     "interviewerQuestion": "flush와 commit을 같은 걸로 생각하는 분들이 꽤 있는데요, 둘의 차이가 뭔지, 그리고 flush는 언제 일어나는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -787,6 +834,8 @@
     "topic": "save, saveAll, merge",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "Spring Data JPA의 save 메서드가 내부적으로 어떻게 동작하는지 아시나요? persist와 merge 중 어떤 게 호출되는지, 그리고 ID를 직접 할당하는 엔티티에서는 어떤 일이 생기는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -848,7 +897,14 @@
     "category": "JPA",
     "topic": "낙관적 락과 비관적 락",
     "difficulty": 3,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview",
+      "devSquad-study/2023-CS-Study",
+      "jobhope/TechnicalNote",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "여러 사용자가 동시에 같은 데이터를 수정하는 동시성 문제를 JPA에서 어떻게 해결할 수 있는지, 낙관적 락과 비관적 락을 비교해서 설명해 주시겠어요?",
     "choices": [
       {
@@ -913,6 +969,8 @@
     "topic": "ddl-auto와 Flyway",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "스키마 관리는 어떻게 하셨나요? spring.jpa.hibernate.ddl-auto 옵션과 Flyway 같은 마이그레이션 도구를 어떻게 함께 쓰셨는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -974,6 +1032,8 @@
     "topic": "MyBatis와 JPA 비교",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "예전 프로젝트에서는 MyBatis와 Oracle을, 최근에는 JPA를 쓰셨던데요, 두 기술을 직접 써 보시면서 느낀 차이와 각각 어떤 상황에 더 맞는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1039,6 +1099,8 @@
     "topic": "DTO 조회",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "조회 API를 만들 때 엔티티를 조회해서 DTO로 변환하는 방법과 처음부터 DTO로 조회하는 방법이 있는데요, 각각 어떤 장단점이 있고 어떤 기준으로 선택하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1098,6 +1160,10 @@
     "topic": "@EntityGraph와 fetch join",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "devSquad-study/2023-CS-Study"
+    ],
     "interviewerQuestion": "Spring Data JPA에서 N+1을 해결할 때 @Query에 fetch join을 쓰는 방법과 @EntityGraph를 쓰는 방법이 있는데요, 두 방식의 차이와 각각 언제 쓰시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1155,6 +1221,8 @@
     "topic": "벌크 연산과 영속성 컨텍스트",
     "difficulty": 3,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "여러 행을 한 번에 수정하려고 @Modifying과 @Query로 벌크 UPDATE를 쓰는 경우가 있는데요, 벌크 연산을 쓸 때 영속성 컨텍스트와 관련해서 어떤 점을 주의해야 하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1214,6 +1282,17 @@
     "topic": "ORM, JPA, 하이버네이트의 관계와 장단점",
     "difficulty": 1,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "brave-people/brave-tech-interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "kjsu0209/Tech-Interview",
+      "ksundong/backend-interview-question"
+    ],
     "interviewerQuestion": "ORM이 무엇인지, 그리고 JPA와 하이버네이트, Spring Data JPA가 각각 어떤 관계인지 설명해 주시겠어요? ORM을 쓰면 어떤 장점과 단점이 있는지도 같이 말씀해 주세요.",
     "choices": [
       {
@@ -1278,6 +1357,8 @@
     "topic": "실행되는 SQL과 바인딩 값 확인 방법",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "JPA를 쓰면서 실제로 어떤 SQL이 나가는지 확인하실 때 어떤 설정을 쓰시나요? spring.jpa.show-sql 옵션과 로거 설정의 차이, 그리고 ? 자리에 들어간 실제 파라미터 값은 어떻게 보시는지도 말씀해 주세요.",
     "choices": [
       {
@@ -1337,6 +1418,10 @@
     "topic": "엔티티 기본 생성자와 setter 지양",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "devSquad-study/2023-CS-Study"
+    ],
     "interviewerQuestion": "엔티티를 만들 때 @NoArgsConstructor(access = AccessLevel.PROTECTED)를 붙이고 @Setter는 열지 않는 경우가 많은데요, 왜 그렇게 하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1395,6 +1480,8 @@
     "topic": "엔티티를 API 응답으로 직접 반환하면 안 되는 이유",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "컨트롤러에서 조회한 엔티티를 그대로 JSON 응답으로 반환하면 안 된다고들 하는데요, 실제로 어떤 문제가 생기는지 구체적으로 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1452,6 +1539,8 @@
     "topic": "대량 insert와 IDENTITY 전략",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "데이터 수만 건을 saveAll로 저장했더니 insert 쿼리가 한 건씩 나가면서 너무 느렸다고 해 볼게요. hibernate.jdbc.batch_size도 설정했는데 왜 배치로 묶이지 않는지, 어떻게 개선하시겠어요?",
     "choices": [
       {
@@ -1511,6 +1600,8 @@
     "topic": "QueryDSL과 동적 쿼리",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "검색 조건이 여러 개이고 그중 일부만 들어오는 검색 API를 JPA로 만든다면 어떻게 구현하시겠어요? QueryDSL을 쓰신다면 왜 쓰는지도 말씀해 주세요.",
     "choices": [
       {
@@ -1570,6 +1661,8 @@
     "topic": "상속 관계 매핑 전략과 @MappedSuperclass",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "상품 엔티티 아래에 도서, 음반, 영화처럼 하위 타입이 있는 구조를 JPA로 매핑한다면 어떤 전략들을 쓸 수 있고 어떻게 고르시겠어요? @MappedSuperclass와는 어떻게 다른지도 말씀해 주세요.",
     "choices": [
       {
@@ -1628,6 +1721,10 @@
     "topic": "@ManyToMany를 지양하는 이유",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "devSquad-study/2023-CS-Study"
+    ],
     "interviewerQuestion": "학생과 강의처럼 다대다 관계가 있을 때 JPA의 @ManyToMany를 바로 쓰지 않고 중간 엔티티를 만드는 경우가 많은데요, 왜 그렇게 하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1686,6 +1783,8 @@
     "topic": "@OneToOne 지연 로딩의 한계",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "회원과 회원 상세 정보를 @OneToOne 양방향으로 매핑하고 양쪽에 LAZY를 줬는데, 회원을 조회할 때마다 상세 정보 조회 쿼리가 같이 나간다고 해 볼게요. 왜 지연 로딩이 안 되는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1745,6 +1844,8 @@
     "topic": "Page와 Slice, count 쿼리",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "Spring Data JPA로 목록 API에 페이징을 적용할 때 Page와 Slice 중 무엇을 반환하시나요? 둘의 차이와, 데이터가 많아졌을 때 페이징 성능 문제는 어떻게 대응하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1802,6 +1903,8 @@
     "topic": "엔티티의 equals와 hashCode",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "JPA 엔티티에 equals와 hashCode를 직접 구현해야 할 때 어떤 기준으로 구현하시나요? 롬복의 @EqualsAndHashCode나 @Data를 엔티티에 그냥 붙이면 어떤 문제가 생길 수 있는지도 말씀해 주세요.",
     "choices": [
       {
@@ -1863,6 +1966,8 @@
     "topic": "JPA Auditing과 공통 BaseEntity",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "모든 테이블에 생성일시와 수정일시 컬럼을 넣어야 한다면 엔티티마다 어떻게 관리하시겠어요? JPA Auditing을 쓰셨다면 동작 방식과 설정도 같이 말씀해 주세요.",
     "choices": [
       {
@@ -1923,6 +2028,8 @@
     "topic": "@Enumerated ORDINAL vs STRING과 AttributeConverter",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "엔티티에 enum 필드를 매핑할 때 @Enumerated를 쓰는데요, ORDINAL과 STRING 중 무엇을 쓰시는지, 그리고 DB에 정해진 코드값을 저장해야 할 때는 어떻게 하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1977,6 +2084,8 @@
     "topic": "@OneToMany 단방향 매핑을 지양하는 이유",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "게시글과 댓글처럼 일대다 관계를 매핑할 때 Post 쪽에 @OneToMany만 두는 단방향 매핑은 잘 안 쓰라고 하는데요, 왜 그런지 실제로 나가는 SQL 관점에서 설명해 주시겠어요?",
     "choices": [
       {
@@ -2030,6 +2139,8 @@
     "topic": "변경 감지의 전체 컬럼 UPDATE와 @DynamicUpdate",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "엔티티의 필드 하나만 바꿨는데 실행된 UPDATE 쿼리를 보면 모든 컬럼이 들어가 있더라고요. 하이버네이트가 왜 이렇게 동작하는지, 그리고 @DynamicUpdate는 언제 쓰는 게 좋은지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2085,6 +2196,8 @@
     "topic": "Spring Data JPA가 인터페이스만으로 동작하는 원리",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "Spring Data JPA를 쓰면 JpaRepository를 상속한 인터페이스만 만들었는데도 save나 findById, findByEmail 같은 메서드가 동작하잖아요. 구현 클래스가 없는데 어떻게 동작하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2141,6 +2254,8 @@
     "topic": "트랜잭션 밖에서 엔티티를 다룰 때의 문제 (LazyInitializationException)",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "API 요청에서는 잘 되던 지연 로딩이 Kafka 리스너나 @Async, 스케줄러 같은 곳에서는 could not initialize proxy - no Session 에러를 내는 경우가 있어요. 왜 그런지, 어떻게 해결하시겠어요?",
     "choices": [
       {
@@ -2199,6 +2314,8 @@
     "topic": "Soft Delete 구현과 주의점",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "회원 탈퇴나 게시글 삭제를 실제로 DELETE하지 않고 삭제 표시만 하는 소프트 삭제로 구현하는 경우가 많은데요, JPA에서는 어떻게 구현하시고, 하드 삭제와 비교해서 어떤 점을 주의해야 하는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2257,6 +2374,8 @@
     "topic": "임베디드 타입(@Embeddable)과 값 타입",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "엔티티에 주소나 기간처럼 여러 필드가 한 묶음으로 쓰이는 값이 있을 때 @Embeddable을 쓰기도 하는데요, 임베디드 타입이 무엇이고 엔티티와 어떻게 다른지, 설계할 때 주의할 점은 무엇인지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2314,6 +2433,10 @@
     "topic": "1차 캐시와 2차 캐시",
     "difficulty": 3,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "devSquad-study/2023-CS-Study"
+    ],
     "interviewerQuestion": "JPA의 1차 캐시와 2차 캐시는 어떻게 다른지, 그리고 1차 캐시가 실제로 성능 향상에 큰 도움이 되는지도 같이 말씀해 주시겠어요? 2차 캐시를 쓸 때 주의할 점도 궁금합니다.",
     "choices": [
       {
@@ -2374,6 +2497,10 @@
     "topic": "MyBatis란 무엇이고 어떻게 구성되나",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "gyoogle/tech-interview-for-developer"
+    ],
     "interviewerQuestion": "MyBatis를 써 보셨다고 하셨는데요, MyBatis가 무엇이고 매퍼 인터페이스와 XML이 어떻게 연결되어 동작하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2425,7 +2552,9 @@
     "category": "JPA",
     "topic": "MyBatis #{}와 ${}의 차이와 LIKE 검색",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "MyBatis에서 파라미터를 넣을 때 #{}와 ${}를 쓰는데요, 둘이 어떻게 다른지, 그리고 LIKE 검색은 어떻게 작성하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2479,6 +2608,8 @@
     "topic": "MyBatis resultType과 resultMap",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "MyBatis select 태그에서 resultType과 resultMap을 쓰는데요, 둘의 차이와 각각 언제 쓰시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2532,6 +2663,8 @@
     "topic": "MyBatis 동적 SQL",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "검색 조건이 있을 때만 WHERE에 넣고 싶을 때 MyBatis에서는 동적 SQL을 쓰는데요, 어떤 태그들을 어떻게 쓰시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2583,6 +2716,8 @@
     "topic": "MyBatis에서 INSERT 후 생성된 PK 받기",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "MyBatis로 게시글을 INSERT한 직후 AUTO_INCREMENT로 생성된 id를 바로 써야 한다면 어떻게 받아 오시겠어요?",
     "choices": [
       {
@@ -2633,6 +2768,8 @@
     "topic": "MyBatis XML의 부등호와 CDATA",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "MyBatis XML에 WHERE price < 1000 같은 조건을 그대로 쓰면 오류가 나는데요, 왜 그렇고 어떻게 해결하시나요?",
     "choices": [
       {
@@ -2681,6 +2818,8 @@
     "topic": "MyBatis 매퍼 메서드에 여러 파라미터 넘기기",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "MyBatis 매퍼 인터페이스 메서드에 파라미터를 두 개 이상 넘기면 XML에서 어떻게 참조하나요? @Param은 왜 쓰는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2730,6 +2869,10 @@
     "topic": "QueryDSL이란 무엇이고 왜 쓰나",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "4z7l/tech_interview.zip"
+    ],
     "interviewerQuestion": "이력서에 QueryDSL을 쓰셨다고 되어 있는데요, QueryDSL이 무엇이고 JPQL 문자열로 쿼리를 쓰는 것보다 뭐가 좋은지 간단히 설명해 주시겠어요?",
     "choices": [
       {
@@ -2781,6 +2924,8 @@
     "topic": "QueryDSL BooleanBuilder와 BooleanExpression",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "QueryDSL로 동적 조건을 만들 때 BooleanBuilder와 BooleanExpression을 쓰는데요, 둘의 차이와 어떤 방식을 주로 쓰시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2831,6 +2976,8 @@
     "topic": "엔티티 클래스 기본 매핑",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "JPA 엔티티 클래스를 만들 때 꼭 필요한 것들이 있는데요, @Entity, @Id 같은 애너테이션과 기본 생성자에 대해 설명해 주시겠어요?",
     "choices": [
       {
@@ -2883,6 +3030,8 @@
     "topic": "@GeneratedValue 기본 키 생성 전략",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "JPA에서 @GeneratedValue로 기본 키 생성 전략을 정하는데요, IDENTITY, SEQUENCE, AUTO가 각각 무엇인지, MySQL에서는 무엇을 쓰시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2934,6 +3083,8 @@
     "topic": "JPQL과 SQL의 차이",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "JPA를 쓰면 @Query에 JPQL을 쓰게 되는데요, JPQL이 무엇이고 SQL과 어떻게 다른지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2985,6 +3136,8 @@
     "topic": "Spring Data JPA 쿼리 메서드 작성 규칙",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "Spring Data JPA에서 메서드 이름만으로 쿼리를 만들 수 있는데요, 이메일로 회원을 찾거나 제목에 키워드가 포함된 글을 찾으려면 메서드를 어떻게 지으시겠어요?",
     "choices": [
       {
@@ -3037,6 +3190,8 @@
     "topic": "findById와 Optional 처리",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "Spring Data JPA의 findById는 엔티티가 아니라 Optional을 반환하는데요, 왜 그렇고 서비스 코드에서는 어떻게 처리하시는지 말씀해 주시겠어요?",
     "choices": [
       {

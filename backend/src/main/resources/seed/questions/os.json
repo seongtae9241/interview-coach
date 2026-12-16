@@ -5,6 +5,30 @@
     "topic": "프로세스 vs 스레드",
     "difficulty": 1,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "BCS-study/basic-computer-science",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "boospeak-study/CS-Interview-Study",
+      "brave-people/brave-tech-interview",
+      "daeuun/backend-interview",
+      "depromeet/study-for-interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "jobhope/TechnicalNote",
+      "junh0328/prepare_frontend_interview",
+      "kjsu0209/Tech-Interview",
+      "ksundong/backend-interview-question",
+      "pr0gr4m/CS_Interview",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study",
+      "seyoung755/interview-question"
+    ],
     "interviewerQuestion": "프로세스와 스레드의 차이를 설명해 주시겠어요? 메모리 관점에서 무엇을 공유하고 무엇을 따로 갖는지도 같이 말씀해 주세요.",
     "choices": [
       {
@@ -73,6 +97,19 @@
     "topic": "멀티프로세스 vs 멀티스레드",
     "difficulty": 2,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "BCS-study/basic-computer-science",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "WeareSoft/tech-interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "boospeak-study/CS-Interview-Study",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "동시에 여러 작업을 처리하려고 할 때 멀티프로세스와 멀티스레드 중 어떤 걸 선택하시겠어요? 각각의 장단점을 비교해서 말씀해 주세요.",
     "choices": [
       {
@@ -141,6 +178,22 @@
     "topic": "컨텍스트 스위칭",
     "difficulty": 2,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "BCS-study/basic-computer-science",
+      "Seogeurim/CS-study",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "boospeak-study/CS-Interview-Study",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "jobhope/TechnicalNote",
+      "junh0328/prepare_frontend_interview",
+      "kjsu0209/Tech-Interview",
+      "ksundong/backend-interview-question"
+    ],
     "interviewerQuestion": "컨텍스트 스위칭이 무엇이고, 왜 비용이 든다고 하는지 설명해 주시겠어요? 프로세스 간 전환과 스레드 간 전환의 비용 차이도 말씀해 주세요.",
     "choices": [
       {
@@ -210,6 +263,24 @@
     "topic": "뮤텍스 vs 세마포어",
     "difficulty": 2,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "boospeak-study/CS-Interview-Study",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "jobhope/TechnicalNote",
+      "junh0328/prepare_frontend_interview",
+      "kjsu0209/Tech-Interview",
+      "ksundong/backend-interview-question",
+      "pr0gr4m/CS_Interview",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "동기화 도구로 뮤텍스와 세마포어가 있는데요, 둘의 차이를 설명해 주시고, 어떤 상황에 각각 쓰는지 예를 들어 주시겠어요?",
     "choices": [
       {
@@ -277,7 +348,17 @@
     "category": "OS",
     "topic": "모니터와 Java synchronized",
     "difficulty": 3,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "brave-people/brave-tech-interview",
+      "gyoogle/tech-interview-for-developer",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "모니터라는 동기화 개념을 들어 보셨나요? Java의 synchronized와 wait/notify가 모니터와 어떤 관계인지 설명해 주시겠어요?",
     "choices": [
       {
@@ -338,6 +419,16 @@
     "topic": "경쟁 상태 (Race Condition)",
     "difficulty": 2,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "Seogeurim/CS-study",
+      "VSFe/Tech-Interview",
+      "boospeak-study/CS-Interview-Study",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "kjsu0209/Tech-Interview"
+    ],
     "interviewerQuestion": "경쟁 상태, 레이스 컨디션이 무엇인지 설명해 주시고, Spring 애플리케이션에서 이런 문제가 생길 수 있는 예와 해결 방법을 말씀해 주시겠어요?",
     "choices": [
       {
@@ -408,6 +499,28 @@
     "topic": "데드락 발생 조건과 해결",
     "difficulty": 2,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "BCS-study/basic-computer-science",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "boospeak-study/CS-Interview-Study",
+      "brave-people/brave-tech-interview",
+      "depromeet/study-for-interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "jobhope/TechnicalNote",
+      "junh0328/prepare_frontend_interview",
+      "kjsu0209/Tech-Interview",
+      "ksundong/backend-interview-question",
+      "pr0gr4m/CS_Interview",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "데드락이 발생하려면 네 가지 조건이 동시에 성립해야 한다고 하는데요, 그 조건들이 무엇이고 데드락을 어떻게 다룰 수 있는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -477,6 +590,24 @@
     "topic": "CPU 스케줄링",
     "difficulty": 2,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "BCS-study/basic-computer-science",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "depromeet/study-for-interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "jobhope/TechnicalNote",
+      "kjsu0209/Tech-Interview",
+      "pr0gr4m/CS_Interview",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study",
+      "seyoung755/interview-question"
+    ],
     "interviewerQuestion": "CPU 스케줄링 알고리즘 중에 아시는 것들을 설명해 주시고, 각각의 장단점을 말씀해 주시겠어요?",
     "choices": [
       {
@@ -546,6 +677,29 @@
     "topic": "가상 메모리와 페이징",
     "difficulty": 2,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "BCS-study/basic-computer-science",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "boospeak-study/CS-Interview-Study",
+      "brave-people/brave-tech-interview",
+      "depromeet/study-for-interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "jobhope/TechnicalNote",
+      "junh0328/prepare_frontend_interview",
+      "kjsu0209/Tech-Interview",
+      "ksundong/backend-interview-question",
+      "pr0gr4m/CS_Interview",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study",
+      "seyoung755/interview-question"
+    ],
     "interviewerQuestion": "가상 메모리가 무엇이고 왜 필요한지, 그리고 페이징 기법이 어떻게 동작하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -612,7 +766,21 @@
     "category": "OS",
     "topic": "페이지 폴트와 스래싱",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "BCS-study/basic-computer-science",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "brave-people/brave-tech-interview",
+      "depromeet/study-for-interview",
+      "devSquad-study/2023-CS-Study",
+      "junh0328/prepare_frontend_interview",
+      "kjsu0209/Tech-Interview",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "페이지 폴트가 무엇이고 발생하면 OS가 어떻게 처리하는지, 그리고 스래싱이라는 현상이 왜 생기는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -673,7 +841,23 @@
     "category": "OS",
     "topic": "캐시와 지역성",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "BCS-study/basic-computer-science",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "junh0328/prepare_frontend_interview",
+      "kjsu0209/Tech-Interview",
+      "ksundong/backend-interview-question",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "캐시가 효과적으로 동작하는 이유를 지역성 원리로 설명해 주시겠어요? 시간 지역성과 공간 지역성의 예도 들어 주세요.",
     "choices": [
       {
@@ -736,6 +920,18 @@
     "topic": "동기/비동기, 블로킹/논블로킹",
     "difficulty": 2,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "Seogeurim/CS-study",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "boospeak-study/CS-Interview-Study",
+      "gyoogle/tech-interview-for-developer",
+      "kjsu0209/Tech-Interview",
+      "ksundong/backend-interview-question",
+      "seyoung755/interview-question"
+    ],
     "interviewerQuestion": "동기와 비동기, 블로킹과 논블로킹을 많이들 헷갈려 하시는데요, 두 개념이 어떻게 다른지 구분해서 설명해 주시겠어요?",
     "choices": [
       {
@@ -801,7 +997,20 @@
     "category": "OS",
     "topic": "시스템 콜과 사용자/커널 모드",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "BCS-study/basic-computer-science",
+      "VSFe/Tech-Interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "brave-people/brave-tech-interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "jobhope/TechnicalNote",
+      "kjsu0209/Tech-Interview",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "시스템 콜이 무엇인지, 그리고 사용자 모드와 커널 모드를 왜 나눠 두었는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -864,7 +1073,19 @@
     "category": "OS",
     "topic": "인터럽트",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "BCS-study/basic-computer-science",
+      "VSFe/Tech-Interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "brave-people/brave-tech-interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "junh0328/prepare_frontend_interview",
+      "kjsu0209/Tech-Interview"
+    ],
     "interviewerQuestion": "인터럽트가 무엇이고, 하드웨어 인터럽트와 소프트웨어 인터럽트가 어떻게 다른지, 인터럽트가 발생하면 CPU가 어떻게 처리하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -933,6 +1154,11 @@
     "topic": "스레드 풀과 톰캣",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview",
+      "devSquad-study/2023-CS-Study"
+    ],
     "interviewerQuestion": "Spring Boot 내장 톰캣은 요청을 스레드 풀로 처리하잖아요. 스레드 풀을 쓰는 이유와, 톰캣 스레드 풀이 어떻게 동작하는지, 스레드 수를 어떻게 정해야 하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1000,7 +1226,18 @@
     "category": "OS",
     "topic": "프로세스 상태",
     "difficulty": 1,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "BCS-study/basic-computer-science",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "boospeak-study/CS-Interview-Study",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "kjsu0209/Tech-Interview",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "프로세스가 생성되고 종료되기까지 어떤 상태들을 거치는지, 상태 전이가 언제 일어나는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1064,6 +1301,18 @@
     "topic": "IPC (프로세스 간 통신)",
     "difficulty": 2,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "BCS-study/basic-computer-science",
+      "VSFe/Tech-Interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "kjsu0209/Tech-Interview",
+      "pr0gr4m/CS_Interview",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "프로세스는 메모리가 분리되어 있다고 하셨는데, 그럼 프로세스끼리 데이터를 주고받으려면 어떤 방법들이 있는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1126,7 +1375,16 @@
     "category": "OS",
     "topic": "기아 상태와 우선순위 역전",
     "difficulty": 3,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "WooVictory/Ready-For-Tech-Interview",
+      "boospeak-study/CS-Interview-Study",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "ksundong/backend-interview-question"
+    ],
     "interviewerQuestion": "기아 상태가 무엇이고 어떻게 해결하는지, 그리고 혹시 우선순위 역전이라는 현상도 들어 보셨다면 같이 설명해 주시겠어요?",
     "choices": [
       {
@@ -1187,6 +1445,15 @@
     "topic": "메모리 영역 (코드·데이터·힙·스택)",
     "difficulty": 1,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "BCS-study/basic-computer-science",
+      "Seogeurim/CS-study",
+      "VSFe/Tech-Interview",
+      "gyoogle/tech-interview-for-developer",
+      "jobhope/TechnicalNote",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "프로세스의 메모리 구조가 코드, 데이터, 힙, 스택 영역으로 나뉜다고 하는데요, 각 영역에 무엇이 저장되는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1250,7 +1517,11 @@
     "category": "OS",
     "topic": "I/O 멀티플렉싱 (select/poll/epoll)",
     "difficulty": 3,
-    "importance": 2,
+    "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview"
+    ],
     "interviewerQuestion": "스레드 하나로 수많은 소켓 연결을 처리하는 Nginx나 Netty 같은 서버가 있는데요, OS 차원에서 이게 어떻게 가능한지, I/O 멀티플렉싱 관점에서 설명해 주시겠어요?",
     "choices": [
       {
@@ -1321,6 +1592,18 @@
     "topic": "운영체제와 커널의 역할",
     "difficulty": 1,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "BCS-study/basic-computer-science",
+      "Tedigom/tech-interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "boospeak-study/CS-Interview-Study",
+      "daeuun/backend-interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "junh0328/prepare_frontend_interview",
+      "kjsu0209/Tech-Interview"
+    ],
     "interviewerQuestion": "가장 기본적인 질문부터 드려 볼게요. 운영체제가 무엇이고 어떤 역할을 하는지, 그리고 커널이라는 말과는 어떻게 다른지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1380,7 +1663,9 @@
     "category": "OS",
     "topic": "Java 21 가상 스레드와 OS 스레드",
     "difficulty": 3,
-    "importance": 2,
+    "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "Java 21에서 가상 스레드가 정식으로 나왔는데요, 기존 플랫폼 스레드와 OS 관점에서 무엇이 다른지, 그리고 Spring Boot 서버에 적용할 때 어떤 점을 주의해야 하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1443,7 +1728,15 @@
     "category": "OS",
     "topic": "fork·exec와 Copy-on-Write, 좀비 프로세스",
     "difficulty": 3,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "VSFe/Tech-Interview",
+      "gyoogle/tech-interview-for-developer",
+      "kjsu0209/Tech-Interview",
+      "pr0gr4m/CS_Interview"
+    ],
     "interviewerQuestion": "리눅스에서 새 프로세스를 만들 때 fork와 exec를 쓰는데요, 각각 무엇을 하는지, fork가 메모리를 통째로 복사하면 느릴 텐데 실제로는 어떻게 최적화하는지 설명해 주시겠어요? 좀비 프로세스가 무엇인지도 같이 말씀해 주세요.",
     "choices": [
       {
@@ -1502,7 +1795,9 @@
     "category": "OS",
     "topic": "시그널과 Graceful Shutdown (SIGTERM vs SIGKILL)",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "Kubernetes에서 배포할 때 기존 파드가 내려가면서 처리 중이던 요청이 실패하는 문제가 있었다고 해 볼게요. SIGTERM과 SIGKILL이 어떻게 다른지, 그리고 Spring Boot 애플리케이션을 안전하게 종료하려면 어떻게 해야 하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1566,7 +1861,12 @@
     "category": "OS",
     "topic": "파일 디스크립터와 Too many open files",
     "difficulty": 2,
-    "importance": 1,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview",
+      "pr0gr4m/CS_Interview"
+    ],
     "interviewerQuestion": "운영 중인 서버 로그에 'Too many open files' 에러가 찍히기 시작했다고 해 볼게요. 파일 디스크립터가 무엇인지 설명해 주시고, 이 에러의 원인을 어떻게 찾고 해결하시겠는지 말씀해 주세요.",
     "choices": [
       {
@@ -1626,7 +1926,24 @@
     "category": "OS",
     "topic": "내부 단편화·외부 단편화와 세그멘테이션",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "BCS-study/basic-computer-science",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "boospeak-study/CS-Interview-Study",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "jobhope/TechnicalNote",
+      "kjsu0209/Tech-Interview",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "메모리 관리에서 내부 단편화와 외부 단편화가 각각 무엇인지, 그리고 페이징과 세그멘테이션은 이 단편화 관점에서 어떻게 다른지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1684,7 +2001,15 @@
     "category": "OS",
     "topic": "스핀락과 CAS(원자적 연산)",
     "difficulty": 3,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview",
+      "devSquad-study/2023-CS-Study",
+      "kjsu0209/Tech-Interview",
+      "pr0gr4m/CS_Interview",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "뮤텍스 말고 스핀락이라는 것도 있는데요, 스핀락은 어떻게 동작하고 언제 뮤텍스보다 유리한지, 그리고 이런 락이나 Java의 AtomicInteger가 내부적으로 쓰는 CAS 연산이 무엇인지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1747,6 +2072,8 @@
     "topic": "OOM Killer와 컨테이너 메모리 제한",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "컨테이너로 띄운 스프링 애플리케이션이 로그도 없이 갑자기 죽고 재시작됐는데, 상태를 보니 OOMKilled에 종료 코드 137이었다고 해 볼게요. 리눅스 OOM Killer가 무엇인지, 그리고 JVM 설정은 어떻게 점검하시겠는지 말씀해 주세요.",
     "choices": [
       {
@@ -1811,6 +2138,8 @@
     "topic": "페이지 캐시와 제로 카피 (Kafka가 빠른 이유)",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "Kafka는 메시지를 디스크에 쓰는데도 굉장히 빠르다고 하잖아요. 운영체제의 페이지 캐시와 제로 카피 관점에서 그 이유를 설명해 주시겠어요?",
     "choices": [
       {
@@ -1872,7 +2201,9 @@
     "category": "OS",
     "topic": "CPU 사용률 급증 트러블슈팅 (top, 스레드 덤프)",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "운영 중인 자바 서버의 CPU 사용률이 갑자기 100%에 가깝게 올라갔다고 해 볼게요. 어떤 순서로 원인을 찾아가시겠어요? 사용하실 명령어나 도구도 같이 말씀해 주세요.",
     "choices": [
       {
@@ -1933,7 +2264,13 @@
     "category": "OS",
     "topic": "동시성(Concurrency)과 병렬성(Parallelism)",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Seogeurim/CS-study",
+      "VSFe/Tech-Interview",
+      "jobhope/TechnicalNote"
+    ],
     "interviewerQuestion": "동시성과 병렬성을 많이들 헷갈려 하시는데요, 두 개념이 어떻게 다른지, 그리고 CPU 코어가 하나뿐인 환경에서도 동시성이 가능한지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1986,7 +2323,9 @@
     "category": "OS",
     "topic": "생산자-소비자 문제와 BlockingQueue",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "생산자-소비자 문제를 들어 보셨나요? 어떤 문제이고 세마포어로는 어떻게 해결하는지, 그리고 자바에서는 실제로 어떤 도구로 구현하시는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2040,7 +2379,14 @@
     "category": "OS",
     "topic": "사용자 수준 스레드와 커널 수준 스레드",
     "difficulty": 2,
-    "importance": 1,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "gyoogle/tech-interview-for-developer"
+    ],
     "interviewerQuestion": "스레드는 사용자 수준 스레드와 커널 수준 스레드로 나눌 수 있다고 하는데요, 두 방식의 차이와 N:1, 1:1, M:N 매핑 모델이 각각 어떤 장단점이 있는지, 자바 스레드는 어디에 해당하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2093,7 +2439,20 @@
     "category": "OS",
     "topic": "PCB와 스레드별로 따로 갖는 것들",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "BCS-study/basic-computer-science",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "VSFe/Tech-Interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "brave-people/brave-tech-interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "junh0328/prepare_frontend_interview",
+      "pr0gr4m/CS_Interview"
+    ],
     "interviewerQuestion": "운영체제는 프로세스마다 PCB라는 걸 관리한다고 하는데요, PCB에 어떤 정보가 들어 있는지, 그리고 스레드는 같은 프로세스 안에서 메모리를 공유하는데도 왜 스택과 PC 레지스터는 스레드마다 따로 가져야 하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2146,7 +2505,24 @@
     "category": "OS",
     "topic": "페이지 교체 알고리즘",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "BCS-study/basic-computer-science",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "jobhope/TechnicalNote",
+      "kjsu0209/Tech-Interview",
+      "pr0gr4m/CS_Interview",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study",
+      "seyoung755/interview-question"
+    ],
     "interviewerQuestion": "물리 메모리가 가득 찬 상태에서 페이지 폴트가 나면 운영체제는 어떤 페이지를 내보낼지 골라야 하는데요, FIFO, OPT, LRU, LFU 같은 페이지 교체 알고리즘을 비교해 주시고, 실제 OS는 LRU를 어떻게 구현하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2199,7 +2575,13 @@
     "category": "OS",
     "topic": "페이지 테이블 크기 문제와 다단계 페이지 테이블, TLB",
     "difficulty": 3,
-    "importance": 1,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview",
+      "devSquad-study/2023-CS-Study",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "32비트 주소 공간에 페이지 크기가 4KB라면 프로세스 하나의 페이지 테이블 항목이 약 100만 개나 된다고 하는데요, 이런 페이지 테이블 크기 문제를 운영체제가 어떻게 해결하는지, 그리고 그 대가로 생기는 주소 변환 비용은 TLB가 어떻게 줄이는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2252,7 +2634,19 @@
     "category": "OS",
     "topic": "임계 구역 문제의 해결 조건과 피터슨 알고리즘",
     "difficulty": 3,
-    "importance": 1,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "brave-people/brave-tech-interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "kjsu0209/Tech-Interview"
+    ],
     "interviewerQuestion": "임계 구역 문제를 해결하려면 세 가지 조건을 만족해야 한다고 하는데요, 그 조건이 무엇인지, 그리고 소프트웨어만으로 이를 해결하는 피터슨 알고리즘이 어떻게 동작하고 현대 CPU에서는 어떤 한계가 있는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2305,7 +2699,18 @@
     "category": "OS",
     "topic": "Thread-safe의 의미와 락 없이 달성하는 방법",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "Seogeurim/CS-study",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "brave-people/brave-tech-interview",
+      "devSquad-study/2023-CS-Study",
+      "ksundong/backend-interview-question"
+    ],
     "interviewerQuestion": "어떤 클래스가 Thread-safe하다는 건 정확히 어떤 의미일까요? 그리고 Thread-safe를 보장하려면 반드시 락을 써야 하는지, 락 없이도 할 수 있는 방법이 있다면 설명해 주시겠어요?",
     "choices": [
       {
@@ -2358,7 +2763,17 @@
     "category": "OS",
     "topic": "장기·중기·단기 스케줄러와 스와핑",
     "difficulty": 2,
-    "importance": 1,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "kjsu0209/Tech-Interview",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "운영체제의 스케줄러를 장기, 중기, 단기 스케줄러로 나누기도 하는데요, 각각 무엇을 결정하는지, 그리고 중기 스케줄러가 하는 스와핑이 무엇이고 현대 OS에서는 어떻게 쓰이는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2411,7 +2826,16 @@
     "category": "OS",
     "topic": "컴파일·링크·로드 과정과 정적·동적 링킹",
     "difficulty": 2,
-    "importance": 1,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "BCS-study/basic-computer-science",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "gyoogle/tech-interview-for-developer",
+      "jobhope/TechnicalNote",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "소스 코드가 실행 파일이 되어 메모리에 올라가 실행되기까지 어떤 과정을 거치는지 간단히 설명해 주시고요, 링커와 로더의 차이, 그리고 정적 링킹과 동적 링킹의 장단점도 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2465,6 +2889,8 @@
     "topic": "inode, 하드 링크·심볼릭 링크와 지워도 줄지 않는 디스크 용량",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "운영 서버 디스크가 꽉 차서 큰 로그 파일을 rm으로 지웠는데, du로 보면 줄었는데 df로 보면 사용량이 그대로라고 해 볼게요. 리눅스 파일 시스템의 inode 관점에서 왜 이런 일이 생기는지, 그리고 하드 링크와 심볼릭 링크의 차이도 같이 설명해 주시겠어요?",
     "choices": [
       {
@@ -2519,6 +2945,10 @@
     "topic": "2차원 배열 순회 순서와 CPU 캐시",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview"
+    ],
     "interviewerQuestion": "같은 크기의 2차원 배열을 행 우선으로 순회할 때와 열 우선으로 순회할 때, 시간복잡도는 똑같이 O(n²)인데 실제 실행 시간은 크게 차이가 날 수 있다고 하는데요, 왜 그런지 CPU 캐시 관점에서 설명해 주시겠어요?",
     "choices": [
       {
@@ -2572,6 +3002,10 @@
     "topic": "멀티 코어 캐시 일관성과 False Sharing",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip"
+    ],
     "interviewerQuestion": "멀티 코어 CPU에서는 코어마다 자기 캐시를 갖고 있잖아요. 한 코어가 값을 바꾸면 다른 코어 캐시와는 어떻게 맞추는지, 그리고 서로 다른 변수를 각 스레드가 따로 수정하는데도 성능이 떨어지는 False Sharing이 무엇인지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2624,7 +3058,18 @@
     "category": "OS",
     "topic": "연속 메모리 할당 전략 (First-fit, Best-fit, Worst-fit)",
     "difficulty": 1,
-    "importance": 1,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "BCS-study/basic-computer-science",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "gyoogle/tech-interview-for-developer",
+      "junh0328/prepare_frontend_interview",
+      "kjsu0209/Tech-Interview",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "메모리를 연속으로 할당할 때 빈 공간 중 어디에 넣을지 고르는 방법으로 최초 적합, 최적 적합, 최악 적합이 있는데요, 각각 어떻게 동작하고 어떤 장단점이 있는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2674,7 +3119,14 @@
     "category": "OS",
     "topic": "32비트와 64비트의 차이",
     "difficulty": 1,
-    "importance": 1,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "brave-people/brave-tech-interview"
+    ],
     "interviewerQuestion": "32비트 운영체제에서는 메모리를 최대 4GB 정도만 쓸 수 있다는 이야기를 들어 보셨을 텐데요, 왜 그런지, 그리고 32비트와 64비트 환경의 차이가 애플리케이션에는 어떤 영향을 주는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2725,6 +3177,8 @@
     "topic": "write()와 fsync, 페이지 캐시의 쓰기 지연",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "파일에 write를 호출해서 성공 응답을 받았다면 데이터가 디스크에 안전하게 저장됐다고 볼 수 있을까요? 그 직후 서버 전원이 나가면 어떻게 되는지, 그리고 DB나 Redis는 이 문제를 어떻게 다루는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2778,7 +3232,11 @@
     "category": "OS",
     "topic": "스택과 힙의 할당 속도와 크기 결정 시점",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview"
+    ],
     "interviewerQuestion": "스택 메모리가 힙 메모리보다 빠르다고들 하는데, 정확히 무엇이 빠른 건지, 그리고 스택과 힙의 크기는 언제 어떻게 정해지고 개발자나 사용자가 바꿀 수 있는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2832,6 +3290,10 @@
     "topic": "리눅스에서 프로세스와 스레드 생성 (fork와 clone)",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview"
+    ],
     "interviewerQuestion": "리눅스에서 프로세스를 만들 때와 스레드를 만들 때 커널 내부에서는 각각 어떻게 처리되는지 아시나요? 리눅스 커널 입장에서 프로세스와 스레드는 무엇이 같고 무엇이 다른지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2884,7 +3346,13 @@
     "category": "OS",
     "topic": "데몬 프로세스와 nohup, SIGHUP",
     "difficulty": 2,
-    "importance": 1,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview",
+      "brave-people/brave-tech-interview",
+      "devSquad-study/2023-CS-Study"
+    ],
     "interviewerQuestion": "서버에 SSH로 접속해서 java -jar app.jar &로 애플리케이션을 띄웠는데, SSH 연결을 끊으면 애플리케이션이 같이 종료됐다고 해 볼게요. 왜 그런지, 그리고 데몬 프로세스로 안정적으로 실행하려면 어떻게 하시겠어요?",
     "choices": [
       {
@@ -2938,6 +3406,10 @@
     "topic": "락의 시스템 콜 비용과 futex",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview"
+    ],
     "interviewerQuestion": "뮤텍스나 세마포어를 커널이 관리하면 락을 얻고 풀 때마다 시스템 콜이 필요할 텐데요, 그러면 어떤 문제가 있고, 리눅스는 이를 어떻게 줄이는지 설명해 주시겠어요? 자바의 락과도 연결해서 말씀해 주시면 좋겠습니다.",
     "choices": [
       {

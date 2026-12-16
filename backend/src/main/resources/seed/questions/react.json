@@ -5,6 +5,14 @@
     "topic": "Virtual DOM과 재조정",
     "difficulty": 1,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "Sh031224/technical-interview",
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "React 하면 Virtual DOM이 먼저 떠오르는데요, Virtual DOM이 무엇이고 React가 화면을 업데이트할 때 어떤 과정을 거치는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -60,7 +68,12 @@
     "category": "REACT",
     "topic": "컴포넌트 리렌더링 조건",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "React 컴포넌트는 언제 리렌더링되는지 정리해서 말씀해 주시겠어요? 흔히 props가 바뀌면 리렌더링된다고들 하는데 정확한 표현인지도 같이요.",
     "choices": [
       {
@@ -115,7 +128,14 @@
     "category": "REACT",
     "topic": "state vs props",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Sh031224/technical-interview",
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "React에서 state와 props는 둘 다 컴포넌트의 데이터인데요, 어떻게 다른지 설명해 주시겠어요?",
     "choices": [
       {
@@ -173,6 +193,12 @@
     "topic": "useState 업데이트와 배칭",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "useState로 상태를 바꾸고 바로 다음 줄에서 그 값을 console.log 찍으면 이전 값이 나오잖아요. 왜 그런지, 그리고 setCount(count + 1)을 세 번 연달아 호출하면 어떻게 되는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -227,7 +253,13 @@
     "category": "REACT",
     "topic": "useEffect 의존성과 클린업",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "gyoogle/tech-interview-for-developer",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "useEffect를 정말 많이 쓰실 텐데요, 의존성 배열이 어떻게 동작하는지, 그리고 클린업 함수는 언제 실행되는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -287,7 +319,14 @@
     "category": "REACT",
     "topic": "useMemo·useCallback·React.memo",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Sh031224/technical-interview",
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "성능 최적화 얘기를 해볼게요. useMemo, useCallback, React.memo는 각각 무엇을 하고, 언제 쓰시고 언제는 안 쓰시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -347,7 +386,12 @@
     "category": "REACT",
     "topic": "key의 역할",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "리스트를 렌더링할 때 key를 꼭 넣으라고 하잖아요. key가 왜 필요하고, 배열의 index를 key로 쓰면 어떤 문제가 생기는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -406,6 +450,12 @@
     "topic": "전역 상태 관리 (Context vs Zustand/Redux)",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "전역 상태 관리로 Zustand를 쓰셨던데요, Context API만으로도 전역 상태를 공유할 수 있잖아요. 둘을 비교해서 왜 Zustand를 선택했는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -463,6 +513,12 @@
     "topic": "서버 상태 vs 클라이언트 상태",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "요즘은 TanStack Query 같은 라이브러리로 서버 상태를 따로 관리하는 경우가 많은데요, 서버 상태와 클라이언트 상태를 왜 구분하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -522,7 +578,14 @@
     "category": "REACT",
     "topic": "제어 컴포넌트와 비제어 컴포넌트",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Sh031224/technical-interview",
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "폼 입력을 다룰 때 제어 컴포넌트랑 비제어 컴포넌트라는 말이 나오는데요, 둘의 차이와 각각 언제 쓰는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -580,6 +643,11 @@
     "topic": "커스텀 훅",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "커스텀 훅을 직접 만들어 보신 적 있으세요? 있다면 어떤 걸 만들었고, 커스텀 훅을 쓰면 어떤 점이 좋은지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -638,6 +706,18 @@
     "topic": "CSR vs SSR과 Next.js",
     "difficulty": 2,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "baeharam/Must-Know-About-Frontend",
+      "boospeak-study/CS-Interview-Study",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "지금 프로젝트는 Vite로 만든 SPA인데요, CSR과 SSR의 차이를 설명해 주시고, Next.js 같은 프레임워크를 쓰면 무엇이 달라지는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -701,6 +781,11 @@
     "topic": "코드 스플리팅과 lazy",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "번들 크기가 커지면 초기 로딩이 느려지잖아요. React에서 코드 스플리팅을 어떻게 하는지, 그리고 직접 적용해 보신 경험이 있다면 말씀해 주시겠어요?",
     "choices": [
       {
@@ -760,6 +845,11 @@
     "topic": "React 18 변화 (automatic batching·concurrent)",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "React 18에서 꽤 큰 변화들이 있었는데요, automatic batching이랑 동시성(concurrent) 기능이 무엇인지 설명해 주시겠어요?",
     "choices": [
       {
@@ -819,7 +909,12 @@
     "category": "REACT",
     "topic": "React 19와 Server Components",
     "difficulty": 3,
-    "importance": 1,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "React 19가 정식으로 나오면서 Server Components나 Actions 같은 기능이 주목받았는데요, 어떤 개념인지 아시는 만큼 설명해 주시겠어요?",
     "choices": [
       {
@@ -880,6 +975,11 @@
     "topic": "폼과 유효성 검증",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "sudheerj/javascript-interview-questions",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "회원가입처럼 필드가 많은 폼을 만들 때 상태 관리와 유효성 검증을 어떻게 하시는지, 경험 위주로 말씀해 주시겠어요?",
     "choices": [
       {
@@ -939,6 +1039,12 @@
     "topic": "성능 최적화와 측정",
     "difficulty": 3,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "React 앱이 느리다는 피드백을 받으면 어떤 순서로 원인을 찾고 개선하시는지, 측정 도구까지 포함해서 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1004,6 +1110,11 @@
     "topic": "토큰 저장 위치",
     "difficulty": 3,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "junh0328/prepare_frontend_interview",
+      "seyoung755/interview-question"
+    ],
     "interviewerQuestion": "로그인 구현하실 때 JWT 같은 토큰을 프론트에서 어디에 저장하셨나요? localStorage와 HttpOnly 쿠키를 비교해서 장단점을 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1063,7 +1174,12 @@
     "category": "REACT",
     "topic": "useRef의 용도",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "useRef는 주로 어떤 때 쓰시나요? useState와 비교해서 설명해 주시겠어요?",
     "choices": [
       {
@@ -1119,7 +1235,14 @@
     "category": "REACT",
     "topic": "React를 선택한 이유",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Sh031224/technical-interview",
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "프로젝트에서 React를 쓰셨던데요, 왜 React를 선택하셨나요? 다른 선택지와 비교해서 어떤 점이 좋았는지, 그리고 상태 관리나 테스트는 어떻게 하셨는지도 이어서 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1177,6 +1300,12 @@
     "topic": "useEffect vs useLayoutEffect",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "useEffect 말고 useLayoutEffect라는 훅도 있는데요, 둘의 실행 시점이 어떻게 다르고, 어떤 상황에서 useLayoutEffect를 쓰셔야 하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1233,7 +1362,12 @@
     "category": "REACT",
     "topic": "Fragment와 JSX 루트",
     "difficulty": 1,
-    "importance": 1,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "gyoogle/tech-interview-for-developer",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "JSX를 반환할 때 최상위 요소를 하나로 감싸야 하잖아요. 왜 그래야 하는지, 그리고 React.Fragment를 쓰면 div로 감싸는 것과 무엇이 다른지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1291,6 +1425,12 @@
     "topic": "클래스 컴포넌트·PureComponent와 함수 컴포넌트",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Sh031224/technical-interview",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "요즘은 대부분 함수 컴포넌트를 쓰지만, 레거시 코드에서는 클래스 컴포넌트를 만나기도 하잖아요. PureComponent가 무엇인지, 그리고 함수 컴포넌트에서는 같은 역할을 무엇이 하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1344,6 +1484,12 @@
     "topic": "Suspense와 Error Boundary",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "로딩 화면과 에러 화면을 처리할 때 Suspense와 Error Boundary를 쓰는 방식이 있는데요, 각각 무엇을 처리하는지, 그리고 컴포넌트마다 isLoading, isError로 분기하는 방식과 비교해서 설명해 주시겠어요?",
     "choices": [
       {
@@ -1403,7 +1549,13 @@
     "category": "REACT",
     "topic": "state 불변성",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "React에서 state가 객체나 배열이면 직접 수정하지 말고 새로 만들어서 set 하라고 하잖아요. 왜 불변성을 지켜야 하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1463,6 +1615,11 @@
     "topic": "Props Drilling과 해결 방법",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "컴포넌트 트리가 깊어지면 중간 컴포넌트는 쓰지도 않는 props를 계속 내려줘야 하는 경우가 생기잖아요. 이 props drilling을 어떻게 해결하시는지, 방법별로 언제 쓰시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1521,7 +1678,13 @@
     "category": "REACT",
     "topic": "하이드레이션 에러 트러블슈팅",
     "difficulty": 3,
-    "importance": 1,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "Next.js로 작업하다 보면 hydration 관련 에러를 한 번쯤 보게 되는데요, 하이드레이션이 무엇이고, 불일치 에러가 왜 나며 어떻게 해결하셨는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1579,7 +1742,12 @@
     "category": "REACT",
     "topic": "낙관적 업데이트",
     "difficulty": 2,
-    "importance": 1,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "좋아요 버튼처럼 바로 반응해야 하는 기능에서 서버 응답을 기다리지 않고 화면을 먼저 바꾸는 낙관적 업데이트를 해 보셨나요? 어떻게 구현하고, 실패하면 어떻게 처리하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1638,7 +1806,12 @@
     "category": "REACT",
     "topic": "React 컴포넌트 테스트 (React Testing Library)",
     "difficulty": 2,
-    "importance": 1,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "React 컴포넌트 테스트를 작성해 보셨나요? React Testing Library를 쓴다면 무엇을 기준으로 테스트하는지, 그리고 API 호출이 있는 컴포넌트는 어떻게 테스트하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1698,7 +1871,11 @@
     "category": "REACT",
     "topic": "Next.js Pages Router vs App Router",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "Next.js를 써 보셨다면 Pages Router와 App Router 중 어떤 걸 쓰셨나요? 두 라우터의 구조적 차이와 데이터를 가져오는 방식이 어떻게 달라졌는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1754,6 +1931,10 @@
     "topic": "ISR과 on-demand revalidation",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study"
+    ],
     "interviewerQuestion": "상품 상세 페이지처럼 대부분은 그대로인데 가격이 가끔 바뀌는 페이지가 있다면, Next.js에서 어떤 렌더링 방식을 쓰시겠어요? ISR과 on-demand revalidation을 중심으로 설명해 주시겠어요?",
     "choices": [
       {
@@ -1810,6 +1991,10 @@
     "topic": "'use client' 경계와 서버·클라이언트 컴포넌트 조합",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "App Router에서 'use client'를 어디에 붙일지 정하는 기준이 있으신가요? 클라이언트 컴포넌트 안에 서버 컴포넌트를 넣어야 할 때는 어떻게 하시는지도 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1863,6 +2048,8 @@
     "topic": "Next.js App Router의 fetch 캐싱과 버전별 변화",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "Next.js App Router에서 fetch로 데이터를 가져오면 캐싱이 어떻게 동작하는지 아시나요? 버전에 따라 기본 동작이 바뀌었다고 하는데, 수정한 데이터가 화면에 반영되지 않는 문제를 겪으면 어떻게 확인하시겠어요?",
     "choices": [
       {
@@ -1917,6 +2104,8 @@
     "topic": "Server Action의 인증·인가와 보안",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "Next.js의 Server Action으로 게시글 삭제 기능을 만든다고 해 볼게요. 삭제 버튼은 로그인한 작성자에게만 보이게 했는데, 이것만으로 충분할까요? 어떻게 보호하시겠어요?",
     "choices": [
       {
@@ -1974,6 +2163,8 @@
     "topic": "next/image가 해 주는 것과 주의할 점",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "Next.js에서는 img 태그 대신 next/image의 Image 컴포넌트를 쓰라고 하잖아요. Image 컴포넌트가 일반 img와 비교해 무엇을 자동으로 해 주는지, 그리고 쓰면서 겪을 수 있는 함정은 무엇인지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2030,6 +2221,10 @@
     "topic": "loading.js와 스트리밍, 데이터 워터폴",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "App Router에서 loading.js 파일을 만들면 로딩 화면이 자동으로 나오는데요, 이게 어떤 원리로 동작하는지, 그리고 느린 데이터 하나 때문에 페이지 전체가 늦게 뜨는 문제를 어떻게 줄이시는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2083,7 +2278,11 @@
     "category": "REACT",
     "topic": "TanStack Query staleTime vs gcTime",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study"
+    ],
     "interviewerQuestion": "TanStack Query를 쓰실 때 staleTime과 gcTime을 설정해 보셨나요? 둘이 각각 무엇을 의미하고, 기본값일 때 어떤 동작이 일어나는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2140,6 +2339,12 @@
     "topic": "Flux 패턴과 Redux의 단방향 데이터 흐름",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "Redux를 설명할 때 Flux 아키텍처와 단방향 데이터 흐름이라는 말이 자주 나오는데요, 이게 무엇이고 MVC처럼 모델과 뷰가 서로를 갱신하는 구조와 비교해 어떤 장점이 있는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2194,6 +2399,11 @@
     "topic": "StrictMode에서 이펙트가 두 번 실행되는 이유",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "개발 환경에서 useEffect 안의 API 요청이 두 번씩 나가는 걸 보신 적 있으세요? 왜 그런 일이 생기고, 어떻게 대응하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2246,6 +2456,11 @@
     "topic": "대용량 리스트 가상화 (windowing)",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "상품 목록처럼 아이템이 만 개 넘는 리스트를 한 번에 렌더링했더니 스크롤이 버벅인다면 어떻게 개선하시겠어요? 리스트 가상화를 중심으로 설명해 주시겠어요?",
     "choices": [
       {
@@ -2300,6 +2515,11 @@
     "topic": "Portal과 이벤트 전파",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "모달이나 툴팁을 만들 때 React Portal을 쓰는 경우가 많은데요, Portal이 무엇이고 왜 필요한지, 그리고 Portal 안에서 발생한 이벤트는 어떻게 전파되는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2356,6 +2576,11 @@
     "topic": "HOC·render props와 커스텀 훅",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "커스텀 훅이 나오기 전에는 로직 재사용을 위해 고차 컴포넌트(HOC)나 render props 패턴을 썼다고 하는데요, 각각 어떤 방식이고 훅으로 바뀌면서 무엇이 좋아졌는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2408,6 +2633,11 @@
     "topic": "useReducer vs useState",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "상태 업데이트 로직이 복잡해질 때 useState 대신 useReducer를 쓰기도 하는데요, 둘의 차이와 어떤 기준으로 useReducer를 고르시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2463,6 +2693,10 @@
     "topic": "React Compiler와 자동 메모이제이션",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "React Compiler가 정식 버전으로 나오면서 useMemo나 useCallback을 직접 안 써도 된다는 얘기가 있는데요, React Compiler가 무엇을 해 주는지, 그리고 기존 코드에 도입할 때 주의할 점은 무엇인지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2517,7 +2751,12 @@
     "category": "REACT",
     "topic": "Hook 규칙과 호출 순서",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "Hook은 조건문이나 반복문 안에서 호출하면 안 되고 컴포넌트 최상위에서만 호출해야 한다는 규칙이 있잖아요. 왜 이런 규칙이 있는지, React가 Hook 상태를 저장하는 방식과 연결해서 설명해 주시겠어요?",
     "choices": [
       {
@@ -2568,7 +2807,11 @@
     "category": "REACT",
     "topic": "useEffect 무한 요청 트러블슈팅",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "useEffect 안에서 API를 호출하고 결과를 setState했더니 요청이 끝없이 반복되는 상황을 만나면, 어떤 원인을 의심하고 어떻게 고치시겠어요?",
     "choices": [
       {
@@ -2624,6 +2867,12 @@
     "topic": "렌더 단계·커밋 단계와 Fiber",
     "difficulty": 3,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview",
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "React가 화면을 업데이트하는 과정을 렌더 단계와 커밋 단계로 나눠서 설명해 주시겠어요? 그리고 Fiber 구조 덕분에 무엇이 가능해졌는지도 말씀해 주세요.",
     "choices": [
       {
@@ -2677,7 +2926,17 @@
     "category": "REACT",
     "topic": "라이브러리 vs 프레임워크 (React와 Next.js)",
     "difficulty": 1,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "gyoogle/tech-interview-for-developer",
+      "hyp3rflow/frontend-interview",
+      "jobhope/TechnicalNote",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "React는 라이브러리라고 하고 Next.js는 프레임워크라고 하는데요, 라이브러리와 프레임워크의 차이가 무엇인지, 그리고 React를 라이브러리라고 부르는 이유를 설명해 주시겠어요?",
     "choices": [
       {
@@ -2728,7 +2987,9 @@
     "category": "REACT",
     "topic": "React Hook Form을 쓰는 이유",
     "difficulty": 1,
-    "importance": 2,
+    "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "이력서에 React Hook Form을 쓰셨던데요, useState로 폼을 만드는 것과 비교해서 React Hook Form을 쓰면 뭐가 좋은가요?",
     "choices": [
       {
@@ -2780,6 +3041,8 @@
     "topic": "register·handleSubmit·formState.errors와 검증 규칙",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "React Hook Form으로 이메일 입력란에 필수값과 형식 검사를 넣는다면 코드를 어떻게 작성하시나요? register, handleSubmit, errors가 각각 무슨 역할인지 같이 말씀해 주세요.",
     "choices": [
       {
@@ -2831,6 +3094,8 @@
     "topic": "watch와 조건부 필수 입력",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "회원 유형에서 '사업자'를 고르면 사업자번호 입력란이 나타나고 필수가 되도록 만들어야 한다면, React Hook Form에서 어떻게 하시겠어요?",
     "choices": [
       {
@@ -2879,6 +3144,8 @@
     "topic": "Controller로 UI 라이브러리 컴포넌트 연결",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "MUI의 Select나 DatePicker 같은 UI 라이브러리 컴포넌트는 register를 그대로 붙이기 어려운 경우가 있는데요, 이럴 때 React Hook Form에서 어떻게 연결하시나요?",
     "choices": [
       {
@@ -2929,6 +3196,8 @@
     "topic": "수정 폼의 defaultValues와 reset",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "게시글 수정 화면처럼 서버에서 받아온 기존 값을 폼에 채워 넣어야 할 때, React Hook Form에서는 어떻게 하시나요?",
     "choices": [
       {
@@ -2975,7 +3244,11 @@
     "category": "REACT",
     "topic": "useQuery와 queryKey 기본",
     "difficulty": 1,
-    "importance": 2,
+    "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study"
+    ],
     "interviewerQuestion": "TanStack Query에서 useQuery를 쓸 때 queryKey와 queryFn을 넣잖아요. queryKey는 정확히 무슨 역할을 하나요?",
     "choices": [
       {
@@ -3025,7 +3298,9 @@
     "category": "REACT",
     "topic": "useMutation과 invalidateQueries",
     "difficulty": 1,
-    "importance": 2,
+    "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "게시글을 등록한 뒤 목록 화면에 새 글이 바로 보이게 하려면 TanStack Query에서 어떻게 하시나요?",
     "choices": [
       {
@@ -3075,7 +3350,9 @@
     "category": "REACT",
     "topic": "로딩·에러·빈 화면 처리 (isPending, isError, isFetching)",
     "difficulty": 1,
-    "importance": 2,
+    "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "useQuery로 목록을 가져올 때 로딩, 에러, 데이터 없음 화면을 어떻게 나눠서 처리하시나요? v5 기준으로 isPending과 isFetching 차이도 같이 말씀해 주세요.",
     "choices": [
       {
@@ -3127,6 +3404,8 @@
     "topic": "TanStack Query의 재시도(retry) 기본 동작",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "TanStack Query에서 요청이 실패하면 바로 에러 화면이 뜨나요? 기본 재시도 동작과, 바꾸고 싶을 때 어떻게 설정하시는지 말씀해 주세요.",
     "choices": [
       {
@@ -3178,6 +3457,8 @@
     "topic": "enabled 옵션과 조건부 조회",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "상세 화면에서 URL의 id가 있을 때만, 또는 앞의 요청 결과가 있어야만 다음 API를 불러야 할 때, useQuery에서 어떻게 처리하시나요?",
     "choices": [
       {
@@ -3227,7 +3508,9 @@
     "category": "REACT",
     "topic": "Jotai의 atom과 useAtom 기본",
     "difficulty": 1,
-    "importance": 2,
+    "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "전역 상태 관리로 Jotai를 쓰셨던데요, Jotai가 어떤 방식의 라이브러리이고 atom과 useAtom은 어떻게 쓰는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -3278,6 +3561,11 @@
     "topic": "Context API·Redux 대신 Jotai를 고른 이유",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "boospeak-study/CS-Interview-Study",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "전역 상태를 공유하는 건 Context API나 Redux로도 할 수 있는데요, 그중에서 Jotai를 선택한 이유가 무엇인가요?",
     "choices": [
       {
@@ -3329,6 +3617,8 @@
     "topic": "Jotai 파생 atom과 useAtomValue·useSetAtom",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "Jotai에서 다른 atom 값을 가지고 계산된 값을 만들고 싶을 때는 어떻게 하시나요? useAtomValue와 useSetAtom은 언제 쓰는지도 말씀해 주세요.",
     "choices": [
       {
@@ -3379,6 +3669,8 @@
     "topic": "atomWithStorage로 상태 유지",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [],
     "interviewerQuestion": "다크 모드 설정처럼 새로고침해도 유지돼야 하는 전역 상태가 있다면, Jotai에서 어떻게 처리하시나요?",
     "choices": [
       {

@@ -64,6 +64,15 @@ public class Question {
     @Column(nullable = false)
     private int importance;
 
+    /** 중요도를 무엇으로 정했나: PUBLIC_SOURCES(공개 질문 모음 등장 횟수) · AI_ESTIMATE(자료 부족으로 AI 추정) */
+    @Column(name = "importance_basis", nullable = false, length = 20)
+    private String importanceBasis;
+
+    /** 이 질문이 실린 공개 기술면접 질문 모음(GitHub 저장소 "owner/repo") 목록. 중요도의 근거로 화면에 보여 준다 */
+    @Convert(converter = StringListJsonConverter.class)
+    @Column(name = "frequency_sources", nullable = false, columnDefinition = "text")
+    private List<String> frequencySources = new ArrayList<>();
+
     /** 면접관이 실제로 묻는 말투의 질문 문장 */
     @Column(name = "interviewer_question", nullable = false, columnDefinition = "text")
     private String interviewerQuestion;
@@ -110,13 +119,16 @@ public class Question {
      * 시드 내용으로 질문을 채우거나 갱신한다.
      * 보기는 통째로 갈아 끼운다 (답변 기록에는 고른 보기 문장을 따로 남기므로 과거 기록은 깨지지 않는다).
      */
-    public void applySeedContent(QuestionCategory category, String topic, int difficulty, int importance, String interviewerQuestion,
+    public void applySeedContent(QuestionCategory category, String topic, int difficulty, int importance,
+                                 String importanceBasis, List<String> frequencySources, String interviewerQuestion,
                                  String choiceExplanation, String modelAnswer, List<List<String>> keywordGroups,
                                  List<String> followUpQuestions, String source, List<SeedChoice> seedChoices, String contentHash) {
         this.category = category;
         this.topic = topic;
         this.difficulty = difficulty;
         this.importance = importance;
+        this.importanceBasis = importanceBasis;
+        this.frequencySources = new ArrayList<>(frequencySources);
         this.interviewerQuestion = interviewerQuestion;
         this.choiceExplanation = choiceExplanation;
         this.modelAnswer = modelAnswer;

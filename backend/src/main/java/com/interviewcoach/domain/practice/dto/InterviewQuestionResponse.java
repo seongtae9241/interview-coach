@@ -16,6 +16,10 @@ public record InterviewQuestionResponse(
         String topic,
         int difficulty,
         int importance,
+        /** 이 질문이 실린 공개 면접 질문 모음 수 (중요도 배지 옆에 "n곳" 으로 보여 준다) */
+        int frequencySourceCount,
+        /** PUBLIC_SOURCES · AI_ESTIMATE */
+        String importanceBasis,
         String interviewerQuestion,
         List<ChoiceOption> choices
 ) {

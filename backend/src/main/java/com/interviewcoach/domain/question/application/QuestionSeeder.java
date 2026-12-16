@@ -113,6 +113,10 @@ public class QuestionSeeder implements ApplicationRunner {
         if (seedQuestion.difficulty() < 1 || seedQuestion.difficulty() > 3) {
             throw new IllegalStateException("%s 의 %s: 난이도는 1~3이어야 합니다".formatted(seedFileName, seedQuestion.code()));
         }
+        if (seedQuestion.importanceBasis() != null
+                && !List.of("PUBLIC_SOURCES", "AI_ESTIMATE").contains(seedQuestion.importanceBasis())) {
+            throw new IllegalStateException("%s 의 %s: importanceBasis 는 PUBLIC_SOURCES 또는 AI_ESTIMATE 여야 합니다".formatted(seedFileName, seedQuestion.code()));
+        }
         if (seedQuestion.importance() != null && (seedQuestion.importance() < 1 || seedQuestion.importance() > 3)) {
             throw new IllegalStateException("%s 의 %s: 중요도는 1~3이어야 합니다".formatted(seedFileName, seedQuestion.code()));
         }
@@ -130,6 +134,8 @@ public class QuestionSeeder implements ApplicationRunner {
                 seedQuestion.topic(),
                 seedQuestion.difficulty(),
                 seedQuestion.importance() == null ? 2 : seedQuestion.importance(),
+                seedQuestion.importanceBasis() == null ? "AI_ESTIMATE" : seedQuestion.importanceBasis(),
+                seedQuestion.frequencySources() == null ? List.of() : seedQuestion.frequencySources(),
                 seedQuestion.interviewerQuestion(),
                 seedQuestion.choiceExplanation(),
                 seedQuestion.modelAnswer(),

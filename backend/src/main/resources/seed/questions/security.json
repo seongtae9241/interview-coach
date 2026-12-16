@@ -5,6 +5,17 @@
     "topic": "XSS 종류와 방어",
     "difficulty": 2,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "baeharam/Must-Know-About-Frontend",
+      "boospeak-study/CS-Interview-Study",
+      "brave-people/brave-tech-interview",
+      "gyoogle/tech-interview-for-developer",
+      "kjsu0209/Tech-Interview",
+      "ksundong/backend-interview-question"
+    ],
     "interviewerQuestion": "XSS 공격이 무엇인지 설명해 주시고, 저장형과 반사형은 어떻게 다른지, 그리고 서버와 프론트에서 각각 어떻게 방어하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -73,6 +84,10 @@
     "topic": "React에서의 XSS",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "sudheerj/reactjs-interview-questions"
+    ],
     "interviewerQuestion": "React는 기본적으로 XSS를 막아 준다고들 하는데요, 정말 React만 쓰면 XSS 걱정이 없을까요? 어떤 경우에 여전히 위험한지 설명해 주시겠어요?",
     "choices": [
       {
@@ -134,6 +149,16 @@
     "topic": "CSRF와 방어",
     "difficulty": 2,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "baeharam/Must-Know-About-Frontend",
+      "brave-people/brave-tech-interview",
+      "gyoogle/tech-interview-for-developer",
+      "kjsu0209/Tech-Interview",
+      "ksundong/backend-interview-question"
+    ],
     "interviewerQuestion": "CSRF 공격이 무엇인지 설명해 주시고, 어떻게 방어할 수 있는지 말씀해 주시겠어요? XSS와는 어떻게 다른지도 궁금합니다.",
     "choices": [
       {
@@ -197,6 +222,8 @@
     "topic": "JWT 인증과 CSRF 설정",
     "difficulty": 3,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "JWT로 인증하는 API 서버를 만들 때 스프링 시큐리티에서 csrf(csrf -> csrf.disable())처럼 CSRF 보호를 끄는 예제가 많은데요, 그게 왜 괜찮은 건지, 그리고 어떤 경우에는 다시 CSRF를 고려해야 하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -261,6 +288,16 @@
     "topic": "SQL Injection",
     "difficulty": 2,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "gyoogle/tech-interview-for-developer",
+      "ksundong/backend-interview-question",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "SQL Injection이 무엇인지 설명해 주시겠어요? JPA를 쓰면 SQL Injection에서 완전히 안전하다고 생각하시나요?",
     "choices": [
       {
@@ -325,7 +362,13 @@
     "category": "SECURITY",
     "topic": "비밀번호 저장 (BCrypt, 솔트)",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Tedigom/tech-interview",
+      "devSquad-study/2023-CS-Study",
+      "ksundong/backend-interview-question"
+    ],
     "interviewerQuestion": "회원 비밀번호를 DB에 저장할 때 어떻게 저장하시나요? SHA-256으로 해시하는 것과 BCrypt를 쓰는 것은 어떤 차이가 있는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -395,6 +438,17 @@
     "topic": "JWT 구조",
     "difficulty": 1,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview",
+      "brave-people/brave-tech-interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "junh0328/prepare_frontend_interview",
+      "ksundong/backend-interview-question",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study",
+      "seyoung755/interview-question"
+    ],
     "interviewerQuestion": "JWT가 어떤 구조로 되어 있는지 설명해 주시겠어요? 그리고 JWT 페이로드에 넣으면 안 되는 정보가 있다면 무엇이고 왜 그런지도 말씀해 주세요.",
     "choices": [
       {
@@ -460,6 +514,16 @@
     "topic": "JWT 탈취 대응과 Refresh Token",
     "difficulty": 3,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview",
+      "boospeak-study/CS-Interview-Study",
+      "brave-people/brave-tech-interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "junh0328/prepare_frontend_interview",
+      "seyoung755/interview-question"
+    ],
     "interviewerQuestion": "JWT는 서버가 상태를 안 가진다는 장점이 있지만, 토큰이 탈취되면 만료 전까지 막기 어렵다는 단점이 있잖아요. 이 문제를 어떻게 완화하셨는지, Refresh Token은 어떻게 운영하셨는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -531,6 +595,8 @@
     "topic": "세션 고정 공격",
     "difficulty": 3,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "세션 기반 인증에서 세션 고정 공격이라는 게 있는데요, 어떤 공격이고 어떻게 막는지, 스프링 시큐리티는 기본적으로 어떻게 처리하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -593,6 +659,23 @@
     "topic": "CORS는 보안 장치인가",
     "difficulty": 2,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "baeharam/Must-Know-About-Frontend",
+      "boospeak-study/CS-Interview-Study",
+      "devSquad-study/2023-CS-Study",
+      "h5bp/Front-end-Developer-Interview-Questions",
+      "junh0328/prepare_frontend_interview",
+      "kjsu0209/Tech-Interview",
+      "ksundong/backend-interview-question",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study",
+      "seyoung755/interview-question"
+    ],
     "interviewerQuestion": "프론트와 백엔드를 분리하면 CORS 에러를 꼭 한 번씩 만나게 되는데요, CORS가 무엇인지, 그리고 CORS 설정이 서버를 공격으로부터 보호해 주는 보안 장치라고 볼 수 있는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -661,6 +744,24 @@
     "topic": "HTTPS의 필요성",
     "difficulty": 1,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "4z7l/tech_interview.zip",
+      "BCS-study/basic-computer-science",
+      "JaeYeopHan/Interview_Question_for_Beginner",
+      "Seogeurim/CS-study",
+      "Sh031224/technical-interview",
+      "WeareSoft/tech-interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "baeharam/Must-Know-About-Frontend",
+      "boospeak-study/CS-Interview-Study",
+      "brave-people/brave-tech-interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "jobhope/TechnicalNote",
+      "junh0328/prepare_frontend_interview",
+      "ksundong/backend-interview-question"
+    ],
     "interviewerQuestion": "요즘은 모든 사이트에 HTTPS를 적용하잖아요. HTTPS가 HTTP와 비교해서 무엇을 보장해 주는지, 로그인 페이지만 HTTPS로 하면 안 되는 이유가 있다면 설명해 주시겠어요?",
     "choices": [
       {
@@ -727,6 +828,8 @@
     "topic": "API 키를 프론트에 두면 안 되는 이유",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "프로젝트에서 외부 AI API를 쓰셨다고 했는데요, 그 API 키를 React 코드나 Vite 환경변수에 넣어서 프론트에서 바로 호출하면 어떤 문제가 있나요? 그리고 실제로는 어떻게 구성하셨는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -796,6 +899,8 @@
     "topic": "시크릿 관리와 깃 유출 대응",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "DB 비밀번호나 JWT 서명 키, 외부 API 키 같은 시크릿은 어떻게 관리하셨나요? 만약 실수로 API 키가 들어간 커밋을 GitHub에 푸시했다면 어떻게 대응하시겠어요?",
     "choices": [
       {
@@ -872,6 +977,8 @@
     "topic": "Rate Limiting",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "로그인 API나 문자 인증 API, AI 호출 API처럼 남용되면 곤란한 API에 요청 횟수 제한을 걸어야 할 때가 있는데요, Rate limiting을 어떻게 설계하고 구현하시겠어요?",
     "choices": [
       {
@@ -941,6 +1048,8 @@
     "topic": "OWASP Top 10 개요",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "OWASP Top 10에 대해 들어 보셨나요? 어떤 목록인지, 그리고 그중에서 특히 1~3년차 백엔드 개발자가 실수하기 쉬운 항목을 하나 골라서 설명해 주시겠어요?",
     "choices": [
       {
@@ -1003,6 +1112,8 @@
     "topic": "입력 검증과 Mass Assignment",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "사용자 입력값 검증은 어디서, 어떻게 하시나요? 프론트에서 이미 검증했는데 서버에서 또 해야 하는 이유와, 요청 DTO를 설계할 때 보안상 주의하는 점이 있다면 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1071,6 +1182,8 @@
     "topic": "Firebase 휴대폰 인증 토큰 검증",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "Firebase 휴대폰 인증을 쓰셨다고 했는데요, 프론트에서 인증이 끝나고 우리 백엔드로 넘어올 때 서버는 무엇을 믿고 그 사용자의 전화번호를 확정하시나요? 프론트가 보내 준 전화번호를 그대로 저장하면 어떤 문제가 생길까요?",
     "choices": [
       {
@@ -1140,6 +1253,8 @@
     "topic": "프롬프트 인젝션",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "서비스에 LLM 기능을 붙이면 프롬프트 인젝션이라는 위협이 생긴다고 하는데요, 어떤 공격이고 개발자로서 어떻게 대응하시겠어요?",
     "choices": [
       {
@@ -1213,6 +1328,8 @@
     "topic": "최소 권한 원칙",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "보안에서 최소 권한 원칙이라는 말을 자주 하는데요, 이게 무슨 뜻인지, 그리고 본인 프로젝트의 DB 계정이나 Docker 컨테이너, 외부 API 키 등에 어떻게 적용할 수 있는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1276,7 +1393,12 @@
     "category": "SECURITY",
     "topic": "Access Token 저장 위치",
     "difficulty": 2,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "junh0328/prepare_frontend_interview",
+      "seyoung755/interview-question"
+    ],
     "interviewerQuestion": "SPA에서 로그인 후 받은 Access Token을 어디에 저장하셨나요? localStorage, 쿠키, 메모리 각각의 보안상 장단점을 비교해서 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1339,6 +1461,20 @@
     "topic": "대칭키 vs 비대칭키 암호화",
     "difficulty": 1,
     "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "WeareSoft/tech-interview",
+      "WooVictory/Ready-For-Tech-Interview",
+      "brave-people/brave-tech-interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer",
+      "jobhope/TechnicalNote",
+      "junh0328/prepare_frontend_interview",
+      "ksundong/backend-interview-question",
+      "prgrms-web-devcourse/BE-Team-R-CS-Study"
+    ],
     "interviewerQuestion": "대칭키 암호화와 비대칭키(공개키) 암호화의 차이를 설명해 주시겠어요? 실제로는 둘을 어떻게 섞어서 쓰는지도 말씀해 주세요.",
     "choices": [
       {
@@ -1400,7 +1536,11 @@
     "category": "SECURITY",
     "topic": "해시 vs 암호화 vs 인코딩",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "hyp3rflow/frontend-interview"
+    ],
     "interviewerQuestion": "해시, 암호화, 인코딩을 헷갈리는 경우가 많은데요, 세 가지가 어떻게 다른지 설명해 주시고, 비밀번호, 주민등록번호, 이미지 전송에는 각각 무엇을 쓰시겠어요?",
     "choices": [
       {
@@ -1462,7 +1602,15 @@
     "category": "SECURITY",
     "topic": "전자 서명과 인증서 체인",
     "difficulty": 2,
-    "importance": 2,
+    "importance": 3,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "BCS-study/basic-computer-science",
+      "Tedigom/tech-interview",
+      "VSFe/Tech-Interview",
+      "jobhope/TechnicalNote",
+      "junh0328/prepare_frontend_interview"
+    ],
     "interviewerQuestion": "HTTPS로 접속할 때 브라우저는 지금 연결한 서버가 진짜 그 도메인의 서버라는 걸 어떻게 믿을 수 있을까요? 인증서와 CA, 전자 서명이 어떻게 동작하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1524,6 +1672,8 @@
     "topic": "IDOR와 객체 수준 인가",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "로그인한 사용자가 /orders/1001 같은 주소에서 숫자만 1002로 바꿨더니 다른 사람의 주문이 보였다고 해 볼게요. 이게 어떤 취약점이고, 어떻게 막으시겠어요?",
     "choices": [
       {
@@ -1586,6 +1736,8 @@
     "topic": "SSRF",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "사용자가 URL을 입력하면 서버가 그 페이지를 가져와 미리보기를 보여 주는 기능을 만든다고 해 볼게요. 여기서 SSRF라는 취약점이 생길 수 있다는데, 어떤 공격이고 어떻게 막으시겠어요?",
     "choices": [
       {
@@ -1646,6 +1798,10 @@
     "topic": "OAuth 2.0 vs OpenID Connect",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "VSFe/Tech-Interview"
+    ],
     "interviewerQuestion": "구글 로그인을 붙일 때 OAuth 2.0을 썼다고들 하는데, 엄밀히는 OpenID Connect를 쓰는 경우가 많잖아요. OAuth 2.0과 OIDC가 어떻게 다른지, 그리고 ID 토큰과 액세스 토큰의 차이를 설명해 주시겠어요?",
     "choices": [
       {
@@ -1708,6 +1864,8 @@
     "topic": "JWT 서명 알고리즘 HS256 vs RS256",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "JWT를 서명할 때 HS256과 RS256 중에 무엇을 쓰셨나요? 둘의 차이와 어떤 상황에 각각 적합한지, 그리고 alg 헤더와 관련해 주의할 점이 있다면 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1770,6 +1928,8 @@
     "topic": "보안 응답 헤더 (CSP, 클릭재킹)",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "서비스를 운영하면서 Content-Security-Policy, X-Frame-Options, Strict-Transport-Security 같은 보안 헤더를 설정해 보셨나요? 각각 어떤 공격을 막기 위한 것인지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1826,6 +1986,8 @@
     "topic": "의존성 취약점과 공급망 보안",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "2021년 Log4Shell 사태처럼 우리 코드가 아니라 라이브러리에서 심각한 취약점이 터지는 경우가 있는데요, 프로젝트의 의존성 취약점은 평소에 어떻게 관리하고, 이런 일이 터지면 어떻게 대응하시겠어요?",
     "choices": [
       {
@@ -1887,6 +2049,8 @@
     "topic": "기능 수준 인가 누락과 수직 권한 상승 (BFLA)",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "관리자 화면에서만 호출하는 회원 강제 탈퇴 API가 있는데, 일반 사용자가 개발자 도구로 그 URL을 알아내 자기 토큰으로 호출했더니 실제로 처리됐다고 해 볼게요. 어떤 취약점이고, 어떻게 막으시겠어요?",
     "choices": [
       {
@@ -1946,6 +2110,8 @@
     "topic": "PKCE (Proof Key for Code Exchange)",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "React SPA나 모바일 앱에서 OAuth Authorization Code 흐름을 쓰려고 하는데, 이런 클라이언트는 client secret을 안전하게 숨길 수 없잖아요. 이때 PKCE가 무엇이고 어떤 공격을 막아 주는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2004,6 +2170,8 @@
     "topic": "크리덴셜 스터핑과 로그인 공격 대응",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "다른 사이트에서 유출된 아이디와 비밀번호 목록으로 우리 서비스에 대량 로그인을 시도하는 크리덴셜 스터핑 공격이 들어오고 있다고 해 볼게요. IP당 요청 제한만으로 충분할까요? 어떻게 대응하시겠어요?",
     "choices": [
       {
@@ -2065,6 +2233,8 @@
     "topic": "MFA와 TOTP, SMS 인증의 한계",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "서비스에 2단계 인증을 붙이려고 하는데요, Google Authenticator 같은 OTP 앱이 어떤 원리로 서버와 통신 없이도 같은 6자리 코드를 만드는지, 그리고 SMS 인증과 비교하면 어떤 차이가 있는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2126,6 +2296,8 @@
     "topic": "경로 조작 (Path Traversal)",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "첨부 파일 다운로드 API를 /files?name=report.pdf처럼 파일명을 받아 서버 디스크에서 읽어 주도록 만들었다고 해 볼게요. 여기에 어떤 취약점이 생길 수 있고, 자바 코드에서는 어떻게 막으시겠어요?",
     "choices": [
       {
@@ -2183,6 +2355,8 @@
     "topic": "오픈 리다이렉트",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "로그인 페이지에서 /login?redirect=/mypage처럼 파라미터를 받아 로그인 후 원래 페이지로 보내 주는 기능을 만들었다고 해 볼게요. 이 기능에서 어떤 보안 문제가 생길 수 있고, 어떻게 막으시겠어요?",
     "choices": [
       {
@@ -2242,6 +2416,8 @@
     "topic": "애플리케이션 계층(L7) DoS 대응",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "누군가 검색 API에 무거운 조건으로 요청을 대량으로 보내서 DB CPU가 100%가 되고 서비스 전체가 느려졌다고 해 볼게요. 네트워크 대역폭을 채우는 공격과 무엇이 다르고, 애플리케이션 개발자로서 어떻게 대비하시겠어요?",
     "choices": [
       {
@@ -2301,6 +2477,8 @@
     "topic": "개인정보 암호화 저장 기준과 로그 마스킹",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "회원의 비밀번호, 주민등록번호, 휴대폰 번호를 다루는 서비스를 만든다고 해 볼게요. 국내 개인정보 보호 기준에서는 각각 어떻게 저장하라고 하는지, 그리고 로그에 개인정보가 남지 않게 하려면 어떻게 하시겠어요?",
     "choices": [
       {
@@ -2361,6 +2539,8 @@
     "topic": "암호화 키 관리와 봉투 암호화",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "DB의 민감한 컬럼을 AES로 암호화하기로 했는데, 그 암호화 키를 application.yml에 넣어 두자는 의견이 나왔다고 해 볼게요. 이 방식의 문제는 무엇이고, 키는 어떻게 관리하시겠어요?",
     "choices": [
       {
@@ -2420,6 +2600,8 @@
     "topic": "보안 설정 오류: Actuator·에러 정보 노출",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "스프링 부트 서비스를 운영에 배포했는데, 보안 점검에서 /actuator/heapdump가 인증 없이 열려 있고 에러 응답에 스택 트레이스와 SQL이 그대로 보인다는 지적을 받았다고 해 볼게요. 각각 왜 위험하고 어떻게 조치하시겠어요?",
     "choices": [
       {
@@ -2481,6 +2663,8 @@
     "topic": "패스키 (WebAuthn)",
     "difficulty": 3,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "최근 여러 서비스가 비밀번호 대신 패스키 로그인을 도입하고 있는데요, 패스키가 어떤 원리로 동작하는지, 그리고 왜 피싱에 강하다고 하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2540,6 +2724,8 @@
     "topic": "비밀번호 재설정 기능 설계",
     "difficulty": 2,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "비밀번호 찾기 기능을 이메일로 재설정 링크를 보내는 방식으로 만든다고 해 볼게요. 보안상 어떤 점들을 신경 써서 설계하시겠어요?",
     "choices": [
       {
@@ -2601,6 +2787,8 @@
     "topic": "Spring Security 의존성만 추가했을 때의 기본 동작",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "스프링 부트 프로젝트에 Spring Security 의존성만 추가하고 실행했더니 모든 페이지가 로그인 화면으로 바뀌었다면, 왜 그런 건가요?",
     "choices": [
       {
@@ -2654,6 +2842,10 @@
     "topic": "Spring Security 6 설정: SecurityFilterChain 빈과 URL 권한",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "gyoogle/tech-interview-for-developer"
+    ],
     "interviewerQuestion": "Spring Security 6에서 로그인 없이 볼 수 있는 URL과 관리자만 볼 수 있는 URL을 나누려면 설정을 어떻게 하시나요?",
     "choices": [
       {
@@ -2705,6 +2897,8 @@
     "topic": "hasRole vs hasAuthority (ROLE_ 접두사)",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "Spring Security에서 hasRole(\"ADMIN\")과 hasAuthority(\"ADMIN\")은 어떻게 다른가요?",
     "choices": [
       {
@@ -2755,6 +2949,10 @@
     "topic": "현재 로그인한 사용자 정보 꺼내기",
     "difficulty": 1,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [
+      "devSquad-study/2023-CS-Study"
+    ],
     "interviewerQuestion": "Spring Security를 쓰는 컨트롤러에서 지금 로그인한 사용자 정보를 꺼내려면 어떻게 하시나요?",
     "choices": [
       {
@@ -2801,7 +2999,13 @@
     "category": "SECURITY",
     "topic": "Access Token과 Refresh Token을 나누는 이유",
     "difficulty": 1,
-    "importance": 3,
+    "importance": 2,
+    "importanceBasis": "PUBLIC_SOURCES",
+    "frequencySources": [
+      "VSFe/Tech-Interview",
+      "devSquad-study/2023-CS-Study",
+      "gyoogle/tech-interview-for-developer"
+    ],
     "interviewerQuestion": "JWT를 쓸 때 Access Token과 Refresh Token을 왜 두 개로 나누는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2852,6 +3056,8 @@
     "topic": "JWT 로그아웃 구현",
     "difficulty": 2,
     "importance": 2,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "세션 방식은 세션을 지우면 로그아웃이 되는데요, JWT를 쓰면 로그아웃은 어떻게 구현하시나요?",
     "choices": [
       {
@@ -2903,6 +3109,8 @@
     "topic": "JSP에서의 XSS와 c:out 이스케이프",
     "difficulty": 1,
     "importance": 1,
+    "importanceBasis": "AI_ESTIMATE",
+    "frequencySources": [],
     "interviewerQuestion": "JSP에서 게시글 제목을 ${post.title}로 그대로 출력하면 어떤 보안 문제가 생길 수 있고, 어떻게 막으시겠어요?",
     "choices": [
       {

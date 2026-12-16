@@ -18,6 +18,9 @@ export interface InterviewQuestion {
   difficulty: number
   /** 면접 출제 빈도: 3 단골 · 2 자주 · 1 가끔 */
   importance: number
+  /** 이 질문이 실린 공개 면접 질문 모음 수 */
+  frequencySourceCount: number
+  importanceBasis: 'PUBLIC_SOURCES' | 'AI_ESTIMATE'
   interviewerQuestion: string
   choices: ChoiceOption[]
 }
@@ -170,6 +173,10 @@ export interface QuestionStudy {
   topic: string
   difficulty: number
   importance: number
+  /** PUBLIC_SOURCES: 공개 질문 모음 등장 횟수로 정함 · AI_ESTIMATE: 자료가 부족해 AI 가 추정 */
+  importanceBasis: 'PUBLIC_SOURCES' | 'AI_ESTIMATE'
+  /** 이 질문이 실린 공개 기술면접 질문 모음 ("owner/repo") */
+  frequencySources: string[]
   interviewerQuestion: string
   modelAnswer: string
   keyConcepts: string[]

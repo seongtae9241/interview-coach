@@ -16,6 +16,8 @@ public record QuestionStudyResponse(
         String topic,
         int difficulty,
         int importance,
+        String importanceBasis,
+        List<String> frequencySources,
         String interviewerQuestion,
         String modelAnswer,
         List<String> keyConcepts,
@@ -30,7 +32,7 @@ public record QuestionStudyResponse(
                 .toList();
         return new QuestionStudyResponse(question.getId(), question.getCode(), question.getCategory().name(),
                 question.getCategory().getDisplayName(), question.getTopic(), question.getDifficulty(),
-                question.getImportance(), question.getInterviewerQuestion(), question.getModelAnswer(), representativeKeywords,
+                question.getImportance(), question.getImportanceBasis(), question.getFrequencySources(), question.getInterviewerQuestion(), question.getModelAnswer(), representativeKeywords,
                 question.getFollowUpQuestions(), question.getSource());
     }
 }
