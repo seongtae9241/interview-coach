@@ -50,6 +50,9 @@ class ExecutiveInterviewIntegrationTest {
     @Autowired
     private ObjectMapper objectMapper;
 
+    @Autowired
+    private org.springframework.jdbc.core.JdbcTemplate jdbcTemplate;
+
     @TestConfiguration
     static class FakeExecutiveClientConfig {
         @Bean
@@ -227,6 +230,24 @@ class ExecutiveInterviewIntegrationTest {
         answer(loginCookie, interview.get("interviewId").asLong(), turnId(interview, 0), "자기소개", status().isOk());
         String companyContext = RECEIVED_INPUTS.get(RECEIVED_INPUTS.size() - 1).context().companyContext();
         assertThat(companyContext).contains("공식 자료").contains("SK하이닉스");
+    }
+
+    @Test
+    @DisplayName("임원 면접을 한 회원도 탈퇴할 수 있고, 면접·질문·답변·평가가 함께 지워진다")
+    void accountDeletionRemovesExecutiveInterviews() throws Exception {
+        Cookie loginCookie = signUp("exec_user6");
+        JsonNode interview = start(loginCookie, "{\"companyName\":\"케이사인\",\"background\":\"백엔드 프로젝트 3건\"}");
+        long interviewId = interview.get("interviewId").asLong();
+        answer(loginCookie, interviewId, turnId(interview, 0), "자기소개 답변", status().isOk());
+
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete("/api/auth/me").with(csrf()).cookie(loginCookie)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"password\":\"password123!\"}"))
+                .andExpect(status().isNoContent());
+
+        assertThat(jdbcTemplate.queryForObject("select count(*) from executive_interview where id = ?", Integer.class, interviewId)).isZero();
+        assertThat(jdbcTemplate.queryForObject("select count(*) from executive_turn where interview_id = ?", Integer.class, interviewId)).isZero();
+        assertThat(jdbcTemplate.queryForObject(
+                "select count(*) from executive_answer a join executive_turn t on a.turn_id = t.id where t.interview_id = ?", Integer.class, interviewId)).isZero();
     }
 
     private long turnId(JsonNode interview, int index) {

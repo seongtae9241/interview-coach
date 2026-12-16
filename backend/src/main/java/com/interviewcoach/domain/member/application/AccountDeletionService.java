@@ -18,7 +18,8 @@ import java.util.List;
 /**
  * 회원 탈퇴: 그 회원의 개인정보와 학습 기록을 모두 지운다 (개인정보 파기).
  *
- * <p>지우는 것: 회원 정보, 답변 기록, AI 첨삭, 면접 세션, 복습 일정, 학습 계획, 회사 분석(공고·경험 글 포함).
+ * <p>지우는 것: 회원 정보, 답변 기록, AI 첨삭, 면접 세션, 복습 일정, 학습 계획, 회사 분석(공고·경험 글 포함),
+ * 임원 면접(내 배경, 질문, 답변, 평가, 종합 평가).
  * <p>남기는 것: AI 사용 장부의 토큰 수·비용만 회원 표시를 지운 익명 기록으로 남긴다.
  * 서비스 전체 하루 AI 예산 계산에 필요하고, 그 안에는 개인을 알아볼 정보가 없다.
  *
@@ -37,6 +38,9 @@ public class AccountDeletionService {
             "delete from interview_session where member_id = :memberId",
             "delete from question_progress where member_id = :memberId",
             "delete from study_plan where member_id = :memberId",
+            "delete from executive_answer where turn_id in (select t.id from executive_turn t join executive_interview i on t.interview_id = i.id where i.member_id = :memberId)",
+            "delete from executive_turn where interview_id in (select id from executive_interview where member_id = :memberId)",
+            "delete from executive_interview where member_id = :memberId",
             "delete from company_research where member_id = :memberId");
 
     private final MemberRepository memberRepository;
