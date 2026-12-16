@@ -43,6 +43,7 @@ export function DashboardPage() {
         <Link className={`button ${inProgressSession ? '' : 'primary'}`} to="/interview/new">새 모의 면접 시작</Link>
         <Link className="button" to="/report">내 약점 보기</Link>
         <Link className="button" to="/company">지원 회사 분석</Link>
+        <Link className="button" to="/wrong-answers">오답 노트</Link>
       </section>
 
       <section className="card">

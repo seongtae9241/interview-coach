@@ -32,7 +32,7 @@ import java.util.stream.Collectors;
  *   <li>그래도 모자라면 복습 시기가 남은 질문 중 점수가 낮은 것</li>
  * </ol>
  * 고른 뒤 순서를 섞어 실제 면접처럼 분야가 섞여 나오게 한다.
- * 기초만 고르면(basicOnly) 난이도 1 질문 안에서만 위 순서로 고른다.
+ * 기초만 고르면(basicOnly) 난이도 1 질문 안에서만, 오답만 고르면(onlyQuestionIds) 그 질문들 안에서만 위 순서로 고른다.
  * 각 질문의 답변 방식은 학습 단계(QuestionProgress.currentMode)를 따른다 — 처음 보는 질문은 객관식.
  */
 @Component
@@ -49,8 +49,17 @@ public class QuestionPicker {
 
     public List<PlannedQuestion> pickQuestions(Long memberId, List<QuestionCategory> categories, int questionCount,
                                                boolean basicOnly, LocalDateTime now) {
+        return pickQuestions(memberId, categories, questionCount, basicOnly, null, now);
+    }
+
+    /**
+     * @param onlyQuestionIds null 이 아니면 이 질문들 안에서만 고른다 (오답 다시 풀기)
+     */
+    public List<PlannedQuestion> pickQuestions(Long memberId, List<QuestionCategory> categories, int questionCount,
+                                               boolean basicOnly, Set<Long> onlyQuestionIds, LocalDateTime now) {
         List<Question> candidateQuestions = questionRepository.findAllByCategoryInOrderByCodeAsc(categories).stream()
                 .filter(question -> !basicOnly || question.getDifficulty() == BASIC_DIFFICULTY)
+                .filter(question -> onlyQuestionIds == null || onlyQuestionIds.contains(question.getId()))
                 .toList();
         Map<Long, QuestionProgress> progressByQuestionId = questionProgressRepository.findAllWithQuestion(memberId, categories).stream()
                 .collect(Collectors.toMap(progress -> progress.getQuestion().getId(), Function.identity()));

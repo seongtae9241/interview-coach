@@ -10,6 +10,7 @@ import { InterviewRoomPage } from './pages/InterviewRoomPage'
 import { InterviewSetupPage } from './pages/InterviewSetupPage'
 import { LoginPage } from './pages/LoginPage'
 import { QuestionBankPage } from './pages/QuestionBankPage'
+import { WrongAnswerNotePage } from './pages/WrongAnswerNotePage'
 import { ReportPage } from './pages/ReportPage'
 import { SessionSummaryPage } from './pages/SessionSummaryPage'
 
@@ -34,6 +35,7 @@ export default function App() {
             <Route path="/history" element={<HistoryPage />} />
             <Route path="/history/:answerRecordId" element={<AnswerDetailPage />} />
             <Route path="/report" element={<ReportPage />} />
+            <Route path="/wrong-answers" element={<WrongAnswerNotePage />} />
             <Route path="/questions" element={<QuestionBankPage />} />
             <Route path="/company" element={<CompanyResearchPage />} />
             <Route path="/company/:researchId" element={<CompanyResearchPage />} />

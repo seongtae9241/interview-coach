@@ -223,3 +223,28 @@ export interface CompanyResearchListItem {
   status: CompanyResearchStatus
   createdAt: string
 }
+
+/** 오답 노트 한 줄 (질문 하나) */
+export interface WrongAnswerItem {
+  questionId: number
+  code: string
+  category: string
+  categoryDisplayName: string
+  topic: string
+  interviewerQuestion: string
+  difficulty: number
+  wrongCount: number
+  lastWrongAnswerId: number
+  lastWrongMode: 'MULTIPLE_CHOICE' | 'SUBJECTIVE'
+  lastWrongPreview: string
+  lastWrongScore: number | null
+  lastWrongAt: string
+  resolved: boolean
+  latestAnsweredAt: string
+}
+
+export interface WrongAnswerNote {
+  totalWrongQuestionCount: number
+  unresolvedCount: number
+  items: WrongAnswerItem[]
+}

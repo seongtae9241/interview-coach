@@ -32,6 +32,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
@@ -51,6 +52,7 @@ public class InterviewSessionService {
     private final QuestionProgressRepository questionProgressRepository;
     private final AnswerRecordRepository answerRecordRepository;
     private final QuestionPicker questionPicker;
+    private final WrongAnswerNoteService wrongAnswerNoteService;
     private final KeywordAnswerGrader keywordAnswerGrader;
     private final Clock applicationClock;
 
@@ -61,10 +63,18 @@ public class InterviewSessionService {
                 : startRequest.categories();
         LocalDateTime now = LocalDateTime.now(applicationClock);
 
-        List<InterviewSession.PlannedQuestion> plannedQuestions =
-                questionPicker.pickQuestions(memberId, selectedCategories, startRequest.questionCount(), startRequest.isBasicOnly(), now);
+        Set<Long> wrongQuestionIds = null;
+        if (startRequest.isWrongOnly()) {
+            wrongQuestionIds = wrongAnswerNoteService.findUnresolvedWrongQuestionIds(memberId);
+            if (wrongQuestionIds.isEmpty()) {
+                throw new BusinessException(ErrorCode.NO_WRONG_ANSWERS);
+            }
+        }
+
+        List<InterviewSession.PlannedQuestion> plannedQuestions = questionPicker.pickQuestions(memberId, selectedCategories,
+                startRequest.questionCount(), startRequest.isBasicOnly(), wrongQuestionIds, now);
         if (plannedQuestions.isEmpty()) {
-            throw new BusinessException(ErrorCode.NO_QUESTIONS_AVAILABLE);
+            throw new BusinessException(startRequest.isWrongOnly() ? ErrorCode.NO_WRONG_ANSWERS : ErrorCode.NO_QUESTIONS_AVAILABLE);
         }
         InterviewSession openedSession = interviewSessionRepository.save(InterviewSession.open(memberId, selectedCategories, plannedQuestions, now));
         return toSessionResponse(openedSession);

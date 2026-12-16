@@ -25,6 +25,7 @@ public enum ErrorCode {
     ALREADY_ANSWERED(HttpStatus.CONFLICT, "이미 답변한 질문입니다."),
     ANSWER_MODE_MISMATCH(HttpStatus.BAD_REQUEST, "이 질문은 다른 방식(객관식/주관식)으로 답해야 합니다."),
     NO_QUESTIONS_AVAILABLE(HttpStatus.BAD_REQUEST, "선택한 분야에 출제할 질문이 없습니다."),
+    NO_WRONG_ANSWERS(HttpStatus.BAD_REQUEST, "다시 풀 오답이 없습니다. 모의 면접에서 틀린 문제가 생기면 여기에 모입니다."),
     ANSWER_NOT_FOUND(HttpStatus.NOT_FOUND, "답변 기록을 찾을 수 없습니다."),
 
     TOO_MANY_REQUESTS(HttpStatus.TOO_MANY_REQUESTS, "요청이 너무 잦습니다. 잠시 후 다시 시도해 주세요."),

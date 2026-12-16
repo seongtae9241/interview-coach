@@ -49,6 +49,7 @@ export function SessionSummaryPage() {
       <div className="action-row">
         <Link className="button primary" to="/interview/new">한 번 더</Link>
         <Link className="button" to="/report">약점 분석 보기</Link>
+        <Link className="button" to="/wrong-answers">오답 노트</Link>
       </div>
     </>
   )

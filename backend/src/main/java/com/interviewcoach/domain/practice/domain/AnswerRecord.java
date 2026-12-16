@@ -122,6 +122,21 @@ public class AnswerRecord {
         return answerMode == AnswerMode.SUBJECTIVE;
     }
 
+    /** 주관식에서 이 점수 미만이면 오답 노트에 올린다 (약점 리포트의 '아쉬운 답변' 기준과 같다) */
+    public static final int WRONG_SUBJECTIVE_SCORE_THRESHOLD = 60;
+
+    /**
+     * 오답인지: 객관식은 틀렸을 때, 주관식은 대표 점수가 60점 미만일 때.
+     * 아직 채점 점수가 없는 주관식은 오답으로 보지 않는다.
+     */
+    public boolean isWrong() {
+        if (!isSubjective()) {
+            return Boolean.FALSE.equals(correct);
+        }
+        Integer effectiveScore = getEffectiveScore();
+        return effectiveScore != null && effectiveScore < WRONG_SUBJECTIVE_SCORE_THRESHOLD;
+    }
+
     /** 리포트용 대표 점수: AI 점수가 있으면 AI, 없으면 키워드 점수 */
     public Integer getEffectiveScore() {
         return aiScore != null ? aiScore : keywordScore;

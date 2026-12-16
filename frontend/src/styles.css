@@ -123,11 +123,11 @@ label input { margin-top: 0.25rem; color: var(--text); }
 @media (max-width: 759px) {
   .main-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; flex: none;
-    display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 0;
     background: var(--navy); padding: 0.3rem 0.25rem calc(0.3rem + env(safe-area-inset-bottom));
     box-shadow: 0 -2px 8px rgba(0,0,0,0.12);
   }
-  .main-nav a { text-align: center; font-size: 0.72rem; padding: 0.45rem 0.05rem; letter-spacing: -0.02em; }
+  .main-nav a { text-align: center; font-size: 0.68rem; padding: 0.45rem 0.05rem; letter-spacing: -0.02em; }
   .top-bar { justify-content: space-between; }
   .page { padding-bottom: 5rem; }
   .sticky-actions { bottom: 3.4rem; }
