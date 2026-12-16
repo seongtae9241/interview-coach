@@ -964,19 +964,19 @@
         "correct": true
       },
       {
-        "text": "JPA를 사용하면 SQL을 전혀 몰라도 되며, 실행 계획 분석과 인덱스 설계 같은 성능 튜닝도 하이버네이트가 실행 중에 알아서 최적화해 준다",
+        "text": "MyBatis는 SQL을 직접 쓰는 SQL Mapper라 복잡한 쿼리 제어가 쉽고, JPA는 ORM이라 CRUD가 자동화되며 생성 SQL은 하이버네이트가 실행 계획을 보고 튜닝해 주어 SQL 이해 부담이 적다",
         "correct": false
       },
       {
-        "text": "MyBatis도 영속성 컨텍스트와 변경 감지를 제공하므로 매퍼로 조회한 객체의 필드만 바꾸면 트랜잭션 커밋 시 UPDATE가 자동으로 실행되어, 두 기술의 차이는 SQL을 XML에 쓰는지 여부뿐이다",
+        "text": "MyBatis도 세션 단위 1차 캐시로 JPA처럼 변경 감지와 쓰기 지연을 제공하고, 두 기술의 차이는 SQL을 XML에 직접 쓰는지와 CRUD 자동 생성 여부이며 복잡한 쿼리는 MyBatis가 편하다",
         "correct": false
       },
       {
-        "text": "JPA는 네이티브 쿼리를 지원하지 않으므로 Oracle 힌트나 계층형 쿼리처럼 DB 고유 기능이 필요하면, 프로젝트 전체를 반드시 MyBatis로 전환해야 한다",
+        "text": "JPA는 ORM이라 CRUD가 자동화되지만 Oracle 힌트나 계층형 쿼리 같은 DB 고유 SQL은 실행할 수 없어서, 그런 조회가 하나라도 있으면 MyBatis가 맞고 MyBatis는 SQL 제어가 쉽다",
         "correct": false
       }
     ],
-    "choiceExplanation": "JPA도 결국 SQL을 생성하므로 N+1, 불필요한 조인 등을 이해하려면 SQL 지식이 필수입니다. 변경 감지와 영속성 컨텍스트는 JPA(ORM)의 기능이고 MyBatis에는 없습니다. JPA는 nativeQuery로 DB 고유 SQL을 실행할 수 있고, 한 프로젝트에서 JPA와 MyBatis·JdbcTemplate을 함께 쓰기도 합니다.",
+    "choiceExplanation": "MyBatis는 SQL을 직접 쓰고 결과를 객체에 매핑하는 SQL Mapper라 실행 SQL이 그대로 보이고 복잡한 쿼리 제어가 쉽습니다. JPA는 ORM이라 CRUD가 자동화되지만, 하이버네이트는 실행 계획을 보고 SQL을 튜닝하지 않으므로 N+1이나 불필요한 조인을 잡으려면 생성 SQL을 이해해야 합니다. MyBatis의 세션 캐시는 같은 조회를 재사용할 뿐이고, 변경 감지와 쓰기 지연은 영속성 컨텍스트를 가진 JPA의 기능입니다. JPA도 nativeQuery로 DB 고유 SQL을 실행할 수 있고, 한 프로젝트에서 JPA와 MyBatis·JdbcTemplate을 함께 쓰기도 합니다.",
     "modelAnswer": "MyBatis는 개발자가 XML이나 애너테이션에 SQL을 직접 쓰고 결과를 객체에 매핑해 주는 SQL Mapper라서, 실행되는 SQL이 눈에 보이고 Oracle의 힌트나 계층형 쿼리 같은 DB 고유 기능, 복잡한 통계 쿼리를 다루기 편했습니다. 대신 단순 CRUD도 SQL을 매번 작성해야 하고, 테이블에 컬럼이 추가되면 관련 SQL과 매핑을 일일이 고쳐야 했습니다. JPA는 객체와 테이블을 매핑하는 ORM이라 기본 CRUD가 자동화되고, 변경 감지 덕분에 객체 상태만 바꾸면 되어 도메인 로직에 집중할 수 있었습니다. 다만 SQL이 자동 생성되다 보니 N+1이나 불필요한 조인을 모르고 지나치기 쉬워서, 쿼리 로그를 항상 확인하는 습관이 필요했습니다. 그래서 저는 일반적인 도메인 로직은 JPA로, 복잡한 조회나 대량 처리는 QueryDSL, 네이티브 쿼리나 MyBatis·JdbcTemplate을 병행하는 게 현실적이라고 생각합니다.",
     "keywordGroups": [
       [
@@ -1200,19 +1200,19 @@
         "correct": true
       },
       {
-        "text": "JPA는 하이버네이트를 만든 회사가 판매하는 상용 라이브러리 이름이고, 하이버네이트는 JPA가 구현해야 하는 인터페이스 명세라서, 둘은 이름만 다를 뿐 사실상 같은 제품이며 ORM은 이 둘을 묶어 부르는 말이다",
+        "text": "ORM은 객체와 테이블을 매핑해 SQL을 만들어 주는 기술이고, 하이버네이트가 표준 명세, JPA는 그 구현체 중 하나, Spring Data JPA는 그 위의 리포지토리 추상화이며 생산성은 높지만 SQL 이해가 필요하다",
         "correct": false
       },
       {
-        "text": "ORM을 쓰면 SQL을 몰라도 되며, 하이버네이트가 생성하는 SQL은 어떤 복잡한 통계 쿼리라도 사람이 직접 작성한 SQL보다 항상 빠르게 실행된다",
+        "text": "ORM은 객체와 테이블을 매핑하는 기술이고, JPA는 표준 명세, 하이버네이트는 구현체이며, Spring Data JPA는 EntityManager를 거치지 않고 JDBC로 직접 SQL을 실행해 생산성과 성능을 함께 높인다",
         "correct": false
       },
       {
-        "text": "Spring Data JPA는 JPA와 무관한 별도 ORM 구현체라서, 하이버네이트나 EntityManager 없이 리포지토리 인터페이스만으로 단독으로 SQL을 만들어 실행한다",
+        "text": "ORM은 객체로 DB를 다루는 기술이고 JPA는 명세, 하이버네이트는 구현체, Spring Data JPA는 리포지토리 추상화이며, 방언이 생성 SQL을 DB에 맞게 최적화해 복잡한 통계 쿼리도 직접 쓴 SQL만큼 효율적이다",
         "correct": false
       }
     ],
-    "choiceExplanation": "JPA가 표준 명세이고 하이버네이트가 대표 구현체입니다. ORM이 만드는 SQL이 항상 최적은 아니어서 복잡한 조회는 직접 쿼리를 작성하거나 튜닝이 필요합니다. Spring Data JPA는 내부적으로 JPA의 EntityManager를 사용하며, 실제 SQL 생성은 하이버네이트 같은 구현체가 담당합니다.",
+    "choiceExplanation": "JPA는 자바 ORM 표준 명세이고 하이버네이트가 그 대표 구현체입니다. Spring Data JPA는 JpaRepository 같은 리포지토리 추상화를 제공하는 스프링 모듈로, 내부에서 JPA의 EntityManager를 사용하고 실제 SQL 생성은 하이버네이트 같은 구현체가 맡습니다. DB 방언은 DB별 문법 차이를 맞춰 줄 뿐 쿼리를 최적화하지 않으므로, 복잡한 통계나 대량 처리 쿼리는 직접 작성하거나 튜닝해야 하고 그래서 SQL 이해가 필요합니다.",
     "modelAnswer": "ORM은 객체와 관계형 DB 테이블 사이의 구조 차이를 매핑해서, 개발자가 객체를 다루면 그에 맞는 SQL을 대신 만들어 주는 기술입니다. JPA는 자바 진영의 ORM 표준 명세로 인터페이스와 규칙의 모음이고, 하이버네이트는 그 명세를 실제로 구현한 대표 구현체이며, Spring Data JPA는 그 위에서 JpaRepository 인터페이스만 선언하면 기본 CRUD와 메서드 이름 기반 쿼리를 만들어 주는 스프링 모듈입니다. 장점은 반복적인 SQL과 매핑 코드가 줄어 생산성과 유지보수성이 좋아지고 비즈니스 로직에 집중할 수 있으며, 변경 감지나 지연 로딩 같은 기능으로 객체지향적으로 설계할 수 있으며, DB 방언만 바꾸면 특정 DB에 덜 종속된다는 점입니다. 단점은 내부 동작을 모르면 N+1 같은 예상치 못한 쿼리가 나가고, 복잡한 통계나 대량 처리 쿼리는 표현이 어렵거나 비효율적일 수 있다는 점이라, 저는 그런 부분은 QueryDSL이나 네이티브 쿼리로 보완하고 실행되는 SQL을 항상 확인합니다.",
     "keywordGroups": [
       [
@@ -1378,19 +1378,19 @@
         "correct": true
       },
       {
-        "text": "엔티티는 Serializable을 구현하지 않아서 Jackson이 JSON으로 변환하는 것 자체가 불가능하기 때문에, 엔티티를 반환하면 항상 500 에러가 난다",
+        "text": "엔티티가 Serializable을 구현해야 Jackson이 JSON으로 바꾸는데 대부분 빠져 있고, 양방향 관계도 무한 순환해서다",
         "correct": false
       },
       {
-        "text": "엔티티를 그대로 반환해도 큰 문제는 없고, 노출하면 안 되는 필드에만 @JsonIgnore를 붙이는 것이 클래스 수를 줄이고 API마다 응답을 맞추기도 쉬워서 DTO보다 권장되는 방식이다",
+        "text": "기본 설정에서 OSIV를 끄면 지연 로딩 필드가 null로 직렬화되어 프록시 문제는 사라지지만, 양방향 순환과 민감 필드 노출, 스펙 결합 문제가 남아서다",
         "correct": false
       },
       {
-        "text": "엔티티를 반환하면 응답이 나가는 순간 영속성 컨텍스트가 해당 엔티티를 삭제 상태로 바꾸기 때문에, 트랜잭션 커밋 시점에 DB에서 데이터가 지워진다",
+        "text": "양방향 관계는 무한 순환하고 민감 필드가 노출될 수 있으며, 엔티티의 기본 생성자가 protected라 Jackson이 응답 JSON을 만들 수 없어서다",
         "correct": false
       }
     ],
-    "choiceExplanation": "Jackson의 JSON 직렬화는 Serializable과 무관합니다. @JsonIgnore는 화면 요구사항이 엔티티에 침투하게 만들고 API마다 다른 응답을 만들기 어려워 임시방편에 가깝습니다. 응답을 반환해도 엔티티가 삭제되지는 않습니다.",
+    "choiceExplanation": "엔티티를 그대로 반환하면 양방향 관계에서 직렬화가 무한 순환하고, 지연 로딩 프록시 때문에 직렬화 오류나 추가 쿼리가 생기며, 엔티티 변경이 곧 API 스펙 변경이 되고 민감 필드가 노출될 수 있습니다. Jackson의 JSON 직렬화는 Serializable과 무관하고 getter나 필드로 값을 읽으므로 기본 생성자의 접근 제어자와도 무관합니다(생성자는 역직렬화 때 필요합니다). OSIV를 끄면 직렬화 시점에 영속성 컨텍스트가 닫혀 있어 지연 로딩 필드가 null이 되는 것이 아니라 LazyInitializationException 같은 오류가 납니다.",
     "modelAnswer": "크게 네 가지 문제가 있습니다. 먼저 Member와 Order처럼 양방향 연관관계가 있으면 Jackson이 서로를 계속 따라가며 직렬화해서 무한 순환으로 StackOverflowError가 납니다. 둘째, 지연 로딩 필드는 하이버네이트 프록시라서 직렬화할 때 오류가 나거나, OSIV가 켜져 있으면 직렬화 도중에 연관 엔티티를 하나씩 조회하면서 의도치 않은 추가 쿼리가 쏟아집니다. 셋째, 엔티티 필드 이름을 바꾸거나 컬럼을 추가하는 순간 API 응답 스펙이 같이 바뀌어 클라이언트가 깨지고, 비밀번호 해시나 내부 상태값 같은 노출되면 안 되는 필드도 그대로 나갈 수 있습니다. 그래서 저는 API마다 응답 DTO를 record로 만들고 서비스 계층의 트랜잭션 안에서 필요한 필드만 담아 반환해서, 엔티티는 도메인 모델로만 쓰고 API 스펙과 분리했습니다.",
     "keywordGroups": [
       [
@@ -1492,19 +1492,19 @@
         "correct": true
       },
       {
-        "text": "Spring Data JPA의 메서드 이름 쿼리로 가능한 모든 조건 조합에 대한 메서드를 미리 만들어 두는 것이 가장 명확하고, 조건이 늘어나도 유지보수하기 좋다",
+        "text": "JPQL 문자열을 이어 붙이면 오류가 나기 쉬워서, QueryDSL로 BooleanExpression을 조합하되 where에 null을 넘기면 NPE가 나니 조건마다 if로 감싼다",
         "correct": false
       },
       {
-        "text": "QueryDSL은 SQL을 실행하지 않고 DB에서 전체 데이터를 한 번 가져온 뒤 메모리에서 조건별로 필터링하는 라이브러리라, 검색 조건이 아무리 복잡해도 DB 부하가 늘지 않는다",
+        "text": "메서드 이름 쿼리로 조건 조합마다 메서드를 만들어 두면 Q타입 생성 없이도 컴파일 시점에 오류를 잡고, 조건이 늘면 메서드만 추가하면 되어 가장 명확하다",
         "correct": false
       },
       {
-        "text": "JPQL 문자열에 조건을 + 로 이어 붙여도 컴파일러가 JPQL 문법 오류를 미리 잡아 주므로, QueryDSL과 비교해 안전성 차이는 없고 의존성만 늘어난다",
+        "text": "JPQL 문자열을 + 로 이어 붙여도 애플리케이션 컴파일 시점에 문법 오류가 잡히므로, QueryDSL은 Q타입으로 코드를 짧게 만드는 용도로 쓰고 동적 조건은 문자열로 조합한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "메서드 이름 쿼리로 조건 조합을 모두 만들면 메서드 수가 폭발합니다. QueryDSL은 JPQL을 생성해 DB에서 실행하는 쿼리 빌더입니다. JPQL 문자열은 실행 시점에야 문법 오류가 드러나지만, QueryDSL은 Q타입 덕분에 컴파일 시점에 필드 오타 등을 잡을 수 있습니다.",
+    "choiceExplanation": "이어 붙인 JPQL 문자열은 자바 컴파일러가 내용을 검사하지 않아 공백, and 위치, 필드 오타가 실행 시점에야 드러납니다. QueryDSL은 엔티티로 생성한 Q타입으로 쿼리를 자바 코드로 쓰므로 필드 오타를 컴파일 시점에 잡습니다. where에 null인 조건을 넘기면 NPE가 나지 않고 그 조건이 무시되므로, 값이 null이면 null을 반환하는 BooleanExpression 메서드를 조합하면 됩니다. 메서드 이름 쿼리로 조건 조합을 모두 만들면 조건이 n개일 때 조합 수가 2^n까지 늘어 유지보수가 어렵습니다.",
     "modelAnswer": "조건이 선택적으로 들어오는 검색은 JPQL 문자열을 if문으로 이어 붙이면 공백이나 and 위치 실수로 런타임 오류가 나기 쉽고 읽기도 어려워서 QueryDSL을 씁니다. QueryDSL은 엔티티를 기반으로 생성된 Q타입 클래스를 이용해 쿼리를 자바 코드로 작성하는 빌더라서, 필드 이름이 틀리면 컴파일 시점에 바로 잡히고 IDE 자동 완성도 됩니다. 동적 조건은 nameEq(name), statusEq(status)처럼 값이 null이면 null을 반환하는 BooleanExpression 메서드로 만들어 where에 넘기면 null인 조건은 자동으로 빠지고, 이 메서드들을 다른 쿼리에서도 재사용할 수 있습니다. 실무에서는 단순 CRUD는 Spring Data JPA로, 동적 검색과 DTO 조회는 QueryDSL로, 정말 복잡한 통계는 네이티브 쿼리로 나눠 쓰는 편이고, 원래 QueryDSL 프로젝트의 유지보수가 뜸해져서 최근에는 커뮤니티 포크 버전을 쓰는 팀도 있다는 점은 도입할 때 확인합니다.",
     "keywordGroups": [
       [
@@ -1550,19 +1550,19 @@
         "correct": true
       },
       {
-        "text": "JPA는 객체 상속 관계를 테이블에 매핑할 수 없어서 반드시 하위 타입마다 독립된 엔티티와 테이블을 따로 만들고, 공통 필드는 각 엔티티에 복사해 둬야 한다",
+        "text": "SINGLE_TABLE은 조인이 없어 빠르고 자식 컬럼에 NOT NULL도 걸 수 있으며, JOINED는 정규화되지만 조인이 늘고, TABLE_PER_CLASS는 UNION 탓에 잘 안 쓰고, @MappedSuperclass는 매핑 정보만 물려준다",
         "correct": false
       },
       {
-        "text": "@MappedSuperclass를 붙인 부모 클래스도 엔티티라서 자기 테이블이 따로 생기고, em.find나 JPQL로 부모 타입을 직접 조회하면 모든 하위 타입을 한 번에 가져올 수 있어서 JOINED 전략과 사실상 같은 방식으로 동작한다",
+        "text": "SINGLE_TABLE은 조인이 없어 빠르지만 자식 컬럼이 nullable이 되고, JOINED는 DTYPE 같은 구분 컬럼을 지정하지 않으면 하위 타입을 판별할 수 없어 매핑이 실패하며, @MappedSuperclass는 매핑 정보만 물려준다",
         "correct": false
       },
       {
-        "text": "TABLE_PER_CLASS 전략은 하위 타입마다 테이블이 따로 있어 부모 타입으로 조회할 때 조인도 UNION도 필요 없어 가장 효율적이므로, 실무에서 가장 권장되는 전략이다",
+        "text": "SINGLE_TABLE은 자식 컬럼이 nullable이 되고 JOINED는 조인이 늘며 TABLE_PER_CLASS는 UNION이 생기고, @MappedSuperclass를 붙인 부모도 테이블이 생겨 부모 타입으로 조회하면 JOINED처럼 하위 타입을 함께 가져온다",
         "correct": false
       }
     ],
-    "choiceExplanation": "JPA는 @Inheritance로 세 가지 상속 전략을 지원합니다. @MappedSuperclass는 엔티티가 아니므로 테이블이 생기지 않고 부모 타입으로 조회할 수 없습니다. TABLE_PER_CLASS는 부모 타입으로 조회하면 모든 자식 테이블을 UNION해야 해서 비효율적입니다.",
+    "choiceExplanation": "JPA는 @Inheritance로 세 가지 상속 전략을 지원합니다. SINGLE_TABLE은 모든 하위 타입 컬럼을 한 테이블에 두므로 다른 하위 타입 행에서는 그 컬럼이 비어 있어, 자식 전용 컬럼에 NOT NULL을 걸 수 없습니다. JOINED는 부모 테이블과 자식 테이블을 조인해 하위 타입을 판별할 수 있어 구분 컬럼이 없어도 동작합니다(하이버네이트 기준, 실무에서는 대개 붙입니다). @MappedSuperclass는 엔티티가 아니어서 자기 테이블이 생기지 않고, 부모 타입으로 조회할 수도 없습니다.",
     "modelAnswer": "JPA는 @Inheritance로 세 가지 전략을 제공합니다. 단일 테이블 전략은 모든 하위 타입 컬럼을 한 테이블에 넣고 DTYPE 같은 구분 컬럼으로 타입을 나눠서 조인이 없어 조회가 단순하고 빠르지만, 자식 전용 컬럼은 모두 null을 허용해야 하고 테이블이 커집니다. 조인 전략은 공통 속성은 부모 테이블에, 개별 속성은 자식 테이블에 두고 자식 PK가 부모 PK를 FK로 참조하는 정규화된 구조라 제약 조건을 제대로 걸 수 있지만, 조회할 때 조인이 생기고 저장할 때 insert가 두 번 나갑니다. 구현 클래스마다 테이블 전략은 부모 타입으로 조회하면 UNION이 필요해서 거의 쓰지 않고, 저는 하위 타입이 적고 컬럼 차이가 작으면 단일 테이블, 데이터 무결성이 중요하고 타입별 컬럼이 많으면 조인 전략을 고릅니다. @MappedSuperclass는 이와 별개로 엔티티가 아니라 생성일, 수정일 같은 공통 매핑 필드만 자식 엔티티 테이블에 물려주는 용도라서 부모 타입으로 조회할 수 없습니다.",
     "keywordGroups": [
       [
@@ -1607,19 +1607,19 @@
         "correct": true
       },
       {
-        "text": "관계형 DB는 다대다 관계를 테이블 두 개만으로 직접 표현할 수 있으므로, 중간에 연결 엔티티를 두는 것은 불필요한 중복이고 조인만 늘린다",
+        "text": "@ManyToMany도 @JoinTable에 신청일 같은 컬럼을 선언하면 양쪽 엔티티 필드로 매핑할 수 있지만, 쿼리 예측이 어려워서 연결 엔티티를 만들어 @OneToMany·@ManyToOne으로 푼다",
         "correct": false
       },
       {
-        "text": "@ManyToMany는 조인이 한 번 줄어 성능이 가장 좋기 때문에, 연결 테이블에 추가 컬럼이 필요 없는 경우라면 연결 엔티티를 만드는 것보다 항상 낫다",
+        "text": "@ManyToMany는 연결 테이블 없이 한쪽 테이블의 FK로 다대다를 표현해 추가 컬럼을 둘 곳이 없고, 그래서 연결 엔티티를 만들어 @OneToMany·@ManyToOne으로 푼다",
         "correct": false
       },
       {
-        "text": "@ManyToMany를 쓰면 JPA가 연결 테이블에 원하는 추가 컬럼을 양쪽 엔티티의 필드로 자동 매핑해 주므로, 수강 신청일 같은 값도 연결 엔티티 없이 그대로 다룰 수 있어 오히려 권장된다",
+        "text": "List로 매핑한 @ManyToMany에서 한 건을 빼면 해당 연결 행 하나만 DELETE되어 효율적이지만, 신청일 같은 컬럼을 추가할 수 없어서 연결 엔티티로 푼다",
         "correct": false
       }
     ],
-    "choiceExplanation": "관계형 DB는 다대다를 테이블 두 개로 표현할 수 없어 연결 테이블이 필요합니다. @ManyToMany가 만든 연결 테이블은 매핑된 엔티티가 없어 추가 컬럼을 매핑할 수 없습니다. 연결 엔티티로 풀면 연결 자체를 도메인 개념으로 다룰 수 있습니다.",
+    "choiceExplanation": "관계형 DB는 다대다를 두 테이블만으로 표현할 수 없어 연결 테이블이 필요하고, @ManyToMany도 연결 테이블을 만들지만 JPA가 숨겨서 관리합니다. @JoinTable은 두 FK 컬럼만 지정할 수 있고 연결 테이블에 매핑된 엔티티가 없어 신청일 같은 추가 컬럼을 필드로 매핑할 수 없습니다. 또 List(bag)로 매핑한 @ManyToMany 컬렉션에서 한 건을 빼면 하이버네이트가 연결 행을 모두 지우고 남은 행을 다시 INSERT하는 등 쿼리 예측이 어렵습니다. 그래서 연결 엔티티를 만들어 @OneToMany·@ManyToOne으로 풉니다.",
     "modelAnswer": "관계형 DB는 다대다를 두 테이블만으로 표현할 수 없어서 중간에 연결 테이블이 필요한데, @ManyToMany는 이 연결 테이블을 JPA가 숨겨서 관리하기 때문에 두 FK 말고는 컬럼을 추가할 수가 없습니다. 실무에서는 수강 신청일, 수강 상태, 성적처럼 관계 자체에 정보가 붙는 경우가 거의 대부분이라 결국 한계에 부딪히고, 숨겨진 테이블이라 연결만 따로 조회하거나 일부만 삭제하는 쿼리가 직관적이지 않으며 컬렉션을 수정할 때 연결 행을 전부 지우고 다시 넣는 쿼리가 나가기도 합니다. 그래서 저는 Enrollment처럼 연결 자체를 엔티티로 승격시켜 Student와 Enrollment는 일대다, Enrollment와 Course는 다대일로 풀고, 연결 엔티티에는 별도의 대리 키를 두는 편입니다. 이렇게 하면 수강 신청이라는 개념이 도메인에 드러나서 비즈니스 규칙을 넣을 자리도 생깁니다.",
     "keywordGroups": [
       [
@@ -1664,19 +1664,19 @@
         "correct": true
       },
       {
-        "text": "@OneToOne은 JPA 명세상 LAZY 옵션을 아예 지원하지 않기 때문에, fetch 속성에 LAZY를 지정해도 컴파일러가 경고 없이 무시하고 어느 쪽에서 조회하든 외래 키 위치와 상관없이 항상 즉시 로딩된다",
+        "text": "@OneToOne은 JPA 명세상 LAZY를 지원하지 않는 관계라서, fetch에 LAZY를 줘도 하이버네이트가 무시하고 FK를 가진 쪽에서 조회해도 즉시 로딩된다",
         "correct": false
       },
       {
-        "text": "외래 키를 가진 연관관계의 주인 쪽에서도 @OneToOne 지연 로딩은 절대 동작하지 않으므로, 일대일 관계는 무조건 fetch join으로만 조회해야 한다",
+        "text": "양방향이라 양쪽 프록시가 서로를 초기화하기 때문이며, 단방향으로 바꾸면 FK가 어느 테이블에 있든 회원을 조회할 때 상세 정보는 지연 로딩된다",
         "correct": false
       },
       {
-        "text": "양방향이 아니라 단방향으로 바꾸기만 하면 외래 키가 어느 테이블에 있든 상관없이 항상 지연 로딩이 되므로, 양방향 매핑 자체가 원인이다",
+        "text": "회원이 영속성 컨텍스트에 올라올 때 하이버네이트가 양방향 참조의 일관성을 맞추려고 반대편을 함께 조회하므로, mappedBy 쪽 LAZY가 무시된다",
         "correct": false
       }
     ],
-    "choiceExplanation": "명세상 @OneToOne에도 LAZY를 지정할 수 있지만 외래 키가 없는 쪽에서는 프록시 생성 여부를 결정할 수 없어 사실상 동작하지 않습니다. 외래 키를 가진 쪽은 FK 값의 null 여부로 판단할 수 있어 지연 로딩이 됩니다. 핵심은 방향이 아니라 조회하는 쪽 테이블에 외래 키가 있는지입니다.",
+    "choiceExplanation": "명세상 @OneToOne에도 LAZY를 지정할 수 있고, FK를 가진 쪽은 FK 값이 null인지로 프록시와 null 중 무엇을 넣을지 정할 수 있어 지연 로딩이 됩니다. 문제는 FK가 없는 mappedBy 쪽으로, 자기 테이블만 봐서는 연관 객체가 있는지 알 수 없어 대상 테이블을 조회하게 됩니다. 원인은 양방향 일관성이나 프록시끼리의 초기화가 아니라 조회하는 쪽 테이블에 FK가 있는지이므로, FK가 상세 정보 테이블에 있는 한 회원 쪽에서 단방향으로 바꿔도 해결되지 않습니다.",
     "modelAnswer": "프록시는 연관 객체가 있다는 전제에서 만들어지는데, 외래 키를 가진 쪽은 자기 테이블의 FK 값이 null인지만 보면 프록시를 넣을지 null을 넣을지 정할 수 있어서 지연 로딩이 됩니다. 반대로 mappedBy가 있는 쪽, 즉 이 예에서 회원 테이블에 FK가 없고 상세 정보 테이블이 회원 FK를 가지고 있다면, 회원만 조회해서는 상세 정보가 있는지 없는지 알 수 없습니다. 그래서 하이버네이트는 null과 프록시 중 무엇을 넣을지 결정하려고 결국 상세 정보 테이블을 조회하게 되고, LAZY를 줘도 즉시 로딩처럼 쿼리가 나갑니다. 해결은 주로 조회하는 쪽 테이블에 FK를 두도록 설계를 바꾸거나, 양방향을 끊고 필요할 때 상세 정보 리포지토리로 따로 조회하는 것이고, 바이트코드 향상 같은 하이버네이트 고급 설정도 있지만 복잡도가 커서 저는 설계 단계에서 FK 위치를 정하는 쪽을 택합니다.",
     "keywordGroups": [
       [
@@ -1950,19 +1950,19 @@
         "correct": true
       },
       {
-        "text": "@OneToMany 단방향은 외래키를 게시글 테이블에 두기 때문에, 댓글이 하나 늘어날 때마다 게시글 테이블에 외래키 컬럼이 계속 새로 추가되는 문제가 생긴다",
+        "text": "@OneToMany 단방향은 외래키를 게시글 테이블에 두므로, 댓글이 늘 때마다 게시글 행을 UPDATE해 외래키 목록을 갱신하는 SQL이 더 나간다",
         "correct": false
       },
       {
-        "text": "@OneToMany 단방향을 쓰면 댓글을 저장할 때 JPA가 외래키 값을 알아낼 수 없어서 항상 예외가 발생하므로, 애플리케이션이 시작조차 되지 않는다",
+        "text": "외래키는 댓글 테이블에 있어 INSERT와 UPDATE 수는 양방향과 같지만, 기본 페치가 EAGER라 게시글을 조회할 때 댓글 SELECT가 함께 나간다",
         "correct": false
       },
       {
-        "text": "@OneToMany 단방향은 기본 페치 전략이 EAGER라서 게시글을 조회할 때 항상 댓글까지 함께 조회되는 것만 문제이고, 저장 시 SQL은 양방향과 똑같다",
+        "text": "외래키는 댓글 테이블에 있는데 게시글이 관리해 외래키 UPDATE가 더 나가고, @JoinColumn이 없으면 게시글 테이블에 댓글 ID 컬럼이 생긴다",
         "correct": false
       }
     ],
-    "choiceExplanation": "외래키는 항상 다(N) 쪽인 댓글 테이블에 있습니다. 단방향 @OneToMany도 동작은 하지만 주인이 아닌 테이블의 외래키를 관리하느라 추가 UPDATE가 나갑니다. @OneToMany의 기본 페치 전략은 LAZY입니다.",
+    "choiceExplanation": "일대다에서 외래키는 다(N) 쪽인 댓글 테이블에 있습니다. @OneToMany 단방향은 게시글 엔티티가 댓글 테이블의 외래키를 관리하므로, 댓글 INSERT 뒤 외래키를 채우는 UPDATE가 댓글 수만큼 추가로 나가 저장 SQL이 양방향과 다릅니다. @OneToMany의 기본 페치 전략은 LAZY입니다. @JoinColumn을 빼먹으면 게시글 테이블에 컬럼이 생기는 것이 아니라 게시글과 댓글을 잇는 중간 조인 테이블이 생깁니다.",
     "modelAnswer": "일대다에서 외래키는 항상 다 쪽인 댓글 테이블에 있는데, @OneToMany 단방향은 연관관계를 게시글 엔티티가 관리하기 때문에 자기 테이블이 아닌 댓글 테이블의 외래키를 대신 관리해야 합니다. 그래서 게시글과 댓글을 저장하면 댓글 INSERT가 먼저 나가고, 그다음 컬렉션 기준으로 외래키를 채우는 UPDATE가 댓글 수만큼 추가로 나갑니다. 또 @JoinColumn을 빼먹으면 JPA가 기본으로 중간 조인 테이블을 만들어서 의도하지 않은 테이블과 쿼리가 생깁니다. 무엇보다 댓글 엔티티를 만졌는데 게시글 쪽 변경 때문에 UPDATE가 나가는 식이라 쿼리를 예측하기 어렵습니다. 그래서 저는 댓글 쪽에 @ManyToOne을 두는 다대일 단방향을 기본으로 하고, 게시글에서 댓글 목록을 탐색할 필요가 있을 때만 mappedBy로 양방향을 추가합니다.",
     "keywordGroups": [
       [
@@ -2002,19 +2002,19 @@
         "correct": true
       },
       {
-        "text": "하이버네이트는 어떤 필드가 바뀌었는지 알아낼 방법이 없어서 어쩔 수 없이 모든 컬럼을 보내는 것이고, @DynamicUpdate를 붙여야 그때부터 변경 감지가 가능해진다",
+        "text": "하이버네이트는 어떤 필드가 바뀌었는지 알 수 없어 모든 컬럼을 보내는 것이고, @DynamicUpdate를 붙여야 스냅샷 비교로 변경 감지가 가능해진다",
         "correct": false
       },
       {
-        "text": "모든 컬럼을 UPDATE하는 것은 성능상 아무 이점이 없는 하이버네이트의 오래된 버그라서, 모든 엔티티에 @DynamicUpdate를 기본으로 붙이는 것이 권장된다",
+        "text": "모든 컬럼을 넣은 UPDATE문을 재사용하면 SQL 생성 비용이 없어서이고, @DynamicUpdate를 쓰면 JDBC 배치 UPDATE 효율도 좋아진다",
         "correct": false
       },
       {
-        "text": "@DynamicUpdate를 붙이면 UPDATE 쿼리를 아예 실행하지 않고 메모리의 1차 캐시만 갱신하므로, DB에는 애플리케이션이 종료될 때 한 번에 반영된다",
+        "text": "모든 컬럼을 넣은 문장을 재사용해 SQL 생성 비용을 아끼기 때문이고, @DynamicUpdate는 변경을 모아 커밋 때 보내는 쓰기 지연에 쓴다",
         "correct": false
       }
     ],
-    "choiceExplanation": "하이버네이트는 스냅샷 비교로 어떤 필드가 바뀌었는지 알고 있지만, 기본적으로는 정적인 UPDATE문을 재사용하는 쪽을 택합니다. @DynamicUpdate는 매번 변경된 컬럼만으로 SQL을 새로 만드는 옵션이라 그만큼의 생성 비용이 있어 모든 엔티티의 기본값으로 권장되지는 않습니다.",
+    "choiceExplanation": "하이버네이트는 스냅샷 비교로 어떤 필드가 바뀌었는지 이미 알고 있지만, 기본적으로 모든 컬럼을 넣은 고정 UPDATE문을 엔티티별로 미리 만들어 재사용합니다. @DynamicUpdate는 매번 바뀐 컬럼만으로 SQL을 새로 만드는 옵션이라, 엔티티마다 바뀐 컬럼이 다르면 문장도 달라져 JDBC 배치로 묶기 어려워집니다. 쓰기 지연은 @DynamicUpdate와 무관하게 영속성 컨텍스트가 기본으로 하는 동작입니다. 컬럼이 많고 일부만 자주 바뀌거나 바뀐 컬럼만 보내야 할 때 측정 후 적용합니다.",
     "modelAnswer": "하이버네이트는 변경 감지로 어떤 필드가 바뀌었는지 알고 있지만, 기본적으로는 모든 컬럼을 넣은 고정된 UPDATE문을 엔티티별로 미리 만들어 두고 값만 바꿔 끼워 재사용합니다. 이렇게 하면 수정할 때마다 SQL을 새로 만들 필요가 없고, DB 입장에서도 항상 같은 문장이 들어오니 파싱된 실행 계획을 재사용하기 좋습니다. @DynamicUpdate를 붙이면 매번 바뀐 컬럼만으로 UPDATE문을 새로 만들기 때문에, 컬럼이 수십 개인데 일부만 자주 바뀌는 엔티티나, @Version 없이 바뀐 컬럼을 조건으로 쓰는 낙관적 락처럼 바뀐 컬럼만 보내야 하는 경우에 씁니다. 반대로 컬럼이 몇 개 안 되는 엔티티에서는 SQL 생성 비용만 늘어서 굳이 쓰지 않고, 필요하면 실제 쿼리와 성능을 측정한 뒤 적용합니다.",
     "keywordGroups": [
       [
@@ -2168,19 +2168,19 @@
         "correct": true
       },
       {
-        "text": "소프트 삭제를 설정하면 JPA가 모든 네이티브 쿼리와 JPQL 벌크 DELETE까지 자동으로 UPDATE로 바꿔 주므로, 삭제된 데이터가 노출될 위험은 전혀 없다",
+        "text": "엔티티에 @SQLDelete와 @SQLRestriction을 붙이면 네이티브 쿼리와 JPQL 벌크 DELETE에도 같은 규칙이 적용되니, 유니크 제약과 개인정보 파기를 챙긴다",
         "correct": false
       },
       {
-        "text": "소프트 삭제는 행을 지우지 않을 뿐 결과는 하드 삭제와 같으므로, 탈퇴한 회원의 개인정보도 삭제 표시만 해 두면 법적인 파기 의무를 다한 것이 된다",
+        "text": "@SQLDelete로 삭제를 UPDATE로 바꾸고 @SQLRestriction으로 거르되, 이 조건은 연관 컬렉션 지연 로딩에 적용되지 않으므로 컬렉션 조회에 조건을 직접 붙인다",
         "correct": false
       },
       {
-        "text": "소프트 삭제된 행은 DB가 유니크 제약 검사에서 자동으로 제외해 주기 때문에, 같은 이메일로 다시 가입해도 유니크 제약 위반은 절대 발생하지 않는다",
+        "text": "삭제 플래그를 UPDATE하는 방식으로 구현하고 조회에서 거르며, 삭제 표시한 행은 파기한 것으로 보아 보관 기한 뒤에도 그대로 두고 유니크 제약을 챙긴다",
         "correct": false
       }
     ],
-    "choiceExplanation": "@SQLDelete는 엔티티 삭제에만 적용되고 네이티브 쿼리나 벌크 DELETE는 그대로 실행되며, @SQLRestriction도 네이티브 SQL에는 적용되지 않습니다. 개인정보는 보관 기한이 지나면 실제로 파기해야 합니다. 삭제 표시만 한 행도 유니크 제약에 그대로 걸립니다.",
+    "choiceExplanation": "@SQLDelete는 엔티티 단위 삭제(remove)를 지정한 UPDATE로 바꾸고, 엔티티에 붙인 @SQLRestriction은 그 엔티티를 조회하거나 연관 컬렉션으로 불러올 때 조건을 붙입니다. 하지만 네이티브 쿼리와 JPQL 벌크 DELETE는 이 설정을 거치지 않아 실제로 지워지거나 삭제된 행이 조회될 수 있습니다. 삭제 표시만 한 행은 여전히 개인정보를 담고 있어 보관 기한이 지나면 실제로 파기하거나 익명화해야 합니다. 삭제된 행도 유니크 제약에 그대로 걸리므로 재가입 같은 경우를 따로 설계해야 합니다.",
     "modelAnswer": "소프트 삭제는 deleted나 deleted_at 컬럼을 두고 삭제를 UPDATE로 처리하는 방식이라, 실수로 지운 데이터를 복구하거나 이력을 추적해야 할 때 씁니다. JPA에서는 엔티티에 @SQLDelete로 delete 시 실행할 UPDATE문을 지정하고, 조회 시 삭제된 행을 거르도록 @SQLRestriction을 붙이는데, 하이버네이트 6.3부터 예전 @Where가 deprecated되어 @SQLRestriction으로 바뀌었고 6.4부터는 @SoftDelete도 생겼습니다. 주의할 점은 이 설정이 엔티티 단위 삭제와 엔티티 조회에만 적용되어서, 네이티브 쿼리나 JPQL 벌크 DELETE를 쓰면 실제로 지워지거나 삭제된 행이 조회될 수 있다는 것입니다. 또 삭제된 행도 유니크 제약에 그대로 걸려서 같은 이메일로 재가입이 막힐 수 있고, 탈퇴 회원의 개인정보는 보관 기한이 지나면 실제로 파기해야 해서, 저는 일정 기간이 지난 데이터를 배치로 하드 삭제하거나 익명화하는 방식을 같이 썼습니다.",
     "keywordGroups": [
       [
@@ -2281,19 +2281,19 @@
         "correct": true
       },
       {
-        "text": "1차 캐시는 애플리케이션 전체에서 공유되는 캐시라서, 한 사용자가 조회한 엔티티를 다른 사용자의 요청에서도 DB 조회 없이 그대로 재사용할 수 있다",
+        "text": "1차 캐시는 트랜잭션이 끝나도 같은 스레드의 다음 요청까지 유지되어 성능 효과가 크고, 2차 캐시는 애플리케이션 범위에서 공유되며 꺼낼 때 새 인스턴스를 만든다",
         "correct": false
       },
       {
-        "text": "2차 캐시는 엔티티 객체 자체를 그대로 공유하기 때문에, 여러 트랜잭션이 같은 인스턴스를 동시에 수정해도 별도 동기화 없이 항상 안전하게 반영된다",
+        "text": "1차 캐시는 트랜잭션 범위라 동일성과 변경 감지를 위한 것이고, 2차 캐시는 애플리케이션 범위에서 엔티티 인스턴스 자체를 공유해 여러 요청이 같은 객체를 쓴다",
         "correct": false
       },
       {
-        "text": "2차 캐시는 하이버네이트에 기본으로 켜져 있어서 별도 설정 없이도 모든 엔티티가 자동으로 캐시되고, 서버가 여러 대여도 캐시가 자동으로 동기화된다",
+        "text": "1차 캐시는 트랜잭션 범위라 성능 효과가 제한적이고, 2차 캐시는 하이버네이트에 기본으로 켜져 있어 @Cache 설정 없이도 엔티티 조회 결과가 공유된다",
         "correct": false
       }
     ],
-    "choiceExplanation": "1차 캐시는 요청이나 트랜잭션 단위의 영속성 컨텍스트에만 존재합니다. 2차 캐시는 엔티티를 분해한 데이터를 저장하고 꺼낼 때 새 인스턴스를 만들어 동시 수정 문제를 피합니다. 2차 캐시는 기본으로 꺼져 있어 캐시 제공자와 설정이 필요하고, 로컬 캐시라면 서버 간 정합성도 직접 고려해야 합니다.",
+    "choiceExplanation": "1차 캐시는 영속성 컨텍스트 안의 캐시라 보통 트랜잭션이 끝나면 함께 사라지고, 같은 스레드의 다음 요청으로 이어지지 않으므로 성능 효과는 제한적이며 동일성 보장과 변경 감지의 기반이라는 데 가치가 있습니다. 2차 캐시는 애플리케이션 범위에서 공유되지만 엔티티 객체 자체가 아니라 분해한 값을 저장하고 꺼낼 때 새 인스턴스를 만들어 동시 수정 문제를 피합니다. 하이버네이트의 2차 캐시는 기본으로 꺼져 있어 캐시 제공자와 @Cache 같은 설정이 필요합니다.",
     "modelAnswer": "1차 캐시는 영속성 컨텍스트 안에 있는 캐시라서 보통 트랜잭션 하나 동안만 유지되고, 같은 트랜잭션에서 같은 ID로 다시 조회할 때만 DB 조회를 줄여 줍니다. 그래서 요청 간에 공유되지 않아 성능 효과는 제한적이고, 실제 가치는 같은 엔티티의 동일성 보장과 변경 감지, 쓰기 지연의 기반이 된다는 데 있다고 생각합니다. 2차 캐시는 EntityManagerFactory 범위, 즉 애플리케이션 전체에서 공유되는 캐시로, 하이버네이트에서는 기본으로 꺼져 있어 JCache 같은 캐시 제공자와 @Cache 설정을 해야 쓸 수 있습니다. 2차 캐시는 엔티티 객체를 그대로 공유하지 않고 분해한 값을 저장해 두었다가 꺼낼 때 새 인스턴스를 만들어 주는데, 여러 트랜잭션이 같은 객체를 동시에 수정하는 문제를 막기 위해서입니다. 주의할 점은 서버가 여러 대면 로컬 캐시 간 정합성이 깨질 수 있고 벌크 연산이나 네이티브 쿼리로 바꾼 데이터는 캐시가 모를 수 있어서, 저는 거의 바뀌지 않는 코드성 데이터에만 고려하고 보통은 서비스 계층에서 Redis 캐시로 DTO를 캐싱합니다.",
     "keywordGroups": [
       [
@@ -2340,19 +2340,19 @@
         "correct": true
       },
       {
-        "text": "JPA처럼 엔티티를 분석해 SQL을 자동 생성하는 ORM이라, 매퍼 XML에는 SQL 없이 테이블 이름만 적어 두면 된다",
+        "text": "SQL을 직접 쓰는 SQL Mapper로, namespace가 인터페이스와 맞으면 SQL 태그는 선언 순서대로 메서드와 짝을 이룬다",
         "correct": false
       },
       {
-        "text": "매퍼 인터페이스를 직접 구현한 DAO 클래스를 반드시 만들어야 하고, XML은 그 구현 클래스의 설정 파일 역할만 한다",
+        "text": "SQL을 직접 쓰는 SQL Mapper로, 매퍼 인터페이스는 DAO 클래스가 구현하고 XML의 id는 그 구현 메서드와 짝을 이룬다",
         "correct": false
       },
       {
-        "text": "XML 파일 이름과 인터페이스 파일 이름만 같으면 연결되고, namespace나 SQL id는 아무 값이나 넣어도 상관없다",
+        "text": "엔티티를 분석해 SQL을 만드는 ORM으로, namespace는 인터페이스, id는 메서드와 짝을 이룬다",
         "correct": false
       }
     ],
-    "choiceExplanation": "MyBatis는 SQL을 개발자가 쓰고 파라미터 바인딩과 결과 매핑을 해 주는 SQL Mapper입니다. 매퍼 XML의 namespace를 인터페이스 전체 이름과, SQL 태그의 id를 메서드 이름과 맞추면 MyBatis가 런타임에 인터페이스 구현 프록시를 만들어 줍니다.",
+    "choiceExplanation": "MyBatis는 개발자가 SQL을 쓰고 파라미터 바인딩과 결과 매핑을 해 주는 SQL Mapper이며, JPA처럼 SQL을 생성하는 ORM이 아닙니다. 매퍼 XML의 namespace를 인터페이스 전체 이름과, SQL 태그의 id를 메서드 이름과 맞추면 MyBatis가 런타임에 인터페이스 구현 프록시를 만들어 주므로 DAO 구현 클래스를 직접 만들지 않습니다. 메서드와 SQL은 선언 순서가 아니라 namespace와 id의 이름으로 연결됩니다.",
     "modelAnswer": "MyBatis는 개발자가 SQL을 직접 작성하고, 파라미터 바인딩과 조회 결과를 자바 객체로 옮기는 일을 대신해 주는 SQL Mapper입니다. JDBC로 직접 하면 Connection, PreparedStatement, ResultSet 처리 코드가 반복되는데 이걸 줄여 줍니다. 보통 @Mapper를 붙인 인터페이스에 메서드를 선언하고, 매퍼 XML의 namespace를 인터페이스의 전체 경로로, select나 insert 태그의 id를 메서드 이름과 같게 맞추면 MyBatis가 구현 프록시를 만들어 해당 SQL을 실행해 줍니다. JPA 같은 ORM과 달리 SQL이 그대로 보이니까 복잡한 조회나 DB 고유 기능을 쓰기 편하지만, 단순 CRUD도 SQL을 직접 써야 합니다.",
     "keywordGroups": [
       [
@@ -2443,19 +2443,19 @@
         "correct": true
       },
       {
-        "text": "resultMap은 결과를 Map 타입으로만 돌려주는 옵션이라 DTO 객체로 받으려면 반드시 resultType을 써야 한다",
+        "text": "resultType은 이름이 같으면 자동 매핑하고, 언더스코어→카멜 변환 설정을 켜면 association 객체까지 채운다",
         "correct": false
       },
       {
-        "text": "resultType과 resultMap은 한 select 태그에 함께 써야 하며, 하나만 쓰면 MyBatis가 결과를 매핑하지 못한다",
+        "text": "resultMap은 결과를 Map으로 돌려주는 속성이라, DTO로 받을 때는 resultType을 쓴다",
         "correct": false
       },
       {
-        "text": "resultType은 INSERT 결과의 영향받은 행 수를 받는 속성이고, 조회 결과를 객체로 받을 때는 resultMap만 쓴다",
+        "text": "resultType과 resultMap을 함께 쓰면 이름이 같은 컬럼은 resultType이, 나머지는 resultMap이 맡는다",
         "correct": false
       }
     ],
-    "choiceExplanation": "resultType은 클래스만 지정하면 컬럼 이름과 프로퍼티 이름을 맞춰 자동 매핑합니다. resultMap은 컬럼과 프로퍼티를 직접 짝지어 주고 association, collection으로 연관 객체도 매핑합니다. 둘은 한 태그에 함께 쓸 수 없습니다.",
+    "choiceExplanation": "resultType은 클래스만 지정하면 컬럼 이름과 프로퍼티 이름이 같은 것끼리 자동 매핑하고, 언더스코어→카멜 변환 설정(mapUnderscoreToCamelCase)은 member_name을 memberName으로 맞춰 주는 이름 규칙 설정일 뿐 연관 객체를 채우지는 않습니다. resultMap은 Map 반환 옵션이 아니라 컬럼과 프로퍼티를 직접 짝짓는 매핑 정의로, association과 collection으로 연관 객체도 채웁니다. 한 select 태그에는 둘 중 하나만 지정할 수 있습니다.",
     "modelAnswer": "resultType은 결과를 받을 클래스만 지정하면 컬럼 이름과 필드 이름이 같은 것끼리 자동으로 매핑해 줍니다. DB는 member_name 같은 스네이크 케이스, 자바는 memberName 같은 카멜 케이스라 이름이 안 맞을 때가 많은데, mapUnderscoreToCamelCase 설정을 켜거나 SQL에 별칭을 주면 resultType으로도 해결됩니다. resultMap은 컬럼과 필드를 하나씩 직접 짝지어 주는 방식이라 이름 규칙이 제각각이거나, 주문 안에 회원 객체나 주문 상품 목록처럼 association, collection으로 연관 객체를 채워야 할 때 씁니다. 한 select에는 둘 중 하나만 씁니다.",
     "keywordGroups": [
       [
@@ -2495,19 +2495,19 @@
         "correct": true
       },
       {
-        "text": "동적 SQL은 자바 코드에서 문자열을 + 로 이어 붙여야만 만들 수 있고, MyBatis XML에는 조건 분기 기능이 없다",
+        "text": "<if>로 조건을 넣고 <where>는 맨 뒤 AND만 지우며 <foreach>로 IN 목록을 만든다",
         "correct": false
       },
       {
-        "text": "<where> 태그는 조건이 하나도 없으면 WHERE 1=0을 붙여 결과를 0건으로 만들어 전체 조회를 막아 준다",
+        "text": "<if>로 조건을 넣고 <where>로 감싸며, <foreach>에 빈 리스트면 IN 조건이 빠진다",
         "correct": false
       },
       {
-        "text": "<foreach>는 결과 목록을 자바에서 반복 처리하는 태그라, SQL의 IN (...) 목록을 만드는 데는 쓸 수 없다",
+        "text": "<if test>의 조건식은 DB에서 평가되어, 값이 비어 있으면 DB가 해당 AND 절을 무시한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "<if test>로 값이 있을 때만 조건을 붙이고, <where>는 안에 내용이 있을 때만 WHERE를 붙이며 맨 앞의 AND/OR를 제거합니다. 조건이 없으면 WHERE 자체를 붙이지 않습니다. <foreach>는 컬렉션으로 IN 목록이나 다중 INSERT를 만듭니다.",
+    "choiceExplanation": "<if test>의 조건식은 MyBatis가 자바 쪽에서 OGNL로 평가해 참일 때만 SQL 조각을 붙이며, DB가 평가하는 것이 아닙니다. <where>는 안에 내용이 있을 때만 WHERE를 붙이고 맨 앞의 AND/OR를 제거합니다. <foreach>는 컬렉션으로 IN 목록이나 다중 INSERT를 만들지만, 빈 리스트를 넘기면 IN 조건이 사라지지 않고 잘못된 SQL이 되므로 <if>로 비어 있는지 먼저 확인합니다.",
     "modelAnswer": "MyBatis는 XML 태그로 조건에 따라 SQL을 바꿀 수 있어서 문자열을 직접 이어 붙일 필요가 없습니다. <if test=\"name != null\">로 값이 있을 때만 AND name = #{name}을 붙이고, 이걸 <where>로 감싸면 조건이 하나라도 있을 때만 WHERE를 붙이고 맨 앞의 AND도 지워 줍니다. 상태 값 여러 개로 검색할 때는 <foreach collection=\"statuses\" open=\"(\" separator=\",\" close=\")\">로 IN 목록을 만들고, UPDATE에서 바뀐 값만 수정할 때는 <set>이 끝의 쉼표를 정리해 줍니다. 여러 경우 중 하나만 고를 때는 <choose>, <when>, <otherwise>를 씁니다.",
     "keywordGroups": [
       [
@@ -2545,19 +2545,19 @@
         "correct": true
       },
       {
-        "text": "insert 메서드의 반환값이 생성된 id이므로, 별도 설정 없이 int id = mapper.insert(post)로 바로 받으면 된다",
+        "text": "useGeneratedKeys를 켜면 insert 메서드의 반환값이 영향받은 행 수 대신 생성된 id로 바뀐다",
         "correct": false
       },
       {
-        "text": "INSERT 직후 SELECT MAX(id)를 따로 실행해서 가져오는 것이 표준 방법이고, 동시 요청에서도 항상 정확하다",
+        "text": "selectKey는 MySQL 전용이라, Oracle 시퀀스 키는 INSERT 후 시퀀스를 따로 조회해 받는다",
         "correct": false
       },
       {
-        "text": "useGeneratedKeys를 켜면 MyBatis가 id 값을 직접 계산해 INSERT 문에 넣어 주므로 DB의 자동 증가는 끈다",
+        "text": "INSERT 직후 같은 트랜잭션에서 SELECT MAX(id)를 실행하면 동시 요청이 있어도 내가 넣은 id를 받는다",
         "correct": false
       }
     ],
-    "choiceExplanation": "insert 메서드의 반환값은 영향받은 행 수입니다. useGeneratedKeys=\"true\" keyProperty=\"id\"는 JDBC getGeneratedKeys로 생성된 키를 받아 파라미터 객체에 넣습니다. selectKey는 시퀀스나 LAST_INSERT_ID 같은 SQL로 키를 얻습니다. MAX(id)는 동시성 문제로 부정확합니다.",
+    "choiceExplanation": "insert 메서드의 반환값은 설정과 상관없이 영향받은 행 수입니다. useGeneratedKeys=\"true\" keyProperty=\"id\"는 JDBC getGeneratedKeys로 생성된 키를 받아 넘긴 파라미터 객체의 id 필드에 채웁니다. selectKey는 DB 종류와 무관하게 키를 얻는 SQL을 INSERT 전후에 실행하는 방식이라 Oracle 시퀀스에 주로 씁니다. 같은 트랜잭션이라도 MAX(id)는 다른 트랜잭션이 커밋한 더 큰 id를 볼 수 있어 부정확합니다.",
     "modelAnswer": "MyBatis의 insert 메서드는 영향받은 행 수를 반환하기 때문에 id가 필요하면 따로 설정해야 합니다. MySQL처럼 AUTO_INCREMENT를 쓰면 insert 태그에 useGeneratedKeys=\"true\" keyProperty=\"id\"를 주면 JDBC의 생성 키 기능으로 값을 받아서 넘긴 파라미터 객체의 id 필드에 채워 줍니다. Oracle 시퀀스처럼 별도 SQL로 키를 얻어야 하면 selectKey 태그를 쓰고, order를 BEFORE나 AFTER로 정해서 INSERT 전후에 실행합니다. SELECT MAX(id)로 다시 조회하면 그 사이 다른 요청이 INSERT했을 때 엉뚱한 id를 받을 수 있어서 쓰지 않습니다.",
     "keywordGroups": [
       [
@@ -2689,19 +2689,19 @@
         "correct": true
       },
       {
-        "text": "QueryDSL은 DB에 직접 붙는 별도 SQL 엔진이라 JPA를 거치지 않고 실행되므로, 영속성 컨텍스트와는 관계가 없다",
+        "text": "엔티티로 생성한 Q클래스로 쿼리를 쓰는 빌더지만, 엔티티를 고치면 Q클래스도 실행 중에 리플렉션으로 다시 만들어져 반영된다",
         "correct": false
       },
       {
-        "text": "Q클래스는 개발자가 엔티티마다 직접 손으로 작성해야 하는 클래스이고, 빌드 과정에서 자동으로 만들어지지 않는다",
+        "text": "엔티티로 생성한 Q클래스로 쿼리를 쓰는 빌더라 오타를 잡지만, JPA를 거치지 않아 쿼리 실행 전 flush가 일어나지 않는다",
         "correct": false
       },
       {
-        "text": "JPQL 문자열도 컴파일러가 문법을 검사해 주므로 QueryDSL의 장점은 코드가 짧아진다는 것 하나뿐이다",
+        "text": "JPQL 문자열도 IDE가 컴파일 시점에 문법을 검사하므로, QueryDSL의 장점은 동적 조건 조합이다",
         "correct": false
       }
     ],
-    "choiceExplanation": "QueryDSL은 Q클래스를 이용해 타입 안전한 쿼리를 작성하는 빌더이고, JPA와 함께 쓰면 JPQL을 생성해 실행합니다. Q클래스는 애너테이션 프로세서가 빌드 시 자동 생성합니다. 문자열 JPQL은 실행해 봐야(또는 로딩 시점에) 오류가 드러납니다.",
+    "choiceExplanation": "QueryDSL은 Q클래스로 타입 안전한 쿼리를 자바 코드로 작성하는 빌더이고, JPA와 함께 쓰면 JPQL을 만들어 EntityManager로 실행하므로 일반 JPQL처럼 쿼리 전 자동 flush도 적용됩니다. Q클래스는 애너테이션 프로세서가 빌드할 때 생성하므로 엔티티를 바꾸면 다시 빌드해야 반영됩니다. 문자열 JPQL은 자바 컴파일러가 검사하지 않아 실행해 보거나 로딩 시점에야 오류가 드러나므로, 컴파일 시점 오류 검출도 QueryDSL의 장점입니다.",
     "modelAnswer": "QueryDSL은 쿼리를 문자열이 아니라 자바 코드로 작성하게 해 주는 쿼리 빌더이고, JPA와 함께 쓰면 내부적으로 JPQL을 만들어 실행합니다. 빌드할 때 애너테이션 프로세서가 엔티티마다 QMember 같은 Q클래스를 자동 생성하고, queryFactory.selectFrom(member).where(member.name.eq(name))처럼 씁니다. JPQL 문자열은 필드 이름에 오타가 있어도 실행해 봐야 알 수 있는데, QueryDSL은 컴파일 시점에 오류가 나고 IDE 자동 완성도 됩니다. 특히 검색 조건이 있을 때만 붙는 동적 쿼리를 깔끔하게 조합할 수 있어서, 저는 단순 CRUD는 Spring Data JPA로, 검색 목록은 QueryDSL로 나눠 썼습니다.",
     "keywordGroups": [
       [
@@ -2788,19 +2788,19 @@
         "correct": true
       },
       {
-        "text": "@Entity만 붙이면 @Id는 없어도 되고, JPA가 첫 번째 필드를 자동으로 기본 키로 사용해 테이블을 매핑한다",
+        "text": "@Entity로 관리 대상을 표시하면 첫 번째 필드가 PK로 쓰이고, 기본 생성자가 필요하다",
         "correct": false
       },
       {
-        "text": "엔티티에는 기본 생성자를 두면 안 되며, 모든 필드를 받는 생성자 하나만 있어야 JPA가 값을 채울 수 있다",
+        "text": "@Entity로 관리 대상을 표시하고 @Id로 PK를 지정하며, 모든 필드를 받는 생성자로 JPA가 값을 채운다",
         "correct": false
       },
       {
-        "text": "@Table과 @Column을 모든 필드에 빠짐없이 붙여야 매핑되며, 붙이지 않은 필드는 DB 컬럼과 연결되지 않는다",
+        "text": "@Entity와 @Id를 붙이고 기본 생성자를 두며, @Column이 없는 필드는 테이블 컬럼에 매핑되지 않는다",
         "correct": false
       }
     ],
-    "choiceExplanation": "@Entity가 붙은 클래스는 JPA가 관리하며 @Id로 식별자를 반드시 지정해야 합니다. JPA는 리플렉션으로 객체를 생성하므로 public이나 protected 기본 생성자가 필요합니다. @Column이 없어도 필드는 기본 규칙으로 매핑되고, 제외하려면 @Transient를 씁니다.",
+    "choiceExplanation": "@Entity가 붙은 클래스는 JPA가 관리하며 식별자는 @Id로 지정해야 하고, 첫 번째 필드가 PK로 쓰이지는 않습니다. JPA는 조회한 데이터로 객체를 만들 때 리플렉션으로 기본 생성자를 호출한 뒤 필드를 채우므로 public이나 protected 기본 생성자가 필요합니다. @Column이 없어도 필드는 기본 규칙으로 컬럼에 매핑되고, 매핑에서 빼려면 @Transient를 씁니다.",
     "modelAnswer": "@Entity를 붙이면 JPA가 관리하는 엔티티가 되고, 반드시 @Id로 기본 키 필드를 지정해야 합니다. JPA는 조회한 데이터로 객체를 만들 때 리플렉션으로 기본 생성자를 호출하기 때문에 public이나 protected 기본 생성자가 필요하고, 저는 무분별한 생성을 막으려고 protected로 둡니다. @Table이나 @Column은 테이블명, 컬럼명, 길이, nullable 같은 걸 바꿀 때만 쓰고, 안 붙여도 필드는 기본 규칙으로 매핑됩니다. Spring Boot는 기본 네이밍 전략으로 memberName 필드를 member_name 컬럼으로 바꿔 주고, DB에 저장하지 않을 필드는 @Transient로 뺍니다.",
     "keywordGroups": [
       [
