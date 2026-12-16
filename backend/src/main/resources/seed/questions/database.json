@@ -4066,5 +4066,309 @@
       "여러 DB 서버에서 id를 만들어야 한다면 AUTO_INCREMENT를 그대로 쓸 수 있을까요?"
     ],
     "source": "웹 조사: MySQL 공식 문서 Using AUTO_INCREMENT (https://dev.mysql.com/doc/refman/8.0/en/example-auto-increment.html) / 웹 조사: MySQL 공식 문서 AUTO_INCREMENT Handling in InnoDB (https://dev.mysql.com/doc/refman/8.0/en/innodb-auto-increment-handling.html)"
+  },
+  {
+    "code": "DATABASE-072",
+    "category": "DATABASE",
+    "topic": "검색 목록 쿼리와 전체 건수 쿼리 함께 작성하기",
+    "difficulty": 1,
+    "interviewerQuestion": "검색 조건이 있는 게시판 목록을 MyBatis로 만들 때, 목록 쿼리와 전체 건수 쿼리는 어떻게 작성하시나요?",
+    "choices": [
+      {
+        "text": "같은 WHERE 절을 <sql>로 두 쿼리에 include하고, 목록에만 ORDER BY와 LIMIT을 붙인다",
+        "correct": true
+      },
+      {
+        "text": "전체 건수는 목록 쿼리 결과 리스트의 size()로 구하면 되므로 COUNT 쿼리는 따로 만들 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "건수 쿼리는 검색 조건 없이 전체 테이블의 COUNT(*)를 구해 두고, 목록 쿼리에만 검색 조건을 넣는다",
+        "correct": false
+      },
+      {
+        "text": "목록과 건수를 한 번에 구하려면 COUNT(*)와 LIMIT을 같은 SELECT에 함께 쓰면 하나의 쿼리로 끝난다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "페이징 목록은 한 페이지 분량만 가져오므로 리스트 크기로 전체 건수를 알 수 없고, 같은 검색 조건으로 COUNT 쿼리를 따로 실행해야 합니다. 건수 쿼리에 조건이 빠지면 페이지 수가 실제 목록과 어긋나며, COUNT(*)와 LIMIT을 한 SELECT에 넣으면 집계 결과 한 행만 나옵니다.",
+    "modelAnswer": "목록 쿼리와 COUNT(*) 쿼리를 따로 만들되, 검색 조건 WHERE 절은 <sql id=\"searchWhere\">로 한 번만 정의하고 두 쿼리에서 <include refid=\"searchWhere\"/>로 똑같이 씁니다. 조건이 한쪽에만 들어가면 화면에는 5페이지가 있다고 나오는데 실제로는 글이 없는 식으로 건수와 목록이 어긋납니다. 목록 쿼리에는 ORDER BY와 LIMIT #{size} OFFSET #{offset}을 붙이고, 건수 쿼리에는 정렬과 LIMIT이 필요 없으니 빼고 resultType을 int나 long으로 받습니다. 서비스에서는 두 결과를 합쳐 목록과 전체 건수를 공통 응답에 담아 내려 줍니다.",
+    "keywordGroups": [
+      [
+        "count(*)"
+      ],
+      [
+        "<sql",
+        "include"
+      ],
+      [
+        "어긋"
+      ],
+      [
+        "order by"
+      ],
+      [
+        "limit"
+      ]
+    ],
+    "followUps": [
+      "데이터가 많아서 COUNT 쿼리가 느리다면 어떻게 하시겠어요?",
+      "OFFSET 값은 어디에서 어떻게 계산하시나요?"
+    ],
+    "source": "웹 조사: tistory MyBatis 페이징 - 목록과 count 쿼리에 같은 include 조건 사용 (https://steponecoding.tistory.com/50) / 웹 조사: MyBatis 공식 문서 Mapper XML - sql 요소 (https://mybatis.org/mybatis-3/ko/sqlmap-xml.html)"
+  },
+  {
+    "code": "DATABASE-073",
+    "category": "DATABASE",
+    "topic": "페이징·정렬 파라미터를 서버에서 검증해야 하는 이유",
+    "difficulty": 2,
+    "interviewerQuestion": "목록 API에서 page, size, 정렬 컬럼을 클라이언트에서 받아 SQL에 쓴다면 어떤 점을 조심하시겠어요?",
+    "choices": [
+      {
+        "text": "page·size는 범위를 검증하고, 정렬 컬럼은 허용 목록으로 매핑한 값만 ${}에 넣는다",
+        "correct": true
+      },
+      {
+        "text": "정렬 컬럼도 #{}로 넣으면 SQL 인젝션이 막히고 정렬도 정상 동작하므로 그대로 #{sort}를 쓰면 된다",
+        "correct": false
+      },
+      {
+        "text": "size는 클라이언트가 필요한 만큼 정하는 값이니 제한하지 않고, 10만 건을 요청해도 그대로 조회한다",
+        "correct": false
+      },
+      {
+        "text": "정렬 값은 프론트의 select 박스에서만 고를 수 있으니, ${}에 받은 문자열을 그대로 넣어도 안전하다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "ORDER BY #{sort}는 값으로 바인딩되어 컬럼명이 아닌 상수로 처리되므로 의도한 정렬이 되지 않습니다. 그래서 ${}를 쓰게 되는데, 사용자 입력을 그대로 넣으면 SQL 인젝션 위험이 있어 서버의 허용 목록으로 매핑해야 합니다. 프론트 선택지는 우회할 수 있고, size 제한이 없으면 대량 조회로 서버와 DB에 부담이 갑니다.",
+    "modelAnswer": "page와 size는 서버에서 범위를 검증하겠습니다. page가 0이나 음수면 OFFSET이 음수가 되어 SQL 오류가 나고, size를 100000처럼 크게 보내면 한 번에 너무 많은 행을 읽어 서버와 DB에 부담이 되니 최대값을 정해 둡니다. 정렬 컬럼은 ORDER BY #{sort}로 쓰면 값으로 바인딩돼 정렬이 안 되기 때문에 ${}를 쓰게 되는데, 이때 사용자가 보낸 문자열을 그대로 넣으면 SQL 인젝션이 됩니다. 그래서 createdAt이 오면 created_at으로 바꾸는 식으로 허용된 키만 실제 컬럼명에 매핑하는 화이트리스트를 서버에 두고, 방향도 ASC나 DESC 둘 중 하나로만 받습니다.",
+    "keywordGroups": [
+      [
+        "page",
+        "size"
+      ],
+      [
+        "최대값"
+      ],
+      [
+        "order by"
+      ],
+      [
+        "${}"
+      ],
+      [
+        "화이트리스트"
+      ],
+      [
+        "sql 인젝션"
+      ]
+    ],
+    "followUps": [
+      "허용되지 않은 정렬 값이 들어오면 에러를 주시겠어요, 기본 정렬로 처리하시겠어요?",
+      "LIMIT에 들어가는 숫자 파라미터는 #{}로 써도 되나요?"
+    ],
+    "source": "웹 조사: crackthebackend - MyBatis Parameter Binding & SQL Injection Safety (https://crackthebackend.pages.dev/blog/mybatis/parameter-binding-sql-injection) / 웹 조사: mvnrepository CVE-2022-28111 PageHelper orderBy SQL 인젝션 (https://mvnrepository.com/vulnerabilities/CVE-2022-28111)"
+  },
+  {
+    "code": "DATABASE-074",
+    "category": "DATABASE",
+    "topic": "기존 매퍼 XML에 새 쿼리를 추가할 때 확인할 것",
+    "difficulty": 1,
+    "interviewerQuestion": "이미 있는 매퍼 XML에 새 쿼리를 하나 추가한다면 무엇을 확인하시겠어요?",
+    "choices": [
+      {
+        "text": "namespace·id가 인터페이스와 맞는지, id 중복, resultMap 재사용, 파라미터 이름을 본다",
+        "correct": true
+      },
+      {
+        "text": "XML의 id는 아무 이름이나 써도 MyBatis가 메서드 이름과 비슷한 쿼리를 찾아 연결해 주므로 신경 쓰지 않는다",
+        "correct": false
+      },
+      {
+        "text": "같은 id가 이미 있으면 나중에 추가한 쿼리가 자동으로 덮어쓰므로, 기존 쿼리를 고칠 때 id를 그대로 재사용한다",
+        "correct": false
+      },
+      {
+        "text": "resultMap은 쿼리마다 새로 만들어야 충돌이 없으므로, 같은 테이블이어도 기존 resultMap은 재사용하지 않는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "MyBatis는 namespace와 id의 조합으로 SQL을 찾기 때문에 인터페이스 경로·메서드 이름과 정확히 같아야 하고, 맞지 않으면 Invalid bound statement (not found) 오류가 납니다. 같은 namespace에 같은 id가 두 번 있으면 덮어쓰는 게 아니라 로딩 시 오류가 납니다. 같은 매핑을 쓰는 resultMap은 재사용하는 것이 일관성에 좋습니다.",
+    "modelAnswer": "먼저 XML의 namespace가 매퍼 인터페이스의 전체 경로와 같은지, 새 쿼리의 id가 인터페이스의 메서드 이름과 같고 기존 id와 겹치지 않는지 확인합니다. 메서드에 맞는 statement가 없으면 Invalid bound statement (not found) 오류가 나고, 같은 namespace에 같은 id가 두 번 있으면 애플리케이션이 뜰 때 이미 등록된 statement라는 오류가 납니다. 조회 결과는 같은 테이블을 다루는 기존 resultMap이 있으면 재사용하고, 새로 만들 때도 컬럼 별칭과 VO 필드 이름이 맞는지 봅니다. 마지막으로 parameterType과 #{} 안의 이름이 넘기는 객체의 필드명과 같은지 확인하고, 실제 실행된 SQL을 로그로 확인합니다.",
+    "keywordGroups": [
+      [
+        "namespace"
+      ],
+      [
+        "메서드 이름"
+      ],
+      [
+        "invalid bound statement"
+      ],
+      [
+        "resultmap"
+      ],
+      [
+        "parametertype",
+        "#{}"
+      ]
+    ],
+    "followUps": [
+      "XML을 수정했는데 변경이 반영되지 않는다면 무엇을 의심하시겠어요?",
+      "DB 컬럼은 snake_case인데 VO는 camelCase라면 어떻게 매핑하시나요?"
+    ],
+    "source": "웹 조사: MyBatis 공식 문서 Mapper XML 파일 (https://mybatis.org/mybatis-3/ko/sqlmap-xml.html) / 웹 조사: madplay - MyBatis Invalid bound statement (not found) 오류 (https://madplay.github.io/en/post/mybatis-invalid-bound-statement-not-found-error)"
+  },
+  {
+    "code": "DATABASE-075",
+    "category": "DATABASE",
+    "topic": "MyBatis가 실행한 SQL과 파라미터를 로그로 확인하기",
+    "difficulty": 1,
+    "interviewerQuestion": "MyBatis로 만든 기능이 생각한 결과를 안 줄 때, 실제로 실행된 SQL과 파라미터 값은 어떻게 확인하시나요?",
+    "choices": [
+      {
+        "text": "매퍼 패키지의 로그 레벨을 DEBUG로 올려 Preparing·Parameters 로그를 보고, 운영에선 끈다",
+        "correct": true
+      },
+      {
+        "text": "MyBatis는 실행 SQL을 로그로 남기는 기능이 없어서, 매퍼 XML을 복사해 값을 직접 바꿔 넣어 보는 수밖에 없다",
+        "correct": false
+      },
+      {
+        "text": "SQL 로그는 DB 서버에서만 볼 수 있으므로, DB 관리자에게 general log를 켜 달라고 요청하는 것이 유일한 방법이다",
+        "correct": false
+      },
+      {
+        "text": "로그 레벨을 ERROR로 바꾸면 SQL 오류뿐 아니라 실행된 모든 SQL과 결과 행까지 함께 출력된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "MyBatis는 SQL을 DEBUG 레벨, 결과 행을 TRACE 레벨로 로그에 남기므로 해당 매퍼 로거의 레벨만 올리면 됩니다. ERROR 레벨에서는 SQL 로그가 나오지 않습니다. 로그를 켜면 바인딩 값도 확인할 수 있어 XML을 복사해 손으로 맞춰 볼 필요가 없습니다.",
+    "modelAnswer": "MyBatis는 SQL을 DEBUG 레벨로 로그에 남기기 때문에, 해당 매퍼 인터페이스의 패키지나 namespace에 대해 로그 레벨을 DEBUG로 올리면 됩니다. 스프링 부트라면 application.yml에 logging.level.com.example.mapper=debug처럼 적고, 그러면 Preparing 줄에 ?가 들어간 SQL이, Parameters 줄에 바인딩된 값과 타입이 찍힙니다. 레거시나 전자정부 프레임워크 프로젝트에서는 log4jdbc 같은 라이브러리로 ? 자리에 값이 채워진 SQL을 보는 경우도 많습니다. 이렇게 찍힌 SQL을 DB 툴에서 그대로 실행해 보면 동적 SQL 조건이 의도대로 붙었는지 빨리 확인할 수 있고, 운영에서는 로그량과 개인정보 때문에 이 레벨을 꺼 둡니다.",
+    "keywordGroups": [
+      [
+        "debug"
+      ],
+      [
+        "logging.level"
+      ],
+      [
+        "preparing",
+        "parameters"
+      ],
+      [
+        "log4jdbc"
+      ],
+      [
+        "운영"
+      ]
+    ],
+    "followUps": [
+      "로그 레벨을 TRACE로 올리면 무엇이 더 보이나요?",
+      "운영 환경에서 특정 쿼리가 느린지 확인하려면 어떻게 하시겠어요?"
+    ],
+    "source": "웹 조사: MyBatis 공식 문서 로깅 (https://mybatis.org/mybatis-3/ko/logging.html) / 웹 조사: Baeldung - Log SQL Queries in MyBatis (https://www.baeldung.com/java-sql-mybatis-log-sql-queries) / 웹 조사: velog [Spring] log4jdbc-log4j2 라이브러리 (https://velog.io/@msriver/Spring-log4jdbc-log4j2-라이브러리)"
+  },
+  {
+    "code": "DATABASE-076",
+    "category": "DATABASE",
+    "topic": "운영 중인 테이블에 컬럼 추가하기",
+    "difficulty": 1,
+    "interviewerQuestion": "새 기능 때문에 이미 쓰고 있는 테이블에 컬럼을 하나 추가해야 한다면, 어떻게 진행하고 무엇을 조심하시겠어요?",
+    "choices": [
+      {
+        "text": "NULL 허용이나 DEFAULT를 정해 추가하고, 기존 SQL 영향을 확인한 뒤 스크립트로 공유한다",
+        "correct": true
+      },
+      {
+        "text": "기존 데이터가 있으면 NOT NULL 컬럼은 추가할 수 없으므로, 테이블을 지우고 새로 만든 뒤 데이터를 다시 넣는다",
+        "correct": false
+      },
+      {
+        "text": "컬럼을 추가해도 기존 SQL에는 전혀 영향이 없으므로, 개발 DB에서 바로 ALTER하고 따로 공유하지 않아도 된다",
+        "correct": false
+      },
+      {
+        "text": "새 컬럼을 만들기보다 비슷한 기존 컬럼의 타입을 바꿔서 함께 쓰는 편이 테이블 구조를 단순하게 유지한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "DEFAULT를 함께 주면 기존 행이 있어도 NOT NULL 컬럼을 추가할 수 있고, 테이블을 지우는 것은 불필요하고 위험합니다. 컬럼 목록 없이 VALUES만 쓰는 INSERT는 컬럼 수가 바뀌면 깨지므로 영향 확인이 필요합니다. 다른 기능이 쓰는 기존 컬럼의 타입을 바꾸면 그 기능들이 깨질 수 있습니다.",
+    "modelAnswer": "ALTER TABLE notice ADD COLUMN view_yn CHAR(1) NOT NULL DEFAULT 'Y'처럼 기존 데이터가 있어도 문제없도록 NULL 허용이나 DEFAULT 값을 함께 정해서 추가합니다. 컬럼 목록 없이 INSERT INTO notice VALUES (...)로 쓰는 기존 쿼리가 있으면 컬럼 수가 안 맞아 깨질 수 있어서, 그 테이블을 쓰는 SQL을 매퍼에서 검색해 확인합니다. 다른 기능이 쓰는 기존 컬럼의 타입이나 이름을 바꾸는 건 영향이 커서 피하고, 꼭 필요하면 팀과 먼저 상의합니다. DDL은 스크립트 파일로 남겨 리뷰를 받고, 개발과 운영에 같은 순서로 적용되게 합니다.",
+    "keywordGroups": [
+      [
+        "alter table"
+      ],
+      [
+        "default"
+      ],
+      [
+        "컬럼 목록"
+      ],
+      [
+        "타입"
+      ],
+      [
+        "스크립트"
+      ]
+    ],
+    "followUps": [
+      "데이터가 아주 많은 테이블이라면 ALTER를 바로 실행해도 괜찮을까요?",
+      "기존 행에 새 컬럼 값을 채워 넣어야 한다면 어떻게 하시겠어요?"
+    ],
+    "source": "웹 조사: Pulse - MySQL Error 1136 Column count doesn't match value count (https://pulse.support/kb/mysql-error-1136-column-count-doesnt-match-row) / 웹 조사: MySQL Blog - MySQL 8.0 INSTANT ADD and DROP Column(s) (https://dev.mysql.com/blog-archive/mysql-8-0-instant-add-and-drop-columns)"
+  },
+  {
+    "code": "DATABASE-077",
+    "category": "DATABASE",
+    "topic": "날짜 범위 검색 조건과 BETWEEN 함정",
+    "difficulty": 1,
+    "interviewerQuestion": "목록 검색에 시작일, 종료일 조건을 넣는다면 SQL을 어떻게 쓰시겠어요? 종료일 데이터가 빠지는 경우를 보신 적 있으세요?",
+    "choices": [
+      {
+        "text": "컬럼은 그대로 두고 '시작일 이상, 종료일 다음 날 미만'의 반열린 구간으로 비교한다",
+        "correct": true
+      },
+      {
+        "text": "BETWEEN '시작일' AND '종료일'로 쓰면 날짜만 넣어도 종료일 하루 전체가 자동으로 포함되므로 그대로 쓴다",
+        "correct": false
+      },
+      {
+        "text": "DATE(created_at)로 컬럼을 날짜로 바꿔 비교하면 결과도 정확하고 인덱스도 항상 그대로 잘 사용된다",
+        "correct": false
+      },
+      {
+        "text": "날짜 컬럼을 VARCHAR로 저장하고 LIKE '2026-12%'로 검색하면 범위 검색보다 빠르고 정확하다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "DATETIME 컬럼에 날짜만 넣은 종료값은 그날 0시로 해석되어 BETWEEN을 쓰면 종료일 낮 데이터가 빠집니다. DATE()처럼 컬럼에 함수를 씌우면 결과는 맞아도 인덱스를 제대로 쓰기 어렵고, 날짜를 문자열로 저장하면 비교와 검증이 어려워집니다. 반열린 구간이 가장 안전합니다.",
+    "modelAnswer": "created_at >= 시작일 AND created_at < 종료일 다음 날처럼, 종료일 다음 날 0시 미만으로 조회하는 반열린 구간을 씁니다. created_at이 DATETIME인데 BETWEEN '2026-12-01' AND '2026-12-31'로 쓰면 종료값이 2026-12-31 00:00:00으로 해석돼 31일 낮에 생긴 데이터가 빠집니다. DATE(created_at)처럼 컬럼에 함수를 씌우면 결과는 맞아도 인덱스를 제대로 못 탈 수 있어서, 컬럼은 그대로 두고 비교 값을 조정합니다. 다음 날 계산은 서버에서 LocalDate.plusDays(1)로 하거나 SQL의 DATE_ADD로 하고, MyBatis XML에서는 < 기호 때문에 CDATA나 &lt;를 씁니다.",
+    "keywordGroups": [
+      [
+        "반열린",
+        "미만"
+      ],
+      [
+        "between"
+      ],
+      [
+        "00:00:00",
+        "0시"
+      ],
+      [
+        "인덱스"
+      ],
+      [
+        "date_add",
+        "plusdays"
+      ]
+    ],
+    "followUps": [
+      "종료일 조건에 23:59:59를 붙이는 방식은 어떤 한계가 있을까요?",
+      "시작일만 입력하고 종료일은 비워 둔 경우는 동적 SQL로 어떻게 처리하시겠어요?"
+    ],
+    "source": "웹 조사: Hakky Handbook - SQL BETWEEN과 날짜형 반열린 구간 (https://book.st-hakky.com/data-analysis/sql-between-date-type-half-open-interval) / 웹 조사: TechTarget - Using BETWEEN with DATETIMEs in SQL (https://www.techtarget.com/searchoracle/answer/Using-BETWEEN-with-DATETIMEs-in-SQL)"
   }
 ]

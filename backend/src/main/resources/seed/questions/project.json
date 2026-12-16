@@ -2766,5 +2766,464 @@
       "CPU가 100%일 때 스레드 덤프에서는 무엇을 보시겠어요?"
     ],
     "source": "웹 조사: GitHub J-MU/Interview-Study 이력서 기반 모의 면접 질문 2025 (https://github.com/J-MU/Interview-Study)"
+  },
+  {
+    "code": "PROJECT-048",
+    "category": "PROJECT",
+    "topic": "기존 백엔드에 기능을 추가하는 진행 순서",
+    "difficulty": 1,
+    "interviewerQuestion": "이미 만들어져 있는 백엔드에 기능을 하나 추가해 달라는 업무를 받았다고 해 볼게요. 처음 보는 코드라면 어떤 순서로 진행하시겠어요?",
+    "choices": [
+      {
+        "text": "요구사항을 확인하고, 비슷한 기존 기능의 Controller→Mapper 흐름과 컨벤션을 따라 만든다",
+        "correct": true
+      },
+      {
+        "text": "기존 코드는 구조가 낡았을 수 있으니 새 기능은 최신 방식으로 따로 설계하고, 기존 컨벤션과 달라도 그대로 둔다",
+        "correct": false
+      },
+      {
+        "text": "결과를 빨리 보여 주려고 컨트롤러에서 SQL을 바로 실행하게 만들고, 계층 분리는 나중에 시간이 나면 정리한다",
+        "correct": false
+      },
+      {
+        "text": "새 기능에 맞지 않는 공통 유틸이나 공통 쿼리가 있으면 먼저 그 공통 코드를 새 기능에 맞게 고쳐 놓고 시작한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "기존 시스템에 기능을 넣을 때는 요구사항 확인과 기존 구조·컨벤션을 따르는 것이 가장 안전합니다. 최신 방식으로 따로 만들면 코드베이스가 두 갈래가 되고, 컨트롤러에서 SQL을 직접 실행하면 트랜잭션과 계층 구조가 깨집니다. 공통 코드를 먼저 고치는 것은 다른 화면에 영향을 줄 수 있어 영향 범위 확인과 협의가 먼저입니다.",
+    "modelAnswer": "먼저 요구사항을 정리해서 입력과 출력, 권한, 예외 상황을 담당자에게 확인하고 시작하겠습니다. 그다음 비슷한 기존 기능을 하나 찾아 Controller에서 Service와 ServiceImpl, DAO나 Mapper 인터페이스, 매퍼 XML까지 호출 흐름을 따라가 보고, 그 구조를 그대로 따라 새 기능을 만들겠습니다. 네이밍, 공통 응답 형식, 예외 처리와 로깅 방식도 기존 컨벤션에 맞추고, 여러 곳에서 쓰는 공통 코드는 임의로 고치지 않겠습니다. 예를 들어 '공지 목록에 검색 조건 추가'라면 기존 게시판 목록 기능의 흐름을 참고해 시작하고, 끝나면 기존 목록 화면도 그대로 동작하는지 함께 확인하겠습니다.",
+    "keywordGroups": [
+      [
+        "요구사항"
+      ],
+      [
+        "비슷한 기존 기능",
+        "기존 기능"
+      ],
+      [
+        "serviceimpl",
+        "매퍼 xml",
+        "mapper"
+      ],
+      [
+        "컨벤션"
+      ],
+      [
+        "공통 코드"
+      ]
+    ],
+    "followUps": [
+      "비슷한 기능이 서로 다른 두 방식으로 구현돼 있다면 어느 쪽을 따르시겠어요?",
+      "기존 컨벤션이 보기에 좋지 않은 방식이라면 그래도 따르시겠어요?",
+      "요구사항을 확인할 담당자가 바로 답을 주지 못하면 어떻게 진행하시겠어요?"
+    ],
+    "source": "웹 조사: inthiswork 개발자 회고 - 신입 업무는 기존 API 파라미터 추가 등 유지보수 중심 (https://inthiswork.com/archives/344537) / 웹 조사: 위키독스 운영 중 개선 작업의 사전 영향도 파악 (https://wikidocs.net/22348)"
+  },
+  {
+    "code": "PROJECT-049",
+    "category": "PROJECT",
+    "topic": "처음 보는 프로젝트에서 기능 코드 위치 찾기",
+    "difficulty": 1,
+    "interviewerQuestion": "처음 보는 프로젝트에서 '이 화면의 저장 버튼이 어떤 코드로 처리되는지' 찾아야 한다면 어떻게 찾아가시겠어요?",
+    "choices": [
+      {
+        "text": "화면이 보내는 요청 URL을 찾고, 그 URL로 컨트롤러를 찾아 Mapper XML까지 따라간다",
+        "correct": true
+      },
+      {
+        "text": "DB에서 저장되는 테이블을 먼저 찾고, 그 테이블 이름이 들어간 자바 파일을 전부 열어 보면서 하나씩 짐작해 본다",
+        "correct": false
+      },
+      {
+        "text": "패키지 구조가 화면 이름과 같다고 가정하고, 화면 이름과 비슷한 클래스를 찾아 그 안의 메서드를 처음부터 읽는다",
+        "correct": false
+      },
+      {
+        "text": "코드를 추적하는 건 시간이 오래 걸리니, 저장 기능을 새로 만들어서 기존 버튼이 새 API를 부르도록 연결해 둔다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "화면에서 실제로 나가는 요청 URL을 출발점으로 잡으면 컨트롤러, 서비스, 매퍼까지 정확하게 따라갈 수 있습니다. 테이블 이름으로 거꾸로 찾거나 이름만 보고 짐작하면 같은 테이블을 쓰는 다른 기능과 헷갈리기 쉽습니다. 흐름을 모른 채 새로 만들면 기존 로직(권한, 이력 저장 등)을 놓칠 수 있습니다.",
+    "modelAnswer": "화면에서 출발해서 요청 URL을 먼저 찾습니다. 브라우저 개발자 도구의 Network 탭에서 저장 버튼을 눌렀을 때 나가는 URL과 파라미터를 보거나, JSP와 jQuery 코드에서 $.ajax의 url을 확인합니다. 그 URL로 프로젝트 전체를 검색해 @RequestMapping이나 @PostMapping이 붙은 컨트롤러 메서드를 찾고, IntelliJ의 구현체로 이동 기능으로 ServiceImpl과 Mapper 인터페이스, 그리고 namespace와 id가 일치하는 매퍼 XML의 SQL까지 따라갑니다. 흐름이 헷갈리면 컨트롤러에 브레이크포인트를 걸고 실제로 버튼을 눌러 보면서 확인합니다.",
+    "keywordGroups": [
+      [
+        "network 탭",
+        "개발자 도구"
+      ],
+      [
+        "요청 url"
+      ],
+      [
+        "@requestmapping",
+        "컨트롤러"
+      ],
+      [
+        "serviceimpl"
+      ],
+      [
+        "namespace",
+        "매퍼 xml"
+      ]
+    ],
+    "followUps": [
+      "URL로 전체 검색을 했는데 컨트롤러가 안 나온다면 어떤 이유가 있을까요?",
+      "매퍼 XML 파일이 수십 개라면 해당 SQL은 어떻게 빨리 찾으시겠어요?"
+    ],
+    "source": "웹 조사: Spring Framework 공식 문서 Mapping Requests (https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-requestmapping.html) / 웹 조사: MyBatis 공식 문서 시작하기 - namespace와 매퍼 연결 (https://mybatis.org/mybatis-3/ko/getting-started.html)"
+  },
+  {
+    "code": "PROJECT-050",
+    "category": "PROJECT",
+    "topic": "공통 코드를 수정해야 할 것 같을 때",
+    "difficulty": 1,
+    "interviewerQuestion": "새 기능을 만들다 보니 여러 화면에서 같이 쓰는 공통 유틸이나 공통 쿼리를 조금만 바꾸면 편할 것 같아요. 이럴 땐 어떻게 하시겠어요?",
+    "choices": [
+      {
+        "text": "바로 고치지 않고 사용하는 곳을 모두 찾아 영향 범위를 정리한 뒤 상의하고, 보통은 새 메서드를 추가한다",
+        "correct": true
+      },
+      {
+        "text": "공통 코드는 원래 모두가 같이 고치는 코드이니, 새 기능에 맞게 수정하고 테스트가 통과하면 바로 반영한다",
+        "correct": false
+      },
+      {
+        "text": "공통 코드를 바꾸면 위험하니, 필요한 부분을 새 기능 클래스 안에 복사해 넣고 원본과 다르게 조금씩 고친다",
+        "correct": false
+      },
+      {
+        "text": "수정은 하되 다른 화면에 문제가 생기면 그때 해당 화면 담당자가 고치도록 PR 설명에 적어 두기만 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "공통 코드는 사용처가 많아서 작은 변경도 다른 화면을 깨뜨릴 수 있으므로 영향 범위 확인과 협의가 먼저입니다. 테스트가 통과해도 테스트가 없는 화면은 보호되지 않습니다. 무작정 복사하면 중복 코드가 늘고, 문제를 다른 사람에게 넘기는 것은 협업 방식으로 맞지 않습니다.",
+    "modelAnswer": "바로 고치지 않고 먼저 영향 범위부터 확인하겠습니다. IntelliJ의 Find Usages나 전체 검색으로 그 메서드나 SQL id를 쓰는 곳을 모두 찾고, 동작이 바뀌면 어떤 화면이 영향을 받는지 정리해서 사수나 담당자와 상의하겠습니다. 대부분은 기존 메서드는 그대로 두고 새 기능에 필요한 메서드나 쿼리를 추가하는 쪽이 안전합니다. 예를 들어 공통 날짜 포맷 함수의 형식을 바꾸면 다른 화면의 엑셀 다운로드까지 깨질 수 있어서, 새 포맷 함수를 따로 만드는 식으로 처리하겠습니다.",
+    "keywordGroups": [
+      [
+        "영향 범위"
+      ],
+      [
+        "find usages",
+        "전체 검색"
+      ],
+      [
+        "상의"
+      ],
+      [
+        "추가하는",
+        "새 포맷 함수"
+      ]
+    ],
+    "followUps": [
+      "그래도 공통 코드를 꼭 고쳐야 한다면 어떤 절차로 진행하시겠어요?",
+      "비슷한 메서드를 계속 새로 추가하다 보면 생기는 문제는 없을까요?"
+    ],
+    "source": "웹 조사: 위키독스 운영 중 개선 작업의 사전 영향도 파악·연관 모듈 영향 검토 (https://wikidocs.net/22348) / 웹 조사: inthiswork 개발자 회고 - 기존 시스템 유지보수 중심의 신입 업무 (https://inthiswork.com/archives/344537)"
+  },
+  {
+    "code": "PROJECT-051",
+    "category": "PROJECT",
+    "topic": "기존 API와 일관된 새 엔드포인트 설계",
+    "difficulty": 1,
+    "interviewerQuestion": "기존 API들 사이에 목록 조회 API를 하나 새로 추가한다면, URL이나 응답 형식은 어떤 기준으로 정하시겠어요?",
+    "choices": [
+      {
+        "text": "기존 API의 URL 규칙, 페이징 파라미터 이름, 공통 응답 형식과 상태 코드 규칙을 그대로 따르고 명세에 적는다",
+        "correct": true
+      },
+      {
+        "text": "REST 원칙이 가장 중요하니 기존 API가 다른 규칙을 쓰더라도 새 API는 교과서적인 REST 규칙으로 새로 정한다",
+        "correct": false
+      },
+      {
+        "text": "목록 조회라 단순하니 공통 응답 래퍼 없이 리스트만 바로 반환하고, 문서는 프론트가 응답을 보고 맞추게 한다",
+        "correct": false
+      },
+      {
+        "text": "프론트가 쓰기 편하도록 화면마다 필요한 필드 이름과 응답 구조를 그때그때 다르게 만들어서 내려 준다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "한 시스템 안에서는 일관성이 가장 중요한 기준입니다. 새 API만 다른 규칙을 쓰면 프론트가 예외 처리를 따로 해야 하고 유지보수가 어려워집니다. 공통 응답 래퍼를 빼거나 화면마다 구조를 바꾸면 공통 에러 처리와 재사용이 깨지고, 명세 없이 넘기면 연동에서 시간이 더 듭니다.",
+    "modelAnswer": "제 취향보다 기존 API와의 일관성을 먼저 맞추겠습니다. 기존 API가 /api/notices처럼 복수형 명사와 HTTP 메서드로 구분한다면 같은 규칙으로 GET /api/notices를 만들고, 페이징 파라미터 이름도 기존이 page와 size를 쓰면 똑같이 씁니다. 응답은 팀의 공통 응답 형식, 예를 들어 code, message, data 구조가 있다면 그 안에 목록과 전체 건수를 담고, 에러도 기존 공통 에러 형식과 상태 코드 규칙을 따릅니다. 정한 내용은 Swagger든 엑셀 API 명세든 팀이 쓰는 문서에 요청과 응답 예시까지 적어서 프론트와 공유하겠습니다.",
+    "keywordGroups": [
+      [
+        "일관성"
+      ],
+      [
+        "페이징 파라미터",
+        "page"
+      ],
+      [
+        "공통 응답"
+      ],
+      [
+        "상태 코드"
+      ],
+      [
+        "api 명세",
+        "swagger"
+      ]
+    ],
+    "followUps": [
+      "기존 API끼리도 규칙이 제각각이라면 어떤 기준으로 맞추시겠어요?",
+      "검색 결과가 0건이면 200과 404 중 무엇을 주시겠어요?",
+      "공통 응답 래퍼를 쓰면 에러도 항상 HTTP 200으로 내려 줘도 괜찮을까요?"
+    ],
+    "source": "웹 조사: tistory 처음 API 명세서를 맡았을 때 - 공통 요청/응답과 공통 에러를 엑셀로 관리 (https://cobinding.tistory.com/165) / 웹 조사: 스프링부트 API 개발 시 공통 응답 형식 구현 (https://yessm621.github.io/spring/ControllerAdvice)"
+  },
+  {
+    "code": "PROJECT-052",
+    "category": "PROJECT",
+    "topic": "새로 만든 API를 직접 확인하는 방법",
+    "difficulty": 1,
+    "interviewerQuestion": "새 API를 다 만들었다면, 프론트에 넘기기 전에 어떻게 테스트해 보시겠어요?",
+    "choices": [
+      {
+        "text": "정상·실패 케이스를 직접 호출해 보고, DB 결과와 기존 기능의 회귀 여부까지 확인한다",
+        "correct": true
+      },
+      {
+        "text": "컴파일이 되고 서버가 정상적으로 뜨면 문제없는 것으로 보고, 실제 호출 확인은 프론트 연동 단계에서 한다",
+        "correct": false
+      },
+      {
+        "text": "정상 값으로 한 번 호출해 200이 나오면 충분하고, 실패 케이스는 운영에서 문의가 들어오면 그때 확인한다",
+        "correct": false
+      },
+      {
+        "text": "단위 테스트 코드가 통과했다면 실제 요청은 보내 보지 않아도 되므로 수동 호출 확인은 따로 하지 않는다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "API는 정상 케이스뿐 아니라 필수값 누락, 잘못된 타입, 권한 없음 같은 실패 케이스에서도 의도한 응답이 나와야 합니다. 서버 기동이나 200 한 번으로는 저장 결과나 에러 응답을 검증할 수 없고, 단위 테스트는 실제 설정(필터, 직렬화, DB)과 다를 수 있습니다. 공통 코드를 건드렸다면 기존 기능의 회귀 확인도 필요합니다.",
+    "modelAnswer": "먼저 Postman이나 IntelliJ HTTP Client로 직접 요청을 보내 정상 케이스와 실패 케이스를 모두 확인합니다. 필수값 누락, 잘못된 타입, 권한 없는 사용자 같은 경우에 의도한 상태 코드와 에러 응답이 나오는지 보고, 저장 API라면 DB를 조회해 값이 맞게 들어갔는지도 확인합니다. IntelliJ HTTP Client는 .http 파일로 요청을 저장해 둘 수 있어서 다시 돌리기 편하고 팀과 공유하기도 좋습니다. 마지막으로 제가 건드린 Service나 Mapper를 쓰는 기존 기능도 호출해 보고, 테스트 코드가 있으면 전체 테스트를 돌려 회귀가 없는지 확인합니다.",
+    "keywordGroups": [
+      [
+        "postman",
+        "http client"
+      ],
+      [
+        "실패 케이스"
+      ],
+      [
+        "db를 조회"
+      ],
+      [
+        "회귀",
+        "기존 기능"
+      ]
+    ],
+    "followUps": [
+      "로그인이 필요한 API는 Postman에서 어떻게 호출하시나요?",
+      "수동 확인만으로 부족하다면 어떤 자동 테스트를 추가하시겠어요?"
+    ],
+    "source": "웹 조사: JetBrains IntelliJ IDEA Help HTTP Client (https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html) / 웹 조사: JetBrains Blog - HTTP Client for Spring Boot RESTful Web Services (https://blog.jetbrains.com/idea/2020/09/at-your-request-use-the-http-client-in-intellij-idea-for-spring-boot-restful-web-services/)"
+  },
+  {
+    "code": "PROJECT-053",
+    "category": "PROJECT",
+    "topic": "공유 개발 DB에서 작업할 때 주의할 점",
+    "difficulty": 1,
+    "interviewerQuestion": "회사에서 개발 DB를 여러 개발자가 같이 쓰고 있다면, 새 기능을 개발하고 테스트할 때 어떤 점을 조심하시겠어요?",
+    "choices": [
+      {
+        "text": "남의 데이터·스키마를 함부로 바꾸지 않고, 변경 전 SELECT로 확인하며 DDL은 합의 후 반영한다",
+        "correct": true
+      },
+      {
+        "text": "개발 DB는 운영이 아니니 테스트하기 편하도록 필요한 테이블을 비우거나 컬럼을 바로 바꿔 가며 작업한다",
+        "correct": false
+      },
+      {
+        "text": "개발 DB에 넣은 테스트 데이터는 다른 사람도 쓸 수 있으니 지우지 말고 계속 쌓아 두는 것이 좋다",
+        "correct": false
+      },
+      {
+        "text": "어차피 운영과 같은 데이터가 필요하니 접속 정보를 운영 DB로 바꿔서 실제 데이터로 바로 테스트한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "공유 개발 DB는 다른 개발자의 작업 환경이라 임의로 데이터를 지우거나 스키마를 바꾸면 남의 작업을 깨뜨립니다. 테스트 데이터는 표시하고 정리해야 혼란이 없고, 운영 DB를 테스트에 쓰는 것은 데이터 손상과 개인정보 문제로 절대 피해야 합니다.",
+    "modelAnswer": "공유 개발 DB는 다른 사람의 작업 환경이기도 해서, 제 마음대로 데이터를 지우거나 스키마를 바꾸지 않겠습니다. 테스트 데이터는 제가 넣은 것임을 알 수 있게 표시하고 끝나면 정리하며, UPDATE나 DELETE는 먼저 같은 WHERE 조건으로 SELECT해서 대상 건수를 확인한 뒤 실행합니다. 컬럼 추가 같은 DDL은 스크립트로 작성해 팀과 합의한 뒤 정해진 절차로 반영하고, 가능하면 로컬 DB나 Docker로 띄운 DB에서 먼저 시험해 봅니다. 그리고 실행 전에 접속 설정이 운영 DB를 가리키고 있지 않은지 프로파일과 접속 정보를 꼭 확인합니다.",
+    "keywordGroups": [
+      [
+        "공유 개발 db",
+        "개발 db"
+      ],
+      [
+        "테스트 데이터"
+      ],
+      [
+        "select"
+      ],
+      [
+        "ddl"
+      ],
+      [
+        "로컬 db"
+      ],
+      [
+        "운영 db"
+      ]
+    ],
+    "followUps": [
+      "실수로 개발 DB에서 다른 사람 데이터를 지웠다면 어떻게 하시겠어요?",
+      "운영 DB에 직접 쿼리를 실행해 달라는 요청을 받으면 어떻게 하시겠어요?"
+    ],
+    "source": "웹 조사: Percona Blog - MySQL i-am-a-dummy(safe-updates) 모드 (https://www.percona.com/blog/mysql-i-am-a-dummy/) / 웹 조사: DEV Community - Production database safety rules (https://dev.to/leoj/10-production-database-safety-rules-every-developer-needs-2o9p)"
+  },
+  {
+    "code": "PROJECT-054",
+    "category": "PROJECT",
+    "topic": "첫 기능 개발의 브랜치·커밋·PR 진행",
+    "difficulty": 1,
+    "interviewerQuestion": "입사해서 첫 기능 개발을 맡았다면, Git 브랜치와 커밋, PR은 어떻게 진행하시겠어요?",
+    "choices": [
+      {
+        "text": "팀 규칙에 맞춰 기능 브랜치를 따고, 작은 단위로 커밋하며, PR에 변경 이유와 테스트 방법을 적는다",
+        "correct": true
+      },
+      {
+        "text": "기능이 완성될 때까지 로컬에서만 작업하다가 마지막에 모든 변경을 커밋 하나로 묶어 main에 바로 올린다",
+        "correct": false
+      },
+      {
+        "text": "리뷰어 시간을 아끼기 위해 PR 설명은 비워 두고, 궁금한 점은 리뷰어가 코드를 읽고 직접 물어보게 한다",
+        "correct": false
+      },
+      {
+        "text": "리뷰 코멘트 중 동의하지 않는 것은 답하지 않고 넘어가고, 동의하는 것만 조용히 고쳐서 다시 올린다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "작은 기능 브랜치와 의미 있는 커밋, 맥락이 담긴 PR 설명은 리뷰와 되돌리기를 쉽게 합니다. 한 번에 커밋해 main에 올리면 리뷰가 불가능하고 문제 발생 시 원인을 찾기 어렵습니다. 리뷰 코멘트에는 동의 여부와 관계없이 답하고 근거를 나누는 것이 기본입니다.",
+    "modelAnswer": "먼저 팀의 브랜치 규칙을 확인하고, 그에 맞게 develop 같은 기준 브랜치에서 feature/notice-search처럼 기능 단위 브랜치를 따서 작업하겠습니다. 커밋은 '매퍼 쿼리 추가', '서비스 로직 추가'처럼 의미 있는 작은 단위로 나누고, 리팩터링과 기능 변경은 섞지 않겠습니다. PR 설명에는 무엇을 왜 바꿨는지, 어떻게 테스트했는지, DB나 설정 변경이 있는지를 적어 리뷰어가 맥락을 바로 알 수 있게 합니다. 리뷰 코멘트에는 모두 답하고, 반영한 내용은 어느 커밋에서 고쳤는지 남기겠습니다.",
+    "keywordGroups": [
+      [
+        "브랜치"
+      ],
+      [
+        "작은 단위"
+      ],
+      [
+        "pr 설명"
+      ],
+      [
+        "테스트했는지"
+      ],
+      [
+        "리뷰 코멘트"
+      ]
+    ],
+    "followUps": [
+      "리뷰어 의견에 동의하지 않을 때는 어떻게 대응하시나요?",
+      "작업하는 동안 기준 브랜치가 많이 바뀌었다면 어떻게 맞추시겠어요?"
+    ],
+    "source": "웹 조사: GitHub Blog - How to write the perfect pull request (https://github.blog/engineering/how-to-write-the-perfect-pull-request/) / 웹 조사: velog [Git] Commit Message / PR 잘 쓰는 방법 (https://velog.io/@ye-ji/Git-PR-%EC%9E%98-%EC%93%B0%EB%8A%94-%EB%B0%A9%EB%B2%95)"
+  },
+  {
+    "code": "PROJECT-055",
+    "category": "PROJECT",
+    "topic": "API 연동 중 에러가 날 때 원인 좁히기 (400·415·500)",
+    "difficulty": 1,
+    "interviewerQuestion": "프론트 개발자가 새로 만든 API를 호출했더니 에러가 난다고 연락이 왔어요. 어떻게 원인을 좁혀 가시겠어요?",
+    "choices": [
+      {
+        "text": "상태 코드로 요청 문제(400·415)와 서버 예외(500)를 나누고, 로그와 재현으로 확인한다",
+        "correct": true
+      },
+      {
+        "text": "프론트에서 난 에러이니 우선 프론트 코드를 같이 열어 보고, 서버 쪽은 문제가 확실해질 때까지 보지 않는다",
+        "correct": false
+      },
+      {
+        "text": "500이 아니면 서버 문제는 아니므로, 400이나 415는 프론트에서 알아서 고치도록 에러 메시지만 전달한다",
+        "correct": false
+      },
+      {
+        "text": "원인을 찾기 어려우면 서버를 재시작하고 캐시를 지운 뒤 다시 호출해 보라고 안내하는 것부터 한다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "상태 코드는 문제 위치를 나누는 가장 빠른 단서입니다. 400과 415는 요청 형식 문제가 많지만 명세가 불명확했던 서버 측 책임일 수도 있어 함께 확인해야 하고, 500은 서버 로그의 스택 트레이스로 원인을 찾습니다. 재시작이나 막연한 재시도는 원인 파악에 도움이 되지 않습니다.",
+    "modelAnswer": "먼저 상태 코드와 실제 요청 내용을 받아서 요청 쪽 문제인지 서버 쪽 문제인지부터 나눕니다. 400이면 필수 파라미터 누락이나 JSON 형식, 타입 불일치처럼 요청 값 문제일 가능성이 높고, 415면 Content-Type 헤더가 application/json이 아닌 경우가 많으며, 401이나 403이면 인증과 권한 문제입니다. 500이면 서버 내부 예외이므로 서버 로그에서 해당 시각의 스택 트레이스를 찾아 Caused by와 우리 패키지 줄을 봅니다. 그다음 같은 요청을 Postman으로 재현해서 고치고, 원인을 프론트와 공유하며 필요하면 API 명세도 보완하겠습니다.",
+    "keywordGroups": [
+      [
+        "상태 코드"
+      ],
+      [
+        "400"
+      ],
+      [
+        "415",
+        "content-type"
+      ],
+      [
+        "500",
+        "스택 트레이스"
+      ],
+      [
+        "재현"
+      ]
+    ],
+    "followUps": [
+      "서버 로그에 아무 기록이 없다면 요청이 어디서 막혔다고 보시겠어요?",
+      "400 에러 응답에 어떤 정보를 담아 주면 프론트가 덜 헤맬까요?"
+    ],
+    "source": "웹 조사: MDN 415 Unsupported Media Type (https://developer.mozilla.org/docs/Web/HTTP/Status/415) / 웹 조사: Baeldung - 415 Unsupported MediaType in Spring (https://www.baeldung.com/spring-415-unsupported-mediatype)"
+  },
+  {
+    "code": "PROJECT-056",
+    "category": "PROJECT",
+    "topic": "보안 회사에서 API를 추가할 때 확인할 보안 항목",
+    "difficulty": 2,
+    "interviewerQuestion": "저희는 보안 솔루션 회사인데요, 기존 백엔드에 API를 하나 추가할 때 보안 측면에서 무엇을 확인하시겠어요?",
+    "choices": [
+      {
+        "text": "권한·소유 확인, 서버 입력 검증과 #{} 사용, 사용자 ID는 세션에서, 에러·로그 노출 방지",
+        "correct": true
+      },
+      {
+        "text": "로그인한 사용자만 호출할 수 있으면 충분하므로, 로그인 체크가 걸려 있는지만 확인하고 나머지는 프론트에 맡긴다",
+        "correct": false
+      },
+      {
+        "text": "화면에서 입력값을 이미 검증하고 버튼도 권한에 따라 숨기고 있으니, 서버에서는 추가로 검증하지 않아도 된다",
+        "correct": false
+      },
+      {
+        "text": "문제가 생겼을 때 추적할 수 있도록 요청 파라미터와 응답 전체를 개인정보까지 포함해 그대로 로그로 남긴다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "로그인 여부만으로는 다른 사람 데이터 접근(객체 수준 인가 누락)을 막지 못하고, 프론트 검증이나 버튼 숨김은 API를 직접 호출하면 우회됩니다. 요청 파라미터와 개인정보를 그대로 로그에 남기면 로그 자체가 유출 경로가 됩니다. 정답처럼 인가, 입력 검증, 대량 할당 방지, 에러·로그 노출 방지를 함께 봐야 합니다.",
+    "modelAnswer": "크게 다섯 가지를 확인하겠습니다. 첫째, 이 엔드포인트에 로그인과 권한 체크가 적용되는지, 그리고 요청한 데이터가 정말 그 사용자 소유인지 서버에서 다시 확인합니다. 둘째, 입력값을 서버에서 검증하고 MyBatis에서는 #{}를 쓰며, ${}가 꼭 필요하면 허용 값 목록으로 제한합니다. 셋째, 사용자 ID나 권한 같은 값은 요청 파라미터로 받지 않고 세션이나 인증 정보에서 꺼내서 대량 할당을 막습니다. 넷째, 에러 응답에 스택 트레이스나 SQL을 노출하지 않고, 다섯째, 로그에 비밀번호나 주민등록번호 같은 개인정보를 남기지 않습니다.",
+    "keywordGroups": [
+      [
+        "권한 체크"
+      ],
+      [
+        "소유"
+      ],
+      [
+        "#{}"
+      ],
+      [
+        "세션",
+        "인증 정보"
+      ],
+      [
+        "스택 트레이스"
+      ],
+      [
+        "개인정보"
+      ]
+    ],
+    "followUps": [
+      "권한 체크를 컨트롤러마다 직접 넣다 보면 빠뜨릴 수 있는데, 어떻게 누락을 줄이시겠어요?",
+      "반대로 보안 감사를 위해 로그에 꼭 남겨야 하는 정보는 무엇일까요?"
+    ],
+    "source": "웹 조사: Spring Framework 공식 문서 Data Binding - Model Design (https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-data-binding.html) / 웹 조사: OWASP Error Handling Cheat Sheet (https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html)"
   }
 ]

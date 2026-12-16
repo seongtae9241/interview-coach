@@ -3064,5 +3064,512 @@
       "ResponseEntity<?>처럼 와일드카드를 쓰는 건 어떻게 보시나요?"
     ],
     "source": "웹 조사: Spring Framework Reference - ResponseEntity (https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html) / velog Spring에서 ResponseEntity<T>는 왜 쓰는 걸까 (https://velog.io/@qmffndoden/Spring에서-ResponseEntityT는-왜-쓰는-걸까)"
+  },
+  {
+    "code": "SPRING-055",
+    "category": "SPRING",
+    "topic": "Controller·Service(Impl)·DAO/Mapper 계층의 역할",
+    "difficulty": 1,
+    "interviewerQuestion": "레거시 스프링 프로젝트를 보면 Service 인터페이스와 ServiceImpl 클래스를 따로 두고, 그 아래 DAO나 Mapper가 있는 구조가 많은데요. 각 계층이 무슨 역할을 하는지 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "Controller는 요청과 응답, Service는 업무 로직과 트랜잭션, DAO·Mapper는 SQL 실행을 맡는다",
+        "correct": true
+      },
+      {
+        "text": "Controller가 업무 로직과 SQL 호출을 모두 맡고, Service와 DAO는 코드를 나눠 담는 보관용 클래스이다",
+        "correct": false
+      },
+      {
+        "text": "ServiceImpl은 스프링이 런타임에 자동으로 만들어 주는 클래스라 개발자가 직접 작성할 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "DAO는 화면에 보여 줄 데이터를 가공하는 계층이고, 트랜잭션은 보통 Controller 메서드에 건다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "계층마다 책임이 나뉘어 있어서 Controller는 웹 요청 처리, Service는 업무 규칙과 트랜잭션 단위, DAO·Mapper는 DB 접근을 담당합니다. ServiceImpl은 개발자가 작성하는 구현 클래스이고, 스프링이 자동 생성하는 것은 MyBatis 매퍼 인터페이스의 구현 프록시입니다. 트랜잭션은 보통 Service 계층에 둡니다.",
+    "modelAnswer": "Controller는 요청을 받아 파라미터를 꺼내고 응답이나 뷰를 돌려주는 웹 계층이고, Service는 업무 로직과 트랜잭션 단위를 맡으며, DAO나 Mapper는 SQL을 실행해 DB에 접근하는 계층입니다. Service를 인터페이스와 ServiceImpl로 나누는 건 구현을 바꾸기 쉽게 하려는 설계 관례이고, 예전 스프링 AOP가 인터페이스 기반 프록시를 기본으로 썼던 영향도 있습니다. 전자정부 프레임워크 기반 프로젝트도 ServiceImpl이 EgovAbstractServiceImpl을 상속하고 별도 인터페이스를 구현하는 형태를 표준으로 씁니다. 새 기능을 넣을 때는 이 흐름을 그대로 따라 인터페이스에 메서드를 선언하고 Impl에 구현하면 됩니다.",
+    "keywordGroups": [
+      [
+        "controller"
+      ],
+      [
+        "업무 로직"
+      ],
+      [
+        "dao",
+        "mapper"
+      ],
+      [
+        "serviceimpl",
+        "인터페이스"
+      ],
+      [
+        "트랜잭션"
+      ]
+    ],
+    "followUps": [
+      "구현체가 하나뿐인데도 Service 인터페이스를 두는 게 꼭 필요할까요?",
+      "컨트롤러에서 Mapper를 바로 호출하면 어떤 문제가 생길 수 있나요?"
+    ],
+    "source": "웹 조사: 전자정부표준프레임워크 호환성 가이드 2024 - 서비스 클래스는 EgovAbstractServiceImpl 확장 (https://maven.egovframe.go.kr/publist/HDD1/public/documents/%ED%98%B8%ED%99%98%EC%84%B1%ED%99%95%EC%9D%B8_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8_20241114.pdf) / 웹 조사: tistory 웹/전자정부프레임워크 (https://progryj.tistory.com/11)"
+  },
+  {
+    "code": "SPRING-056",
+    "category": "SPRING",
+    "topic": "전자정부 표준프레임워크 기초",
+    "difficulty": 1,
+    "interviewerQuestion": "공공 SI나 보안 솔루션 쪽에서는 전자정부 프레임워크를 쓰는 곳이 많은데요, 전자정부 표준프레임워크가 무엇인지 아시는 만큼 말씀해 주시겠어요?",
+    "choices": [
+      {
+        "text": "공공 정보화 사업용으로 정부가 무상 제공하는 스프링 기반 표준 프레임워크이다",
+        "correct": true
+      },
+      {
+        "text": "스프링과는 별개로 정부가 처음부터 새로 만든 자바 웹 프레임워크라서, 스프링 경험이 거의 도움이 되지 않는다",
+        "correct": false
+      },
+      {
+        "text": "공공기관 전용 상용 프레임워크라 라이선스를 구매해야 하고, 민간 기업 프로젝트에서는 사용할 수 없다",
+        "correct": false
+      },
+      {
+        "text": "JSP 대신 React를 표준 화면 기술로 강제하는 프레임워크라, 서버 코드보다 프런트엔드 규칙이 핵심이다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "전자정부 표준프레임워크는 스프링을 기반으로 오픈소스와 공통 실행환경을 묶은 것이라 스프링 지식이 그대로 쓰입니다. 무상 공개(아파치 라이선스 2.0)되어 민간에서도 쓸 수 있고, 특정 프런트엔드 기술을 강제하는 프레임워크가 아닙니다.",
+    "modelAnswer": "전자정부 표준프레임워크는 행정안전부와 한국지능정보사회진흥원이 공공 정보화 사업의 개발 기반을 표준화하려고 무상으로 제공하는 스프링 기반 자바 프레임워크입니다. 완전히 다른 프레임워크라기보다 Spring MVC, MyBatis 같은 오픈소스를 묶고 공통 규칙과 실행환경 라이브러리를 더한 것이라, 스프링을 알면 구조를 빨리 읽을 수 있습니다. 대표적으로 서비스 구현 클래스는 EgovAbstractServiceImpl을 상속하고, DAO는 EgovAbstractMapper를 상속하거나 매퍼 인터페이스 방식으로 작성하며, 트랜잭션은 XML 설정의 AOP로 Impl 클래스에 일괄 적용하는 경우가 많습니다. 버전마다 지원하는 스프링 버전과 패키지 이름이 다르므로, 실제 작업 전에는 egovframe.go.kr 가이드에서 프로젝트 버전을 확인하겠습니다.",
+    "keywordGroups": [
+      [
+        "공공 정보화",
+        "공공"
+      ],
+      [
+        "스프링 기반"
+      ],
+      [
+        "egovabstractserviceimpl"
+      ],
+      [
+        "egovabstractmapper"
+      ],
+      [
+        "버전"
+      ]
+    ],
+    "followUps": [
+      "전자정부 프레임워크 프로젝트에 새 화면을 추가한다면 어떤 파일들을 만들거나 고치게 될까요?",
+      "표준 실행환경 코드는 수정하지 말고 쓰라고 권고하는 이유가 뭘까요?"
+    ],
+    "source": "웹 조사: 전자정부 표준프레임워크 포털 (https://www.egovframe.go.kr) / 웹 조사: 행정안전부 전자정부 표준프레임워크 소개 (https://mois.go.kr/frt/sub/a06/b04/egovInfra/screen.do) / 웹 조사: 전자정부 표준프레임워크 MyBatis 가이드 - EgovAbstractMapper (https://egovframework.github.io/egovframe-docs/egovframe-runtime/persistence-layer/dataaccess-mybatis-guide)"
+  },
+  {
+    "code": "SPRING-057",
+    "category": "SPRING",
+    "topic": "XML 설정(AOP)으로 일괄 적용된 트랜잭션",
+    "difficulty": 2,
+    "interviewerQuestion": "레거시 프로젝트에서 서비스 메서드에 @Transactional이 하나도 없는데 트랜잭션이 걸려 있는 경우가 있어요. 어떻게 된 건지, 새 기능을 추가할 때 무엇을 확인하시겠어요?",
+    "choices": [
+      {
+        "text": "XML의 AOP 포인트컷으로 Impl 클래스에 일괄 적용된 것이라, 새 클래스가 그 규칙에 맞는지 본다",
+        "correct": true
+      },
+      {
+        "text": "MyBatis가 매퍼 메서드마다 자동으로 트랜잭션을 묶어 주기 때문이므로, 서비스 쪽은 따로 신경 쓸 필요가 없다",
+        "correct": false
+      },
+      {
+        "text": "DB의 autocommit이 꺼져 있어서 그런 것이고, 새 기능도 마지막에 직접 commit을 호출하도록 만들면 된다",
+        "correct": false
+      },
+      {
+        "text": "스프링은 모든 빈의 public 메서드에 기본으로 트랜잭션을 걸기 때문에 어떤 클래스든 자동으로 적용된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "레거시와 전자정부 프레임워크 프로젝트에서는 context-transaction.xml 같은 설정에서 tx:advice와 aop:config 포인트컷으로 특정 패키지·이름 패턴의 클래스에 트랜잭션을 일괄 적용하는 경우가 많습니다. MyBatis나 스프링이 기본으로 모든 메서드에 트랜잭션을 거는 것은 아니며, 직접 commit을 호출하는 방식은 스프링 트랜잭션 관리와 맞지 않습니다.",
+    "modelAnswer": "XML 설정에서 tx:advice와 aop:config의 포인트컷으로 트랜잭션을 일괄 적용했을 가능성이 큽니다. 예를 들어 전자정부 프레임워크 가이드의 예시처럼 impl 패키지에서 이름이 Impl로 끝나는 클래스의 메서드 전체에 트랜잭션을 걸고, 예외가 나면 롤백하도록 설정하는 식입니다. 그래서 새 서비스 클래스의 패키지 위치나 이름이 이 포인트컷 규칙에서 벗어나면 트랜잭션이 아예 안 걸릴 수 있습니다. 저는 context-transaction.xml 같은 설정 파일에서 포인트컷 표현식과 rollback 규칙을 먼저 확인하고, 기존 ServiceImpl과 같은 규칙으로 클래스를 만들겠습니다.",
+    "keywordGroups": [
+      [
+        "tx:advice",
+        "aop"
+      ],
+      [
+        "포인트컷"
+      ],
+      [
+        "impl"
+      ],
+      [
+        "롤백",
+        "rollback"
+      ],
+      [
+        "context-transaction.xml",
+        "설정 파일"
+      ]
+    ],
+    "followUps": [
+      "이런 XML 일괄 적용 방식과 @Transactional 어노테이션 방식은 각각 어떤 장단점이 있을까요?",
+      "새 메서드에 트랜잭션이 실제로 걸렸는지는 어떻게 확인하시겠어요?"
+    ],
+    "source": "웹 조사: 전자정부 표준프레임워크 AOP 가이드 - context-transaction.xml 포인트컷 예시 (https://egovframework.github.io/egovframe-docs/egovframe-runtime/foundation-layer-core/aop/aop-guide) / 웹 조사: Spring Framework 공식 문서 Declarative Transaction Management (https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html)"
+  },
+  {
+    "code": "SPRING-058",
+    "category": "SPRING",
+    "topic": "여러 테이블에 저장하는 기능의 트랜잭션 묶기",
+    "difficulty": 1,
+    "interviewerQuestion": "신청서를 저장할 때 신청 테이블, 첨부파일 테이블, 이력 테이블 세 곳에 INSERT하는 기능을 만든다면 트랜잭션은 어떻게 잡으시겠어요?",
+    "choices": [
+      {
+        "text": "세 INSERT를 서비스 메서드 하나에 모아 트랜잭션을 걸고, 실패하면 모두 롤백되게 한다",
+        "correct": true
+      },
+      {
+        "text": "컨트롤러에서 세 서비스 메서드를 차례로 호출하면 같은 요청 안이므로 자동으로 한 트랜잭션으로 묶인다",
+        "correct": false
+      },
+      {
+        "text": "매퍼 메서드마다 @Transactional을 붙이면 세 INSERT가 각각 안전하게 처리되므로 전체도 안전해진다",
+        "correct": false
+      },
+      {
+        "text": "중간에 실패해도 서비스가 멈추지 않도록 각 INSERT를 try-catch로 감싸 예외를 로그만 남기고 넘긴다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "함께 성공하거나 함께 실패해야 하는 작업은 서비스 메서드 하나의 트랜잭션으로 묶어야 합니다. 컨트롤러에서 서비스 메서드를 따로 호출하거나 매퍼마다 트랜잭션을 걸면 각각 따로 커밋되어 일부만 저장될 수 있고, 예외를 catch해서 삼키면 롤백이 일어나지 않습니다.",
+    "modelAnswer": "세 INSERT를 서비스 메서드 하나로 묶고 그 메서드에 @Transactional을 붙여서, 중간에 하나라도 실패하면 전부 롤백되게 하겠습니다. 컨트롤러에서 신청, 첨부, 이력 저장 서비스를 각각 호출하면 메서드마다 따로 커밋돼서, 첨부 저장이 실패해도 신청 데이터만 남는 불일치가 생깁니다. MyBatis도 mybatis-spring을 통해 스프링 트랜잭션에 참여하기 때문에 같은 트랜잭션 안의 여러 매퍼 호출이 함께 커밋되고 롤백됩니다. 주의할 점은 같은 클래스 안에서 this로 다른 @Transactional 메서드를 호출하면 프록시를 거치지 않아 설정이 적용되지 않는다는 것과, 예외를 catch해서 삼켜 버리면 롤백이 안 된다는 것입니다.",
+    "keywordGroups": [
+      [
+        "하나로 묶"
+      ],
+      [
+        "@transactional"
+      ],
+      [
+        "롤백"
+      ],
+      [
+        "따로 커밋"
+      ],
+      [
+        "프록시",
+        "this"
+      ]
+    ],
+    "followUps": [
+      "이력 저장은 실패해도 신청은 저장돼야 한다는 요구가 있다면 어떻게 하시겠어요?",
+      "체크 예외를 던졌을 때도 롤백되게 하려면 어떻게 하나요?"
+    ],
+    "source": "웹 조사: MyBatis-Spring 공식 문서 트랜잭션 (https://mybatis.org/spring/ko/transactions.html) / 웹 조사: Spring Framework 공식 문서 Declarative Transaction Management (https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html)"
+  },
+  {
+    "code": "SPRING-059",
+    "category": "SPRING",
+    "topic": "415 Unsupported Media Type과 400 바인딩 에러",
+    "difficulty": 1,
+    "interviewerQuestion": "Postman으로 POST 요청을 보냈는데 415 Unsupported Media Type이 나오거나 400 Bad Request가 나오는 경우가 있잖아요. 각각 흔한 원인이 뭔가요?",
+    "choices": [
+      {
+        "text": "415는 Content-Type 불일치, 400은 JSON 문법·타입 오류나 필수 파라미터 누락 때 주로 난다",
+        "correct": true
+      },
+      {
+        "text": "415는 서버 내부에서 예외가 터졌을 때 나는 코드이고, 400은 로그인하지 않은 사용자가 호출했을 때 나는 코드이다",
+        "correct": false
+      },
+      {
+        "text": "415와 400은 모두 DB 연결 문제에서 나는 코드라, 우선 커넥션 풀 설정과 DB 접속 정보를 확인해야 한다",
+        "correct": false
+      },
+      {
+        "text": "415는 URL 경로가 잘못됐을 때, 400은 HTTP 메서드가 맞지 않을 때 나므로 매핑 어노테이션만 보면 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "415는 요청 본문의 미디어 타입을 처리할 수 없다는 뜻으로, @RequestBody에 JSON이 아닌 Content-Type을 보낼 때 흔합니다. 400은 요청 자체가 잘못된 경우로 JSON 파싱 실패, 타입 불일치, 필수 파라미터 누락이 대표적입니다. 서버 예외는 500, 미인증은 401, 경로 없음은 404, 메서드 불일치는 405입니다.",
+    "modelAnswer": "415는 서버가 그 Content-Type의 본문을 처리할 수 없다는 뜻이라, @RequestBody로 JSON을 받는 API에 Content-Type을 application/json으로 안 보내거나 폼 형식으로 보냈을 때 자주 납니다. 400은 요청 값을 객체로 못 만든 경우인데, JSON 문법이 틀리거나 숫자 필드에 문자가 오면 HttpMessageNotReadableException, 필수 @RequestParam이 빠지면 MissingServletRequestParameterException, 경로 변수 타입이 안 맞으면 MethodArgumentTypeMismatchException이 나고 기본적으로 400으로 응답됩니다. jQuery $.ajax로 JSON을 보낼 때도 contentType을 'application/json'으로 지정하고 data에 JSON.stringify를 써야 합니다. 그래서 이런 에러가 나면 먼저 요청 헤더와 본문 형식이 컨트롤러가 받는 방식과 맞는지 확인합니다.",
+    "keywordGroups": [
+      [
+        "415"
+      ],
+      [
+        "content-type",
+        "application/json"
+      ],
+      [
+        "httpmessagenotreadableexception"
+      ],
+      [
+        "missingservletrequestparameterexception",
+        "필수"
+      ],
+      [
+        "json.stringify"
+      ]
+    ],
+    "followUps": [
+      "jQuery $.ajax의 기본 Content-Type으로 보내면 컨트롤러에서는 어떤 어노테이션으로 받아야 하나요?",
+      "이런 400 에러들을 팀의 공통 에러 응답 형식으로 바꾸려면 어떻게 하시겠어요?"
+    ],
+    "source": "웹 조사: Baeldung - 415 Unsupported MediaType in Spring (https://www.baeldung.com/spring-415-unsupported-mediatype) / 웹 조사: velog [HTTP 에러] 415 Unsupported Media Type (@RequestBody 관련) (https://velog.io/@jyleedev/415-Unsupported-Media-Type) / MDN 415 (https://developer.mozilla.org/docs/Web/HTTP/Status/415)"
+  },
+  {
+    "code": "SPRING-060",
+    "category": "SPRING",
+    "topic": "LocalDateTime 날짜 형식 맞추기 (@JsonFormat vs @DateTimeFormat)",
+    "difficulty": 1,
+    "interviewerQuestion": "응답 DTO에 LocalDateTime 필드를 넣었더니 프론트에서 원하는 날짜 형식이 아니라고 해요. 날짜 형식은 어떻게 맞추시나요?",
+    "choices": [
+      {
+        "text": "JSON 본문은 @JsonFormat이나 ObjectMapper 설정으로, 쿼리 파라미터는 @DateTimeFormat으로 맞춘다",
+        "correct": true
+      },
+      {
+        "text": "@DateTimeFormat 하나만 붙이면 JSON 응답, JSON 요청, 쿼리 파라미터의 날짜 형식이 모두 한 번에 맞춰진다",
+        "correct": false
+      },
+      {
+        "text": "LocalDateTime은 JSON으로 변환할 수 없으니, 응답 DTO에서는 항상 java.util.Date로 바꿔서 내려 줘야 한다",
+        "correct": false
+      },
+      {
+        "text": "날짜 형식은 DB 컬럼 타입이 결정하므로, DATETIME을 VARCHAR로 바꾸면 응답 형식도 자동으로 맞춰진다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "JSON 직렬화·역직렬화는 Jackson이 담당하므로 @JsonFormat이나 전역 ObjectMapper 설정이 적용되고, @DateTimeFormat은 쿼리 파라미터·폼 데이터를 바인딩하는 스프링 쪽 설정입니다. LocalDateTime은 jsr310 모듈이 등록돼 있으면 JSON으로 잘 변환되고, DB 타입을 문자열로 바꾸는 것은 정렬·비교를 어렵게 하는 잘못된 해결입니다.",
+    "modelAnswer": "JSON으로 주고받는 날짜는 Jackson이 변환하므로 필드에 @JsonFormat(pattern = \"yyyy-MM-dd HH:mm:ss\")를 붙이거나 ObjectMapper 설정으로 전체 형식을 맞춥니다. 스프링 부트 기본 설정에서는 LocalDateTime이 2026-12-16T10:30:00 같은 ISO-8601 문자열로 나가는데, 기존 API들이 다른 형식을 쓰고 있다면 그 형식에 맞추는 게 우선입니다. 반대로 GET 쿼리 파라미터나 폼으로 들어오는 날짜는 Jackson이 아니라 스프링 데이터 바인딩이 처리하므로 @DateTimeFormat을 써야 합니다. 예를 들어 검색 조건의 startDate는 @DateTimeFormat, 응답의 createdAt은 @JsonFormat처럼 구분합니다.",
+    "keywordGroups": [
+      [
+        "@jsonformat"
+      ],
+      [
+        "jackson"
+      ],
+      [
+        "iso-8601"
+      ],
+      [
+        "@datetimeformat"
+      ],
+      [
+        "쿼리 파라미터"
+      ]
+    ],
+    "followUps": [
+      "스프링 부트가 아닌 레거시 Spring MVC에서 LocalDateTime을 JSON으로 내보냈더니 에러가 났다면 무엇을 확인하시겠어요?",
+      "서버와 클라이언트의 시간대가 다르면 어떤 문제가 생길 수 있을까요?"
+    ],
+    "source": "웹 조사: tistory @JsonFormat, @DateTimeFormat Request일 경우 (https://dev-monkey-dugi.tistory.com/160) / 웹 조사: Baeldung - Formatting JSON Dates in Spring Boot (https://www.baeldung.com/spring-boot-formatting-json-dates)"
+  },
+  {
+    "code": "SPRING-061",
+    "category": "SPRING",
+    "topic": "요청 JSON 필드 누락·null과 기본형 함정",
+    "difficulty": 1,
+    "interviewerQuestion": "요청 JSON에서 어떤 필드가 빠진 채로 들어오면 DTO에는 어떤 값이 들어가나요? 응답에서 null 필드는 어떻게 처리하시는지도 궁금해요.",
+    "choices": [
+      {
+        "text": "참조형은 null, 기본형은 0·false가 되니 필수값은 래퍼 타입과 @NotNull로 검증한다",
+        "correct": true
+      },
+      {
+        "text": "필드가 하나라도 빠지면 Jackson이 기본적으로 역직렬화를 실패시키므로, 누락된 값은 컨트롤러까지 오지 않는다",
+        "correct": false
+      },
+      {
+        "text": "빠진 필드는 기본형이든 참조형이든 모두 null이 들어가므로, int로 받아도 누락 여부를 쉽게 구분할 수 있다",
+        "correct": false
+      },
+      {
+        "text": "응답의 null 필드는 JSON 표준에서 허용되지 않아서, 스프링이 항상 자동으로 빼고 내려 준다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "Jackson은 기본 설정에서 JSON에 없는 필드를 그냥 두므로 참조형은 null, 기본형은 0·false가 됩니다. 그래서 int로 받으면 누락과 실제 0을 구분할 수 없습니다. 응답에서 null은 JSON에서 유효한 값이고, 빼려면 @JsonInclude나 전역 설정을 명시해야 합니다.",
+    "modelAnswer": "Jackson은 JSON에 없는 필드를 건드리지 않으므로 Integer나 String 같은 참조형은 null로 남고, int나 boolean 같은 기본형은 0이나 false가 됩니다. 그래서 수량을 int로 받으면 값이 빠져도 0으로 보여 누락인지 진짜 0인지 구분할 수 없으므로, 필수값은 Integer로 받고 @NotNull로 검증하는 편이 안전합니다. 검증하지 않은 null을 서비스에서 그대로 쓰거나 int 변수에 언박싱하다가 NullPointerException이 나는 경우도 많습니다. 응답의 null 필드는 @JsonInclude(Include.NON_NULL)이나 전역 설정으로 뺄 수 있지만, 프론트가 필드가 항상 있다고 가정할 수 있으니 기존 API 방식에 맞추고 명세에 적어 둡니다.",
+    "keywordGroups": [
+      [
+        "참조형",
+        "null"
+      ],
+      [
+        "기본형"
+      ],
+      [
+        "@notnull"
+      ],
+      [
+        "nullpointerexception",
+        "언박싱"
+      ],
+      [
+        "@jsoninclude",
+        "non_null"
+      ]
+    ],
+    "followUps": [
+      "Integer 필드 값을 int 변수에 바로 대입하면 어떤 상황에서 문제가 되나요?",
+      "수정 API에서 '값을 안 보냄'과 'null로 지움'을 구분해야 한다면 어떻게 하시겠어요?"
+    ],
+    "source": "웹 조사: Baeldung - Ignore Null Fields with Jackson (https://www.baeldung.com/jackson-ignore-null-fields) / 웹 조사: Stack Abuse - Ignore Null Fields with Jackson in Java and Spring Boot (https://stackabuse.com/ignore-null-fields-with-jackson-in-java-and-spring-boot)"
+  },
+  {
+    "code": "SPRING-062",
+    "category": "SPRING",
+    "topic": "BindingResult와 @RestControllerAdvice로 검증 오류 처리",
+    "difficulty": 1,
+    "interviewerQuestion": "검증 실패를 처리할 때 컨트롤러 파라미터에 BindingResult를 받는 코드도 있고, @RestControllerAdvice에서 한꺼번에 처리하는 코드도 있는데요. 둘은 어떻게 다르고 언제 어떤 걸 쓰시나요?",
+    "choices": [
+      {
+        "text": "BindingResult는 직접 분기할 때 대상 바로 뒤에 두고, API는 보통 공통 핸들러에서 처리한다",
+        "correct": true
+      },
+      {
+        "text": "BindingResult는 아무 위치에나 선언해도 되고, 선언만 하면 검증 오류 시 자동으로 400 응답이 나간다",
+        "correct": false
+      },
+      {
+        "text": "@RestControllerAdvice를 쓰면 @Valid가 없어도 DTO 어노테이션 검증이 자동으로 실행되어 함께 처리된다",
+        "correct": false
+      },
+      {
+        "text": "두 방식은 완전히 같으므로 한 프로젝트 안에서도 컨트롤러마다 편한 방식으로 섞어 쓰는 것이 좋다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "BindingResult는 검증 대상 파라미터 바로 뒤에 선언해야 하며, 선언하면 예외가 발생하지 않고 오류가 객체에 담겨 컨트롤러가 직접 처리해야 합니다. 선언하지 않으면 예외가 발생하고 이를 @RestControllerAdvice에서 공통으로 처리할 수 있습니다. 검증은 @Valid나 @Validated가 있어야 실행되고, 프로젝트 안에서는 한 가지 방식으로 일관되게 처리하는 것이 좋습니다.",
+    "modelAnswer": "BindingResult는 @Valid가 붙은 @ModelAttribute나 @RequestBody 파라미터 바로 뒤에 선언하면 검증 오류를 예외 대신 담아 주는 객체라, 컨트롤러 안에서 오류를 직접 보고 분기할 수 있습니다. 그래서 JSP 폼 화면에서 입력 오류가 있으면 같은 폼 뷰로 돌아가 오류 메시지를 보여 주는 식으로 많이 씁니다. BindingResult를 받지 않으면 예외가 발생하는데, REST API에서는 이걸 @RestControllerAdvice에서 잡아 모든 API가 같은 형식의 400 에러 응답을 주게 하는 편이 일관됩니다. 기존 프로젝트에 공통 예외 처리가 있다면 새 API도 그 방식을 따르고, 컨트롤러마다 BindingResult로 제각각 응답을 만들지 않겠습니다.",
+    "keywordGroups": [
+      [
+        "bindingresult"
+      ],
+      [
+        "바로 뒤"
+      ],
+      [
+        "jsp 폼",
+        "폼 뷰"
+      ],
+      [
+        "@restcontrolleradvice"
+      ],
+      [
+        "400"
+      ]
+    ],
+    "followUps": [
+      "BindingResult를 검증 대상 파라미터 바로 뒤에 두지 않으면 어떻게 되나요?",
+      "'시작일이 종료일보다 늦으면 안 된다' 같은 여러 필드에 걸친 검증은 어디서 하시겠어요?"
+    ],
+    "source": "웹 조사: Spring Framework 공식 문서 @ModelAttribute - BindingResult (https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/modelattrib-method-args.html) / 웹 조사: TERASOLUNA Guideline Input Validation (https://terasolunaorg.github.io/guideline/5.0.1.RELEASE/en/ArchitectureInDetail/Validation.html)"
+  },
+  {
+    "code": "SPRING-063",
+    "category": "SPRING",
+    "topic": "@ModelAttribute 바인딩과 대량 할당, 서버에서 값 채우기",
+    "difficulty": 2,
+    "interviewerQuestion": "게시글 수정 기능을 @ModelAttribute로 VO를 받아 처리하는데, 그 VO에 작성자 ID나 권한 같은 필드도 같이 들어 있어요. 어떤 문제가 생길 수 있고 어떻게 막으시겠어요?",
+    "choices": [
+      {
+        "text": "요청 파라미터로 작성자 ID나 권한이 덮어써질 수 있으니, 필요한 필드만 받고 그런 값은 세션에서 서버가 채운다",
+        "correct": true
+      },
+      {
+        "text": "@ModelAttribute는 화면 폼에 있는 input만 바인딩하므로, 화면에 없는 필드는 절대 바뀌지 않아 안전하다",
+        "correct": false
+      },
+      {
+        "text": "작성자 ID는 hidden 필드로 화면에 넣어 두고 그대로 받아 쓰면, 사용자가 볼 수 없으니 위조될 걱정이 없다",
+        "correct": false
+      },
+      {
+        "text": "VO에 setter만 있으면 문제가 생기니, setter를 지우고 리플렉션으로 값을 넣으면 바인딩 문제가 모두 해결된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "스프링 데이터 바인딩은 기본적으로 요청 파라미터 이름과 일치하는 공개 프로퍼티를 채우므로, 화면에 없는 필드도 공격자가 파라미터를 추가하면 바인딩될 수 있습니다. hidden 필드는 개발자 도구나 curl로 쉽게 바꿀 수 있습니다. 입력 전용 DTO, @InitBinder의 setAllowedFields, 서버에서 신원 값 채우기가 올바른 대응입니다.",
+    "modelAnswer": "스프링 데이터 바인딩은 기본적으로 요청 파라미터 이름과 맞는 프로퍼티를 채우기 때문에, 사용자가 writerId나 role 파라미터를 임의로 추가해 보내면 그대로 바인딩될 수 있습니다. 이걸 대량 할당 문제라고 하는데, 가장 확실한 방법은 수정에 필요한 필드만 가진 요청 DTO를 따로 두는 것입니다. 기존 VO를 꼭 써야 한다면 @InitBinder에서 setAllowedFields로 받을 필드를 제한할 수 있습니다. 그리고 작성자 ID 같은 값은 요청을 믿지 않고 세션이나 인증 정보에서 꺼내 서버에서 채우며, 수정 대상 글이 정말 그 사용자 것인지 SQL 조건이나 서비스에서 다시 확인합니다.",
+    "keywordGroups": [
+      [
+        "바인딩"
+      ],
+      [
+        "대량 할당"
+      ],
+      [
+        "dto"
+      ],
+      [
+        "setallowedfields",
+        "@initbinder"
+      ],
+      [
+        "세션",
+        "인증 정보"
+      ]
+    ],
+    "followUps": [
+      "화면에서 hidden 필드로 넘기는 값은 믿어도 될까요?",
+      "금지 필드 목록(disallowed) 대신 허용 필드 목록을 권장하는 이유는 뭘까요?"
+    ],
+    "source": "웹 조사: Spring Framework 공식 문서 Data Binding - Model Design (https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-data-binding.html) / 웹 조사: Spring Framework 6.0 공식 문서 @InitBinder (https://docs.spring.io/spring/reference/6.0/web/webmvc/mvc-controller/ann-initbinder.html)"
+  },
+  {
+    "code": "SPRING-064",
+    "category": "SPRING",
+    "topic": "로그 레벨 선택과 로그에 남기면 안 되는 정보",
+    "difficulty": 1,
+    "interviewerQuestion": "새 기능에 로그를 남긴다면 어떤 레벨로 무엇을 남기시겠어요? 남기면 안 되는 정보도 있을까요?",
+    "choices": [
+      {
+        "text": "레벨을 용도별로 나누고 추적용 키만 남기며, 비밀번호·개인정보는 빼거나 마스킹한다",
+        "correct": true
+      },
+      {
+        "text": "나중에 문제를 찾기 쉽도록 운영에서도 DEBUG로 두고, 요청 파라미터와 응답 전체를 빠짐없이 남긴다",
+        "correct": false
+      },
+      {
+        "text": "로그 레벨은 성능에 영향이 없으니 모든 로그를 INFO로 통일하고, 예외는 e.getMessage()만 남기면 충분하다",
+        "correct": false
+      },
+      {
+        "text": "개발 중에는 System.out.println이 가장 빠르게 확인되므로, 운영 배포 전에만 로거로 바꿔 주면 된다",
+        "correct": false
+      }
+    ],
+    "choiceExplanation": "로그 레벨을 나눠야 운영에서 필요한 로그만 남기고 장애 시 DEBUG를 켜서 볼 수 있습니다. 운영에서 모든 요청·응답을 DEBUG로 남기면 로그량과 개인정보 노출 문제가 생기고, e.getMessage()만 남기면 스택 트레이스가 없어 원인을 찾기 어렵습니다. System.out은 레벨·포맷·파일 관리가 안 되므로 처음부터 로거를 씁니다.",
+    "modelAnswer": "SLF4J Logger로 남기고 레벨은 용도에 맞게 나눕니다. ERROR는 바로 확인해야 하는 실패, WARN은 처리됐지만 이상한 상황, INFO는 주요 업무 이벤트, DEBUG는 개발 중 흐름 확인용으로 쓰고, 운영에서는 보통 INFO 이상만 남깁니다. 로그에는 요청 ID나 대상 키처럼 추적에 필요한 값만 넣고, 비밀번호, 토큰, 주민등록번호 같은 민감 정보나 개인정보는 남기지 않거나 마스킹합니다. 예외는 log.error(\"신청 저장 실패 applyId={}\", id, e)처럼 예외 객체를 마지막 인자로 넘겨 스택 트레이스가 남게 하고, System.out은 쓰지 않습니다.",
+    "keywordGroups": [
+      [
+        "slf4j"
+      ],
+      [
+        "error",
+        "warn"
+      ],
+      [
+        "debug"
+      ],
+      [
+        "개인정보",
+        "민감 정보"
+      ],
+      [
+        "스택 트레이스"
+      ]
+    ],
+    "followUps": [
+      "catch 블록에서 log.error(e.getMessage())만 남기면 어떤 문제가 있나요?",
+      "특정 패키지만 DEBUG 로그를 보고 싶다면 어떻게 설정하시겠어요?"
+    ],
+    "source": "웹 조사: Baeldung - Logging Exceptions Using SLF4J (https://www.baeldung.com/slf4j-log-exceptions) / 웹 조사: SLF4J and logging throwables - 예외는 마지막 인자 (https://karl82.github.io/java/slf4j-and-throwable/)"
   }
 ]
