@@ -1226,19 +1226,19 @@
         "correct": true
       },
       {
-        "text": "TRUNCATE는 WHERE 조건을 줄 수 있어서 특정 행만 DELETE보다 빠르게 지울 수 있고, 행마다 로그를 남기므로 실수해도 트랜잭션 안에서 언제든 롤백할 수 있는 DML이다",
+        "text": "DELETE는 조건으로 행을 지우는 DML이라 롤백 가능하고, TRUNCATE도 DML이라 같은 결과를 더 빨리 내면서 롤백되며, DROP은 구조까지 없앤다",
         "correct": false
       },
       {
-        "text": "DROP은 데이터만 지우고 테이블 구조와 인덱스는 남기므로, 테이블을 비운 뒤 같은 구조로 바로 다시 INSERT할 때 쓰는 명령이다",
+        "text": "조건 없는 DELETE는 테이블 공간과 auto increment 값까지 초기화하므로 TRUNCATE와 결과는 같고 속도만 다르며, DROP은 구조까지 없앤다",
         "correct": false
       },
       {
-        "text": "DELETE는 DDL이라 실행 즉시 자동 커밋되어 롤백할 수 없고, TRUNCATE는 DML이라 트랜잭션 안에서 언제든 롤백할 수 있다",
+        "text": "DELETE는 롤백 가능한 DML, TRUNCATE는 DDL이라 다른 테이블이 외래 키로 참조 중이어도 제약을 건너뛰고 바로 비울 수 있고, DROP은 구조까지 없앤다",
         "correct": false
       }
     ],
-    "choiceExplanation": "DELETE는 DML이라 WHERE를 쓸 수 있고 트랜잭션 안에서 롤백할 수 있습니다. TRUNCATE는 DDL로 조건 없이 전체를 비우며 MySQL·Oracle에서는 암묵적 커밋이 일어나 롤백할 수 없습니다(PostgreSQL은 트랜잭션 안의 TRUNCATE도 롤백 가능). DROP은 테이블 정의, 인덱스까지 제거합니다.",
+    "choiceExplanation": "DELETE는 DML이라 WHERE를 쓸 수 있고 트랜잭션 안에서 롤백할 수 있지만, 전체를 지워도 auto increment 값과 할당된 공간은 그대로입니다. TRUNCATE는 DDL로 조건 없이 전체를 비우며 MySQL·Oracle에서는 암묵적 커밋이 일어나 롤백할 수 없습니다(PostgreSQL·SQL Server는 트랜잭션 안의 TRUNCATE도 롤백 가능). 다른 테이블이 외래 키로 참조하는 테이블은 MySQL에서 TRUNCATE가 거부됩니다. DROP은 테이블 정의, 인덱스까지 제거합니다.",
     "modelAnswer": "DELETE는 DML이라 WHERE로 원하는 행만 지울 수 있고, 트랜잭션 안에서 롤백도 가능합니다. 다만 행 단위로 지우면서 로그를 남겨서 대량 삭제는 느립니다. TRUNCATE는 DDL이라 조건 없이 테이블 데이터를 통째로 비우고 구조는 남기는데, 훨씬 빠르고 MySQL에서는 auto increment 값도 초기화되며 MySQL이나 Oracle에서는 암묵적 커밋이 돼서 롤백이 안 됩니다. DROP은 테이블 자체를 구조와 인덱스까지 없애는 명령입니다. 그래서 테스트 데이터 초기화에는 TRUNCATE를 쓰고, 운영에서 일부 데이터를 지울 때는 반드시 DELETE에 조건을 걸어 먼저 SELECT로 대상을 확인합니다.",
     "keywordGroups": [
       [

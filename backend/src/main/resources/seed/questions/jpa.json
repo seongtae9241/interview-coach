@@ -2641,19 +2641,19 @@
         "correct": true
       },
       {
-        "text": "파라미터가 여러 개여도 자바 변수 이름이 항상 그대로 XML에 전달되므로 @Param은 쓸 일이 거의 없는 옵션이다",
+        "text": "Spring Boot는 -parameters로 컴파일해 @Param이 필요 없고, DTO로 넘기면 #{dto.필드}로 참조한다",
         "correct": false
       },
       {
-        "text": "MyBatis 매퍼 메서드는 파라미터를 하나만 받을 수 있어서, 두 개 이상이면 컴파일 단계에서 오류가 발생한다",
+        "text": "@Param은 파라미터가 하나일 때만 쓸 수 있고, 두 개 이상이면 Map에 담아 하나로 넘겨야 한다",
         "correct": false
       },
       {
-        "text": "@Param은 파라미터 값을 SQL 문자열에 그대로 치환하게 만드는 설정이라, 붙이면 #{}가 ${}처럼 동작한다",
+        "text": "@Param을 붙이면 값이 SQL 문자열에 그대로 치환되어, #{}가 ${}처럼 바인딩된다",
         "correct": false
       }
     ],
-    "choiceExplanation": "파라미터가 여러 개면 MyBatis는 컴파일 옵션에 따라 arg0, param1 같은 이름만 알 수 있어 Parameter not found 오류가 나기 쉽습니다. @Param으로 이름을 붙이거나 DTO로 묶습니다. @Param은 바인딩 방식에는 영향을 주지 않습니다.",
+    "choiceExplanation": "파라미터가 여러 개일 때 MyBatis는 자바 변수 이름을 알 수 있는 환경(-parameters 컴파일, useActualParamName 기본값)에서는 그 이름으로, 아니면 arg0, param1 같은 이름으로만 접근할 수 있습니다. 환경에 따라 달라지므로 @Param으로 이름을 명시하거나 DTO로 묶는 것이 안전합니다. DTO 하나만 넘기면 #{필드명}으로 바로 참조합니다. @Param은 개수와 상관없이 쓸 수 있고, 이름만 붙일 뿐 #{}·${} 바인딩 방식에는 영향을 주지 않습니다.",
     "modelAnswer": "파라미터가 하나면 XML에서 바로 쓸 수 있지만, 두 개 이상이면 MyBatis가 자바 변수 이름을 알 수 없는 환경에서는 arg0, param1 같은 이름으로만 접근할 수 있어서 #{keyword}로 쓰면 Parameter not found 오류가 나곤 합니다. 그래서 findPosts(@Param(\"keyword\") String keyword, @Param(\"offset\") int offset)처럼 이름을 붙이고 XML에서 #{keyword}로 참조합니다. 파라미터가 많아지면 검색 조건 DTO 하나로 묶어 넘기는 게 더 깔끔해서, 저는 3개 이상이면 DTO를 만드는 편입니다. @Param은 이름만 붙일 뿐이라 #{}는 여전히 PreparedStatement 바인딩으로 동작합니다.",
     "keywordGroups": [
       [

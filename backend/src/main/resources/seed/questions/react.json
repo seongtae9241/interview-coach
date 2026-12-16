@@ -1837,19 +1837,19 @@
         "correct": true
       },
       {
-        "text": "App Router의 fetch 캐싱은 브라우저 HTTP 캐시만 사용하므로 서버 쪽 Next.js 설정이나 버전과는 아무 관계가 없다",
+        "text": "14까지는 기본 비캐시, 15부터는 기본 캐시라서 데이터를 수정한 뒤 revalidatePath를 호출해야 한다",
         "correct": false
       },
       {
-        "text": "App Router의 fetch는 모든 버전에서 항상 요청마다 새로 호출되므로 캐시 때문에 데이터가 오래될 일은 생기지 않는다",
+        "text": "fetch 결과는 브라우저 HTTP 캐시에 저장되므로, 강력 새로고침에서 갱신되면 서버 쪽 문제는 아니다",
         "correct": false
       },
       {
-        "text": "fetch에 cache: 'no-store'를 주면 그 데이터는 빌드 시점에 한 번만 가져와 다음 배포 전까지 계속 재사용된다",
+        "text": "no-store를 줘도 라우트가 빌드 때 정적으로 생성되면 그 결과가 재사용되니 revalidate를 0으로 둔다",
         "correct": false
       }
     ],
-    "choiceExplanation": "Next.js는 서버 측 fetch를 확장해 데이터 캐시를 제공하는데, 14까지는 기본으로 캐시되었고 15부터는 명시적으로 캐시를 켜야 합니다. no-store는 캐시하지 않는다는 뜻이며, 갱신 문제는 버전별 기본값과 라우트의 정적 생성 여부, revalidate 호출을 함께 봐야 합니다.",
+    "choiceExplanation": "Next.js는 서버 측 fetch를 확장해 데이터 캐시를 제공하는데, 14까지는 기본으로 캐시되었고 15부터는 기본 비캐시라 필요한 곳에 명시해야 합니다. 이 캐시는 서버에 있으므로 브라우저 새로고침으로 판단할 수 없습니다. fetch에 no-store를 주면 그 라우트는 동적으로 렌더링되어 빌드 결과를 재사용하지 않습니다. 갱신 문제는 버전별 기본값, 라우트의 정적 생성 여부, revalidate 호출을 함께 봐야 하며, Next.js 16의 Cache Components('use cache')처럼 캐시 방식이 계속 바뀌므로 쓰는 버전의 문서를 확인합니다.",
     "modelAnswer": "App Router에서 Next.js는 서버에서 호출하는 fetch를 확장해서 결과를 데이터 캐시에 저장할 수 있게 했는데, 이 기본값이 버전마다 달라서 주의해야 합니다. Next.js 14까지는 fetch가 기본으로 캐시돼서 데이터가 안 바뀐다는 문제가 자주 있었고, 15부터는 기본이 캐시하지 않는 쪽으로 바뀌어 필요한 곳에 cache: 'force-cache'나 next: { revalidate: 60 } 같은 옵션을 명시해야 합니다. 그래서 데이터가 갱신되지 않으면 먼저 프로젝트의 Next.js 버전과 해당 fetch의 캐시 옵션을 확인하고, 그다음 그 라우트가 빌드 때 정적으로 생성됐는지 빌드 로그에서 보고, 데이터를 수정한 뒤 revalidatePath나 revalidateTag로 무효화를 하고 있는지 확인합니다. Next.js 16에서는 'use cache' 지시어 기반의 Cache Components 같은 명시적인 캐시 방식도 도입돼서, 캐시 동작은 기억에 의존하지 않고 쓰고 있는 버전의 공식 문서로 확인하는 습관을 들이고 있습니다.",
     "keywordGroups": [
       [

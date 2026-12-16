@@ -1715,24 +1715,24 @@
     "interviewerQuestion": "스프링에서 외부 API를 호출할 때 RestTemplate, WebClient, RestClient 중 무엇을 쓰시나요? 세 가지의 차이와 선택 기준을 말씀해 주시겠어요?",
     "choices": [
       {
-        "text": "RestTemplate은 deprecation이 예고된 유지보수 모드 동기 클라이언트, WebClient는 WebFlux의 논블로킹 클라이언트, RestClient는 스프링 6.1에 추가된 fluent 동기 클라이언트다",
+        "text": "RestTemplate은 7.1부터 deprecated(8.0 제거 예정)된 유지보수 모드 동기 클라이언트, WebClient는 WebFlux의 논블로킹 클라이언트, RestClient는 스프링 6.1에 추가된 fluent 동기 클라이언트다",
         "correct": true
       },
       {
-        "text": "RestClient는 WebFlux 의존성이 반드시 필요한 리액티브 클라이언트라서 Spring MVC 프로젝트에서는 쓸 수 없고, MVC에서 동기 호출을 하려면 RestTemplate만 선택할 수 있다",
+        "text": "RestTemplate은 deprecated된 동기 클라이언트, WebClient는 논블로킹 클라이언트이고, RestClient는 WebClient 위에 만든 동기 래퍼라 쓰려면 WebFlux 의존성이 필요하다",
         "correct": false
       },
       {
-        "text": "WebClient를 쓰면 응답에 .block()을 붙여도 요청 스레드가 막히지 않으므로, MVC 서버에서 클라이언트를 WebClient로 바꾸기만 해도 애플리케이션 전체가 논블로킹으로 동작한다",
+        "text": "RestTemplate은 유지보수 모드의 동기 클라이언트이고, MVC 서버에서도 WebClient를 쓰고 결과마다 block()을 호출하면 요청 스레드를 묶지 않아 RestClient보다 처리량이 높다",
         "correct": false
       },
       {
-        "text": "RestTemplate은 스프링 부트 3(스프링 프레임워크 6)에서 완전히 삭제되어 의존성을 추가해도 클래스를 찾을 수 없으므로, 부트 3 이상에서는 반드시 RestClient로 바꿔야 한다",
+        "text": "RestTemplate은 스프링 6에서 이미 @Deprecated가 붙어 부트 3에서는 경고로 빌드가 실패하므로, MVC는 RestClient, 리액티브 스택은 WebClient로 나눠 쓴다",
         "correct": false
       }
     ],
-    "choiceExplanation": "RestClient는 spring-web에 포함된 동기 클라이언트로 MVC에서 바로 쓸 수 있습니다. WebClient에서 block을 호출하면 그 스레드는 결과가 올 때까지 막히므로 논블로킹 이점이 사라집니다. RestTemplate은 스프링 6에서도 그대로 사용할 수 있고 새 기능 없이 유지보수되는 상태입니다. 스프링 팀은 프레임워크 7.0(2025년 11월)과 함께 deprecation 계획을 공지했으며, 7.1에서 @Deprecated(제거 예정)로 표시하고 8.0에서 제거하는 일정을 밝혔습니다.",
-    "modelAnswer": "RestTemplate은 오래 써 온 동기 블로킹 방식 클라이언트로 아직 동작하지만 새 기능 없이 유지보수되는 상태이고, 스프링 팀이 프레임워크 7.1에서 공식 deprecated로 표시하고 8.0에서 제거하겠다는 계획을 밝혀서 새 코드에는 쓰지 않습니다. WebClient는 WebFlux에 들어 있는 논블로킹 리액티브 클라이언트라서 적은 스레드로 많은 호출을 동시에 처리하거나 스트리밍 응답을 받을 때 유리하지만, MVC에서 쓰면서 매번 block을 호출하면 그 이점이 사라지고 WebFlux 의존성만 추가됩니다. RestClient는 스프링 6.1, 스프링 부트 3.2에서 추가된 동기 클라이언트로, WebClient처럼 메서드 체이닝으로 읽기 좋게 쓰면서 RestTemplate의 메시지 컨버터와 인터셉터 같은 인프라를 그대로 쓸 수 있습니다. 그래서 저는 일반적인 Spring MVC 서버에서 AI API처럼 동기 호출이 필요하면 RestClient를 쓰고, 연결 타임아웃과 읽기 타임아웃을 꼭 따로 설정하며, 리액티브 스택이거나 SSE 스트리밍을 받아야 할 때만 WebClient를 씁니다.",
+    "choiceExplanation": "RestClient는 spring-web에 포함된 동기 클라이언트로 WebFlux 없이 MVC에서 바로 쓸 수 있습니다. WebClient에서 block을 호출하면 그 스레드는 결과가 올 때까지 막히므로 논블로킹 이점이 사라지고 의존성만 늘어납니다. RestTemplate은 스프링 6에서도 deprecated 표시 없이 사용할 수 있고 새 기능 없이 유지보수되는 상태입니다. 스프링 팀은 프레임워크 7.0(2025년 11월)과 함께 deprecation 계획을 공지했고, 2026년 11월 나온 7.1에서 @Deprecated(forRemoval = true)로 표시했으며 8.0에서 제거할 예정입니다.",
+    "modelAnswer": "RestTemplate은 오래 써 온 동기 블로킹 방식 클라이언트로 아직 동작하지만 새 기능 없이 유지보수되는 상태이고, 프레임워크 7.1부터 공식 deprecated(제거 예정)로 표시되었고 8.0에서 제거될 예정이라 새 코드에는 쓰지 않습니다. WebClient는 WebFlux에 들어 있는 논블로킹 리액티브 클라이언트라서 적은 스레드로 많은 호출을 동시에 처리하거나 스트리밍 응답을 받을 때 유리하지만, MVC에서 쓰면서 매번 block을 호출하면 그 이점이 사라지고 WebFlux 의존성만 추가됩니다. RestClient는 스프링 6.1, 스프링 부트 3.2에서 추가된 동기 클라이언트로, WebClient처럼 메서드 체이닝으로 읽기 좋게 쓰면서 RestTemplate의 메시지 컨버터와 인터셉터 같은 인프라를 그대로 쓸 수 있습니다. 그래서 저는 일반적인 Spring MVC 서버에서 AI API처럼 동기 호출이 필요하면 RestClient를 쓰고, 연결 타임아웃과 읽기 타임아웃을 꼭 따로 설정하며, 리액티브 스택이거나 SSE 스트리밍을 받아야 할 때만 WebClient를 씁니다.",
     "keywordGroups": [
       [
         "resttemplate"
@@ -2826,19 +2826,19 @@
         "correct": true
       },
       {
-        "text": "@Service가 붙은 클래스만 싱글톤이고 @Controller와 @Repository는 요청마다 새 객체로 만들어진다",
+        "text": "셋 다 빈이 되지만 @Service를 붙이면 그 클래스의 public 메서드에는 트랜잭션이 기본으로 적용된다",
         "correct": false
       },
       {
-        "text": "셋은 이름만 다를 뿐 완전히 같아서 서로 바꿔 붙여도 동작에는 어떤 차이도 생기지 않는다",
+        "text": "@Repository를 붙인 인터페이스는 스프링이 구현체를 만들어 주므로 JPA 없이 쿼리 메서드를 쓸 수 있다",
         "correct": false
       },
       {
-        "text": "@Repository를 붙이면 메서드 이름을 보고 SQL을 자동으로 만들어 주므로 JPA가 없어도 된다",
+        "text": "@Controller와 @Service는 빈이 되지만, @Repository는 DAO 표시용이라 컴포넌트 스캔에서 빠진다",
         "correct": false
       }
     ],
-    "choiceExplanation": "세 어노테이션은 모두 @Component를 메타 어노테이션으로 가져 컴포넌트 스캔 대상이 되고, 기본 스코프는 셋 다 싱글톤입니다. 역할을 드러내는 것 외에도 @Repository는 영속성 예외를 DataAccessException으로 바꾸는 대상이 되고, @Controller는 MVC 핸들러로 인식되므로 완전히 같지는 않습니다.",
+    "choiceExplanation": "세 어노테이션은 모두 @Component를 메타 어노테이션으로 가져 컴포넌트 스캔 대상이 되고, 기본 스코프는 셋 다 싱글톤입니다. 트랜잭션은 @Transactional을 붙여야 적용되고 @Service가 대신 걸어 주지 않습니다. 인터페이스만 만들면 구현체를 생성해 주는 것은 Spring Data 리포지토리 기능이지 @Repository 어노테이션의 기능이 아닙니다. @Repository는 영속성 예외를 DataAccessException으로 바꾸는 대상이 되고, @Controller는 MVC 핸들러로 인식됩니다.",
     "modelAnswer": "스프링 빈은 스프링 컨테이너가 생성하고 의존관계를 연결해 관리하는 객체이고, 기본은 싱글톤이라 하나를 만들어 여러 곳에서 공유합니다. @Controller, @Service, @Repository는 모두 @Component를 포함해서 컴포넌트 스캔으로 빈이 된다는 점은 같지만, 각각 웹 요청을 받는 계층, 비즈니스 로직 계층, DB에 접근하는 계층이라는 역할을 드러냅니다. 기능 차이도 있어서 @Repository는 JDBC나 JPA 예외를 스프링의 DataAccessException으로 바꿔 주는 예외 변환 대상이 됩니다. 예를 들어 회원 가입이라면 MemberController가 요청을 받고, MemberService가 중복 검사를 하고, MemberRepository가 저장합니다.",
     "keywordGroups": [
       [
@@ -4047,20 +4047,20 @@
         "correct": true
       },
       {
-        "text": "Jackson은 DTO에 없는 필드가 오면 어떤 ObjectMapper 설정이든 상관없이 항상 조용히 무시하므로, 이 에러는 네트워크 문제일 가능성이 높다",
+        "text": "DTO에 기본 생성자가 없는 것이 원인이라, 상대가 추가한 필드와 맞추려면 @NoArgsConstructor만 붙인다",
         "correct": false
       },
       {
-        "text": "외부 API 응답은 DTO 대신 항상 String으로 받아 indexOf로 필요한 값만 잘라 쓰는 것이 가장 안전한 방법이다",
+        "text": "스프링 MVC의 ObjectMapper도 모르는 필드에서 실패하는 게 기본값이라, yml에서 꺼야 해결된다",
         "correct": false
       },
       {
-        "text": "상대가 필드를 추가하면 우리 DTO에도 같은 이름의 필드를 반드시 추가해야만 역직렬화가 다시 가능해진다",
+        "text": "새 필드 타입이 DTO 필드 타입과 달라 생긴 문제라, DTO 필드를 문자열로 받아 직접 변환한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "Jackson 자체 기본값은 모르는 필드에서 실패하는 것이고, 스프링이 Jackson2ObjectMapperBuilder로 만드는 매퍼만 이 옵션을 꺼 둡니다. @JsonIgnoreProperties(ignoreUnknown = true)를 쓰면 필드를 추가하지 않아도 되고, 문자열을 직접 자르는 방식은 깨지기 쉽습니다.",
-    "modelAnswer": "Jackson의 ObjectMapper는 자체 기본 설정에서 DTO에 없는 필드가 오면 UnrecognizedPropertyException을 던집니다. 스프링이 Jackson2ObjectMapperBuilder로 만들어 메시지 컨버터에 쓰는 ObjectMapper는 이 옵션, FAIL_ON_UNKNOWN_PROPERTIES를 꺼 두지만, 레거시 코드에서 직접 new ObjectMapper()로 만들어 파싱하고 있다면 그대로 켜져 있습니다. 그래서 외부 응답 DTO에는 @JsonIgnoreProperties(ignoreUnknown = true)를 붙여 필요한 필드만 받고, 이름이 다른 필드는 @JsonProperty로 맞춥니다. 예를 들어 상대가 user_name처럼 스네이크 표기로 주면 @JsonProperty(\"user_name\")으로 매핑하고, 외부 DTO는 우리 내부 DTO와 분리해서 상대 스펙이 바뀌어도 영향이 변환 코드에만 머물게 하겠습니다.",
+    "choiceExplanation": "Jackson 2 자체 기본값은 모르는 필드에서 실패(FAIL_ON_UNKNOWN_PROPERTIES)하는 것이고, Spring Boot 3(Jackson 2)이 Jackson2ObjectMapperBuilder로 만드는 매퍼는 이 옵션을 꺼 둡니다. 그래서 MVC 메시지 컨버터보다 직접 new ObjectMapper()로 파싱하는 코드에서 주로 문제가 납니다. 필드 추가는 기본 생성자나 타입 불일치와는 다른 문제이고, 문자열로 받아 직접 변환하면 깨지기 쉽습니다. @JsonIgnoreProperties(ignoreUnknown = true)를 쓰면 필드를 추가하지 않아도 됩니다. Spring Boot 4가 기본으로 쓰는 Jackson 3는 이 옵션의 기본값 자체가 false로 바뀌어, 직접 만든 매퍼도 설정을 켜지 않는 한 모르는 필드에서 실패하지 않습니다.",
+    "modelAnswer": "Jackson 2의 ObjectMapper는 자체 기본 설정에서 DTO에 없는 필드가 오면 UnrecognizedPropertyException을 던집니다. 스프링이 Jackson2ObjectMapperBuilder로 만들어 메시지 컨버터에 쓰는 ObjectMapper는 이 옵션, FAIL_ON_UNKNOWN_PROPERTIES를 꺼 두지만, 레거시 코드에서 직접 new ObjectMapper()로 만들어 파싱하고 있다면 그대로 켜져 있습니다. 그래서 외부 응답 DTO에는 @JsonIgnoreProperties(ignoreUnknown = true)를 붙여 필요한 필드만 받고, 이름이 다른 필드는 @JsonProperty로 맞춥니다. 예를 들어 상대가 user_name처럼 스네이크 표기로 주면 @JsonProperty(\"user_name\")으로 매핑하고, 외부 DTO는 우리 내부 DTO와 분리해서 상대 스펙이 바뀌어도 영향이 변환 코드에만 머물게 하겠습니다.",
     "keywordGroups": [
       [
         "objectmapper"

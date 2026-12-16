@@ -11,19 +11,19 @@
         "correct": true
       },
       {
-        "text": "TypeScript는 타입 정보를 런타임 메타데이터로 남겨서 잘못된 타입의 값이 들어오면 실행 중에 자동으로 예외를 던진다",
+        "text": "타입은 컴파일 후 지워지지만 interface는 클래스처럼 런타임에 남아서 instanceof로 검사할 수 있다",
         "correct": false
       },
       {
-        "text": "Vite나 esbuild로 빌드하면 트랜스파일 단계에서 타입 검사까지 함께 수행되므로 별도로 tsc를 돌릴 필요가 없다",
+        "text": "타입은 지워지지만 API 응답에 제네릭 타입을 붙이면 axios가 런타임에 모양을 검증해 준다",
         "correct": false
       },
       {
-        "text": "타입이 지워지는 건 개발 모드에서만이고, 프로덕션 빌드에는 타입 검사 코드가 포함되어 런타임 안전성이 보장된다",
+        "text": "Vite 개발 서버는 타입 에러가 있으면 화면을 띄우지 않으므로 CI에서 tsc를 돌릴 필요가 없다",
         "correct": false
       }
     ],
-    "choiceExplanation": "TypeScript는 타입 검사 후 타입 표기를 지운 순수 JS를 만들어서, 런타임에는 interface나 type이 존재하지 않습니다. 또 esbuild·Babel·Oxc 같은 트랜스파일러는 타입을 지우기만 하고 검사는 하지 않으므로 tsc --noEmit 같은 타입 검사를 따로 돌려야 합니다.",
+    "choiceExplanation": "TypeScript는 타입 검사 후 타입 표기를 지운 순수 JS를 만들어서, 런타임에는 interface나 type이 존재하지 않습니다. axios.get<User>()의 제네릭도 컴파일 시점의 표기일 뿐 응답 모양을 검증하지 않으므로 외부 데이터는 zod 같은 도구로 따로 검증합니다. 또 esbuild·Babel·Oxc 같은 트랜스파일러는 타입을 지우기만 하고 검사는 하지 않아 타입 에러가 있어도 화면이 뜨므로, tsc --noEmit 같은 타입 검사를 따로 돌려야 합니다.",
     "modelAnswer": "TypeScript는 컴파일할 때 타입을 검사한 다음 타입 표기를 전부 지운 순수 JavaScript를 만들어서, 실행 시점에는 타입 정보가 하나도 남지 않습니다. 그래서 interface는 값이 아니라 instanceof로 검사할 수 없고, 런타임 분기가 필요하면 판별 필드나 클래스를 써야 합니다. 또 API 응답에 타입을 붙여도 서버가 다른 모양을 보내면 컴파일러는 알 수 없어서, 외부 데이터는 런타임 검증이 따로 필요합니다. 그리고 Vite가 TS 변환에 쓰는 esbuild(Vite 8부터는 Oxc)는 타입을 지우기만 하고 검사는 하지 않아서, 타입 에러가 있어도 화면은 뜹니다. 그래서 저희는 CI에서 tsc --noEmit을 따로 돌려 타입 에러가 있으면 머지가 안 되게 막았습니다.",
     "keywordGroups": [
       [
@@ -942,19 +942,19 @@
         "correct": true
       },
       {
-        "text": "onClick, disabled, type 같은 HTML 속성을 하나하나 직접 Props 타입에 옮겨 적는 것이 타입을 가장 정확하게 유지하는 방법이다",
+        "text": "JSX.IntrinsicElements['button']을 Props로 그대로 쓰면 variant 같은 커스텀 속성도 선언 없이 받는다",
         "correct": false
       },
       {
-        "text": "Props를 any로 받고 내부에서 {...props}로 넘기면 button의 모든 속성이 자동으로 타입 검사까지 되므로 가장 간단하다",
+        "text": "HTMLButtonElement를 extends하면 onClick, disabled 같은 속성을 Props로 받고 children도 포함된다",
         "correct": false
       },
       {
-        "text": "React.FC를 쓰면 HTML button 속성이 자동으로 Props에 포함되므로 별도로 확장할 필요가 없다",
+        "text": "React.FC<Props>로 선언하면 button의 HTML 속성과 children이 Props에 자동으로 합쳐진다",
         "correct": false
       }
     ],
-    "choiceExplanation": "ComponentProps 계열 타입은 해당 요소가 받는 모든 속성 타입을 제공하므로 확장해 쓰면 누락 없이 네이티브 속성을 받을 수 있습니다. any를 쓰면 컴포넌트 계약이 사라지고, React.FC는 HTML 속성을 포함하지 않으며 React 18 타입부터는 children도 암묵적으로 넣지 않습니다.",
+    "choiceExplanation": "ComponentProps 계열 타입은 해당 요소가 JSX에서 받는 속성 타입을 제공하므로 확장해 쓰면 누락 없이 네이티브 속성을 받을 수 있습니다. HTMLButtonElement는 DOM 객체 타입이라 Props 타입과 다르고(메서드와 읽기 전용 프로퍼티까지 들어 있음), IntrinsicElements도 내장 속성만 담고 있어 커스텀 Props는 따로 더해야 합니다. React.FC는 HTML 속성을 포함하지 않으며 React 18 타입부터는 children도 암묵적으로 넣지 않습니다. 속성을 하나씩 옮겨 적는 방식도 동작은 하지만 누락이 생기기 쉽습니다.",
     "modelAnswer": "기본 button이 받는 속성을 하나하나 옮겨 적지 않고, React.ComponentPropsWithoutRef<'button'>처럼 button 요소의 속성 타입을 가져와서 거기에 variant나 size 같은 커스텀 Props를 interface extends나 교차 타입으로 더합니다. 그러면 onClick, disabled, type, aria 속성까지 자동으로 타입 검사가 되고, 나머지는 ...rest로 받아 button에 그대로 넘기면 됩니다. children은 문자열, 요소, 배열 등이 다 올 수 있어서 ReactNode로 받습니다. React.FC는 React 18 타입부터 children을 암묵적으로 넣어 주지 않아서, 저는 일반 함수 선언에 Props 타입을 직접 붙이는 방식을 썼습니다. variant는 'primary' | 'secondary'처럼 리터럴 유니온으로 제한해서 디자인 시스템에 없는 값을 못 쓰게 했습니다.",
     "keywordGroups": [
       [

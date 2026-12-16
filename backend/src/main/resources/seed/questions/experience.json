@@ -1262,19 +1262,19 @@
         "correct": true
       },
       {
-        "text": "개발을 빠르게 진행하려고 모든 출처(*)를 허용하면서 쿠키 같은 인증 정보도 함께 허용하도록 설정해서 깔끔하게 해결했다고 말한다",
+        "text": "원인이 브라우저의 동일 출처 정책임을 설명하고, 개발 중에는 프록시를 쓰고 운영에서는 Spring Security에서 csrf를 비활성화해 CORS 에러를 해결했다고 말한다",
         "correct": false
       },
       {
-        "text": "브라우저에 CORS 해제 확장 프로그램을 설치해 개발했고, 사용자들도 필요하면 같은 확장을 쓰면 되니 문제없다고 말한다",
+        "text": "서버가 다른 출처의 요청을 막아 컨트롤러가 호출되지 않는 것이 원인이라 보고, 프론트 요청 헤더에 Access-Control-Allow-Origin을 넣어 해결했다고 말한다",
         "correct": false
       },
       {
-        "text": "CORS는 서버가 다른 출처의 요청을 차단하는 보안 기능이라서, 서버 방화벽 인바운드 규칙에서 프론트 주소를 허용하도록 설정을 바꿔 해결했다고 말한다",
+        "text": "allowedOrigins에 *를 지정하고 allowCredentials(true)를 함께 설정해 쿠키 인증 요청까지 해결했고, 운영에서도 같은 설정으로 배포했다고 말한다",
         "correct": false
       }
     ],
-    "choiceExplanation": "CORS는 브라우저가 다른 출처의 응답을 막는 것이고, 서버가 응답 헤더로 허용 여부를 알려 주는 구조다. 모든 출처 허용은 보안상 위험하고 인증 정보 허용과는 함께 쓸 수도 없다. 확장 프로그램은 내 브라우저에서만 우회될 뿐 해결이 아니며, 방화벽과는 관계가 없다.",
+    "choiceExplanation": "CORS는 브라우저가 다른 출처의 응답을 막는 것이고, 서버가 응답 헤더로 허용 여부를 알려 주는 구조다. 단순 요청이면 서버 컨트롤러는 실제로 실행될 수 있고, 허용 헤더는 서버 응답에 있어야 하므로 프론트 요청 헤더에 넣어도 소용이 없다. CSRF 설정은 CORS와 다른 문제다. 스펙상 Access-Control-Allow-Origin: *는 credentials와 함께 쓸 수 없어 Spring도 allowedOrigins(\"*\")와 allowCredentials(true) 조합을 거부하며, allowedOriginPatterns(\"*\")로 바꾸면 요청 Origin을 그대로 돌려줘 동작은 하지만 모든 출처의 쿠키 요청을 허용하게 되어 위험하다.",
     "modelAnswer": "프론트는 [localhost:5173/3000], 백엔드는 [localhost:8080]으로 출처가 달라 브라우저가 응답을 막는 CORS 에러가 났습니다. 원인은 브라우저의 [동일 출처 정책]이고, 서버가 [Access-Control-Allow-Origin 같은 응답 헤더]로 허용해 줘야 한다는 걸 이해했습니다. 그래서 Spring에서 [WebMvcConfigurer나 Security의 CORS 설정]으로 [허용 출처·메서드·헤더]를 명시했고, 쿠키를 쓰는 요청은 [credentials 허용과 정확한 출처 지정]을 함께 맞췄습니다. 또 [preflight OPTIONS 요청]이 Security에 막히는 문제도 겪어 해결했습니다. 운영에서는 [허용 출처를 환경별 설정으로 분리]했습니다.",
     "keywordGroups": [
       [
