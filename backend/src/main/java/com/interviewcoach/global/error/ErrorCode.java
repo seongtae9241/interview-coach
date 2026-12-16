@@ -39,6 +39,17 @@ public enum ErrorCode {
     COMPANY_RESEARCH_DAILY_LIMIT_EXCEEDED(HttpStatus.TOO_MANY_REQUESTS, "회사 분석은 하루에 5번까지 할 수 있습니다. 내일 다시 이용해 주세요."),
     AI_NOT_CONFIGURED(HttpStatus.SERVICE_UNAVAILABLE, "AI 기능이 꺼져 있어 회사 분석을 할 수 없습니다."),
 
+    EXECUTIVE_INTERVIEW_NOT_FOUND(HttpStatus.NOT_FOUND, "임원 면접 기록을 찾을 수 없습니다."),
+    EXECUTIVE_INTERVIEW_FINISHED(HttpStatus.CONFLICT, "이미 끝난 임원 면접입니다."),
+    EXECUTIVE_TURN_NOT_CURRENT(HttpStatus.CONFLICT, "지금 진행 중인 질문에만 답할 수 있습니다."),
+    EXECUTIVE_RETRY_LIMIT(HttpStatus.CONFLICT, "이 질문에는 더 이상 다시 답할 수 없습니다. 다음 질문으로 넘어가 주세요."),
+    EXECUTIVE_ANSWER_REQUIRED(HttpStatus.CONFLICT, "먼저 지금 질문에 답해 주세요."),
+    EXECUTIVE_BUSY(HttpStatus.CONFLICT, "앞선 답변을 평가하고 있습니다. 잠시 후 다시 시도해 주세요."),
+    EXECUTIVE_NOTHING_TO_FINISH(HttpStatus.BAD_REQUEST, "한 질문 이상 답한 뒤에 면접을 끝낼 수 있습니다."),
+    EXECUTIVE_DAILY_LIMIT_EXCEEDED(HttpStatus.TOO_MANY_REQUESTS, "임원 면접은 하루에 5번까지 시작할 수 있습니다. 내일 다시 이용해 주세요."),
+    EXECUTIVE_AI_FAILED(HttpStatus.SERVICE_UNAVAILABLE, "AI 면접관이 응답하지 못했습니다. 답변은 저장되지 않았으니 잠시 후 다시 제출해 주세요."),
+    EXECUTIVE_AI_NOT_CONFIGURED(HttpStatus.SERVICE_UNAVAILABLE, "AI 기능이 꺼져 있어 임원 면접을 진행할 수 없습니다."),
+
     INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "일시적인 오류가 발생했습니다.");
 
     private final HttpStatus httpStatus;

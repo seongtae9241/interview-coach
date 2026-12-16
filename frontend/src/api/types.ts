@@ -276,3 +276,102 @@ export interface WrongAnswerNote {
   unresolvedCount: number
   items: WrongAnswerItem[]
 }
+
+/* ───────── 임원 면접 시뮬레이션 ───────── */
+
+export type ExecutiveFeedbackMode = 'IMMEDIATE' | 'AFTER_INTERVIEW'
+
+export interface ExecutiveCompetencyScore { code: string; name: string; score: number; evidence: string }
+
+/** 답변 하나의 평가 (실전 모드에서는 면접이 끝나기 전까지 null) */
+export interface ExecutiveEvaluation {
+  score: number
+  summary: string
+  competencyScores: ExecutiveCompetencyScore[]
+  strengths: string[]
+  improvements: string[]
+  doubts: string[]
+  improvedDirection: string
+  improvedAnswerExample: string
+  comparisonWithPrevious: string
+  questionIntent: string
+}
+
+export interface ExecutiveAttempt { attemptNo: number; answer: string; score: number | null; evaluation: ExecutiveEvaluation | null }
+
+export interface ExecutiveTurn {
+  turnId: number
+  sequenceNo: number
+  kind: 'MAIN' | 'FOLLOW_UP'
+  questionType: string
+  question: string
+  intent: string | null
+  attempts: ExecutiveAttempt[]
+}
+
+export interface ExecutiveCompetencyResult { code: string; name: string; firstAttemptScore: number | null; bestAttemptScore: number | null; observedCount: number }
+
+export interface ExecutiveEvidencePoint { point: string; sequenceNos: number[] }
+export interface ExecutiveTurnHighlight { sequenceNo: number; reason: string }
+
+/** 종합 평가 12항목 (AI 작성). 점수·판정은 서버 계산 */
+export interface ExecutiveNarrative {
+  overallSummary: string
+  verdictReason: string
+  competencyComments: { code: string; comment: string }[]
+  strengths: ExecutiveEvidencePoint[]
+  weaknesses: ExecutiveEvidencePoint[]
+  consistencyFindings: string[]
+  companyFit: string
+  unverifiedClaims: string[]
+  bestAnswer: ExecutiveTurnHighlight
+  needsWorkAnswer: ExecutiveTurnHighlight
+  priorityActions: string[]
+  nextPracticeQuestions: string[]
+}
+
+export interface ExecutiveReport {
+  firstAttemptScore: number
+  bestAttemptScore: number
+  verdict: string
+  competencies: ExecutiveCompetencyResult[]
+  narrative: ExecutiveNarrative | null
+  narrativeUnavailableReason: string | null
+}
+
+export interface ExecutiveInterview {
+  interviewId: number
+  companyName: string
+  positionName: string | null
+  feedbackMode: ExecutiveFeedbackMode
+  pressureLevel: number
+  plannedMainQuestions: number
+  mainQuestionsAsked: number
+  maxAttemptsPerTurn: number
+  status: 'IN_PROGRESS' | 'FINISHED'
+  focusCompetencies: string[]
+  companyContextUsed: boolean
+  turns: ExecutiveTurn[]
+  canAnswer: boolean
+  canRetry: boolean
+  canProceed: boolean
+  readyToFinish: boolean
+  canFinish: boolean
+  report: ExecutiveReport | null
+  createdAt: string
+  finishedAt: string | null
+}
+
+export interface ExecutiveInterviewListItem {
+  interviewId: number
+  companyName: string
+  positionName: string | null
+  feedbackMode: ExecutiveFeedbackMode
+  pressureLevel: number
+  status: 'IN_PROGRESS' | 'FINISHED'
+  firstAttemptScore: number | null
+  bestAttemptScore: number | null
+  verdict: string | null
+  createdAt: string
+  finishedAt: string | null
+}

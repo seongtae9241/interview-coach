@@ -18,6 +18,7 @@ export function Layout() {
         <nav className="main-nav">
           <NavLink to="/" end>홈</NavLink>
           <NavLink to="/interview/new">모의 면접</NavLink>
+          <NavLink to="/executive">임원 면접</NavLink>
           <NavLink to="/company">회사 분석</NavLink>
           <NavLink to="/history">답변 기록</NavLink>
           <NavLink to="/wrong-answers">오답 노트</NavLink>

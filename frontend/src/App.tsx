@@ -5,6 +5,9 @@ import { Layout } from './components/Layout'
 import { AnswerDetailPage } from './pages/AnswerDetailPage'
 import { CompanyResearchPage } from './pages/CompanyResearchPage'
 import { DashboardPage } from './pages/DashboardPage'
+import { ExecutiveListPage } from './pages/ExecutiveListPage'
+import { ExecutiveRoomPage } from './pages/ExecutiveRoomPage'
+import { ExecutiveSetupPage } from './pages/ExecutiveSetupPage'
 import { HistoryPage } from './pages/HistoryPage'
 import { InterviewRoomPage } from './pages/InterviewRoomPage'
 import { InterviewSetupPage } from './pages/InterviewSetupPage'
@@ -40,6 +43,9 @@ export default function App() {
             <Route path="/report" element={<ReportPage />} />
             <Route path="/wrong-answers" element={<WrongAnswerNotePage />} />
             <Route path="/questions" element={<QuestionBankPage />} />
+            <Route path="/executive" element={<ExecutiveListPage />} />
+            <Route path="/executive/new" element={<ExecutiveSetupPage />} />
+            <Route path="/executive/:interviewId" element={<ExecutiveRoomPage />} />
             <Route path="/company" element={<CompanyResearchPage />} />
             <Route path="/company/:researchId" element={<CompanyResearchPage />} />
             <Route path="/account" element={<AccountPage />} />

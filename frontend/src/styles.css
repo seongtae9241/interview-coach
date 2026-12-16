@@ -127,11 +127,13 @@ label input { margin-top: 0.25rem; color: var(--text); }
 @media (max-width: 759px) {
   .main-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; flex: none;
-    display: grid; grid-template-columns: repeat(7, 1fr); gap: 0;
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 0;
     background: var(--navy); padding: 0.3rem 0.25rem calc(0.3rem + env(safe-area-inset-bottom));
     box-shadow: 0 -2px 8px rgba(0,0,0,0.12);
   }
-  .main-nav a { text-align: center; font-size: 0.68rem; padding: 0.45rem 0.05rem; letter-spacing: -0.02em; }
+  /* 메뉴가 8개라 한 줄이면 글자가 붙어 보인다: 단어 단위로 두 줄(예: 임원 / 면접) */
+  .main-nav a { text-align: center; font-size: 0.68rem; line-height: 1.15; padding: 0.3rem 0.3rem; letter-spacing: -0.02em;
+    word-break: keep-all; white-space: normal; display: flex; align-items: center; justify-content: center; min-height: 2.6rem; }
   .top-bar { justify-content: space-between; }
   .page { padding-bottom: 5rem; }
   .sticky-actions { bottom: 3.4rem; }
@@ -211,3 +213,37 @@ button.danger:disabled { opacity: 0.5; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .progress-indeterminate .progress-fill { animation-duration: 4s; } .progress-fill { transition: none; } }
 .progress-detail { margin: 0; }
 .page-loading { padding: 2rem 0; display: flex; flex-direction: column; gap: 0.3rem; }
+
+/* ───────── 임원 면접 ───────── */
+.exec-list-item { display: grid; gap: 0.15rem; }
+.exec-list-score { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.exec-trend { display: flex; align-items: flex-end; gap: 0.5rem; height: 140px; padding-top: 0.5rem; }
+.exec-trend-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.exec-trend-bar { width: 100%; max-width: 36px; background: var(--navy); border-radius: 6px 6px 0 0; }
+.exec-trend-label { font-size: 0.7rem; white-space: nowrap; overflow: hidden; max-width: 100%; }
+.exec-intro { margin: 0 0 0.75rem; }
+.exec-turn { margin-bottom: 0.5rem; }
+.exec-type-tag { font-weight: 500; font-size: 0.72rem; padding: 0 0.45rem; border-radius: 99px; background: rgba(255,255,255,0.18); }
+.exec-intent { margin: -0.4rem 0 0.8rem; }
+.exec-eval { border-color: #c7d4e8; }
+.exec-eval h4:first-of-type { margin-top: 0.75rem; }
+.exec-eval-collapsed summary { cursor: pointer; color: var(--navy-light); font-size: 0.9rem; }
+.exec-compare { background: #f2f6fb; border-radius: 8px; padding: 0.5rem 0.7rem; }
+.exec-competency-list, .exec-competency-report { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.45rem; }
+.exec-competency-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+.exec-dots { display: inline-flex; gap: 3px; flex: none; }
+.exec-dots span { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--line); }
+.exec-dots span.on { background: var(--navy); }
+.exec-doubts li::marker { color: var(--normal); }
+.exec-example summary { cursor: pointer; color: var(--navy-light); margin-top: 0.75rem; }
+.exec-answer-box textarea { min-height: 9rem; }
+.exec-answer-meta { display: flex; justify-content: space-between; align-items: center; margin-top: -0.4rem; }
+.exec-actions { position: sticky; bottom: 0; background: var(--bg); padding: 0.6rem 0; margin: 0.5rem 0; }
+.exec-actions button { flex: 1; }
+.exec-section-title { margin-top: 1.5rem; }
+.exec-competency-bar { height: 8px; margin: 0.2rem 0; }
+.exec-report h2 { margin-top: 0.75rem; }
+.exec-report .card h2:first-child { margin-top: 0; }
+@media (max-width: 759px) {
+  .exec-actions { bottom: 3.4rem; }
+}

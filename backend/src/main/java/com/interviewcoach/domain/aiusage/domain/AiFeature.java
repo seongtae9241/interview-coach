@@ -19,7 +19,11 @@ public enum AiFeature {
     /** 학습 계획: 약점 통계와 답변 몇 개를 읽고 7일 계획을 쓴다 */
     STUDY_PLAN("학습 계획", 150_000L),
     /** 회사 분석: 웹 검색(1회 0.01달러)과 검색 결과 읽기가 들어가 가장 비싸다 */
-    COMPANY_RESEARCH("회사 분석", 500_000L);
+    COMPANY_RESEARCH("회사 분석", 500_000L),
+    /** 임원 면접 답변 평가: 캐시된 평가 기준 + 지금까지의 대화 + 답변을 읽고 평가·다음 질문을 쓴다 (보통 0.05~0.1달러) */
+    EXECUTIVE_TURN("임원 면접 답변 평가", 150_000L),
+    /** 임원 면접 종합 평가: 면접 전체 기록을 읽고 12개 항목 평가를 쓴다 */
+    EXECUTIVE_REPORT("임원 면접 종합 평가", 250_000L);
 
     private final String displayName;
     private final long reservationMicroUsd;

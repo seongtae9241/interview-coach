@@ -1,0 +1,5742 @@
+{
+  "version": "2026-12-16",
+  "questions": [
+    {
+      "id": "EXQ-SELF-001",
+      "type": "SELF_INTRO",
+      "question": "간단하게 자기소개 부탁드립니다.",
+      "intent": "면접의 첫 질문. 지원자가 스스로 무엇을 핵심으로 내세우는지, 이후 꼬리 질문을 어디서 시작할지 정한다.",
+      "competencies": [
+        "LOGIC",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "이름보다 '어떤 사람인지'를 보여 주는 핵심 메시지 한두 개",
+        "직무와 연결된 대표 경험 하나와 그 의미",
+        "회사에 어떻게 기여할지 한 문장"
+      ],
+      "goodSignals": [
+        "1분 안팎으로 짧고 구조가 분명함",
+        "면접관이 더 묻고 싶어지는 구체적 단서를 남김",
+        "서류·1차 면접과 같은 사람으로 일관됨"
+      ],
+      "redFlags": [
+        "경험·성과를 길게 나열해 핵심이 없음",
+        "외운 문장을 읽듯 말함",
+        "1차 면접과 전혀 다른 컨셉"
+      ],
+      "followUps": [
+        "방금 말씀하신 강점이 실제로 드러난 경험 하나만 더 자세히 말해 주세요.",
+        "그중에서 본인이 직접 한 부분은 어디까지예요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-1BJQYM6gRNs@00:46",
+        "YT-djmIhNIOfFA@01:08",
+        "YT-biZxYw_R-1k@00:21",
+        "YT-zTw-B3LWmzA@08:37",
+        "YT-gS97xAnUrSU@00:00",
+        "YT-b6vtdhxINIQ@01:16",
+        "YT-QGozY5RCBe4@00:47",
+        "S-lk-3353409",
+        "S-lk-5337876",
+        "S-incruit-12549"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-SELF-002",
+      "type": "SELF_INTRO",
+      "question": "1분 동안 자기소개 해 보세요.",
+      "intent": "시간 제한 안에서 핵심을 압축하는 능력과 첫인상을 본다. 임원은 이 1분으로 이후 질문할 약점·관심 가설을 세운다.",
+      "competencies": [
+        "LOGIC",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "직무 관련 경험과 그 경험이 가진 의미",
+        "강점을 직무·성과와 연결한 한 문장",
+        "회사에 줄 수 있는 기여"
+      ],
+      "goodSignals": [
+        "60초 안에 결론부터 말함",
+        "강점-직무-성과가 하나의 줄기로 이어짐",
+        "말투·속도가 안정적"
+      ],
+      "redFlags": [
+        "시간을 크게 넘기거나 너무 짧음",
+        "'열정', '성실' 같은 단어만 있고 근거가 없음",
+        "인턴 성과만 줄줄이 나열"
+      ],
+      "followUps": [
+        "자기소개에서 말한 그 강점, 본인만의 방법이 따로 있어요?",
+        "그 경험에서 가장 어려웠던 순간은 언제였어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-9pbiZz4Ghso@02:00",
+        "YT-NAmsCeUp1Os@00:21",
+        "YT-QGozY5RCBe4@00:00",
+        "YT-XtC1it2sptk@03:08",
+        "YT-sd_HrTBfk-4@04:17",
+        "YT-63-l-Ss_GAg@02:27",
+        "YT-_BHnk4WLgeQ@01:38",
+        "S-jp-skh-8503"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-SELF-003",
+      "type": "SELF_INTRO",
+      "question": "본인을 한 단어나 한 문장으로 표현해 보세요.",
+      "intent": "자신을 얼마나 명확하게 정의하고 있는지, 그 정의를 경험으로 뒷받침할 수 있는지 본다.",
+      "competencies": [
+        "GROWTH",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "자신을 나타내는 한 단어·한 문장",
+        "그렇게 표현한 이유가 되는 경험",
+        "그 특성이 직무에서 어떻게 쓰일지"
+      ],
+      "goodSignals": [
+        "남들과 겹치지 않는 자기만의 표현",
+        "표현과 경험이 자연스럽게 맞물림"
+      ],
+      "redFlags": [
+        "'성실한 사람' 같은 누구나 쓰는 표현",
+        "튀기만 하고 근거가 없는 별명"
+      ],
+      "followUps": [
+        "그 단어가 맞다는 걸 보여 주는 경험 하나만 말해 주세요.",
+        "주변 사람들도 본인을 그렇게 표현할까요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-mRJjktMIe6E@01:12",
+        "YT-9pbiZz4Ghso@02:00",
+        "YT-Pl-WgKXZawM@07:48",
+        "YT-QGozY5RCBe4@01:33"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-SELF-004",
+      "type": "SELF_INTRO",
+      "question": "지원 직무에 맞는 사람이라고 생각하는 이유를 넣어서 자기소개 해 주세요.",
+      "intent": "자기소개를 직무 적합성 근거로 구성할 수 있는지 본다.",
+      "competencies": [
+        "JOB_FIT",
+        "LOGIC",
+        "EVIDENCE"
+      ],
+      "expectedElements": [
+        "직무에 지원한 동기",
+        "직무에 맞는다는 근거가 되는 경험·준비",
+        "입사 후 기여 방향"
+      ],
+      "goodSignals": [
+        "직무가 요구하는 역량을 정확히 짚음",
+        "근거가 구체적 행동·결과로 제시됨"
+      ],
+      "redFlags": [
+        "직무 이해 없이 일반적인 장점만 말함",
+        "근거 없는 자신감"
+      ],
+      "followUps": [
+        "그 직무에서 제일 중요하다고 본 역량을 어떻게 알게 됐어요?",
+        "그 역량이 부족하다고 느낀 적은 없어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-XGHDx7zBnUE@01:26",
+        "YT-63-l-Ss_GAg@02:27",
+        "YT-QGozY5RCBe4@00:47"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-SELF-005",
+      "type": "SELF_INTRO",
+      "question": "준비하신 거 말고, 마음 편하게 진짜 본인 이야기로 다시 소개해 주시겠어요?",
+      "intent": "외운 자기소개 뒤에 있는 실제 모습을 보려는 질문. 준비된 답 없이 자기 언어로 말할 수 있는지 확인한다.",
+      "competencies": [
+        "INTEGRITY",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "준비된 문장이 아닌 자기 언어",
+        "실제 관심사나 일하는 방식이 드러나는 일화"
+      ],
+      "goodSignals": [
+        "당황하지 않고 대화하듯 말함",
+        "앞의 자기소개와 모순되지 않음"
+      ],
+      "redFlags": [
+        "같은 문장을 그대로 반복",
+        "당황해 말이 꼬임"
+      ],
+      "followUps": [
+        "그럼 요즘 가장 몰두하고 있는 건 뭐예요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-zTw-B3LWmzA@09:00",
+        "YT-kP5H1p4ZPnw@03:02",
+        "S-samsung-newsroom-dreamclass"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-SELF-006",
+      "type": "SELF_INTRO",
+      "question": "학교, 인턴, 프로젝트 순서대로 각각 맡은 역할과 주요 성과를 짧게 말씀해 주세요.",
+      "intent": "경력을 시간 순으로 훑으며 각 시기의 역할·성과·이동 이유를 같은 틀로 확인하는 연대기형 질문(Topgrading 방식).",
+      "competencies": [
+        "EVIDENCE",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "시기별 역할",
+        "시기별 주요 성과와 달성 방법",
+        "다음 단계로 넘어간 이유"
+      ],
+      "goodSignals": [
+        "시기마다 본인 역할과 결과가 구분됨",
+        "흐름에 일관된 방향이 있음"
+      ],
+      "redFlags": [
+        "시기마다 성과가 모호함",
+        "다음 단계로 간 이유가 매번 밀려난 것처럼 보임"
+      ],
+      "followUps": [
+        "그 시기에 가장 잘못됐던 건 뭐였어요?",
+        "그때 함께 일한 사람은 본인을 어떻게 평가할까요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "S-lever-tg",
+        "S-who-notes"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-MOT-001",
+      "type": "MOTIVATION",
+      "question": "우리 회사에 왜 지원하셨어요?",
+      "intent": "지원 동기가 이 회사만의 이유인지, 본인 경험·직무와 연결되는지 본다. 임원은 회사 이름만 바꿔도 되는 답을 가장 경계한다.",
+      "competencies": [
+        "COMMITMENT",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "회사 고유의 특성(사업·제품·방향)",
+        "본인의 경험·강점과의 연결",
+        "입사 후 하고 싶은 역할"
+      ],
+      "goodSignals": [
+        "경쟁사에는 쓸 수 없는 이유",
+        "회사 조사가 행동(제품 사용, 현직자 대화 등)으로 뒷받침됨"
+      ],
+      "redFlags": [
+        "'업계 1위라서', '비전에 공감해서' 같은 일반론",
+        "워라밸·복지 중심 동기",
+        "회사 칭찬만 길게 늘어놓음"
+      ],
+      "followUps": [
+        "방금 말씀하신 이유는 경쟁사에도 해당되지 않나요?",
+        "그걸 어디서 어떻게 알게 됐어요?",
+        "지원 동기에서 말한 그 단어를 굳이 본인이 짊어지려는 이유가 뭐예요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-DGkLJJXA0oE@02:21",
+        "YT-XtC1it2sptk@03:08",
+        "YT-_5It2jeqs9c@03:28",
+        "YT-eR1c6ALP_xM@03:20",
+        "YT-hgq-OisYunk@11:21",
+        "YT-jbwIInbCepM@02:43",
+        "YT-mRJjktMIe6E@04:36",
+        "YT-sd_HrTBfk-4@00:00",
+        "YT-VMD2QszeNZM@05:07",
+        "YT-0p2JoRZv_6o@03:31",
+        "YT-63-l-Ss_GAg@01:16",
+        "YT-gS97xAnUrSU@03:48",
+        "YT-B8l6QODW6CM@10:28",
+        "S-jp-sec-talent",
+        "S-incruit-15225",
+        "S-incruit-12944",
+        "S-comento-119177"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-MOT-002",
+      "type": "MOTIVATION",
+      "question": "비슷한 회사도 많은데, 그중에서 왜 굳이 저희예요?",
+      "intent": "경쟁사 대비 이 회사를 고른 이유를 따져 묻는 로열티 검증 질문. 우수 인재가 경쟁사로 빠져나갈 위험을 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "경쟁사와 다른 이 회사만의 점",
+        "그 차이가 본인에게 중요한 이유",
+        "근거가 된 조사·경험"
+      ],
+      "goodSignals": [
+        "경쟁사를 깎아내리지 않고 차이를 설명",
+        "본인 커리어 방향과 회사 방향을 연결"
+      ],
+      "redFlags": [
+        "경쟁사 비방",
+        "근거 없이 '여기가 제일 좋아서'"
+      ],
+      "followUps": [
+        "경쟁사에도 붙으면 어디로 가실 거예요?",
+        "그 차이가 사라진다면 그래도 저희를 택하실 건가요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-zTw-B3LWmzA@12:09",
+        "YT-gHFnaYTdGeA@04:44",
+        "YT-ZdROazcuKCw@01:33",
+        "YT-J6JnDH6jm8c@03:48",
+        "YT-biZxYw_R-1k@05:53",
+        "YT-DGkLJJXA0oE@09:43",
+        "S-comento-kakao-2nd",
+        "S-jss-3653",
+        "S-comento-419257",
+        "S-incruit-15356"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-MOT-003",
+      "type": "MOTIVATION",
+      "question": "이 직무를 하고 싶은 진짜 이유가 뭐예요?",
+      "intent": "직무 선택이 조건이 아닌 실제 관심과 이해에서 나왔는지, 과거 경험의 흐름과 맞는지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "JOB_FIT",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "직무가 회사 안에서 하는 역할에 대한 이해",
+        "관심이 생긴 계기와 이후의 일관된 행동",
+        "직무의 힘든 면에 대한 인식"
+      ],
+      "goodSignals": [
+        "직무가 수익·고객에 어떻게 기여하는지 설명",
+        "과거 경험이 직무 쪽으로 일관되게 쌓여 있음"
+      ],
+      "redFlags": [
+        "'재밌어서'만 반복",
+        "조건(연봉·안정성)만 보고 지원한 것으로 보임",
+        "과거 경험과 따로 노는 동기"
+      ],
+      "followUps": [
+        "그 직무에서 제일 힘든 부분은 뭐라고 생각해요?",
+        "언제부터 그렇게 생각하게 됐어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-Bbn9MK8SzJU@00:00",
+        "YT-gHFnaYTdGeA@04:44",
+        "YT-gS97xAnUrSU@05:21",
+        "YT-ZdROazcuKCw@01:33",
+        "YT-BFqMoJ-Wpyg@00:51",
+        "YT-B8l6QODW6CM@05:25"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-MOT-004",
+      "type": "MOTIVATION",
+      "question": "전공이랑 다른 분야인데, 왜 이쪽으로 오셨어요?",
+      "intent": "비전공·전공 전환 지원자의 전환 계기가 설득력 있는지, 부족한 기반을 어떻게 채웠는지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "GROWTH",
+        "EVIDENCE"
+      ],
+      "expectedElements": [
+        "전환의 결정적 계기",
+        "전환 후 실제로 한 준비(학습·프로젝트)",
+        "전공 배경이 오히려 도움이 되는 점"
+      ],
+      "goodSignals": [
+        "계기-준비-검증이 순서대로 제시됨",
+        "비전공이라는 약점을 인정하고 보완 근거를 제시"
+      ],
+      "redFlags": [
+        "전공이 싫어서 도망친 것처럼 들림",
+        "준비 근거 없이 의지만 강조"
+      ],
+      "followUps": [
+        "다시 진로를 고른다면 그래도 이 길이에요?",
+        "전공자에 비해 부족한 점은 뭐고, 어떻게 메우고 있어요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-gS97xAnUrSU@04:11",
+        "YT-1BJQYM6gRNs@04:20",
+        "YT-pLqt50XEupc@01:42",
+        "YT-XGHDx7zBnUE@08:03",
+        "S-incruit-lgcns",
+        "S-incruit-12549",
+        "S-incruit-15356"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-MOT-005",
+      "type": "MOTIVATION",
+      "question": "언제부터 이 일을 진로로 생각하셨어요? 그 계기가 뭐였어요?",
+      "intent": "직무 선택의 시점과 계기를 물어 지원 동기의 진정성과 경력 흐름의 일관성을 확인한다.",
+      "competencies": [
+        "COMMITMENT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "구체적인 계기와 시점",
+        "그 뒤 이어진 행동들"
+      ],
+      "goodSignals": [
+        "시점-계기-행동이 이력서 흐름과 맞음"
+      ],
+      "redFlags": [
+        "이력과 맞지 않는 시점",
+        "계기가 모호하거나 급조된 느낌"
+      ],
+      "followUps": [
+        "그때는 확신이 있었어요? 지금은요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-djmIhNIOfFA@06:37",
+        "YT-BFqMoJ-Wpyg@00:51"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-MOT-006",
+      "type": "MOTIVATION",
+      "question": "입사하려고 구체적으로 뭘 준비하셨어요?",
+      "intent": "간절함을 말이 아니라 행동 근거로 보여 줄 수 있는지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "EVIDENCE"
+      ],
+      "expectedElements": [
+        "회사·직무를 위해 한 구체적 행동",
+        "그 과정에서 깨달은 점과 달라진 점"
+      ],
+      "goodSignals": [
+        "준비 활동에서 얻은 깨달음까지 말함"
+      ],
+      "redFlags": [
+        "준비 활동 나열로 끝남",
+        "'정말 오고 싶다'는 말만 반복"
+      ],
+      "followUps": [
+        "그 준비를 하면서 생각이 바뀐 게 있어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-_5It2jeqs9c@05:26",
+        "YT-_5It2jeqs9c@05:50",
+        "YT-NtWzijBt6ps@11:20"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-MOT-007",
+      "type": "MOTIVATION",
+      "question": "다른 회사에도 지원하셨어요? 거기도 붙으면 어디로 가실 거예요?",
+      "intent": "지원 의지와 솔직함을 함께 본다. '여기만 지원했다'는 답은 의심이나 과도한 기대를 부르기 쉽다.",
+      "competencies": [
+        "COMMITMENT",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "다른 지원 사실에 대한 솔직한 답",
+        "이 회사를 택할 근거"
+      ],
+      "goodSignals": [
+        "솔직하게 인정하고 이 회사를 택할 이유를 근거로 제시"
+      ],
+      "redFlags": [
+        "근거 없이 '여기만 지원했다'",
+        "선택 기준이 연봉·조건뿐"
+      ],
+      "followUps": [
+        "그 회사가 연봉을 더 준다면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-T1tR3xX57iI@00:00",
+        "YT-T1tR3xX57iI@01:07",
+        "YT-zTw-B3LWmzA@06:37",
+        "S-incruit-15225"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-MOT-008",
+      "type": "MOTIVATION",
+      "question": "지원서에 '○○하겠다'고 쓰셨는데, 그걸 실제로 시도해서 성공한 경험이 있어요?",
+      "intent": "지원 동기 문구가 실제 경험·성과로 뒷받침되는지 대조해 준비의 진정성을 확인한다.",
+      "competencies": [
+        "EVIDENCE",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "지원서 문구와 직접 연결된 실제 사례",
+        "결과와 근거"
+      ],
+      "goodSignals": [
+        "문구와 사례가 정확히 맞물림"
+      ],
+      "redFlags": [
+        "문구와 관계없는 사례",
+        "사례가 없어 말을 돌림"
+      ],
+      "followUps": [
+        "그 결과는 어떻게 확인했어요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-djmIhNIOfFA@05:51",
+        "YT-djmIhNIOfFA@00:22"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-MOT-009",
+      "type": "MOTIVATION",
+      "question": "방금 말씀하신 이유는 경쟁사 면접에서도 똑같이 할 수 있는 얘기 같은데요. 솔직하게 다시 말해 주시겠어요?",
+      "intent": "일반론적 지원 동기에 대한 압박형 재질문. 본인 경험과 회사 특성을 묶은 '나만의 이유'가 있는지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "INTEGRITY",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "본인 강점·경험과 회사 특성의 연결",
+        "솔직한 동기"
+      ],
+      "goodSignals": [
+        "당황하지 않고 지적을 수용한 뒤 구체적 이유를 제시"
+      ],
+      "redFlags": [
+        "같은 일반론을 반복",
+        "방어적으로 반박"
+      ],
+      "followUps": [
+        "그럼 저희 회사의 어떤 점이 제일 마음에 걸려요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-_5It2jeqs9c@03:28",
+        "YT-63-l-Ss_GAg@04:47",
+        "YT-XtC1it2sptk@10:38",
+        "YT-B8l6QODW6CM@05:25"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-MOT-010",
+      "type": "MOTIVATION",
+      "question": "저희 서비스나 제품을 직접 써 보셨어요? 써 보면서 느낀 점은요?",
+      "intent": "회사에 대한 관심이 말이 아니라 실제 사용 경험으로 뒷받침되는지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "실제 사용 경험",
+        "사용자 관점의 장점과 아쉬운 점",
+        "직무와 연결한 개선 아이디어"
+      ],
+      "goodSignals": [
+        "구체적 사용 장면과 관찰",
+        "비판도 존중하는 말투로 제시"
+      ],
+      "redFlags": [
+        "써 본 적이 없거나 겉핥기",
+        "제품을 깎아내리기만 함"
+      ],
+      "followUps": [
+        "그 아쉬운 점을 고치려면 개발자로서 뭘 하겠어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-1BJQYM6gRNs@04:42",
+        "YT-1BJQYM6gRNs@08:53",
+        "YT-A8phKfQD5Aw@03:08",
+        "S-jp-8556"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-COM-001",
+      "type": "COMPANY_INDUSTRY",
+      "question": "저희 회사에 대해 알고 계신 만큼 말씀해 보실래요?",
+      "intent": "회사의 사업·역사·현황에 대한 기본 이해와 준비 수준을 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "주요 사업 영역과 수익 구조",
+        "최근 현황이나 방향",
+        "본인 직무와의 연결"
+      ],
+      "goodSignals": [
+        "핵심 2~3개를 정리해서 말함",
+        "단순 사실이 아니라 본인 관점이 있음"
+      ],
+      "redFlags": [
+        "홈페이지 문구 읊기",
+        "기본 사업도 모름"
+      ],
+      "followUps": [
+        "그중에 본인 직무와 가장 관련 있는 건 뭐예요?",
+        "장점 말고 다른 건 없어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-mRJjktMIe6E@05:42",
+        "YT-sd_HrTBfk-4@04:40",
+        "YT-gS97xAnUrSU@04:57",
+        "YT-Bbn9MK8SzJU@02:22",
+        "S-incruit-lgcns",
+        "S-incruit-12806",
+        "S-incruit-12549",
+        "S-incruit-12944"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-COM-002",
+      "type": "COMPANY_INDUSTRY",
+      "question": "저희 회사 매출이나 서비스 이용자 수 같은 숫자, 알고 계세요?",
+      "intent": "회사를 숫자로 이해하고 있는지 본다. 모르면 준비 부족으로 읽힌다는 후기가 있다.",
+      "competencies": [
+        "COMMITMENT",
+        "EVIDENCE"
+      ],
+      "expectedElements": [
+        "대략의 매출·규모 또는 최근 실적 흐름",
+        "출처와 시점"
+      ],
+      "goodSignals": [
+        "출처·시점과 함께 정확히 말함",
+        "모르면 솔직히 인정하고 아는 범위를 말함"
+      ],
+      "redFlags": [
+        "어림짐작 숫자를 사실처럼 말함"
+      ],
+      "followUps": [
+        "그 실적이 그렇게 나온 이유는 뭐라고 보세요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-Bbn9MK8SzJU@02:22",
+        "YT-nNZltIpzKxc@06:35",
+        "YT-J6JnDH6jm8c@03:26",
+        "S-lk-957824"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-COM-003",
+      "type": "COMPANY_INDUSTRY",
+      "question": "저희 회사 사업 방향에 대해서는 어떻게 생각하세요?",
+      "intent": "임원이 고민하는 회사 방향성·전략에 관심과 이해가 있는지 본다.",
+      "competencies": [
+        "JOB_FIT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "회사가 밝힌 핵심 방향(신년사, 비전 등) 2~3개",
+        "그 방향에 대한 본인 관점",
+        "본인 직무가 기여할 지점"
+      ],
+      "goodSignals": [
+        "공식 메시지를 정확히 인용하고 자기 해석을 덧붙임",
+        "과감한 사업 아이디어보다 이해와 공감이 먼저"
+      ],
+      "redFlags": [
+        "장황한 자기 솔루션 제시",
+        "회사 방향을 처음부터 비판"
+      ],
+      "followUps": [
+        "그 방향에서 가장 큰 리스크는 뭐라고 보세요?",
+        "더 과감하게 간다면 어떤 방향일까요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-nNZltIpzKxc@07:22",
+        "YT-ZdROazcuKCw@03:52",
+        "YT-0zxxKqGuzzQ@02:43",
+        "YT-sd_HrTBfk-4@05:27",
+        "YT-sd_HrTBfk-4@07:00",
+        "S-mck-board"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-COM-004",
+      "type": "COMPANY_INDUSTRY",
+      "question": "저희 회사의 장점 하나, 아쉬운 점 하나를 말해 보세요.",
+      "intent": "회사를 균형 있게 보는지, 비판을 존중하는 방식으로 말할 수 있는지 본다.",
+      "competencies": [
+        "LOGIC",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "근거 있는 장점",
+        "아쉬운 점과 그에 대한 본인 기여 방향"
+      ],
+      "goodSignals": [
+        "공감을 먼저 표현한 뒤 보완점을 제시"
+      ],
+      "redFlags": [
+        "처음부터 비판",
+        "'들어가서 열심히 하겠다'로만 끝남"
+      ],
+      "followUps": [
+        "그 아쉬운 점은 왜 생겼다고 보세요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-sd_HrTBfk-4@00:45",
+        "YT-sd_HrTBfk-4@01:09",
+        "YT-pShOBacod-E@05:29",
+        "S-incruit-15225",
+        "S-jss-555"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-COM-005",
+      "type": "COMPANY_INDUSTRY",
+      "question": "저희 경쟁사는 어디라고 보세요? 그 회사가 저희보다 나은 점은요?",
+      "intent": "시장과 경쟁 구도를 구체적 근거로 분석할 수 있는지 본다.",
+      "competencies": [
+        "JOB_FIT",
+        "EVIDENCE",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "경쟁사와 그 근거",
+        "경쟁사의 강점",
+        "우리 회사가 배울 점이나 대응 방향"
+      ],
+      "goodSignals": [
+        "고객 후기·기술 등 구체 근거",
+        "반례에도 논리가 무너지지 않음"
+      ],
+      "redFlags": [
+        "추상적 답변",
+        "경쟁사 비방"
+      ],
+      "followUps": [
+        "그 강점을 저희가 따라 해야 할까요?",
+        "그 회사도 실제로는 이런 점이 있는데요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-djmIhNIOfFA@08:11",
+        "YT-djmIhNIOfFA@08:35",
+        "YT-B8l6QODW6CM@08:06",
+        "YT-B8l6QODW6CM@08:30",
+        "YT-1xViEyUDPjQ@09:52",
+        "YT-DGkLJJXA0oE@10:28",
+        "S-incruit-16368"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-COM-006",
+      "type": "COMPANY_INDUSTRY",
+      "question": "최근 저희 회사나 업계 관련 기사 중에 관심 있게 본 게 있나요?",
+      "intent": "회사·업계 이슈를 평소 따라가고 있는지 본다. 당일 기사를 묻는 돌발형으로 나오기도 한다.",
+      "competencies": [
+        "COMMITMENT",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "구체적인 기사·이슈",
+        "그 이슈에 대한 본인 해석",
+        "직무와의 연결"
+      ],
+      "goodSignals": [
+        "이슈의 원인과 영향까지 설명"
+      ],
+      "redFlags": [
+        "기사 제목만 앎",
+        "모르는데 아는 척"
+      ],
+      "followUps": [
+        "그 이슈가 저희 회사에 어떤 영향을 줄까요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-mRJjktMIe6E@06:51",
+        "YT-b6vtdhxINIQ@02:06",
+        "S-comento-419257"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-COM-007",
+      "type": "COMPANY_INDUSTRY",
+      "question": "이 업계는 앞으로 어디로 간다고 보세요? 저희한테 가장 큰 기회는 뭘까요?",
+      "intent": "산업 흐름을 큰 그림으로 보는지, 회사 전략과 연결해 생각하는지 본다.",
+      "competencies": [
+        "JOB_FIT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "업계 변화의 핵심 동인",
+        "회사의 기회와 위험",
+        "본인 직무가 기여할 지점"
+      ],
+      "goodSignals": [
+        "근거 있는 전망",
+        "기회와 위험을 함께 봄"
+      ],
+      "redFlags": [
+        "유행어 나열",
+        "근거 없는 낙관이나 비관"
+      ],
+      "followUps": [
+        "그 기회를 잡으려면 회사가 뭘 포기해야 할까요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-B8l6QODW6CM@07:19",
+        "YT-ZdROazcuKCw@03:52",
+        "S-jp-kt-8545",
+        "S-mck-board"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-COM-008",
+      "type": "COMPANY_INDUSTRY",
+      "question": "회사가 기존 사업과 새 사업 사이에서 투자를 어떻게 나눠야 한다고 보세요?",
+      "intent": "(경영 관점 질문) 사업 포트폴리오에 대한 균형 잡힌 판단과 근거를 본다.",
+      "competencies": [
+        "LOGIC",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "기존 사업과 신사업의 역할 구분",
+        "판단 기준(수익성, 시장성장, 리스크)",
+        "본인 관점"
+      ],
+      "goodSignals": [
+        "한쪽으로 치우치지 않고 기준을 제시"
+      ],
+      "redFlags": [
+        "근거 없는 단정"
+      ],
+      "followUps": [
+        "그 판단이 틀렸다면 어떤 신호로 알 수 있을까요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [
+        "SK 계열"
+      ],
+      "sourceIds": [
+        "S-incruit-12806"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-COM-009",
+      "type": "COMPANY_INDUSTRY",
+      "question": "입사하면 지금 저희 회사가 풀어야 할 문제 중에 어떤 걸 해결하고 싶으세요?",
+      "intent": "자신의 경험을 회사가 지금 직면한 과제와 연결할 수 있는지 본다.",
+      "competencies": [
+        "JOB_FIT",
+        "OWNERSHIP"
+      ],
+      "expectedElements": [
+        "회사가 직면한 구체적 과제",
+        "본인이 기여할 수 있는 부분과 근거"
+      ],
+      "goodSignals": [
+        "과제 정의가 정확하고 본인 역할이 현실적"
+      ],
+      "redFlags": [
+        "신입이 회사 전체를 바꾸겠다는 식의 과장"
+      ],
+      "followUps": [
+        "그 문제를 푸는 데 가장 먼저 할 일은 뭐예요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-1xViEyUDPjQ@11:42",
+        "S-kristof1996",
+        "S-jk-16257",
+        "S-cio-3507929"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-COM-010",
+      "type": "COMPANY_INDUSTRY",
+      "question": "보안이나 개인정보 사고로 고객 신뢰가 흔들리면, 개발자로서 무엇을 해야 한다고 생각하세요?",
+      "intent": "(최근 보안·개인정보 사고를 겪은 회사) 회사의 현재 이슈를 알고 개발자의 책임으로 연결하는지 본다.",
+      "competencies": [
+        "INTEGRITY",
+        "JOB_FIT",
+        "OWNERSHIP"
+      ],
+      "expectedElements": [
+        "사고의 개요에 대한 정확한 이해",
+        "개발자가 할 수 있는 구체적 행동(보안 설계, 점검, 투명한 공유)"
+      ],
+      "goodSignals": [
+        "책임을 남에게 돌리지 않음",
+        "실천 가능한 행동 제시"
+      ],
+      "redFlags": [
+        "사고를 모름",
+        "회사 비난"
+      ],
+      "followUps": [
+        "신입이 할 수 있는 것과 없는 것을 나눠 본다면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [
+        "KT",
+        "쿠팡"
+      ],
+      "sourceIds": [
+        "S-tf-coupang-apology",
+        "S-newsis-kt-park",
+        "S-khan-kt-penalty"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-COM-011",
+      "type": "COMPANY_INDUSTRY",
+      "question": "양자내성암호(PQC) 전환이 저희 사업에 어떤 의미가 있다고 보세요?",
+      "intent": "(보안 기업 대상) 회사의 핵심 기술 이슈를 사업 관점에서 이해하는지 본다.",
+      "competencies": [
+        "JOB_FIT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "PQC 전환의 배경",
+        "회사 제품·사업에 주는 기회와 과제"
+      ],
+      "goodSignals": [
+        "기술과 사업을 함께 설명"
+      ],
+      "redFlags": [
+        "용어만 알고 의미를 모름"
+      ],
+      "followUps": [
+        "그 전환에서 개발자가 가장 먼저 부딪힐 문제는 뭘까요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [
+        "케이사인"
+      ],
+      "sourceIds": [
+        "S-boan-ksign-pqc",
+        "S-newswire-ksign-pqc"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-COM-012",
+      "type": "COMPANY_INDUSTRY",
+      "question": "저희 인재상이나 핵심가치 중에 본인과 가장 맞는 건 뭐예요? 경험으로 설명해 주세요.",
+      "intent": "회사 인재상을 알고 있는지, 그 가치가 본인 삶과 경험에서 실제로 드러났는지, 직무에 어떻게 이어질지 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "COMMITMENT",
+        "EVIDENCE"
+      ],
+      "expectedElements": [
+        "인재상·핵심가치에 대한 정확한 이해",
+        "그 가치가 드러난 본인 경험",
+        "직무에서의 활용"
+      ],
+      "goodSignals": [
+        "가치를 외워 말하지 않고 행동 사례로 보여 줌"
+      ],
+      "redFlags": [
+        "인재상 문구만 반복",
+        "경험과 연결되지 않음"
+      ],
+      "followUps": [
+        "그 가치가 본인 삶에 어떻게 적용됐고, 지금 직무에는 어떻게 쓰일 수 있어요?",
+        "반대로 본인과 가장 안 맞는 가치는요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-sd_HrTBfk-4@05:51",
+        "YT-h6Q_9G5Al9A@02:51",
+        "YT-VMD2QszeNZM@03:32",
+        "S-kristof1996",
+        "S-cable-judge1997"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-JOB-001",
+      "type": "JOB_EXPERTISE",
+      "question": "이 직무를 잘 해낼 수 있는 본인의 강점, 딱 한 가지만 말씀해 보세요.",
+      "intent": "직무에 맞는 핵심 강점을 하나로 압축해 근거와 함께 말할 수 있는지 본다. 대표이사가 바로 묻는 초반 핵심 질문으로 꼽힌다.",
+      "competencies": [
+        "JOB_FIT",
+        "EVIDENCE"
+      ],
+      "expectedElements": [
+        "직무가 요구하는 역량과 맞닿은 강점 하나",
+        "그 강점이 드러난 구체 경험과 결과",
+        "입사 후 활용 방식"
+      ],
+      "goodSignals": [
+        "강점-경험-성과-직무 기여가 한 줄로 이어짐",
+        "채용 공고의 중점 업무와 연결"
+      ],
+      "redFlags": [
+        "강점을 여러 개 나열",
+        "'경청을 잘한다' 수준에서 끝남"
+      ],
+      "followUps": [
+        "그 강점이 약점이 됐던 적은 없어요?",
+        "그 강점으로 낸 성과가 뭐예요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-XtC1it2sptk@11:48",
+        "YT-VtQfQ0d7CrQ@01:57",
+        "YT-isMS3pItkUQ@06:45",
+        "YT-XGHDx7zBnUE@01:48",
+        "YT-QncuTF69v-Y@18:10"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-JOB-002",
+      "type": "JOB_EXPERTISE",
+      "question": "지원하신 직무는 어떤 일이라고 생각하세요? 그 일에 필요한 역량은 뭐예요?",
+      "intent": "직무를 얼마나 현실적으로 이해하고, 자신이 그 일에 맞는지 스스로 정의하고 있는지 본다.",
+      "competencies": [
+        "JOB_FIT",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "직무의 실제 업무와 목적",
+        "필요 역량과 본인 현재 수준"
+      ],
+      "goodSignals": [
+        "현업의 힘든 면까지 알고 있음",
+        "본인 적합성을 근거로 정의"
+      ],
+      "redFlags": [
+        "교과서적 정의",
+        "필요 역량을 모두 갖췄다고 과장"
+      ],
+      "followUps": [
+        "그 역량 중에 본인이 제일 부족한 건 뭐예요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-01-9mdUyKaQ@01:10",
+        "YT-Pl-WgKXZawM@02:46",
+        "YT-OYihc7_4j5A@04:42"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-JOB-003",
+      "type": "JOB_EXPERTISE",
+      "question": "실제로 이 직무가 현업에서 어떻게 돌아가는지 알고 계세요? 잘 해낼 수 있겠어요?",
+      "intent": "현실적인 업무·환경 이해가 부족해 보일 때 나오는 질문. 직무 현실을 알고도 지원했는지 확인한다.",
+      "competencies": [
+        "JOB_FIT",
+        "COMMITMENT"
+      ],
+      "expectedElements": [
+        "현업 업무의 구체적 모습(협업, 운영, 장애 대응 등)",
+        "그 현실을 알고도 지원한 이유"
+      ],
+      "goodSignals": [
+        "현직자 대화·실습 등으로 현실을 확인한 근거"
+      ],
+      "redFlags": [
+        "막연한 기대만 있음",
+        "현실을 모른 채 '할 수 있다'만 반복"
+      ],
+      "followUps": [
+        "예상과 다를 것 같은 부분은 뭐예요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-gS97xAnUrSU@06:08",
+        "YT-ZdROazcuKCw@01:09"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-JOB-004",
+      "type": "JOB_EXPERTISE",
+      "question": "입사하면 직무 안에서 어떤 업무나 파트를 맡고 싶으세요?",
+      "intent": "직무 내부 구조를 알고 구체적 관심 영역이 있는지 본다.",
+      "competencies": [
+        "JOB_FIT",
+        "COMMITMENT"
+      ],
+      "expectedElements": [
+        "구체적인 업무·파트",
+        "그 이유와 준비 정도",
+        "다른 업무를 맡게 될 때의 태도"
+      ],
+      "goodSignals": [
+        "관심은 분명하되 배치에 유연함"
+      ],
+      "redFlags": [
+        "특정 업무 아니면 안 된다는 태도"
+      ],
+      "followUps": [
+        "그 파트에 배치되지 않으면요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-gS97xAnUrSU@06:08",
+        "S-lk-3265356",
+        "S-comento-566213",
+        "S-comento-119177"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-JOB-005",
+      "type": "JOB_EXPERTISE",
+      "question": "지원 직무와 관련해서 해 본 경험 중에 가장 대표적인 걸 말씀해 주세요.",
+      "intent": "직무 관련 경험에서 '무엇을 할 수 있는 사람인지'와 '어떤 사람인지'를 함께 본다.",
+      "competencies": [
+        "JOB_FIT",
+        "EVIDENCE"
+      ],
+      "expectedElements": [
+        "상황과 본인 역할",
+        "어떻게 했는지와 결과",
+        "그 경험에서 드러나는 일하는 방식"
+      ],
+      "goodSignals": [
+        "직무 질문에는 '어떻게'와 결과로, 인성 측면은 '왜'와 배운 점으로 답함"
+      ],
+      "redFlags": [
+        "두루뭉술한 인성 키워드만"
+      ],
+      "followUps": [
+        "그 과정에서 가장 힘들었던 건 뭐였어요?",
+        "팀원과 의견이 달랐을 때는 어떻게 했어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-gS97xAnUrSU@06:31",
+        "YT-gHFnaYTdGeA@01:33",
+        "YT-gHFnaYTdGeA@02:55"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-JOB-006",
+      "type": "JOB_EXPERTISE",
+      "question": "자기소개서에 쓴 기술적인 주장, 그 근거가 뭐예요? 반대로 한계는 뭐라고 보세요?",
+      "intent": "서류에 쓴 주장을 실제로 이해하고 있는지, 반대 측면까지 아는지 검증한다.",
+      "competencies": [
+        "EVIDENCE",
+        "JOB_FIT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "주장의 근거",
+        "한계나 반대 요인",
+        "출처"
+      ],
+      "goodSignals": [
+        "근거와 한계를 모두 정확히 앎"
+      ],
+      "redFlags": [
+        "근거를 대지 못함",
+        "한계를 인정하지 않음"
+      ],
+      "followUps": [
+        "그 한계를 넘으려면 뭐가 필요할까요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-biZxYw_R-1k@06:17",
+        "YT-biZxYw_R-1k@07:28"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-JOB-007",
+      "type": "JOB_EXPERTISE",
+      "question": "지원 분야의 핵심 기술 하나를 골라서, 비전공자도 알아듣게 설명해 보세요.",
+      "intent": "기술 지식의 깊이와 함께 쉽게 압축해 전달하는 능력을 본다. 기술 질문이 꽤 많았다는 임원면접 후기도 있다.",
+      "competencies": [
+        "JOB_FIT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "핵심 개념을 한 문장으로 정의",
+        "쉬운 비유나 예시",
+        "실제 쓰임"
+      ],
+      "goodSignals": [
+        "두괄식 정의 뒤 개연성 있는 부연"
+      ],
+      "redFlags": [
+        "특징만 나열해 장황함",
+        "모르는 걸 아는 척"
+      ],
+      "followUps": [
+        "그 기술을 저희 서비스에 적용한다면 어떻게 쓰겠어요?",
+        "한계는 뭐예요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-jbwIInbCepM@02:21",
+        "YT-ti9bIdOlhbk@01:16",
+        "YT-gS97xAnUrSU@04:57",
+        "YT-ti9bIdOlhbk@05:22",
+        "S-incruit-19483",
+        "S-incruit-15356"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-JOB-008",
+      "type": "JOB_EXPERTISE",
+      "question": "그 기술이나 경험을 저희 회사 상황에 적용한다면, 구체적으로 어떻게 하시겠어요?",
+      "intent": "지식을 회사의 실제 상황에 적용하는 사고를 본다. 깔끔하게 답한 지원자에게만 이어지는 심화 질문으로 보고된다.",
+      "competencies": [
+        "JOB_FIT",
+        "LOGIC",
+        "OWNERSHIP"
+      ],
+      "expectedElements": [
+        "회사 상황에 대한 이해",
+        "적용 방안과 순서",
+        "예상 효과와 위험"
+      ],
+      "goodSignals": [
+        "현실적인 첫 단계를 제시"
+      ],
+      "redFlags": [
+        "회사 상황과 무관한 일반론"
+      ],
+      "followUps": [
+        "그게 실패한다면 원인은 뭘까요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-jbwIInbCepM@02:21",
+        "YT-1xViEyUDPjQ@11:42"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-JOB-009",
+      "type": "JOB_EXPERTISE",
+      "question": "입사하면 저희 회사에 구체적으로 어떤 기여를 할 수 있을까요?",
+      "intent": "학습자가 아니라 기여자 관점에서 답하는지 본다. '부족하지만 열심히 배우겠다'는 경쟁력이 없어 보인다는 지적이 많다.",
+      "competencies": [
+        "JOB_FIT",
+        "OWNERSHIP"
+      ],
+      "expectedElements": [
+        "바로 쓸 수 있는 강점",
+        "강점을 성과로 연결하는 방식",
+        "배워야 할 것과 계획"
+      ],
+      "goodSignals": [
+        "신입은 빠른 습득과 강점의 성과 연결, 경력은 즉시 적용 사례"
+      ],
+      "redFlags": [
+        "'열심히 배우겠습니다'로만 끝남"
+      ],
+      "followUps": [
+        "입사 첫 3개월 안에 할 수 있는 건 뭐예요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-sd_HrTBfk-4@06:36",
+        "YT-zTw-B3LWmzA@05:02",
+        "YT-i6F5-w8yRuk@07:13",
+        "YT-i6F5-w8yRuk@06:49"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-JOB-010",
+      "type": "JOB_EXPERTISE",
+      "question": "AI를 업무나 개발에 써서 실제로 생산성을 높여 본 경험이 있나요? 얼마나 개선됐는지 어떻게 측정했어요?",
+      "intent": "AI 도구를 실제 업무 방식 변화로 연결해 봤는지, 효과를 측정했는지 본다(주요 기업의 AX 방향).",
+      "competencies": [
+        "JOB_FIT",
+        "EVIDENCE",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "어떤 작업에 어떻게 적용했는지",
+        "개선 정도와 측정 방법",
+        "한계와 검증 방식"
+      ],
+      "goodSignals": [
+        "전후 비교 수치와 측정 방법",
+        "AI 결과를 검증하는 습관"
+      ],
+      "redFlags": [
+        "써 봤다는 수준",
+        "측정 없이 '많이 빨라졌다'"
+      ],
+      "followUps": [
+        "AI가 틀린 답을 낸 걸 어떻게 알아챘어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "S-newsis-sec-2026",
+        "S-sbs-naver-agent",
+        "S-sds-ces-2026"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-JOB-011",
+      "type": "JOB_EXPERTISE",
+      "question": "AI가 낸 결과가 틀렸다는 걸 알아챈 적이 있나요? 어떻게 알았어요?",
+      "intent": "AI 결과를 그대로 믿지 않고 검증하는 판단력과 기본기를 본다.",
+      "competencies": [
+        "JOB_FIT",
+        "EVIDENCE",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "구체적 사례",
+        "틀린 걸 알아챈 근거(테스트, 도메인 지식, 교차 확인)",
+        "그 뒤의 조치"
+      ],
+      "goodSignals": [
+        "검증 절차를 습관으로 갖고 있음"
+      ],
+      "redFlags": [
+        "AI 결과를 그대로 썼다는 경험만 있음"
+      ],
+      "followUps": [
+        "그 뒤로 일하는 방식이 바뀐 게 있어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "S-hk-202608",
+        "S-chey-kbs-daum"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-JOB-012",
+      "type": "JOB_EXPERTISE",
+      "question": "한 서비스에서 사용자 이탈이 계속된다면, 원인을 어떻게 찾고 뭘 하시겠어요?",
+      "intent": "실제 상황형 질문으로 문제를 구조적으로 쪼개고 원인을 찾는 사고 과정을 본다.",
+      "competencies": [
+        "LOGIC",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "가설 설정",
+        "데이터·사용자 확인 방법",
+        "우선순위가 있는 대응"
+      ],
+      "goodSignals": [
+        "원인 가설을 여러 개 세우고 검증 순서를 제시"
+      ],
+      "redFlags": [
+        "바로 해결책으로 뛰어듦"
+      ],
+      "followUps": [
+        "가장 먼저 볼 지표는 뭐예요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [
+        "KT"
+      ],
+      "sourceIds": [
+        "S-incruit-kt"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-JOB-013",
+      "type": "JOB_EXPERTISE",
+      "question": "(경력직 대상) 지금 담당 업무를 설명해 주시고, 그중 가장 큰 성과를 낸 과제는 뭐예요?",
+      "intent": "(경력직 대상) 현재 업무 범위와 본인 성과를 구분해 설명할 수 있는지, 우리 회사 상황과 비교할 수 있는지 본다.",
+      "competencies": [
+        "JOB_FIT",
+        "EVIDENCE"
+      ],
+      "expectedElements": [
+        "업무 범위와 본인 역할",
+        "가장 큰 성과와 수치",
+        "그 성과를 낸 과정"
+      ],
+      "goodSignals": [
+        "카테고리별 내용-성과로 정리",
+        "숫자나 구체 서술"
+      ],
+      "redFlags": [
+        "시간순 나열",
+        "팀 성과를 본인 성과처럼"
+      ],
+      "followUps": [
+        "누구랑, 몇 명이서, 어떤 어려움이 있었어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-ArnZhfoHLdM@00:25",
+        "YT-ArnZhfoHLdM@02:46",
+        "YT-VMD2QszeNZM@06:38",
+        "YT-hgq-OisYunk@03:32",
+        "S-lk-1691586"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-JOB-014",
+      "type": "JOB_EXPERTISE",
+      "question": "(경력직 대상) 업계 경쟁사가 크게 성공했던 시기에 다니던 회사는 어떻게 대응했고, 본인은 뭘 했어요?",
+      "intent": "(경력직 대상) 면접관이 사실관계를 알 수 있는 업계 사례로 실제 경험 여부와 본인 역할을 확인한다.",
+      "competencies": [
+        "EVIDENCE",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "당시 상황과 회사 대응",
+        "본인 역할"
+      ],
+      "goodSignals": [
+        "모르는 건 모른다고 하고 아는 범위를 정확히 말함"
+      ],
+      "redFlags": [
+        "꾸며낸 대응 이야기"
+      ],
+      "followUps": [
+        "그 대응이 옳았다고 보세요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-1xViEyUDPjQ@08:56",
+        "YT-1xViEyUDPjQ@09:52"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-JOB-015",
+      "type": "JOB_EXPERTISE",
+      "question": "(경력직 대상) 입사하면 맡게 될 프로젝트 계획을 들어 보셨는데, 솔직히 어떻게 생각하세요? 우려되는 점은요?",
+      "intent": "(경력직 대상) 임원의 계획에 무조건 동의하는지, 한계를 솔직하고 정중하게 말할 수 있는지 본다.",
+      "competencies": [
+        "INTEGRITY",
+        "LOGIC",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "계획의 장점 인정",
+        "현실적 한계와 리스크",
+        "본인이 할 수 있는 부분"
+      ],
+      "goodSignals": [
+        "존중하는 태도로 한계를 솔직히 말함"
+      ],
+      "redFlags": [
+        "그냥 '알겠습니다'",
+        "계획을 깎아내림"
+      ],
+      "followUps": [
+        "그 우려를 줄이려면 뭐가 필요해요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-zgMNy0X9FU8@06:18"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-JOB-016",
+      "type": "JOB_EXPERTISE",
+      "question": "프로젝트에서 기존 방식과 다르게 접근한 핵심 아이디어가 있었다면, 그 차별점을 설명해 보세요.",
+      "intent": "아이디어의 차별성과 그 근거를 구체적으로 설명할 수 있는지 본다.",
+      "competencies": [
+        "JOB_FIT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "기존 방식과 차이",
+        "그렇게 한 이유",
+        "결과"
+      ],
+      "goodSignals": [
+        "질문 받자마자 차별점 디테일로 바로 들어감"
+      ],
+      "redFlags": [
+        "차별점이 모호함"
+      ],
+      "followUps": [
+        "그 아이디어의 약점은 뭐였어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-djmIhNIOfFA@03:08",
+        "YT-djmIhNIOfFA@11:59"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-ACH-001",
+      "type": "ACHIEVEMENT",
+      "question": "지금까지 가장 성과를 냈다고 생각하는 경험 하나만 말씀해 주세요.",
+      "intent": "과거 성과로 미래 성과를 예측한다. 결과의 크기보다 그 결과를 만든 본인만의 방법과 관점이 재현 가능한지 본다.",
+      "competencies": [
+        "EVIDENCE",
+        "OWNERSHIP",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "목표와 상황",
+        "본인이 한 행동과 방법",
+        "결과와 그 측정",
+        "회사에서 재현할 수 있는 이유"
+      ],
+      "goodSignals": [
+        "결과는 작아도 방법·철학이 분명함",
+        "제안이 표준으로 정착하는 등 파급 효과"
+      ],
+      "redFlags": [
+        "결과만 말하고 끝남",
+        "팀 성과를 본인 것처럼 포장",
+        "거짓·과장"
+      ],
+      "followUps": [
+        "그 성과에서 본인이 직접 한 일은 정확히 뭐예요?",
+        "그 숫자는 어떻게 측정했어요?",
+        "그 결과를 다른 사람이 확인할 수 있는 근거(코드, 문서, 지표)가 있나요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-758M4eeGKE4@00:21",
+        "YT-758M4eeGKE4@03:26",
+        "YT-VtQfQ0d7CrQ@02:18",
+        "YT-XtC1it2sptk@13:19",
+        "YT-DGkLJJXA0oE@00:47",
+        "S-coupang-tips",
+        "S-prepfully-coupang"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-ACH-002",
+      "type": "ACHIEVEMENT",
+      "question": "그 성과가 회사 입장에서는 어떤 가치가 있었을까요? 비용이나 고객 같은 걸로 설명해 보세요.",
+      "intent": "퍼센트 성과를 회사의 경제적 효과로 환산할 수 있는지, 비즈니스 관점이 있는지 본다.",
+      "competencies": [
+        "JOB_FIT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "성과를 이익·비용·고객 수 등으로 환산",
+        "가정과 근거"
+      ],
+      "goodSignals": [
+        "가정을 밝히고 합리적으로 환산"
+      ],
+      "redFlags": [
+        "퍼센트만 반복"
+      ],
+      "followUps": [
+        "그 가정이 틀렸다면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-djmIhNIOfFA@12:55",
+        "YT-NAmsCeUp1Os@03:17"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-ACH-003",
+      "type": "ACHIEVEMENT",
+      "question": "성과를 냈던 프로젝트 중에 결과가 예상과 달랐던 경험이 있나요? 다시 한다면 뭘 바꾸겠어요?",
+      "intent": "성공 경험에서도 스스로 돌아보는 힘과 개선 의지를 본다.",
+      "competencies": [
+        "GROWTH",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "예상과 다른 결과와 원인",
+        "배운 점",
+        "다음에 바꿀 행동"
+      ],
+      "goodSignals": [
+        "성공을 과장하지 않고 아쉬운 점을 구체적으로"
+      ],
+      "redFlags": [
+        "'다 완벽했다'",
+        "원인을 외부로만 돌림"
+      ],
+      "followUps": [
+        "그 개선 아이디어를 실제로 해 봤어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-djmIhNIOfFA@04:57"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-ACH-004",
+      "type": "ACHIEVEMENT",
+      "question": "짧은 기간에 그런 결과를 낼 수 있었던 본인만의 방법이 뭐였어요?",
+      "intent": "성과의 재현 가능성을 보기 위해 방법과 노하우를 묻는다.",
+      "competencies": [
+        "EVIDENCE",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "구체적 방법",
+        "실제 예시",
+        "다른 상황에도 쓸 수 있는 이유"
+      ],
+      "goodSignals": [
+        "구체 예시를 바로 들 수 있음"
+      ],
+      "redFlags": [
+        "운이나 팀 덕분이라고만 함"
+      ],
+      "followUps": [
+        "실제로 잘 먹혔던 예시 하나만 보여 주세요."
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-1BJQYM6gRNs@01:58",
+        "YT-1BJQYM6gRNs@02:44",
+        "YT-1BJQYM6gRNs@01:35",
+        "YT-758M4eeGKE4@03:26"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-ACH-005",
+      "type": "ACHIEVEMENT",
+      "question": "본인이 제안한 방식이 팀의 표준이나 프로세스로 자리 잡은 경험이 있나요?",
+      "intent": "개인 성과를 넘어 조직에 남는 변화를 만들어 봤는지 본다. 임원이 가장 좋아하는 성과 유형으로 꼽힌다.",
+      "competencies": [
+        "OWNERSHIP",
+        "EVIDENCE"
+      ],
+      "expectedElements": [
+        "제안 내용과 배경",
+        "설득 과정",
+        "정착 여부와 효과"
+      ],
+      "goodSignals": [
+        "다른 사람이 계속 쓰고 있다는 근거"
+      ],
+      "redFlags": [
+        "제안만 하고 결과가 없음"
+      ],
+      "followUps": [
+        "반대한 사람은 없었어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-XtC1it2sptk@13:19",
+        "YT-sd_HrTBfk-4@06:13"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-ACH-006",
+      "type": "ACHIEVEMENT",
+      "question": "(경력직 대상) 이전 회사에서 낸 성과를 어떤 환경과 어려움 속에서 냈는지, 그리고 저희 회사에서도 낼 수 있다는 근거가 뭔지 말씀해 주세요.",
+      "intent": "(경력직 대상) 이전 성과의 조건을 확인하고 우리 회사에서 바로 재현 가능한지 본다.",
+      "competencies": [
+        "EVIDENCE",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "당시 환경과 제약",
+        "본인 역할과 결과",
+        "두 회사 환경의 차이와 적용 방법"
+      ],
+      "goodSignals": [
+        "환경 차이를 인정하고 적용 조건을 제시"
+      ],
+      "redFlags": [
+        "환경 차이를 무시한 자신감"
+      ],
+      "followUps": [
+        "저희 쪽 자원이 더 적다면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-xjTrkOXJpPI@11:42",
+        "YT-VMD2QszeNZM@06:38",
+        "YT-1xViEyUDPjQ@02:39"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-ACH-007",
+      "type": "ACHIEVEMENT",
+      "question": "창의적으로 문제를 풀었다고 할 만한 경험이 있나요?",
+      "intent": "새로운 방식으로 문제를 푼 경험과 그 판단 근거를 본다.",
+      "competencies": [
+        "EVIDENCE",
+        "OWNERSHIP"
+      ],
+      "expectedElements": [
+        "문제 상황",
+        "기존 방식과 다른 접근",
+        "결과와 근거"
+      ],
+      "goodSignals": [
+        "듣고 납득되는 검증 가능한 사례"
+      ],
+      "redFlags": [
+        "뜬구름 잡는 이야기"
+      ],
+      "followUps": [
+        "그 방법을 생각해 낸 계기는요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-sd_HrTBfk-4@04:40",
+        "YT-VtQfQ0d7CrQ@02:18",
+        "S-incruit-12549"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-TEAM-001",
+      "type": "TEAMWORK",
+      "question": "여러 사람이 함께 목표를 달성했던 경험을 말씀해 주세요. 그 안에서 본인 역할은 뭐였어요?",
+      "intent": "협업 속에서 본인이 어떤 역할로 팀 목표에 기여하는지 본다. 임원은 혼자 잘하는 사람보다 함께 몰입하게 만드는 사람을 원한다.",
+      "competencies": [
+        "ORG_FIT",
+        "EVIDENCE"
+      ],
+      "expectedElements": [
+        "팀 목표",
+        "본인 역할과 행동",
+        "팀 성과와 본인 기여",
+        "배운 점"
+      ],
+      "goodSignals": [
+        "'우리의 성공'으로 겸손하게 표현하면서 본인 역할은 분명함",
+        "업무 공유·적극 참여"
+      ],
+      "redFlags": [
+        "'내가 다 했다'",
+        "돈으로 해결하거나 일회성 도움"
+      ],
+      "followUps": [
+        "그때 주어진 목표가 정확히 뭐였어요?",
+        "성과를 냈다는 건 어떤 부분에서요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-01-9mdUyKaQ@01:56",
+        "YT-01-9mdUyKaQ@02:43",
+        "YT-qrjObG_CzH8@01:21",
+        "YT-sd_HrTBfk-4@02:20",
+        "YT-23POxxdoclw@01:09",
+        "YT-qrjObG_CzH8@07:28"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-TEAM-002",
+      "type": "TEAMWORK",
+      "question": "팀워크에서 가장 중요한 건 뭐라고 생각하세요?",
+      "intent": "협업에 대한 본인의 기준과 그 기준이 실제 행동으로 이어지는지 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "본인 기준 하나",
+        "그 기준이 드러난 경험"
+      ],
+      "goodSignals": [
+        "기준과 경험이 맞물림"
+      ],
+      "redFlags": [
+        "추상적 덕목 나열"
+      ],
+      "followUps": [
+        "그 기준을 지키기 어려웠던 때는요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-mRJjktMIe6E@09:15",
+        "S-incruit-lgcns",
+        "S-incruit-12549",
+        "S-incruit-15356"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-TEAM-003",
+      "type": "TEAMWORK",
+      "question": "함께 일하고 싶지 않은 사람 유형을 세 가지 말해 보세요.",
+      "intent": "협업 기준이 합리적인지, 사소한 불만에 예민하지 않은지 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "업무에 실제 해가 되는 행동 기준(책임 회피, 기한 미준수 등)",
+        "그런 사람과도 일해야 할 때의 대처"
+      ],
+      "goodSignals": [
+        "사람이 아니라 행동을 기준으로 말함"
+      ],
+      "redFlags": [
+        "사소하고 개인적인 불만",
+        "특정 집단을 일반화"
+      ],
+      "followUps": [
+        "그런 동료와 같은 팀이 되면 어떻게 하시겠어요?",
+        "같이 일하고 싶은 상사는 어떤 유형이에요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-sd_HrTBfk-4@03:07",
+        "YT-YEWLnlCK3_Q@03:52",
+        "S-jasoseol-lge",
+        "S-jss-555"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-TEAM-004",
+      "type": "TEAMWORK",
+      "question": "조직이나 팀 안에서 본인은 어떤 존재였다고 생각하세요?",
+      "intent": "조직 경험(연구실·인턴 등)이 있는 지원자에게 자주 묻는 질문. 조직 속 자기 인식을 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "역할과 기여",
+        "그렇게 생각하는 근거"
+      ],
+      "goodSignals": [
+        "주변 평가를 근거로 듦"
+      ],
+      "redFlags": [
+        "근거 없는 자평"
+      ],
+      "followUps": [
+        "그 조직을 떠날 때 사람들이 뭐라고 했어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-YEWLnlCK3_Q@03:17"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-TEAM-005",
+      "type": "TEAMWORK",
+      "question": "팀에 기여가 적은 동료가 있었을 때, 실제로 어떻게 하셨어요?",
+      "intent": "과거 행동 질문으로 무임승차 상황에서의 협업·조율 방식을 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "OWNERSHIP"
+      ],
+      "expectedElements": [
+        "상황",
+        "본인이 실제로 한 행동",
+        "결과와 관계"
+      ],
+      "goodSignals": [
+        "비난보다 원인 파악과 역할 조정"
+      ],
+      "redFlags": [
+        "뒤에서 불평만 함",
+        "혼자 다 떠안고 끝"
+      ],
+      "followUps": [
+        "그 동료는 지금 본인을 어떻게 기억할까요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "S-janz1982"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-TEAM-006",
+      "type": "TEAMWORK",
+      "question": "팀 의견과 달랐지만 결정된 뒤에는 충실히 따랐던 경험이 있나요?",
+      "intent": "반대 의견을 분명히 내되 결정 후에는 헌신하는지(Disagree and Commit, 신충헌) 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "반대 의견과 그 근거",
+        "의견을 낸 방식",
+        "결정 후 실행"
+      ],
+      "goodSignals": [
+        "의견은 분명히, 결정 후엔 조직 방향대로 실행"
+      ],
+      "redFlags": [
+        "끝까지 버팀",
+        "의견을 내지 않고 따르기만 함"
+      ],
+      "followUps": [
+        "결과적으로 본인 의견이 맞았다면 어떻게 했어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-i6F5-w8yRuk@06:25",
+        "S-jk-coupang-lp",
+        "S-kakao-culture-10862",
+        "S-amz-lp"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-TEAM-007",
+      "type": "TEAMWORK",
+      "question": "같이 프로젝트 한 팀원들 각자 역할이 뭐였고, 각자 어떻게 기여했는지 설명해 주세요.",
+      "intent": "본인 이야기 대신 팀원 역할을 물어 프로젝트를 실제로 이해·경험했는지 확인한다.",
+      "competencies": [
+        "EVIDENCE",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "팀원별 역할",
+        "각자의 기여"
+      ],
+      "goodSignals": [
+        "팀원 기여를 구체적으로 인정"
+      ],
+      "redFlags": [
+        "팀원 역할을 모름"
+      ],
+      "followUps": [
+        "그중 가장 배울 점이 많았던 사람은요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-djmIhNIOfFA@03:54"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-TEAM-008",
+      "type": "TEAMWORK",
+      "question": "본인이 생각하는 좋은 리더는 어떤 모습이고, 그렇게 행동했던 사례가 있나요?",
+      "intent": "리더십에 대한 관점과 실제 행동을 함께 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "OWNERSHIP"
+      ],
+      "expectedElements": [
+        "리더상과 이유",
+        "본인의 실제 사례"
+      ],
+      "goodSignals": [
+        "관점과 행동이 일치"
+      ],
+      "redFlags": [
+        "이론만 있고 사례 없음"
+      ],
+      "followUps": [
+        "그때 따르지 않는 사람은 없었어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "S-janz1982",
+        "S-ccl-derailment"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-TEAM-009",
+      "type": "TEAMWORK",
+      "question": "리더형이에요, 팔로워형이에요?",
+      "intent": "조직 안에서 리더와 서포터를 상황에 맞게 오갈 수 있는지 본다. 한쪽을 고르면 반대쪽 역량을 공격받기 쉽다.",
+      "competencies": [
+        "ORG_FIT",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "본인 성향과 근거",
+        "상황에 따라 다른 역할을 한 경험"
+      ],
+      "goodSignals": [
+        "능동적 팔로어 또는 상황형 역할 전환을 근거로 설명"
+      ],
+      "redFlags": [
+        "리더 경험만 강조",
+        "무조건 따르기만 한다는 답"
+      ],
+      "followUps": [
+        "그럼 팔로워로서 잘했던 경험은요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-ZdROazcuKCw@02:20",
+        "YT-sd_HrTBfk-4@05:03",
+        "YT-gS97xAnUrSU@01:52",
+        "YT-ZdROazcuKCw@03:06",
+        "S-incruit-16368"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-TEAM-010",
+      "type": "TEAMWORK",
+      "question": "저희 같은 조직에 들어오면 어떻게 적응할 것 같아요? 비슷한 상황에서 적응해 본 경험이 있나요?",
+      "intent": "새 조직 문화에 융화될 수 있는지, 그 근거가 되는 경험이 있는지 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "적응 방식",
+        "과거 적응 경험",
+        "배우려는 태도"
+      ],
+      "goodSignals": [
+        "새 조직의 규칙과 동료에게 듣고 배우겠다는 태도"
+      ],
+      "redFlags": [
+        "기존 방식을 고집"
+      ],
+      "followUps": [
+        "적응하기 제일 어려울 것 같은 점은요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-VMD2QszeNZM@05:53",
+        "YT-hgq-OisYunk@12:59",
+        "YT-zTw-B3LWmzA@10:10"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-TEAM-011",
+      "type": "TEAMWORK",
+      "question": "(경력직 대상) 이전 조직 문화에서 좋았던 점과 안 좋았던 점은요? 저희가 그런 문화라면 어떻게 하시겠어요?",
+      "intent": "(경력직 대상) 이전 조직과 새 조직 문화가 너무 다를 위험을 확인한다.",
+      "competencies": [
+        "ORG_FIT",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "균형 있는 평가",
+        "새 문화에 맞추는 방식"
+      ],
+      "goodSignals": [
+        "전 직장을 깎아내리지 않음"
+      ],
+      "redFlags": [
+        "전 직장 비난"
+      ],
+      "followUps": [
+        "그 안 좋은 점 때문에 나오신 건가요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-VMD2QszeNZM@08:11"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-TEAM-012",
+      "type": "TEAMWORK",
+      "question": "같이 일하고 싶은 상사, 같이 일하기 힘든 상사는 어떤 유형이에요? 힘든 상사와는 어떻게 일하시겠어요?",
+      "intent": "상하 관계에서 성장하려는 의지와 관계를 관리하는 방식을 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "상사 유형과 이유",
+        "힘든 상사와도 일하는 방법"
+      ],
+      "goodSignals": [
+        "힘든 상사에게서도 배울 점을 찾음"
+      ],
+      "redFlags": [
+        "상사 험담"
+      ],
+      "followUps": [
+        "실제로 그런 상사와 일해 본 적 있어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-YEWLnlCK3_Q@03:52",
+        "YT-ZdROazcuKCw@02:20"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-TEAM-013",
+      "type": "TEAMWORK",
+      "question": "나와 다른 관점을 받아들여서 결과가 좋아진 경험이 있나요?",
+      "intent": "다른 의견을 수용하는 개방성과 그것을 결과로 연결한 경험을 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "처음 본인 관점",
+        "받아들인 관점과 이유",
+        "결과"
+      ],
+      "goodSignals": [
+        "관점을 바꾼 계기가 구체적"
+      ],
+      "redFlags": [
+        "결국 내 생각이 맞았다는 결론"
+      ],
+      "followUps": [
+        "반대로 끝까지 설득했던 경험은요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "S-jp-8235"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-TEAM-014",
+      "type": "TEAMWORK",
+      "question": "팀 안에서 건강하지 않은 경쟁이 생긴다면 어떻게 다루시겠어요?",
+      "intent": "팀 내 경쟁·갈등을 협력으로 바꾸는 방식을 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "문제 신호 파악",
+        "본인이 할 수 있는 행동",
+        "팀 목표로 연결"
+      ],
+      "goodSignals": [
+        "개인보다 팀 목표를 우선"
+      ],
+      "redFlags": [
+        "모른 척하거나 경쟁에 가담"
+      ],
+      "followUps": [
+        "본인이 그 경쟁의 당사자라면요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [
+        "Google"
+      ],
+      "sourceIds": [
+        "S-rework-si"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-TEAM-015",
+      "type": "TEAMWORK",
+      "question": "업무 외적으로 팀 사람들과 관계는 어떻게 만들어 가는 편이에요?",
+      "intent": "팀 안에서 관계를 맺는 방식을 본다. 음주 여부를 묻는 대신 업무와 관련된 관계 형성 방식을 묻도록 바꾼 질문.",
+      "competencies": [
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "관계를 만드는 본인 방식",
+        "그것이 협업에 준 영향"
+      ],
+      "goodSignals": [
+        "자기 방식이 분명하고 강요하지 않음"
+      ],
+      "redFlags": [
+        "관계에 무관심"
+      ],
+      "followUps": [
+        "성향이 다른 동료와는 어떻게 가까워졌어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [
+        "한화시스템"
+      ],
+      "sourceIds": [
+        "S-incruit-15356"
+      ],
+      "reliability": "MEDIUM",
+      "rewrittenFromDiscriminatory": true
+    },
+    {
+      "id": "EXQ-CONF-001",
+      "type": "CONFLICT",
+      "question": "팀에서 갈등이 생겼을 때 어떻게 해결하셨어요? 실제 경험으로 말해 주세요.",
+      "intent": "갈등 상황의 판단 기준과 실제 해결 방식을 본다. 상하 관계가 분명한 경험이 임원에게 더 와닿는다는 조언도 있다.",
+      "competencies": [
+        "ORG_FIT",
+        "LOGIC",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "갈등의 원인",
+        "본인이 한 행동과 판단 기준",
+        "결과와 관계 회복"
+      ],
+      "goodSignals": [
+        "상대 입장을 이해한 뒤 기준을 세워 해결",
+        "배운 점"
+      ],
+      "redFlags": [
+        "상대 탓",
+        "갈등이 없었다는 회피"
+      ],
+      "followUps": [
+        "지금 다시 그 상황이라면 다르게 하실 건가요?",
+        "상대는 그 일을 어떻게 기억할까요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-eR1c6ALP_xM@04:26",
+        "YT-ZdROazcuKCw@02:20",
+        "YT-nNZltIpzKxc@09:17",
+        "YT-sd_HrTBfk-4@03:07",
+        "YT-ZdROazcuKCw@02:43",
+        "S-shrm-conflict",
+        "S-comento-544180",
+        "S-incruit-15356"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-CONF-002",
+      "type": "CONFLICT",
+      "question": "팀원과 의견이 크게 달랐을 때 본인은 실제로 뭘 했고, 결과는 어땠어요?",
+      "intent": "과거 행동 질문으로 의견 충돌 시 실제 행동과 결과를 확인한다.",
+      "competencies": [
+        "ORG_FIT",
+        "EVIDENCE"
+      ],
+      "expectedElements": [
+        "의견 차이의 내용",
+        "본인 행동",
+        "결과"
+      ],
+      "goodSignals": [
+        "근거로 설득하거나 합리적으로 양보"
+      ],
+      "redFlags": [
+        "감정적 대응"
+      ],
+      "followUps": [
+        "그때 다른 선택지는 뭐가 있었어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-gHFnaYTdGeA@01:33",
+        "S-janz1982",
+        "S-flanagan1954"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-CONF-003",
+      "type": "CONFLICT",
+      "question": "본인 의견에 반대하는 사람을 설득해야 했던 경험이 있나요? 어떻게 설득했어요?",
+      "intent": "상대의 동기와 우선순위를 파악해 설득하는 방식을 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "반대한 사람과 이유",
+        "상대의 관심사 파악",
+        "설득 방법과 결과"
+      ],
+      "goodSignals": [
+        "상대 입장에서 이점을 설명"
+      ],
+      "redFlags": [
+        "권위나 다수로 밀어붙임"
+      ],
+      "followUps": [
+        "설득에 실패한 적은요?",
+        "상대가 끝까지 반대했다면 어떻게 했을까요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "S-ez-potential"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-CONF-004",
+      "type": "CONFLICT",
+      "question": "협업하는 쪽(고객사, 다른 부서)이 무리한 요구를 계속하면 어떻게 하시겠어요? 그래도 안 되면요?",
+      "intent": "조건을 계속 악화시켜 대응책이 어디까지 이어지는지, 원칙과 관계 유지 사이의 균형을 보는 상황 질문.",
+      "competencies": [
+        "RESILIENCE",
+        "ORG_FIT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "요구의 배경 파악",
+        "원칙과 관계를 함께 지키는 대응",
+        "에스컬레이션 기준"
+      ],
+      "goodSignals": [
+        "단계별 대응책이 있고 감정적이지 않음"
+      ],
+      "redFlags": [
+        "무조건 수용",
+        "바로 포기"
+      ],
+      "followUps": [
+        "그래도 막무가내라면요?",
+        "그럼 그 관계가 깨져도 괜찮아요?"
+      ],
+      "pressure": 3,
+      "evidenceLevel": "EXPECTED",
+      "companies": [
+        "BGF리테일"
+      ],
+      "sourceIds": [
+        "YT-B8l6QODW6CM@10:51",
+        "YT-B8l6QODW6CM@11:12"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-CONF-005",
+      "type": "CONFLICT",
+      "question": "부서 간에 이해관계가 부딪히는 상황이라면 어떻게 소통하시겠어요?",
+      "intent": "부서 간 갈등에서의 협력적 의사소통을 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "양쪽 이해관계 파악",
+        "공동 목표 찾기",
+        "소통 방식"
+      ],
+      "goodSignals": [
+        "회사 전체 관점으로 조율"
+      ],
+      "redFlags": [
+        "부서 이기주의"
+      ],
+      "followUps": [
+        "상대 부서가 끝까지 양보하지 않으면요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-xjTrkOXJpPI@07:00",
+        "YT-qrjObG_CzH8@02:42"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-CONF-006",
+      "type": "CONFLICT",
+      "question": "과장님이 일을 시켰는데, 부장님이 또 다른 급한 일을 시키면 어떻게 하시겠어요?",
+      "intent": "정답이 없는 선택형 질문. 어느 쪽을 고르는지보다 판단 전제와 기준, 이유를 본다.",
+      "competencies": [
+        "LOGIC",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "판단의 전제와 기준",
+        "선택과 이유",
+        "양쪽에 알리고 조율하는 방법"
+      ],
+      "goodSignals": [
+        "전제를 밝히고 기준을 제시"
+      ],
+      "redFlags": [
+        "이유 없이 답만 고름"
+      ],
+      "followUps": [
+        "그 기준이 틀렸다면 어떻게 하시겠어요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-pLqt50XEupc@03:42",
+        "YT-pLqt50XEupc@04:35",
+        "YT-pLqt50XEupc@03:20"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-CONF-007",
+      "type": "CONFLICT",
+      "question": "상사와 트러블이 생기면 어떻게 하시겠어요?",
+      "intent": "상하 관계 갈등에서 감정 조절과 문제 해결 방식을 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "갈등 원인 파악",
+        "대화 방식",
+        "조직 방향 존중"
+      ],
+      "goodSignals": [
+        "먼저 상사 의견을 이해하려고 함"
+      ],
+      "redFlags": [
+        "상사 험담",
+        "피하기만 함"
+      ],
+      "followUps": [
+        "상사가 명백히 틀렸다면요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [
+        "SK하이닉스"
+      ],
+      "sourceIds": [
+        "S-lk-3002724"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-RESP-001",
+      "type": "RESPONSIBILITY_INITIATIVE",
+      "question": "본인이 주도해서 문제를 해결했던 경험을 하나 구체적으로 말씀해 주세요.",
+      "intent": "과거 행동으로 주도성을 본다. 시키는 일만 잘하는 사람보다 스스로 변화를 만드는 사람을 원한다는 지적이 많다.",
+      "competencies": [
+        "OWNERSHIP",
+        "EVIDENCE"
+      ],
+      "expectedElements": [
+        "문제 상황",
+        "주도한 행동",
+        "결과"
+      ],
+      "goodSignals": [
+        "누가 시키기 전에 움직인 지점이 분명함"
+      ],
+      "redFlags": [
+        "수동적 역할",
+        "주도했다고 하지만 구체 행동이 없음"
+      ],
+      "followUps": [
+        "그때 다른 선택지는 뭐가 있었어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-sd_HrTBfk-4@06:13",
+        "YT-gS97xAnUrSU@01:52",
+        "S-janz1982",
+        "S-huffcutt2004-sibdi"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-RESP-002",
+      "type": "RESPONSIBILITY_INITIATIVE",
+      "question": "맡은 일을 끝까지 책임졌던 경험이 있나요? 결과가 안 좋았다면 그 뒤에 뭘 했어요?",
+      "intent": "직급이나 역할 범위에 안주하지 않고 결과에 끝까지 책임지는지 본다(SK하이닉스 등 공식 인재 기준).",
+      "competencies": [
+        "OWNERSHIP",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "맡은 일과 책임 범위",
+        "끝까지 한 행동",
+        "결과가 나빴을 때의 조치"
+      ],
+      "goodSignals": [
+        "역할 범위를 넘어 책임진 구체 사례"
+      ],
+      "redFlags": [
+        "좋은 결과만 말함",
+        "책임을 남과 나눔"
+      ],
+      "followUps": [
+        "그 일이 원래 본인 일이었어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-eR1c6ALP_xM@01:29",
+        "S-skh-parkhanul",
+        "S-skhynix-parkhanul",
+        "S-skhynix-59749"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-RESP-003",
+      "type": "RESPONSIBILITY_INITIATIVE",
+      "question": "기존 방식의 문제를 스스로 찾아서 개선한 경험이 있나요?",
+      "intent": "주체적으로 변화를 만드는지 본다.",
+      "competencies": [
+        "OWNERSHIP",
+        "EVIDENCE"
+      ],
+      "expectedElements": [
+        "문제 발견 계기",
+        "개선 내용",
+        "효과"
+      ],
+      "goodSignals": [
+        "개선 효과를 근거로 보여 줌"
+      ],
+      "redFlags": [
+        "불만만 제기"
+      ],
+      "followUps": [
+        "그 개선에 반대한 사람은요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-sd_HrTBfk-4@06:13",
+        "S-jp-sec-talent",
+        "S-jp-8211"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-RESP-004",
+      "type": "RESPONSIBILITY_INITIATIVE",
+      "question": "사용자가 미처 인식하지 못한 불편을 먼저 발견해서 해결책을 제안한 경험이 있나요?",
+      "intent": "문제를 먼저 발견하고 근본 원인을 찾아 제안하는 태도(카카오 신입 공채 메시지)를 본다.",
+      "competencies": [
+        "OWNERSHIP",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "발견 계기",
+        "근본 원인 분석",
+        "제안과 결과"
+      ],
+      "goodSignals": [
+        "사용자 관찰에서 출발"
+      ],
+      "redFlags": [
+        "추측만으로 제안"
+      ],
+      "followUps": [
+        "그 원인이 맞다는 건 어떻게 확인했어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [
+        "카카오"
+      ],
+      "sourceIds": [
+        "S-kakao-newcrew"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-RESP-005",
+      "type": "RESPONSIBILITY_INITIATIVE",
+      "question": "여러 할 일 중에 임팩트가 큰 것만 남기고 나머지는 과감히 버린 경험이 있나요?",
+      "intent": "우선순위 판단(토스 Focus on Impact, 쿠팡 Ruthless Prioritization)을 실제로 해 봤는지 본다.",
+      "competencies": [
+        "OWNERSHIP",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "후보 업무들",
+        "선택 기준",
+        "버린 것과 그 결과"
+      ],
+      "goodSignals": [
+        "기준이 명확하고 결과로 검증"
+      ],
+      "redFlags": [
+        "다 하려다 다 못 함"
+      ],
+      "followUps": [
+        "버린 일 때문에 문제가 생기진 않았어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [
+        "토스",
+        "쿠팡"
+      ],
+      "sourceIds": [
+        "S-toss-corevalue",
+        "S-jk-coupang-lp"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-RESP-006",
+      "type": "RESPONSIBILITY_INITIATIVE",
+      "question": "본인 판단으로 내렸던 가장 어렵거나 위험했던 결정은 뭐였어요?",
+      "intent": "리스크를 어떻게 판단하고 감당하는지, 방어적이지 않게 말하는지 본다.",
+      "competencies": [
+        "OWNERSHIP",
+        "LOGIC",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "결정 상황과 위험",
+        "판단 근거",
+        "결과와 책임"
+      ],
+      "goodSignals": [
+        "위험을 구조화해 관리한 방식"
+      ],
+      "redFlags": [
+        "자기 방어적 답변",
+        "위험한 결정이 없었다고 회피"
+      ],
+      "followUps": [
+        "그 결정이 틀렸다면 어떻게 했을까요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-2ncLoye6LxQ@05:35",
+        "S-umass-lead"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-RESP-007",
+      "type": "RESPONSIBILITY_INITIATIVE",
+      "question": "중요한 결정을 내렸던 경험 하나를 말씀해 주세요. 그때 다른 선택지는 뭐가 있었고, 왜 그 방법을 택했어요?",
+      "intent": "경험의 깊이를 재는 질문. 선택하지 않은 대안과 그 이유까지 생각했는지 본다.",
+      "competencies": [
+        "LOGIC",
+        "OWNERSHIP"
+      ],
+      "expectedElements": [
+        "다른 대안들",
+        "선택 기준과 이유",
+        "선택의 영향 범위"
+      ],
+      "goodSignals": [
+        "대안과 타인 영향까지 고려"
+      ],
+      "redFlags": [
+        "대안을 생각해 본 적이 없음"
+      ],
+      "followUps": [
+        "지금이라면 다른 걸 고르겠어요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-h6Q_9G5Al9A@04:27",
+        "YT-h6Q_9G5Al9A@04:03"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-RESP-008",
+      "type": "RESPONSIBILITY_INITIATIVE",
+      "question": "안 해 본 일이나 새로운 기술을 맡았을 때, 어떻게 배워서 해결했어요?",
+      "intent": "스스로 필요한 것을 진단해 배우는 학습 지향성과 적응력을 본다.",
+      "competencies": [
+        "GROWTH",
+        "OWNERSHIP"
+      ],
+      "expectedElements": [
+        "상황",
+        "학습 방법",
+        "결과"
+      ],
+      "goodSignals": [
+        "학습 방법이 구체적이고 빠르게 성과로 연결"
+      ],
+      "redFlags": [
+        "누가 가르쳐 줄 때까지 기다림"
+      ],
+      "followUps": [
+        "그때 가장 막혔던 부분은요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-VMD2QszeNZM@06:16",
+        "YT-xjTrkOXJpPI@04:40",
+        "S-jp-8235"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-RESP-009",
+      "type": "RESPONSIBILITY_INITIATIVE",
+      "question": "아무도 시키지 않았는데, 팀이나 회사를 위해 스스로 맡아서 처리한 일이 있나요?",
+      "intent": "'내 일이 아니다'라고 하지 않는 주인의식과 주도성을 본다.",
+      "competencies": [
+        "OWNERSHIP",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "상황",
+        "스스로 맡은 이유",
+        "결과"
+      ],
+      "goodSignals": [
+        "후속 업무까지 알아서 챙긴 구체 사례"
+      ],
+      "redFlags": [
+        "시킨 일만 했다는 답"
+      ],
+      "followUps": [
+        "그 일 때문에 본인 일이 밀리진 않았어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-xjTrkOXJpPI@06:38",
+        "YT-hgq-OisYunk@03:54",
+        "YT-pShOBacod-E@02:47",
+        "S-amz-lp"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-RESP-010",
+      "type": "RESPONSIBILITY_INITIATIVE",
+      "question": "리더나 방향이 없던 팀 프로젝트를 맡아서 이끌었던 경험이 있나요?",
+      "intent": "공백 상황에서 방향을 세우고 사람을 움직이는 주도성을 본다.",
+      "competencies": [
+        "OWNERSHIP",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "상황",
+        "방향을 세운 방법",
+        "팀을 움직인 방식과 결과"
+      ],
+      "goodSignals": [
+        "다른 사람의 참여를 끌어냄"
+      ],
+      "redFlags": [
+        "혼자 다 함"
+      ],
+      "followUps": [
+        "따르지 않은 팀원은 없었어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "S-umass-lead"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-RESP-011",
+      "type": "RESPONSIBILITY_INITIATIVE",
+      "question": "인생에서 가장 열심히 했던 경험은 뭐예요?",
+      "intent": "몰입과 끈기의 경험에서 '어떤 사람인지'를 본다.",
+      "competencies": [
+        "OWNERSHIP",
+        "COMMITMENT"
+      ],
+      "expectedElements": [
+        "무엇을, 왜 열심히 했는지",
+        "그 과정과 결과"
+      ],
+      "goodSignals": [
+        "동기가 분명하고 이후 행동에도 이어짐"
+      ],
+      "redFlags": [
+        "열심히 했다는 말뿐"
+      ],
+      "followUps": [
+        "그때 포기하고 싶었던 순간은요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-gHFnaYTdGeA@04:44",
+        "YT-sd_HrTBfk-4@03:55"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-RESP-012",
+      "type": "RESPONSIBILITY_INITIATIVE",
+      "question": "학업과 아르바이트 같은 다른 일을 병행했던 시기가 있다면, 시간과 우선순위는 어떻게 관리했어요?",
+      "intent": "병행 경험에서 성실성과 시간 관리를 본다. 생활비 사정 같은 가정 형편을 묻는 대신 업무 관련 역량을 묻도록 바꾼 질문.",
+      "competencies": [
+        "OWNERSHIP",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "병행한 일과 기간",
+        "관리 방법",
+        "얻은 점"
+      ],
+      "goodSignals": [
+        "구체적 관리 방식"
+      ],
+      "redFlags": [
+        "핑계로만 사용"
+      ],
+      "followUps": [
+        "그 경험이 일하는 방식에 남긴 게 있어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-biZxYw_R-1k@04:43"
+      ],
+      "reliability": "LOW",
+      "rewrittenFromDiscriminatory": true
+    },
+    {
+      "id": "EXQ-FAIL-001",
+      "type": "FAILURE_CRISIS",
+      "question": "가장 크게 실패했던 경험과, 그 뒤에 구체적으로 바뀐 행동은 뭐예요?",
+      "intent": "실패 자체보다 실패를 대하는 태도와 학습을 본다. 남 탓, 성공담을 실패로 포장하는 답은 감점된다.",
+      "competencies": [
+        "GROWTH",
+        "RESILIENCE",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "명백한 실패 사례",
+        "본인 책임의 인정",
+        "배운 점과 이후 달라진 행동"
+      ],
+      "goodSignals": [
+        "실패를 축소하지 않음",
+        "배운 것을 다음 상황에 실제로 적용"
+      ],
+      "redFlags": [
+        "환경·주변 탓",
+        "결국 성공한 이야기를 실패로 포장",
+        "교훈이 막연함"
+      ],
+      "followUps": [
+        "정말로 잘못된 건 뭐였어요?",
+        "그 뒤로 비슷한 상황에서 실제로 다르게 한 적 있어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-BFqMoJ-Wpyg@01:15",
+        "YT-sd_HrTBfk-4@02:20",
+        "YT-eR1c6ALP_xM@02:59",
+        "YT-VtQfQ0d7CrQ@02:18",
+        "YT-ArnZhfoHLdM@00:25",
+        "YT-ArnZhfoHLdM@03:32",
+        "S-flanagan1954",
+        "S-levashina-campion2007",
+        "S-warwick-fail",
+        "S-execcom-fail",
+        "S-lk-3353409",
+        "S-chey-kbs-daum"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-FAIL-002",
+      "type": "FAILURE_CRISIS",
+      "question": "살면서 가장 힘들었던 경험과, 그걸 어떻게 극복했는지 말씀해 주세요.",
+      "intent": "역경 대응과 회복 과정을 본다. 임원은 화려한 면보다 어렵고 어두운 단면을 보고 싶어 한다는 말이 있다.",
+      "competencies": [
+        "RESILIENCE",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "객관적으로 납득되는 어려움",
+        "극복을 위한 구체적 노력",
+        "결과와 교훈"
+      ],
+      "goodSignals": [
+        "힘든 경험-노력-결과-교훈 구조"
+      ],
+      "redFlags": [
+        "힘들었다는 사실만 강조",
+        "취업 준비를 꼽고 압박 꼬리 질문에 무너짐"
+      ],
+      "followUps": [
+        "그때 버틸 수 있었던 이유는요?",
+        "그 경험이 지금 어떻게 남아 있어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-YEWLnlCK3_Q@01:32",
+        "YT-eR1c6ALP_xM@01:29",
+        "YT-sd_HrTBfk-4@01:57",
+        "YT-VtQfQ0d7CrQ@01:57",
+        "YT-gS97xAnUrSU@01:52",
+        "YT-BFqMoJ-Wpyg@02:54",
+        "S-jp-sec-talent",
+        "S-ez-potential",
+        "S-lk-1691586"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-FAIL-003",
+      "type": "FAILURE_CRISIS",
+      "question": "본인 실수로 문제가 생겼던 경험이 있다면, 처음 알게 된 순간부터 뭘 했는지 순서대로 말씀해 주세요.",
+      "intent": "실수를 인정하는지, 축소하지 않는지, 대응 순서가 합리적인지 본다. 임원은 실수를 축소하는 태도를 매우 싫어한다.",
+      "competencies": [
+        "INTEGRITY",
+        "OWNERSHIP",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "실수 내용",
+        "인지 후 첫 행동(공유·보고)",
+        "수습 과정과 재발 방지"
+      ],
+      "goodSignals": [
+        "바로 공유하고 수습",
+        "재발 방지 체계를 만듦"
+      ],
+      "redFlags": [
+        "큰 실수는 없었다고 답함",
+        "실수를 축소하거나 남 탓"
+      ],
+      "followUps": [
+        "그 실수, 저희 회사에서 또 하지 않을 거라는 근거가 있어요?",
+        "실수로 회사에 손해를 끼쳤다면 어떻게 하시겠어요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-2ncLoye6LxQ@02:24",
+        "YT-2ncLoye6LxQ@03:57",
+        "S-flanagan1954",
+        "S-levashina-campion2007",
+        "S-incruit-15225"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-FAIL-004",
+      "type": "FAILURE_CRISIS",
+      "question": "문제가 커지기 전에 어떤 징후가 있었고, 그걸 어떻게 알아챘어요?",
+      "intent": "문제를 선제적으로 감지하는 리스크 관리 역량을 본다.",
+      "competencies": [
+        "OWNERSHIP",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "징후",
+        "감지 방법",
+        "조치 시점"
+      ],
+      "goodSignals": [
+        "'내가 먼저 이런 신호를 확인했다'는 구체성"
+      ],
+      "redFlags": [
+        "사후에 공유받고 대응한 이야기만"
+      ],
+      "followUps": [
+        "그 신호를 놓쳤다면 어떻게 됐을까요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-2ncLoye6LxQ@04:21",
+        "YT-2ncLoye6LxQ@05:22"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-FAIL-005",
+      "type": "FAILURE_CRISIS",
+      "question": "문제가 생겼을 때 숨기지 않고 빨리 공유해서 해결한 경험이 있나요? 그때 본인 역할은요?",
+      "intent": "'문제를 숨기지 말고 빨리 수면 위로 올려 함께 해결하라'는 경영 메시지(현대차그룹 2026 신년사)와 맞는 태도를 본다.",
+      "competencies": [
+        "INTEGRITY",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "문제 상황",
+        "공유 시점과 방식",
+        "함께 해결한 과정"
+      ],
+      "goodSignals": [
+        "불리해도 먼저 공유"
+      ],
+      "redFlags": [
+        "혼자 숨기고 해결하려다 키움"
+      ],
+      "followUps": [
+        "공유하기 망설여지진 않았어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [
+        "현대자동차"
+      ],
+      "sourceIds": [
+        "S-zdnet-hmg-2026"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-FAIL-006",
+      "type": "FAILURE_CRISIS",
+      "question": "팀이나 공동체 안에서 실패한 경험이 있다면, 원인은 뭐였고 책임은 누구에게 있었다고 보세요?",
+      "intent": "공동체 실패에서 책임을 전가하는지, 다음에 자기 역할을 찾는지 본다.",
+      "competencies": [
+        "INTEGRITY",
+        "GROWTH",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "원인 분석",
+        "본인 책임의 인정",
+        "배운 점과 이후 개선"
+      ],
+      "goodSignals": [
+        "실패를 개선·성장 요인으로 삼음"
+      ],
+      "redFlags": [
+        "서로 책임 전가",
+        "설명보다 방어가 앞섬"
+      ],
+      "followUps": [
+        "그 깨달음을 이후 비슷한 상황에서 어떻게 반영했어요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-01-9mdUyKaQ@03:52",
+        "YT-01-9mdUyKaQ@04:39",
+        "YT-XGHDx7zBnUE@02:57",
+        "S-inthiswork-302292",
+        "S-skhynix-parkhanul"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-FAIL-007",
+      "type": "FAILURE_CRISIS",
+      "question": "힘들 때는 어떻게 버티세요? 포기하고 싶었던 순간은 언제였어요?",
+      "intent": "회복탄력성과 스트레스 대처 방식을 본다. 입사 후 힘든 일에도 버틸 사람인지 확인한다.",
+      "competencies": [
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "구체적 순간",
+        "버틴 방법",
+        "직장에서도 쓸 수 있는 대처"
+      ],
+      "goodSignals": [
+        "구체적 해소 방법 제시"
+      ],
+      "redFlags": [
+        "'힘든 적 없다'는 회피"
+      ],
+      "followUps": [
+        "직장에서 그런 스트레스가 오면 어떻게 하실 거예요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-eR1c6ALP_xM@01:29",
+        "YT-eR1c6ALP_xM@02:59",
+        "YT-XGHDx7zBnUE@04:05",
+        "YT-_5It2jeqs9c@07:00"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-FAIL-008",
+      "type": "FAILURE_CRISIS",
+      "question": "인턴이나 프로젝트를 하면서 질책을 받은 경험이 있나요? 그때 어떻게 했어요?",
+      "intent": "질책을 받아들이는 방식과, 그 과정에서 얼마나 주도적으로 노력했는지 본다.",
+      "competencies": [
+        "GROWTH",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "질책 내용",
+        "받아들인 방식",
+        "개선 행동"
+      ],
+      "goodSignals": [
+        "변명 없이 수용하고 행동을 바꿈"
+      ],
+      "redFlags": [
+        "질책한 사람 탓"
+      ],
+      "followUps": [
+        "그 뒤 같은 사람에게 인정받은 적 있어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-biZxYw_R-1k@03:33",
+        "YT-biZxYw_R-1k@04:18"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-FAIL-009",
+      "type": "FAILURE_CRISIS",
+      "question": "사람, 시간, 예산 같은 자원이 부족한 상황에서 문제를 해결한 경험이 있나요?",
+      "intent": "자원 제약 속 문제 해결 능력을 본다. 안 되는 이유보다 무엇이 있으면 되는지 말하는 목표 달성 사고가 중요하다.",
+      "competencies": [
+        "RESILIENCE",
+        "OWNERSHIP"
+      ],
+      "expectedElements": [
+        "제약 상황",
+        "부족한 자원을 채운 방법",
+        "결과"
+      ],
+      "goodSignals": [
+        "대안을 찾아 목표를 지킴"
+      ],
+      "redFlags": [
+        "자원 탓만"
+      ],
+      "followUps": [
+        "그때 포기한 건 뭐였어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-xjTrkOXJpPI@05:51",
+        "YT-758M4eeGKE4@04:35"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-FAIL-010",
+      "type": "FAILURE_CRISIS",
+      "question": "프로젝트에서 쉽지 않은 상황을 겪고 해결해 본 경험이 있나요? 그때 어떤 기준으로 판단했어요?",
+      "intent": "어려운 상황에서의 판단 기준을 본다. 기준 없이 외운 경험은 꼬리 질문 몇 개면 무너진다는 지적이 있다.",
+      "competencies": [
+        "LOGIC",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "상황",
+        "판단 기준",
+        "행동과 결과"
+      ],
+      "goodSignals": [
+        "'저는 어려움이 생기면 원인부터 분석합니다'처럼 기준을 문장으로 제시"
+      ],
+      "redFlags": [
+        "경험만 있고 기준이 없음"
+      ],
+      "followUps": [
+        "그 기준이 맞지 않았던 적은요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-VMD2QszeNZM@05:30",
+        "YT-1BJQYM6gRNs@03:33",
+        "YT-eR1c6ALP_xM@03:43"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-SELFAW-001",
+      "type": "SELF_AWARENESS",
+      "question": "본인의 단점은 뭐예요? 그 단점 때문에 실제로 문제가 생긴 적 있나요?",
+      "intent": "자기 객관화와 개선 노력을 본다. 판에 박힌 '위장 장점'은 자기 인식 부족으로 읽힌다.",
+      "competencies": [
+        "GROWTH",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "명백하지만 업무에 치명적이지 않은 단점",
+        "그로 인한 실제 사례",
+        "보완 노력"
+      ],
+      "goodSignals": [
+        "구체 사례와 보완 행동"
+      ],
+      "redFlags": [
+        "'완벽주의', '일을 너무 많이 맡는다' 같은 위장 장점",
+        "업무에 치명적인 단점",
+        "변명"
+      ],
+      "followUps": [
+        "그 단점이 이 직무에서 치명적이지 않다고 어떻게 확신해요?",
+        "주변에서 가장 안 좋게 말하는 사람은 뭐라고 할까요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-i6F5-w8yRuk@01:42",
+        "YT-Bbn9MK8SzJU@04:14",
+        "YT-gHFnaYTdGeA@03:26",
+        "YT-sd_HrTBfk-4@03:31",
+        "S-ccl-derailment",
+        "S-hogan-hds",
+        "S-newstomato-609973",
+        "S-fortune-silent"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-SELFAW-002",
+      "type": "SELF_AWARENESS",
+      "question": "본인은 어떤 사람이에요? 주변 사람들은 본인을 어떻게 평가해요?",
+      "intent": "자기 인식과 타인 평가가 일치하는지, 평판을 본다.",
+      "competencies": [
+        "GROWTH",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "본인이 보는 자신",
+        "주변 평가와 근거",
+        "차이가 있다면 그 이유"
+      ],
+      "goodSignals": [
+        "좋은 평가와 아쉬운 평가를 함께 말함"
+      ],
+      "redFlags": [
+        "칭찬만 나열"
+      ],
+      "followUps": [
+        "가장 안 좋게 말하는 사람은 뭐라고 할까요?",
+        "전 직장(팀) 동료들은 본인을 어떻게 평가할까요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-gHFnaYTdGeA@03:26",
+        "YT-sd_HrTBfk-4@03:31",
+        "YT-gS97xAnUrSU@02:17",
+        "YT-zTw-B3LWmzA@04:39",
+        "S-newstomato-609973",
+        "S-blind-kakaobank"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-SELFAW-003",
+      "type": "SELF_AWARENESS",
+      "question": "저희가 왜 지원자분을 뽑아야 하죠? 다른 지원자 대신 본인이어야 하는 이유요.",
+      "intent": "자기 경쟁력을 회사 목표와 직무에 연결해 설명하는지 본다. '인성이 좋아서'는 약한 논리로 꼽힌다.",
+      "competencies": [
+        "JOB_FIT",
+        "GROWTH",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "회사 목표와 직무 역할에 대한 이해",
+        "본인 강점과 그 성과",
+        "회사에 맞는 사람이라는 근거"
+      ],
+      "goodSignals": [
+        "결론부터 말하고 근거는 꼬리 질문에서 꺼냄",
+        "강점의 노하우와 성과가 구체적"
+      ],
+      "redFlags": [
+        "'인성이 좋아서'",
+        "신입이 전문성을 과시"
+      ],
+      "followUps": [
+        "방금 말한 그 열정은 구체적으로 뭐예요?",
+        "그 강점으로 낸 성과가 뭐예요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-QncuTF69v-Y@01:21",
+        "YT-QncuTF69v-Y@28:38",
+        "YT-VtQfQ0d7CrQ@01:57",
+        "YT-XGHDx7zBnUE@06:25",
+        "YT-QncuTF69v-Y@19:30",
+        "YT-ZdROazcuKCw@01:57",
+        "S-fnnews-202502",
+        "S-newstomato-926769"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-SELFAW-004",
+      "type": "SELF_AWARENESS",
+      "question": "어떤 상황에서 스트레스를 받고, 주로 어떻게 푸세요?",
+      "intent": "스트레스 요인을 알고 관리하는지 본다. '안 받는다'는 회피는 답하지 않은 것으로 본다.",
+      "competencies": [
+        "RESILIENCE",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "구체적 스트레스 요인",
+        "해소 방법",
+        "업무에 영향이 없도록 관리하는 방식"
+      ],
+      "goodSignals": [
+        "정면으로 답하고 대처법까지 제시"
+      ],
+      "redFlags": [
+        "'스트레스 안 받습니다'"
+      ],
+      "followUps": [
+        "스트레스 받을 때 주변 사람은 그걸 어떻게 알아챌 수 있어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-YEWLnlCK3_Q@00:22",
+        "YT-VtQfQ0d7CrQ@03:50",
+        "YT-gS97xAnUrSU@02:17",
+        "S-shrm-csuite",
+        "S-lk-3002724"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-SELFAW-005",
+      "type": "SELF_AWARENESS",
+      "question": "본인 스스로 점수를 매긴다면 10점 만점에 몇 점이에요?",
+      "intent": "자기 평가의 근거와 겸손·자신감의 균형을 본다.",
+      "competencies": [
+        "GROWTH",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "점수와 근거",
+        "부족한 점과 채울 계획"
+      ],
+      "goodSignals": [
+        "근거 있는 점수와 보완 계획"
+      ],
+      "redFlags": [
+        "근거 없는 만점이나 지나친 자기 비하"
+      ],
+      "followUps": [
+        "나머지 점수는 뭘로 채우실 거예요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [
+        "LG전자"
+      ],
+      "sourceIds": [
+        "S-jasoseol-lge"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-SELFAW-006",
+      "type": "SELF_AWARENESS",
+      "question": "공백기 동안 뭘 하셨어요?",
+      "intent": "공백기 자체보다 그 기간에 한 일과 깊이를 본다.",
+      "competencies": [
+        "GROWTH",
+        "COMMITMENT"
+      ],
+      "expectedElements": [
+        "공백기 이유",
+        "그 기간의 구체적 활동",
+        "직무와의 연결"
+      ],
+      "goodSignals": [
+        "활동에 대한 깊이 있는 고찰"
+      ],
+      "redFlags": [
+        "한 일이 없음",
+        "변명"
+      ],
+      "followUps": [
+        "그 기간이 직무와 어떻게 이어져요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-sd_HrTBfk-4@00:23",
+        "YT-gS97xAnUrSU@00:22",
+        "YT-hgq-OisYunk@09:43",
+        "YT-pLqt50XEupc@01:21",
+        "YT-djmIhNIOfFA@12:31"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-SELFAW-007",
+      "type": "SELF_AWARENESS",
+      "question": "다른 회사 면접에서 떨어졌다면, 이유가 뭐였다고 생각하세요?",
+      "intent": "실패를 객관적으로 돌아보는지, 특정 질문 탓으로 돌리지 않는지 본다.",
+      "competencies": [
+        "GROWTH",
+        "INTEGRITY",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "종합적이고 겸손한 원인 분석",
+        "보완한 점"
+      ],
+      "goodSignals": [
+        "보완 노력을 구체적으로"
+      ],
+      "redFlags": [
+        "면접관이나 운 탓"
+      ],
+      "followUps": [
+        "그때보다 지금 나아진 건 뭐예요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-gS97xAnUrSU@00:45",
+        "YT-gS97xAnUrSU@01:07",
+        "YT-YEWLnlCK3_Q@01:55"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-SELFAW-008",
+      "type": "SELF_AWARENESS",
+      "question": "이력서에 있는 자격증이나 활동들은 왜 하셨고, 거기서 뭘 얻었어요?",
+      "intent": "경험의 동기와 의미를 묻는다. 임원은 결과물보다 '왜 했는지'로 삶의 방향성을 본다.",
+      "competencies": [
+        "GROWTH",
+        "COMMITMENT"
+      ],
+      "expectedElements": [
+        "활동을 한 이유",
+        "배운 것과 활용 계획"
+      ],
+      "goodSignals": [
+        "목적-배운 점-적용까지 설명"
+      ],
+      "redFlags": [
+        "이름만 나열",
+        "남들이 해서 했다"
+      ],
+      "followUps": [
+        "그걸 실제 업무에 써 본 적 있어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-J6JnDH6jm8c@01:56",
+        "YT-h6Q_9G5Al9A@01:39",
+        "YT-Pl-WgKXZawM@03:31",
+        "YT-QCHc5At8-R4@05:20",
+        "YT-gS97xAnUrSU@01:29",
+        "YT-b6vtdhxINIQ@04:21"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-SELFAW-009",
+      "type": "SELF_AWARENESS",
+      "question": "그 프로젝트를 하면서 새로 알게 된 본인의 강점과 배운 점, 두 가지만 말해 주세요.",
+      "intent": "경험을 통한 자기 발견과 학습을 본다.",
+      "competencies": [
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "새로 발견한 강점",
+        "배운 점"
+      ],
+      "goodSignals": [
+        "구체 장면과 연결"
+      ],
+      "redFlags": [
+        "경험 요약에 그침"
+      ],
+      "followUps": [
+        "그 배운 점을 이후에 써 본 적 있어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-djmIhNIOfFA@02:20",
+        "YT-NtWzijBt6ps@08:17"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-SELFAW-010",
+      "type": "SELF_AWARENESS",
+      "question": "과거의 확신을 버리고 새로 배워야 했던 경험이 있나요?",
+      "intent": "스스로 틀렸음을 인정하고 관점을 바꾸는 학습 민첩성(언러닝)을 본다.",
+      "competencies": [
+        "GROWTH",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "처음의 확신",
+        "바뀐 계기",
+        "새로 배운 것과 행동 변화"
+      ],
+      "goodSignals": [
+        "틀린 것을 담백하게 인정"
+      ],
+      "redFlags": [
+        "사실은 원래 맞았다는 결론"
+      ],
+      "followUps": [
+        "요즘 다시 의심하고 있는 생각은요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "S-kakao-newcrew",
+        "S-ez-potential"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-SELFAW-011",
+      "type": "SELF_AWARENESS",
+      "question": "다시 진로를 고른다면, 그래도 지금 이 길을 택하시겠어요?",
+      "intent": "가정형 질문으로 직무 선택의 확신을 확인한다.",
+      "competencies": [
+        "COMMITMENT",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "선택과 이유",
+        "다른 길에 대한 솔직한 생각"
+      ],
+      "goodSignals": [
+        "망설임이 있어도 이유가 분명"
+      ],
+      "redFlags": [
+        "즉흥적이고 흔들리는 답"
+      ],
+      "followUps": [
+        "그 다른 길의 어떤 점이 아쉬워요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-djmIhNIOfFA@07:22"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-SELFAW-012",
+      "type": "SELF_AWARENESS",
+      "question": "인생에서 가장 기억에 남는 일은 뭐예요?",
+      "intent": "가치관과 경험의 의미를 본다. 이런 질문도 강점 경험과 연결해 답하라는 조언이 있다.",
+      "competencies": [
+        "GROWTH",
+        "COMMITMENT"
+      ],
+      "expectedElements": [
+        "구체적 일",
+        "그 일이 남긴 의미",
+        "현재와의 연결"
+      ],
+      "goodSignals": [
+        "자연스럽게 직무 적합성으로 이어짐"
+      ],
+      "redFlags": [
+        "의미 없이 사건만 말함"
+      ],
+      "followUps": [
+        "그 일이 지금의 선택에 영향을 줬어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-VtQfQ0d7CrQ@05:21",
+        "YT-VtQfQ0d7CrQ@06:07"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-SELFAW-013",
+      "type": "SELF_AWARENESS",
+      "question": "1차 면접 때 잘 답한 것과 못 답한 것을 스스로 말해 보시겠어요?",
+      "intent": "자기 객관화와 1차 답변과의 일관성을 함께 본다.",
+      "competencies": [
+        "GROWTH",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "잘한 점과 아쉬운 점",
+        "아쉬운 답의 보완"
+      ],
+      "goodSignals": [
+        "아쉬운 답을 솔직히 인정하고 보완"
+      ],
+      "redFlags": [
+        "다 잘했다는 답"
+      ],
+      "followUps": [
+        "그 아쉬운 질문에 지금 다시 답해 보세요."
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [
+        "현대오토에버"
+      ],
+      "sourceIds": [
+        "S-jp-8558"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-SELFAW-014",
+      "type": "SELF_AWARENESS",
+      "question": "지금까지 해 온 학교·인턴·프로젝트 경험을 가장 좋았던 것부터 별로였던 것까지 순서를 매기고, 이유를 말해 주세요.",
+      "intent": "선호 순서와 이유로 일하는 동기와 가치를 드러내게 하는 질문(C-suite 임원 선호 질문).",
+      "competencies": [
+        "GROWTH",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "순서",
+        "각각의 이유"
+      ],
+      "goodSignals": [
+        "이유에서 일관된 동기가 보임"
+      ],
+      "redFlags": [
+        "이전 조직 험담"
+      ],
+      "followUps": [
+        "별로였던 경험에서 그래도 얻은 건요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "S-shrm-csuite"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-TURN-001",
+      "type": "TURNOVER",
+      "question": "(경력직 대상) 이전 회사는 왜 그만두셨어요?",
+      "intent": "(경력직 대상) 이직 사유에 문제가 없는지, 이직 사유와 지원 동기가 하나의 명분으로 이어지는지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "INTEGRITY",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "사실에 기반한 사유",
+        "긍정적 프레임(더 큰 도전 등)",
+        "지원 동기와의 연결"
+      ],
+      "goodSignals": [
+        "면접관이 바뀌어도 같은 명분",
+        "억울한 상황이 있어도 부정적으로 말하지 않음"
+      ],
+      "redFlags": [
+        "전 회사·상사 비난",
+        "사람이 안 맞았다는 사유",
+        "사실이 아닌 그럴듯한 핑계"
+      ],
+      "followUps": [
+        "저희 회사에서도 같은 일이 생기면요?",
+        "그 자리를 떠난 건 끌려서였나요, 밀려서였나요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-DGkLJJXA0oE@01:56",
+        "YT-hgq-OisYunk@08:52",
+        "YT-ArnZhfoHLdM@00:25",
+        "YT-pLqt50XEupc@01:42",
+        "YT-zgMNy0X9FU8@00:48",
+        "YT-zTw-B3LWmzA@05:02",
+        "YT-ArnZhfoHLdM@00:48",
+        "S-indeed-exec",
+        "S-who-notes",
+        "S-blind-kakaobank"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-TURN-002",
+      "type": "TURNOVER",
+      "question": "(경력직 대상) 이직이 잦은 편인데, 왜 이렇게 빨리 나오셨어요?",
+      "intent": "(경력직 대상) 잦은 이직이 좋은 기회나 작은 어려움에도 떠날 사람이라는 신호인지 확인한다.",
+      "competencies": [
+        "COMMITMENT",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "이직마다의 사유",
+        "공통된 방향",
+        "이번엔 오래 다닐 근거"
+      ],
+      "goodSignals": [
+        "각 이직이 하나의 커리어 방향으로 설명됨"
+      ],
+      "redFlags": [
+        "이직마다 다른 핑계"
+      ],
+      "followUps": [
+        "이번에도 2년 안에 나가시지 않을까요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-23POxxdoclw@00:47",
+        "YT-zgMNy0X9FU8@04:23",
+        "S-incruit-15503"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-TURN-003",
+      "type": "TURNOVER",
+      "question": "(경력직 대상) 우리 회사에서도 같은 일이 생기면, 또 그만두실 건가요?",
+      "intent": "(경력직 대상) 부정적 이직 사유를 들은 뒤의 압박형 가정 질문. 이직 사유와 장기 근속 다짐이 모순되는지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "RESILIENCE",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "같은 상황에서의 대응",
+        "이번에는 다르게 할 근거",
+        "과거에 끝까지 책임진 경험"
+      ],
+      "goodSignals": [
+        "무조건 버티겠다가 아니라 구체적 대응 방식"
+      ],
+      "redFlags": [
+        "근거 없는 충성 맹세",
+        "전 직장 탓 반복"
+      ],
+      "followUps": [
+        "그때는 왜 그렇게 하지 못했어요?"
+      ],
+      "pressure": 3,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-zgMNy0X9FU8@10:33",
+        "YT-_5It2jeqs9c@07:46",
+        "YT-_5It2jeqs9c@08:10"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-TURN-004",
+      "type": "TURNOVER",
+      "question": "(경력직 대상) 지금 회사에서 인정받고 계신데, 왜 저희로 오려고 하세요?",
+      "intent": "(경력직 대상) 이직의 명분이 도피가 아니라 성장 욕심인지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "현 직장 성과",
+        "더 큰 일을 하려는 이유",
+        "우리 회사에서 할 일"
+      ],
+      "goodSignals": [
+        "성과를 먼저 보여 주고 이직 이유를 연결"
+      ],
+      "redFlags": [
+        "이직 의도를 설명하지 못함"
+      ],
+      "followUps": [
+        "지금 회사가 조건을 더 올려 주면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-VMD2QszeNZM@07:03"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-TURN-005",
+      "type": "TURNOVER",
+      "question": "다른 회사에서 더 좋은 조건을 제안하면 어떻게 하시겠어요?",
+      "intent": "(신입·경력 공통) 장기 근속 의지와 회사 선택 기준을 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "회사를 고른 기준",
+        "조건 외에 머물 이유"
+      ],
+      "goodSignals": [
+        "솔직하면서도 기준이 분명"
+      ],
+      "redFlags": [
+        "조건만 맞으면 옮기겠다는 태도",
+        "근거 없는 충성 맹세"
+      ],
+      "followUps": [
+        "그 조건이 연봉 두 배라면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "S-kristofbrown2005"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-TURN-006",
+      "type": "TURNOVER",
+      "question": "입사하고 3년 안에 그만두지 않을 거라는 근거가 있나요?",
+      "intent": "신입의 조기 퇴사를 큰 손실로 보는 회사가 장기 근속 가능성을 확인하는 질문.",
+      "competencies": [
+        "COMMITMENT",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "회사·직무에 대한 현실적 이해",
+        "과거에 끝까지 해낸 경험",
+        "장기 계획"
+      ],
+      "goodSignals": [
+        "말이 아니라 과거 행동 근거"
+      ],
+      "redFlags": [
+        "'마지막 회사로 알겠다' 같은 호소"
+      ],
+      "followUps": [
+        "입사해 보니 생각과 다르면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-QncuTF69v-Y@06:35",
+        "YT-eR1c6ALP_xM@01:07",
+        "YT-_5It2jeqs9c@02:18",
+        "S-incruit-kt"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-TURN-007",
+      "type": "TURNOVER",
+      "question": "(경력직 대상) 이전 경력을 정리하고 다시 신입으로 지원하신 이유가 뭐예요?",
+      "intent": "(경력직·중고신입 대상) 이전 경력과 이번 지원 사이의 명분과 일관성을 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "이전 경력을 정리한 이유",
+        "이번 직무로 온 이유",
+        "이전 경력이 도움이 되는 점"
+      ],
+      "goodSignals": [
+        "이전 경력을 부정하지 않고 연결"
+      ],
+      "redFlags": [
+        "이전 회사 비난"
+      ],
+      "followUps": [
+        "이전 경력은 어떻게 인정받길 바라세요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-gS97xAnUrSU@05:44"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-LONG-001",
+      "type": "LONG_TERM_GOAL",
+      "question": "5년 후, 10년 후에 어떤 모습이고 싶으세요? 그게 저희 회사와 어떻게 연결돼요?",
+      "intent": "장기 비전이 있는지, 그 비전이 회사 방향과 맞물리는지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "구체적 모습",
+        "그 목표를 위해 지금 하는 일",
+        "회사 안에서의 경로"
+      ],
+      "goodSignals": [
+        "직무 성장과 함께 일을 보는 관점의 성숙까지 말함"
+      ],
+      "redFlags": [
+        "막연한 목표",
+        "회사를 징검다리로 삼는 듯한 계획"
+      ],
+      "followUps": [
+        "그 목표를 위해 지금 구체적으로 뭘 하고 있어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-0p2JoRZv_6o@03:31",
+        "YT-zTw-B3LWmzA@06:37",
+        "YT-VMD2QszeNZM@05:07",
+        "YT-3_nsms2aTVM@03:50",
+        "YT-3_nsms2aTVM@04:13",
+        "YT-pShOBacod-E@04:22",
+        "S-kristofbrown2005",
+        "S-lever-tg",
+        "S-incruit-15225",
+        "S-lk-3265356",
+        "S-incruit-12944"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-LONG-002",
+      "type": "LONG_TERM_GOAL",
+      "question": "입사 후 목표가 뭐예요? 저희 회사에서 어떤 사람이 되고 싶으세요?",
+      "intent": "입사 후 성장 방향이 회사 기여와 연결되는지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "단기·중기 목표",
+        "회사 기여와의 연결"
+      ],
+      "goodSignals": [
+        "하고 싶은 일과 성과 중심의 목표"
+      ],
+      "redFlags": [
+        "직함만 목표",
+        "추상적 다짐"
+      ],
+      "followUps": [
+        "그 목표가 잘 안 되면요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-ArnZhfoHLdM@04:40",
+        "YT-isMS3pItkUQ@07:32",
+        "YT-sd_HrTBfk-4@00:23",
+        "YT-hgq-OisYunk@12:59",
+        "S-jp-kt-8545",
+        "S-lk-3353409"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-LONG-003",
+      "type": "LONG_TERM_GOAL",
+      "question": "지원자분의 개인적인 비전은 뭐고, 회사에 들어와서의 비전은 뭐예요?",
+      "intent": "개인 비전과 회사 안 비전을 모두 갖고 있는지, 둘이 연결되는지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "개인 비전",
+        "회사 안 비전",
+        "둘의 연결"
+      ],
+      "goodSignals": [
+        "비전이 분명하고 근거가 있음"
+      ],
+      "redFlags": [
+        "비전이 없거나 서로 따로 놂"
+      ],
+      "followUps": [
+        "그 비전을 위해 회사가 해 줘야 할 건 뭐예요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-EXHKTNKMAnc@04:45",
+        "YT-EXHKTNKMAnc@05:15",
+        "YT-63-l-Ss_GAg@11:26",
+        "S-incruit-lgcns"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-LONG-004",
+      "type": "LONG_TERM_GOAL",
+      "question": "입사하면 이것만은 꼭 해 보고 싶다는 게 있나요?",
+      "intent": "구체적인 관심과 하고 싶은 일이 있는지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "구체적인 일",
+        "그 이유",
+        "실현 계획"
+      ],
+      "goodSignals": [
+        "회사 사업과 맞닿은 구체성"
+      ],
+      "redFlags": [
+        "회사 사업과 무관"
+      ],
+      "followUps": [
+        "그 일이 저희 회사에 없다면요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-gHFnaYTdGeA@04:44",
+        "YT-mRJjktMIe6E@10:27",
+        "S-incruit-15225"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-LONG-005",
+      "type": "LONG_TERM_GOAL",
+      "question": "임원이 되고 싶다고 하셨는데, 임원이 돼서 무엇을 하고 싶으세요?",
+      "intent": "직함 자체가 목표인지, 하고 싶은 일과 성과로 연결된 목표인지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "하고 싶은 일",
+        "성과가 따라오는 경로"
+      ],
+      "goodSignals": [
+        "직함보다 일과 기여 중심"
+      ],
+      "redFlags": [
+        "직함 자체만 추구"
+      ],
+      "followUps": [
+        "임원이 못 되면 그 회사 생활은 실패인가요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-isMS3pItkUQ@07:32",
+        "YT-isMS3pItkUQ@07:56"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-PRES-001",
+      "type": "PRESSURE",
+      "question": "그런 실수, 저희 회사에서도 반복하는 거 아니에요?",
+      "intent": "지원자가 말한 실수·약점을 우리 회사에 대입해 반응과 대응 체계를 본다.",
+      "competencies": [
+        "RESILIENCE",
+        "OWNERSHIP"
+      ],
+      "expectedElements": [
+        "실수를 인정",
+        "재발 방지를 위한 구체적 체계·기준"
+      ],
+      "goodSignals": [
+        "의지가 아니라 구체적 대응 방식 제시",
+        "당황하지 않음"
+      ],
+      "redFlags": [
+        "'열심히 하겠다'",
+        "방어적 반박"
+      ],
+      "followUps": [
+        "그 체계가 실제로 작동한 적 있어요?"
+      ],
+      "pressure": 3,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-2ncLoye6LxQ@08:27",
+        "YT-2ncLoye6LxQ@08:51"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-PRES-002",
+      "type": "PRESSURE",
+      "question": "솔직히 실무 경험이 없잖아요. 그런데 이 일을 할 수 있겠어요?",
+      "intent": "약점 공격에 움찔하거나 위축되지 않고, 인정할 건 인정한 뒤 자기 배경의 강점을 말하는지 본다.",
+      "competencies": [
+        "RESILIENCE",
+        "GROWTH",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "부족함 인정",
+        "대신 갖춘 것(기본기, 학습 경험)",
+        "보완 계획"
+      ],
+      "goodSignals": [
+        "담담하게 인정하고 근거 있는 강점 제시"
+      ],
+      "redFlags": [
+        "위축되거나 변명",
+        "'부족하지만 열심히 배우겠다'만"
+      ],
+      "followUps": [
+        "그 기본기가 있다는 걸 어떻게 보여 줄 수 있어요?"
+      ],
+      "pressure": 3,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-Pl-WgKXZawM@09:19",
+        "YT-Pl-WgKXZawM@09:42",
+        "YT-Pl-WgKXZawM@10:27",
+        "YT-Pl-WgKXZawM@08:33"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-PRES-003",
+      "type": "PRESSURE",
+      "question": "학점(또는 어학 점수)이 왜 이렇게 낮아요?",
+      "intent": "서류 약점에 대한 압박 질문. 약점 자체보다 인정하는지 변명하는지, 그 기간에 무엇을 했는지 본다.",
+      "competencies": [
+        "RESILIENCE",
+        "INTEGRITY",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "솔직한 인정",
+        "원인과 그 기간에 대신 한 일",
+        "보완 노력"
+      ],
+      "goodSignals": [
+        "변명 없이 인정하고 보완 근거 제시"
+      ],
+      "redFlags": [
+        "변명·자기 방어",
+        "남 탓"
+      ],
+      "followUps": [
+        "프로젝트 성적은 괜찮은데 학점과는 왜 차이가 나요?",
+        "그 학기에 무슨 일이 있었어요?"
+      ],
+      "pressure": 3,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-gHFnaYTdGeA@05:45",
+        "YT-pLqt50XEupc@01:21",
+        "YT-biZxYw_R-1k@01:34",
+        "YT-ti9bIdOlhbk@02:00",
+        "YT-sd_HrTBfk-4@07:23",
+        "YT-biZxYw_R-1k@02:22",
+        "YT-biZxYw_R-1k@03:09",
+        "YT-pLqt50XEupc@02:04",
+        "S-lk-3353409",
+        "S-comento-643050",
+        "S-incruit-12542"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-PRES-004",
+      "type": "PRESSURE",
+      "question": "희망하지 않는 부서나 다른 직무에 배치되면 어떻게 하시겠어요?",
+      "intent": "배치 유연성과 정착 의지를 본다. 회사가 실제로 그런 배치를 고려해서 묻는 경우도 있다.",
+      "competencies": [
+        "ORG_FIT",
+        "COMMITMENT",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "회사 판단을 존중하는 태도",
+        "그 안에서 배울 점",
+        "원래 목표를 이어 가는 방법"
+      ],
+      "goodSignals": [
+        "앞의 '어떤 일이든 하겠다'는 말과 일관됨"
+      ],
+      "redFlags": [
+        "초반엔 뭐든 하겠다더니 끝에 희망 부서를 고집",
+        "바로 퇴사를 시사"
+      ],
+      "followUps": [
+        "그 부서에서 1년이 지나도 그대로라면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-_5It2jeqs9c@07:23",
+        "YT-xjTrkOXJpPI@04:18",
+        "YT-ZdROazcuKCw@02:20",
+        "YT-sd_HrTBfk-4@05:03",
+        "YT-XGHDx7zBnUE@06:01",
+        "YT-L4wrI9kUcHA@03:49",
+        "S-incruit-15225",
+        "S-jp-8556"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-PRES-005",
+      "type": "PRESSURE",
+      "question": "업무 강도가 생각보다 훨씬 세고 야근도 잦을 텐데, 괜찮겠어요? 밤새서 일해 본 적 있어요?",
+      "intent": "업무 현실을 받아들일 수 있는지, 힘든 일에도 버틸 사람인지 본다.",
+      "competencies": [
+        "RESILIENCE",
+        "COMMITMENT"
+      ],
+      "expectedElements": [
+        "업무 현실에 대한 이해",
+        "몰입했던 경험",
+        "지속 가능하게 일하는 방식"
+      ],
+      "goodSignals": [
+        "망설임 없이 답하되 강점 경험과 연결"
+      ],
+      "redFlags": [
+        "무조건 괜찮다는 근거 없는 답",
+        "워라밸만 강조"
+      ],
+      "followUps": [
+        "그런 생활이 몇 달 계속되면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-_5It2jeqs9c@07:23",
+        "YT-ZdROazcuKCw@02:20",
+        "YT-VtQfQ0d7CrQ@05:21",
+        "YT-XtC1it2sptk@08:18"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-PRES-006",
+      "type": "PRESSURE",
+      "question": "근무지나 출장 조건이 있는데, 지방 근무나 잦은 출장도 괜찮으세요?",
+      "intent": "근무 조건 수용 여부를 본다. 출신·거주 지역을 묻는 대신 직무의 실제 근무 조건을 묻도록 바꾼 질문.",
+      "competencies": [
+        "COMMITMENT",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "조건에 대한 분명한 답",
+        "현실적 준비"
+      ],
+      "goodSignals": [
+        "망설임 없이 분명하게 답함"
+      ],
+      "redFlags": [
+        "모호하게 답하다가 나중에 조건을 바꿈"
+      ],
+      "followUps": [
+        "몇 년 이상 지방 근무라면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-XtC1it2sptk@08:18",
+        "YT-gS97xAnUrSU@04:34",
+        "YT-ZdROazcuKCw@02:20",
+        "YT-VtQfQ0d7CrQ@03:28"
+      ],
+      "reliability": "HIGH",
+      "rewrittenFromDiscriminatory": true
+    },
+    {
+      "id": "EXQ-PRES-007",
+      "type": "PRESSURE",
+      "question": "장애 대응이나 고객 요청이 몰리는 시기엔 감정적으로나 체력적으로 많이 힘든데, 그런 상황을 어떻게 관리하시겠어요?",
+      "intent": "직무의 고강도·감정노동 현실을 알고 관리할 수 있는지 본다. 성별이나 외모로 체력을 추정해 묻는 대신 직무 조건을 묻도록 바꾼 질문.",
+      "competencies": [
+        "RESILIENCE",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "직무 현실에 대한 이해",
+        "스트레스·체력 관리 방법",
+        "비슷한 경험"
+      ],
+      "goodSignals": [
+        "직무 현실을 구체적으로 알고 대처법을 말함"
+      ],
+      "redFlags": [
+        "직무 현실을 몰라 질문 의도를 놓침"
+      ],
+      "followUps": [
+        "그 방법이 통하지 않았던 적은요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-ZdROazcuKCw@00:00",
+        "YT-ZdROazcuKCw@00:23",
+        "YT-_BHnk4WLgeQ@02:31"
+      ],
+      "reliability": "MEDIUM",
+      "rewrittenFromDiscriminatory": true
+    },
+    {
+      "id": "EXQ-PRES-008",
+      "type": "PRESSURE",
+      "question": "본인 생각을 잘 굽히지 않는 편 같은데, 실제로는 어때요?",
+      "intent": "첫인상이나 답변에서 생긴 성향 가설(고집 등)을 찔러 보는 질문. 당황하면 꼬리 질문이 계속 들어온다.",
+      "competencies": [
+        "ORG_FIT",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "오해 해소 또는 인정",
+        "의견을 내고 조율하는 방식의 사례"
+      ],
+      "goodSignals": [
+        "당당하게 사례로 해소"
+      ],
+      "redFlags": [
+        "당황해 해명하지 못함",
+        "정말 고집스럽게 반박"
+      ],
+      "followUps": [
+        "그럼 의견을 굽혔던 최근 사례는요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-_BHnk4WLgeQ@01:38",
+        "YT-_BHnk4WLgeQ@04:03",
+        "YT-i6F5-w8yRuk@06:00"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-PRES-009",
+      "type": "PRESSURE",
+      "question": "배포 예정일이 내일인데 오늘 심각한 결함이 발견됐어요. 출시하시겠어요, 멈추시겠어요? 그 결정 때문에 고객사 일정이 다 밀려도 괜찮아요?",
+      "intent": "지원자가 내세운 성향(완벽주의 등)을 상충하는 가치(납기·고객 피해)와 부딪히게 하는 2단계 딜레마. 균형 감각과 판단 기준을 본다.",
+      "competencies": [
+        "LOGIC",
+        "RESILIENCE",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "상충하는 가치 인식",
+        "판단 기준",
+        "관련자 공유와 대안"
+      ],
+      "goodSignals": [
+        "한쪽만 고집하지 않고 기준과 대안 제시"
+      ],
+      "redFlags": [
+        "반문에 아무 말 못 함",
+        "한 가치만 고집"
+      ],
+      "followUps": [
+        "고객사가 '그래도 출시하라'고 하면요?"
+      ],
+      "pressure": 3,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-i6F5-w8yRuk@02:29",
+        "YT-i6F5-w8yRuk@02:05",
+        "YT-i6F5-w8yRuk@02:53"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-PRES-010",
+      "type": "PRESSURE",
+      "question": "리더 경험을 많이 말씀하셨는데, 입사하면 3년 동안은 리더 할 일이 없어요. 괜찮겠어요?",
+      "intent": "강조한 강점이 입사 후 현실과 맞지 않음을 지적해 막내 역할·서포트를 할 수 있는지 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "COMMITMENT"
+      ],
+      "expectedElements": [
+        "현실 인정",
+        "서포트 역할에서의 기여 방식"
+      ],
+      "goodSignals": [
+        "리더와 서포터를 오갈 수 있다는 근거"
+      ],
+      "redFlags": [
+        "리더 경험만 되풀이"
+      ],
+      "followUps": [
+        "서포트 역할로 인정받은 경험은요?"
+      ],
+      "pressure": 3,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-i6F5-w8yRuk@04:03",
+        "YT-i6F5-w8yRuk@04:26"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-PRES-011",
+      "type": "PRESSURE",
+      "question": "끝까지 파고드는 게 강점이라고 하셨는데, 그럼 일정이 밀려도 계속 분석하시겠네요?",
+      "intent": "강점으로 말한 성향을 극단까지 밀어붙여 우선순위 감각을 확인한다. 얼버무리면 사실상 끝났다는 사례가 있다.",
+      "competencies": [
+        "LOGIC",
+        "ORG_FIT",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "강점과 우선순위의 균형",
+        "멈출 기준",
+        "관련자와의 조율"
+      ],
+      "goodSignals": [
+        "열정을 일정·사업 우선순위와 결합"
+      ],
+      "redFlags": [
+        "얼버무림",
+        "무조건 끝까지 하겠다"
+      ],
+      "followUps": [
+        "아무리 해도 안 되는 벽에 부딪히면요?"
+      ],
+      "pressure": 3,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-i6F5-w8yRuk@05:14",
+        "YT-i6F5-w8yRuk@05:37",
+        "S-lk-4064211"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-PRES-012",
+      "type": "PRESSURE",
+      "question": "(경력직 대상) 성과가 안 좋아서 옮기려는 거 아니에요?",
+      "intent": "(경력직 대상) 난처한 이직 사유 질문으로 당황 여부와 포커페이스를 본다.",
+      "competencies": [
+        "RESILIENCE",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "사실에 기반한 성과",
+        "이직의 긍정적 명분"
+      ],
+      "goodSignals": [
+        "불쾌한 표정 없이 근거로 답함"
+      ],
+      "redFlags": [
+        "불쾌해하거나 맞받아침"
+      ],
+      "followUps": [
+        "그 성과를 증명할 수 있는 게 있어요?"
+      ],
+      "pressure": 3,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-1xViEyUDPjQ@14:29",
+        "YT-1xViEyUDPjQ@14:04"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-PRES-013",
+      "type": "PRESSURE",
+      "question": "이력을 보면 정해진 틀 밖에서 일해 온 경험(창업 등)이 많은데, 위계가 있는 조직에서도 잘 적응할 수 있겠어요?",
+      "intent": "배경상 조직 질서와 맞지 않을 위험을 확인하는 질문. 병역·출신 같은 배경 대신 일해 온 방식과 적응을 묻도록 바꾼 질문.",
+      "competencies": [
+        "ORG_FIT",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "다른 방식으로 일해 온 경험의 장점",
+        "조직 규칙을 존중하는 태도",
+        "적응 사례"
+      ],
+      "goodSignals": [
+        "배경의 강점을 살리면서 조직 존중을 보여 줌"
+      ],
+      "redFlags": [
+        "기존 질서를 무시하는 태도"
+      ],
+      "followUps": [
+        "그런 방식이 답답하게 느껴지면 어떻게 하실 거예요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-nNZltIpzKxc@05:02"
+      ],
+      "reliability": "LOW",
+      "rewrittenFromDiscriminatory": true
+    },
+    {
+      "id": "EXQ-PRES-014",
+      "type": "PRESSURE",
+      "question": "일정이 크게 밀리고 압박이 심했던 시기에 본인은 어떻게 행동했고, 주변과의 관계는 어땠어요?",
+      "intent": "압박 상황에서 자기 통제와 관계 관리(리더 탈선 요인 연구)를 본다.",
+      "competencies": [
+        "RESILIENCE",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "상황",
+        "본인 행동",
+        "관계에 미친 영향"
+      ],
+      "goodSignals": [
+        "압박 속에서도 관계를 지킴"
+      ],
+      "redFlags": [
+        "남에게 화풀이"
+      ],
+      "followUps": [
+        "그때 주변 사람은 본인을 어떻게 봤을까요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "S-ccl-derailment"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-PRES-015",
+      "type": "PRESSURE",
+      "question": "지금까지 하신 말씀은 다 좋은데, 솔직히 다른 지원자들과 차별점이 잘 안 느껴지네요.",
+      "intent": "밋밋한 답변에 대한 압박. 자기만의 강점(필살기)을 다시 제시할 수 있는지 본다.",
+      "competencies": [
+        "RESILIENCE",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "지적 수용",
+        "본인만의 강점 한 가지와 근거"
+      ],
+      "goodSignals": [
+        "당황하지 않고 핵심 강점 하나를 구체적으로"
+      ],
+      "redFlags": [
+        "포기하는 모습",
+        "같은 말 반복"
+      ],
+      "followUps": [
+        "그게 왜 다른 사람한테는 없을까요?"
+      ],
+      "pressure": 3,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-XtC1it2sptk@04:20",
+        "YT-ti9bIdOlhbk@07:32"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-PRES-016",
+      "type": "PRESSURE",
+      "question": "입사 후 맡은 일이 기대와 전혀 다르다면 어떻게 하시겠어요?",
+      "intent": "기대와 현실이 다를 때의 적응과 유연성을 본다.",
+      "competencies": [
+        "RESILIENCE",
+        "ORG_FIT",
+        "COMMITMENT"
+      ],
+      "expectedElements": [
+        "배치 판단 존중",
+        "그 안에서 배울 점",
+        "원래 목표와의 연결"
+      ],
+      "goodSignals": [
+        "경험 많은 사람들의 판단을 존중하고 배울 점을 찾음"
+      ],
+      "redFlags": [
+        "바로 이직을 시사"
+      ],
+      "followUps": [
+        "그래도 1년 뒤에 마음이 안 바뀌면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-XGHDx7zBnUE@04:52",
+        "YT-XGHDx7zBnUE@06:01",
+        "YT-_5It2jeqs9c@07:23",
+        "S-mcdaniel2007-sjt"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-PRES-017",
+      "type": "PRESSURE",
+      "question": "아까는 팀을 이끌었다고 하셨는데, 방금은 지시를 따랐다고 하셨어요. 어느 쪽이 맞아요?",
+      "intent": "앞뒤 발언의 모순을 짚어 일관성과 침착함을 본다. 임원은 처음과 끝의 말이 달라지는 것을 탈락 사유로 꼽는다.",
+      "competencies": [
+        "LOGIC",
+        "INTEGRITY",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "모순으로 보인 이유 설명",
+        "사실에 맞게 정정"
+      ],
+      "goodSignals": [
+        "틀린 부분은 바로 인정하고 정정"
+      ],
+      "redFlags": [
+        "끝까지 우김",
+        "당황해 말이 꼬임"
+      ],
+      "followUps": [
+        "방금 답변에 틀린 내용이 있었다면 지금 정정하시겠어요?"
+      ],
+      "pressure": 3,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-L4wrI9kUcHA@03:49",
+        "YT-BFqMoJ-Wpyg@05:18",
+        "YT-zgMNy0X9FU8@02:22",
+        "S-newstomato-609973",
+        "S-bizhankook-24927"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-PRES-018",
+      "type": "PRESSURE",
+      "question": "그럼 저희가 지원자분을 뽑지 말아야 할 이유는 뭘까요?",
+      "intent": "자기 약점을 회사 관점에서 객관화하고 방어 논리를 갖고 있는지 본다(C-suite 선호 질문).",
+      "competencies": [
+        "GROWTH",
+        "RESILIENCE",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "회사 관점에서 본 약점",
+        "그 약점의 보완 근거"
+      ],
+      "goodSignals": [
+        "솔직하되 치명적이지 않은 약점과 보완"
+      ],
+      "redFlags": [
+        "'없다'",
+        "치명적 약점을 그대로 노출"
+      ],
+      "followUps": [
+        "그 약점이 실제로 문제가 된 적은요?"
+      ],
+      "pressure": 3,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-ZdROazcuKCw@01:09",
+        "S-shrm-csuite"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-VAL-001",
+      "type": "VALUES_ETHICS",
+      "question": "상사가 누가 봐도 잘못된 일을 지시하면 어떻게 하시겠어요?",
+      "intent": "조직 질서 존중과 원칙 사이에서의 판단 기준을 본다.",
+      "competencies": [
+        "INTEGRITY",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "사실 확인",
+        "정중한 이의 제기 방식",
+        "원칙과 절차(보고 경로)"
+      ],
+      "goodSignals": [
+        "무조건 복종도 무조건 거부도 아닌 단계적 대응"
+      ],
+      "redFlags": [
+        "무조건 따름",
+        "공개적으로 반발"
+      ],
+      "followUps": [
+        "이의를 말했는데도 그대로 하라고 하면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-OYihc7_4j5A@01:12",
+        "YT-mRJjktMIe6E@08:06",
+        "YT-sd_HrTBfk-4@02:45"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-VAL-002",
+      "type": "VALUES_ETHICS",
+      "question": "동료가 규정을 어기는 걸 알게 되면 어떻게 하시겠어요? 실제로 그런 경험이 있었나요?",
+      "intent": "윤리적 판단과 동료 관계 사이의 균형을 본다.",
+      "competencies": [
+        "INTEGRITY",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "사실 확인",
+        "당사자와의 대화",
+        "필요 시 절차에 따른 보고"
+      ],
+      "goodSignals": [
+        "원칙을 지키면서 관계도 고려"
+      ],
+      "redFlags": [
+        "못 본 척",
+        "확인 없이 바로 고발"
+      ],
+      "followUps": [
+        "그 동료가 친한 사람이라면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-sd_HrTBfk-4@02:45",
+        "S-janz1982"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-VAL-003",
+      "type": "VALUES_ETHICS",
+      "question": "상사가 납기 맞추려고 테스트를 건너뛰자고 하면 어떻게 대응하시겠어요?",
+      "intent": "개발 현장의 품질·윤리 딜레마에서 판단 기준을 본다.",
+      "competencies": [
+        "INTEGRITY",
+        "LOGIC",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "위험 설명",
+        "대안 제시(범위 축소, 핵심 테스트 우선)",
+        "결정권자와의 조율"
+      ],
+      "goodSignals": [
+        "반대만 하지 않고 대안 제시"
+      ],
+      "redFlags": [
+        "그냥 따름",
+        "대안 없이 거부"
+      ],
+      "followUps": [
+        "그래도 상사가 밀어붙이면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "S-mcdaniel2007-sjt"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-VAL-004",
+      "type": "VALUES_ETHICS",
+      "question": "본인의 가치관이나 원칙이 회사의 결정·이익과 충돌하면 어떻게 하시겠어요?",
+      "intent": "개인 가치관과 조직 가치관의 충돌 상황에서 판단 기준을 본다.",
+      "competencies": [
+        "INTEGRITY",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "충돌의 성격 구분(취향 vs 원칙)",
+        "의견 표명 방식",
+        "결정 후 행동"
+      ],
+      "goodSignals": [
+        "윤리 문제와 단순 의견 차이를 구분"
+      ],
+      "redFlags": [
+        "회사 기준을 멋대로 해석·비난",
+        "원칙 없이 무조건 순응"
+      ],
+      "followUps": [
+        "실제로 그런 경험이 있어요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-gS97xAnUrSU@03:03",
+        "YT-DGkLJJXA0oE@04:39",
+        "S-kristof1996",
+        "S-newstomato-609973",
+        "S-samsung-coc",
+        "S-hanwhawm"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-VAL-005",
+      "type": "VALUES_ETHICS",
+      "question": "본인이 중요하게 여기는 원칙 하나와, 그 원칙을 지키느라 손해를 본 경험이 있나요?",
+      "intent": "원칙이 말뿐인지, 대가를 치르고도 지켜 본 적이 있는지 본다.",
+      "competencies": [
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "원칙",
+        "손해를 본 구체 상황",
+        "그래도 지킨 이유"
+      ],
+      "goodSignals": [
+        "실제 대가가 있었던 사례"
+      ],
+      "redFlags": [
+        "원칙이 추상적이고 사례가 없음"
+      ],
+      "followUps": [
+        "다시 그 상황이라면 똑같이 하시겠어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "S-workable-exec",
+        "S-jp-8499"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-VAL-006",
+      "type": "VALUES_ETHICS",
+      "question": "학교나 직장, 팀에서 윤리적 딜레마에 부딪혔던 때를 말해 주세요.",
+      "intent": "실제 윤리 딜레마 경험에서 판단 과정과 행동을 본다.",
+      "competencies": [
+        "INTEGRITY",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "딜레마 상황",
+        "고려한 가치들",
+        "선택과 결과"
+      ],
+      "goodSignals": [
+        "판단 과정이 투명"
+      ],
+      "redFlags": [
+        "딜레마가 없었다는 답"
+      ],
+      "followUps": [
+        "그 선택으로 손해 본 사람은 없었어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "S-gd-ethics",
+        "S-workable-exec"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-VAL-007",
+      "type": "VALUES_ETHICS",
+      "question": "본인에게 일은 어떤 의미예요? 왜 일을 하려고 하세요?",
+      "intent": "직업관을 본다. 임원 평가표에는 직무 지식보다 직업관·기업관 같은 가치관 항목이 많다는 주장이 있다.",
+      "competencies": [
+        "COMMITMENT",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "일에 대한 본인 철학",
+        "그 철학이 드러난 행동"
+      ],
+      "goodSignals": [
+        "자기 언어로 말하고 경험으로 뒷받침"
+      ],
+      "redFlags": [
+        "돈만 언급하거나 교과서적 답"
+      ],
+      "followUps": [
+        "그 의미가 흔들린 적은 없어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-01-9mdUyKaQ@01:33",
+        "YT-mRJjktMIe6E@02:21",
+        "YT-9pbiZz4Ghso@00:25",
+        "YT-9pbiZz4Ghso@02:46"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-VAL-008",
+      "type": "VALUES_ETHICS",
+      "question": "회사를 고를 때 가장 중요하게 보는 기준 하나만 꼽는다면요?",
+      "intent": "회사 선택 기준과 이 회사 지원의 일관성을 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "기준 하나와 이유",
+        "이 회사가 그 기준에 맞는 근거"
+      ],
+      "goodSignals": [
+        "기준과 지원 동기가 일관됨"
+      ],
+      "redFlags": [
+        "복지·워라밸만"
+      ],
+      "followUps": [
+        "그 기준에 맞는 다른 회사도 많지 않나요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-0p2JoRZv_6o@03:31",
+        "YT-mRJjktMIe6E@02:21"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-VAL-009",
+      "type": "VALUES_ETHICS",
+      "question": "어떤 문화의 조직에서 일하고 싶으세요?",
+      "intent": "선호 조직 문화가 회사 문화와 맞는지(컬처핏) 본다.",
+      "competencies": [
+        "ORG_FIT",
+        "COMMITMENT"
+      ],
+      "expectedElements": [
+        "원하는 문화와 이유",
+        "다른 문화에서 일할 때의 적응"
+      ],
+      "goodSignals": [
+        "회사 문화를 조사한 근거"
+      ],
+      "redFlags": [
+        "회사 문화와 정반대인데 인식이 없음"
+      ],
+      "followUps": [
+        "저희 문화가 그것과 다르다면요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-0p2JoRZv_6o@03:31",
+        "YT-mRJjktMIe6E@06:51",
+        "YT-XGHDx7zBnUE@09:57"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-VAL-010",
+      "type": "VALUES_ETHICS",
+      "question": "워라밸에 대해서는 어떻게 생각하세요?",
+      "intent": "일과 삶에 대한 가치관을 본다. 워라밸·복지를 지원 동기로 말하면 임원면접에서 불리하다는 주장이 있다.",
+      "competencies": [
+        "COMMITMENT",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "균형에 대한 솔직한 생각",
+        "몰입이 필요할 때의 태도"
+      ],
+      "goodSignals": [
+        "솔직하되 책임감과 균형을 함께 말함"
+      ],
+      "redFlags": [
+        "워라밸만 강조",
+        "'일만 즐거우면 된다' 같은 믿기 어려운 말"
+      ],
+      "followUps": [
+        "급한 일이 주말에 생기면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-sd_HrTBfk-4@05:27",
+        "YT-hgq-OisYunk@11:44",
+        "YT-OYihc7_4j5A@02:26"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-VAL-011",
+      "type": "VALUES_ETHICS",
+      "question": "아부를 해야 하는 상황이 오면 하시겠어요, 안 하시겠어요?",
+      "intent": "조직 생활의 현실과 본인 원칙 사이의 관점을 본다.",
+      "competencies": [
+        "INTEGRITY",
+        "ORG_FIT"
+      ],
+      "expectedElements": [
+        "입장과 이유",
+        "존중·예의와 아부의 구분"
+      ],
+      "goodSignals": [
+        "기준이 분명하고 유연함"
+      ],
+      "redFlags": [
+        "극단적 답"
+      ],
+      "followUps": [
+        "상사가 그걸 원한다면요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-B8l6QODW6CM@23:02"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-VAL-012",
+      "type": "VALUES_ETHICS",
+      "question": "급한 업무와 중요한 업무가 겹치면 뭘 먼저 하시겠어요?",
+      "intent": "우선순위 판단 기준을 본다. 정답보다 기준과 이유를 듣고 싶어 하는 질문이라는 해석이 있다.",
+      "competencies": [
+        "LOGIC",
+        "OWNERSHIP"
+      ],
+      "expectedElements": [
+        "판단 기준",
+        "관련자와의 조율"
+      ],
+      "goodSignals": [
+        "기준과 이유가 분명"
+      ],
+      "redFlags": [
+        "이유 없이 답만"
+      ],
+      "followUps": [
+        "둘 다 오늘까지라면요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-sd_HrTBfk-4@06:36",
+        "YT-pLqt50XEupc@05:29"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-VAL-013",
+      "type": "VALUES_ETHICS",
+      "question": "저희 회사 핵심가치에 하나를 더 추가한다면, 뭘 넣겠어요?",
+      "intent": "회사 가치 체계를 이해하고 자기 관점을 더할 수 있는지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "현재 핵심가치 이해",
+        "추가할 가치와 이유"
+      ],
+      "goodSignals": [
+        "기존 가치와 겹치지 않고 회사 방향과 연결"
+      ],
+      "redFlags": [
+        "현재 가치를 모름"
+      ],
+      "followUps": [
+        "그 가치를 본인은 어떻게 실천해 왔어요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [
+        "KT"
+      ],
+      "sourceIds": [
+        "S-jp-kt-8545",
+        "S-jp-8556"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-UNEX-001",
+      "type": "UNEXPECTED",
+      "question": "행복하려면 뭐가 필요하다고 생각하세요? 단어 세 개로만 말해 보세요.",
+      "intent": "기출로 준비할 수 없는 질문으로 지원자의 진짜 생각과 관점을 본다. 외부 조건 나열보다 자기만의 관점이 인상적이었다는 사례가 있다.",
+      "competencies": [
+        "GROWTH",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "자기만의 관점",
+        "짧고 분명한 이유"
+      ],
+      "goodSignals": [
+        "통상적인 답과 다른 자기 관점",
+        "당황하지 않음"
+      ],
+      "redFlags": [
+        "정답을 찾으려는 모범답안",
+        "얼어붙음"
+      ],
+      "followUps": [
+        "그중 지금 가장 부족한 건 뭐예요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-kP5H1p4ZPnw@03:49",
+        "YT-kP5H1p4ZPnw@04:12",
+        "YT-nNZltIpzKxc@03:07"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-UNEX-002",
+      "type": "UNEXPECTED",
+      "question": "기다리느라 고생 많으셨죠. 본인에게 '기다림'은 어떤 의미예요?",
+      "intent": "면접장 상황을 소재로 한 즉석 질문. 준비된 답이 아닌 자기 생각을 말하는지 본다.",
+      "competencies": [
+        "GROWTH",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "자기 경험에서 나온 의미",
+        "짧은 근거"
+      ],
+      "goodSignals": [
+        "상황을 여유 있게 받아 자기 이야기로 연결"
+      ],
+      "redFlags": [
+        "횡설수설"
+      ],
+      "followUps": [
+        "기다림이 힘들었던 경험은요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-kP5H1p4ZPnw@03:25",
+        "YT-kP5H1p4ZPnw@01:07"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-UNEX-003",
+      "type": "UNEXPECTED",
+      "question": "최근에 읽은 책 중에 기억에 남는 책이 있으면 소개해 주세요.",
+      "intent": "평소 관심사와 생각의 깊이를 본다.",
+      "competencies": [
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "책과 핵심 내용",
+        "본인에게 남은 것과 적용"
+      ],
+      "goodSignals": [
+        "배운 것을 실제 삶에 적용한 변화"
+      ],
+      "redFlags": [
+        "읽지 않은 책을 읽은 척",
+        "내용 요약에 그침"
+      ],
+      "followUps": [
+        "그 책 내용 중에 동의하지 않는 부분은요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-nNZltIpzKxc@03:07",
+        "YT-YEWLnlCK3_Q@05:02",
+        "YT-YEWLnlCK3_Q@05:25"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-UNEX-004",
+      "type": "UNEXPECTED",
+      "question": "요즘 관심 있게 보는 사회 이슈나 기술 뉴스가 있나요?",
+      "intent": "세상과 업계 흐름에 대한 관심과 자기 관점을 본다(정치적 입장 자체는 평가 대상이 아님).",
+      "competencies": [
+        "GROWTH",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "이슈와 관심 이유",
+        "본인 관점"
+      ],
+      "goodSignals": [
+        "사실과 의견을 구분"
+      ],
+      "redFlags": [
+        "관심 있는 게 없음"
+      ],
+      "followUps": [
+        "그 이슈가 저희 일에는 어떤 영향을 줄까요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-nNZltIpzKxc@03:07"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-UNEX-005",
+      "type": "UNEXPECTED",
+      "question": "지금 이 면접장 분위기를 사자성어 하나로 표현해 보세요.",
+      "intent": "예상 못 한 상황 질문에서의 순발력과 여유, 감정 조절을 본다.",
+      "competencies": [
+        "RESILIENCE",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "표현과 짧은 이유"
+      ],
+      "goodSignals": [
+        "긴장 속에서도 여유 있게 답함"
+      ],
+      "redFlags": [
+        "얼어붙음",
+        "분위기를 더 어색하게 만듦"
+      ],
+      "followUps": [
+        "그럼 본인 오늘 컨디션은 어떤 사자성어예요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "OBSERVED",
+      "companies": [
+        "신한은행"
+      ],
+      "sourceIds": [
+        "YT-b6vtdhxINIQ@05:36",
+        "YT-b6vtdhxINIQ@09:00"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-UNEX-006",
+      "type": "UNEXPECTED",
+      "question": "어릴 때 읽은 우화나 이야기 중에 지금까지 기억나는 게 있나요? 거기서 뭘 배웠어요?",
+      "intent": "임원 개인 가치관에서 나온 질문. 가볍게 넘기지 않고 자기 생각으로 답하는지 본다.",
+      "competencies": [
+        "GROWTH",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "이야기와 교훈",
+        "현재 삶과의 연결"
+      ],
+      "goodSignals": [
+        "짧고 진지하게 자기 생각을 말함"
+      ],
+      "redFlags": [
+        "'딱히 기억나는 게 없다'로 끝냄"
+      ],
+      "followUps": [
+        "그 교훈을 실제로 적용해 본 적 있어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-Bbn9MK8SzJU@03:29"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-UNEX-007",
+      "type": "UNEXPECTED",
+      "question": "일탈해 본 경험 있으세요?",
+      "intent": "규칙에 대한 태도와 솔직함, 유연함을 본다.",
+      "competencies": [
+        "INTEGRITY",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "솔직한 사례",
+        "그 경험에서 얻은 것"
+      ],
+      "goodSignals": [
+        "솔직하면서도 규칙을 존중하는 태도"
+      ],
+      "redFlags": [
+        "규칙을 가볍게 보는 태도",
+        "거짓으로 없다고 함"
+      ],
+      "followUps": [
+        "그때 다른 사람에게 피해는 없었어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [
+        "퍼시스"
+      ],
+      "sourceIds": [
+        "YT-B8l6QODW6CM@14:47"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-UNEX-008",
+      "type": "UNEXPECTED",
+      "question": "가장 존경하는 인물은 누구예요? 이유는요?",
+      "intent": "가치관과 롤모델을 본다.",
+      "competencies": [
+        "GROWTH",
+        "INTEGRITY"
+      ],
+      "expectedElements": [
+        "인물과 이유",
+        "본인 행동에 준 영향"
+      ],
+      "goodSignals": [
+        "존경의 이유가 본인 행동으로 이어짐"
+      ],
+      "redFlags": [
+        "이유가 막연함"
+      ],
+      "followUps": [
+        "그분과 본인의 가장 큰 차이는요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-sd_HrTBfk-4@01:34",
+        "S-jp-8211"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-UNEX-009",
+      "type": "UNEXPECTED",
+      "question": "취미가 뭐예요? 그 취미가 일하는 방식에도 영향을 준 게 있나요?",
+      "intent": "개인적 면모와 여유를 본다. 이력서 취미를 회사와 엮은 돌발 질문으로 이어지기도 한다.",
+      "competencies": [
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "취미와 꾸준함",
+        "일과의 연결"
+      ],
+      "goodSignals": [
+        "한두 번은 면접관이 웃을 수 있는 소프트한 답"
+      ],
+      "redFlags": [
+        "이력서에 쓴 취미를 잘 모름"
+      ],
+      "followUps": [
+        "그 취미와 관련해서 저희 회사가 하는 일을 아세요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-sd_HrTBfk-4@07:23",
+        "YT-b6vtdhxINIQ@02:57",
+        "YT-biZxYw_R-1k@03:33"
+      ],
+      "reliability": "HIGH"
+    },
+    {
+      "id": "EXQ-UNEX-010",
+      "type": "UNEXPECTED",
+      "question": "지원하신 분야의 핵심 개념, 예를 들어 '플랫폼'이나 '보안'이 뭐라고 생각하는지 한 문장으로 정의해 보세요.",
+      "intent": "예상 못 한 정의형 질문에서 짧고 명확하게 핵심을 잡는지 본다. 횡설수설하거나 얼어붙으면 탈락으로 이어졌다는 후기가 있다.",
+      "competencies": [
+        "LOGIC",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "한 문장 정의",
+        "짧은 부연과 예시"
+      ],
+      "goodSignals": [
+        "압축된 정의 뒤 개연성 있는 부연"
+      ],
+      "redFlags": [
+        "특징 나열",
+        "얼어붙음"
+      ],
+      "followUps": [
+        "그 정의로 보면 저희 회사는 뭘 하는 회사예요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-Bbn9MK8SzJU@01:58",
+        "YT-jbwIInbCepM@00:24",
+        "YT-nNZltIpzKxc@06:58",
+        "YT-NAmsCeUp1Os@02:33",
+        "YT-Bbn9MK8SzJU@02:22"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-UNEX-011",
+      "type": "UNEXPECTED",
+      "question": "전국에 신호등이 몇 개나 있을까요? 생각하는 과정을 말하면서 추정해 보세요.",
+      "intent": "직무와 무관한 추정 질문으로 당황하지 않고 구조적으로 생각하는지 본다(엉뚱질문형 압박). 정답보다 과정이 중요하다.",
+      "competencies": [
+        "LOGIC",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "추정의 틀(쪼개기)",
+        "가정 제시",
+        "대략의 숫자"
+      ],
+      "goodSignals": [
+        "가정을 밝히며 차분히 계산"
+      ],
+      "redFlags": [
+        "모른다고 포기"
+      ],
+      "followUps": [
+        "그 가정 중에 가장 불확실한 건 뭐예요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-1xViEyUDPjQ@14:56",
+        "S-newstomato-609973"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-CLOSE-001",
+      "type": "CLOSING",
+      "question": "마지막으로 하고 싶은 말씀 있으세요?",
+      "intent": "면접 마무리. 상투적 인사보다 짧은 각오, 차별화된 강점, 앞에서 해소하지 못한 약점 보완을 담는지 본다.",
+      "competencies": [
+        "COMMITMENT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "10~30초 분량",
+        "핵심 강점 한 가지나 앞 답변 보완",
+        "회사와 연결된 각오"
+      ],
+      "goodSignals": [
+        "앞의 답변과 맞물린 한 문장",
+        "짧고 담백함"
+      ],
+      "redFlags": [
+        "'긴장해서 다 못 보여 드렸다'",
+        "'떨어져도 재도전하겠다' 같은 믿기 어려운 호소",
+        "길게 늘어놓음"
+      ],
+      "followUps": [],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-1BJQYM6gRNs@05:28",
+        "YT-djmIhNIOfFA@09:48",
+        "YT-ti9bIdOlhbk@08:18",
+        "YT-OYihc7_4j5A@02:26",
+        "YT-_5It2jeqs9c@08:33",
+        "S-jp-skh-8503"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-CLOSE-002",
+      "type": "CLOSING",
+      "question": "저희한테 궁금한 점 있으면 물어보세요.",
+      "intent": "역질문으로 지원자의 관심사를 확인한다. 회사·직무 방향에 대한 질문은 플러스, 처우 위주 질문은 마이너스로 읽힌다.",
+      "competencies": [
+        "COMMITMENT",
+        "JOB_FIT"
+      ],
+      "expectedElements": [
+        "회사·직무 방향에 대한 질문",
+        "1차에서 이미 들은 내용은 피함"
+      ],
+      "goodSignals": [
+        "임원에게 맞는 사업 방향성 질문"
+      ],
+      "redFlags": [
+        "처우·복지만 질문",
+        "궁금한 게 없다"
+      ],
+      "followUps": [],
+      "pressure": 1,
+      "evidenceLevel": "OBSERVED",
+      "companies": [],
+      "sourceIds": [
+        "YT-zTw-B3LWmzA@07:00",
+        "YT-zgMNy0X9FU8@08:59",
+        "S-jk-16257",
+        "S-chey-mt-0701",
+        "S-lk-957824"
+      ],
+      "reliability": "MEDIUM"
+    },
+    {
+      "id": "EXQ-CLOSE-003",
+      "type": "CLOSING",
+      "question": "오늘 답변 중에 아쉬웠던 게 있다면, 짧게 보완해서 말씀해 보세요.",
+      "intent": "면접 전체를 돌아보고 약점을 짧게 보완할 수 있는지, 마지막까지 포기하지 않는지 본다.",
+      "competencies": [
+        "GROWTH",
+        "RESILIENCE"
+      ],
+      "expectedElements": [
+        "아쉬운 답 하나",
+        "짧은 보완"
+      ],
+      "goodSignals": [
+        "앞 답변과 일관되게 보완"
+      ],
+      "redFlags": [
+        "새로운 이야기를 길게 꺼냄"
+      ],
+      "followUps": [],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-ti9bIdOlhbk@08:18",
+        "YT-_5It2jeqs9c@08:56",
+        "YT-OYihc7_4j5A@04:42"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-CLOSE-004",
+      "type": "CLOSING",
+      "question": "입사하게 되면 언제부터 합류 가능하세요?",
+      "intent": "실무적 마무리 질문. 일정을 명확히 답하는지 본다(합격 신호로 해석하는 의견도 있으나 검증되지 않음).",
+      "competencies": [
+        "COMMITMENT"
+      ],
+      "expectedElements": [
+        "가능 시점",
+        "경력직은 인수인계 계획"
+      ],
+      "goodSignals": [
+        "명확하고 현실적인 일정"
+      ],
+      "redFlags": [
+        "모호한 답"
+      ],
+      "followUps": [],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-VtQfQ0d7CrQ@00:24"
+      ],
+      "reliability": "LOW"
+    }
+  ]
+}

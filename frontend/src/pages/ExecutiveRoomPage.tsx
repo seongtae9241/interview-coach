@@ -1,0 +1,411 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { FormEvent } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { api, errorMessage } from '../api/client'
+import type { ExecutiveAttempt, ExecutiveEvaluation, ExecutiveInterview, ExecutiveReport, ExecutiveTurn } from '../api/types'
+import { EstimatedProgress, PageLoading } from '../components/ProgressBar'
+import { COMPETENCY_LABELS, PRESSURE_LABELS, QUESTION_TYPE_LABELS, scoreBadgeClass, verdictBadgeClass } from './executiveLabels'
+
+/** AI 평가는 보통 이 정도 걸린다 (예상 진행률 계산용) */
+const EVALUATION_SECONDS = 30
+const REPORT_SECONDS = 45
+const ANSWER_MAX_LENGTH = 2000
+
+type Working = 'answer' | 'next' | 'finish' | null
+
+/**
+ * 임원 면접실.
+ * 진행 중: 질문 → 답변 → (즉시 피드백 모드) 평가 카드 → 다시 답하기 / 다음 질문 / 끝내기
+ * 끝난 뒤: 종합 평가 + 질문별 기록
+ * 어떤 버튼을 보여 줄지는 서버가 내려 준 canAnswer / canRetry / canProceed / readyToFinish / canFinish 를 그대로 따른다.
+ */
+export function ExecutiveRoomPage() {
+  const { interviewId } = useParams()
+  const [interview, setInterview] = useState<ExecutiveInterview | null>(null)
+  const [answerText, setAnswerText] = useState('')
+  const [retrying, setRetrying] = useState(false)
+  const [working, setWorking] = useState<Working>(null)
+  const [errorText, setErrorText] = useState('')
+  const bottomRef = useRef<HTMLDivElement | null>(null)
+
+  const load = useCallback(async () => {
+    try {
+      setInterview(await api.get<ExecutiveInterview>(`/api/executive-interviews/${interviewId}`))
+    } catch (error) {
+      setErrorText(errorMessage(error))
+    }
+  }, [interviewId])
+
+  useEffect(() => { load() }, [load])
+
+  // 새 질문·평가가 오면 아래로 내려 준다
+  const turnCount = interview?.turns.length ?? 0
+  const attemptCount = interview?.turns.reduce((sum, turn) => sum + turn.attempts.length, 0) ?? 0
+  useEffect(() => {
+    if (interview?.status === 'IN_PROGRESS') bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+  }, [turnCount, attemptCount, interview?.status])
+
+  if (!interview) {
+    return errorText ? <p className="error-text">{errorText}</p> : <PageLoading text="면접실을 여는 중…" />
+  }
+
+  const currentTurn = interview.turns[interview.turns.length - 1]
+  const immediate = interview.feedbackMode === 'IMMEDIATE'
+  const showAnswerBox = interview.status === 'IN_PROGRESS' && (interview.canAnswer || retrying)
+
+  const perform = async (kind: Working, action: () => Promise<ExecutiveInterview>) => {
+    setWorking(kind)
+    setErrorText('')
+    try {
+      const updated = await action()
+      setInterview(updated)
+      return updated
+    } catch (error) {
+      setErrorText(errorMessage(error))
+      return null
+    } finally {
+      setWorking(null)
+    }
+  }
+
+  const goNext = () => perform('next', () => api.post<ExecutiveInterview>(`/api/executive-interviews/${interview.interviewId}/next`))
+
+  const handleAnswer = async (event: FormEvent) => {
+    event.preventDefault()
+    if (!answerText.trim()) {
+      setErrorText('답변을 입력해 주세요.')
+      return
+    }
+    const updated = await perform('answer', () =>
+      api.post<ExecutiveInterview>(`/api/executive-interviews/${interview.interviewId}/turns/${currentTurn.turnId}/answers`, { answer: answerText }))
+    if (!updated) return // 실패하면 쓴 답변을 그대로 둔다
+    setAnswerText('')
+    setRetrying(false)
+    // 실전 모드는 평가를 보여 주지 않으므로 바로 다음 질문으로 넘어간다
+    if (updated.feedbackMode === 'AFTER_INTERVIEW' && updated.canProceed) {
+      await goNext()
+    }
+  }
+
+  const startRetry = (previousAnswer: string) => {
+    setAnswerText(previousAnswer) // 이전 답변을 고쳐 쓰기 쉽게 채워 둔다
+    setRetrying(true)
+  }
+
+  const finish = () => {
+    if (!interview.readyToFinish && !window.confirm('아직 남은 질문이 있습니다. 지금까지 답한 내용으로 면접을 끝낼까요?')) return
+    perform('finish', () => api.post<ExecutiveInterview>(`/api/executive-interviews/${interview.interviewId}/finish`))
+  }
+
+  return (
+    <div className="interview-room exec-room">
+      <div className="room-header">
+        <strong>{interview.companyName}</strong>
+        {interview.positionName && <span className="muted small">{interview.positionName}</span>}
+        <span className="badge badge-muted">{immediate ? '즉시 피드백' : '실전 모드'}</span>
+        <span className="badge badge-muted">압박: {PRESSURE_LABELS[interview.pressureLevel]?.name}</span>
+        {interview.status === 'IN_PROGRESS' && (
+          <span className="muted small">본 질문 {interview.mainQuestionsAsked}/{interview.plannedMainQuestions}</span>
+        )}
+        <Link to="/executive" className="link-button">목록</Link>
+      </div>
+
+      {interview.status === 'FINISHED' && interview.report && <ReportView report={interview.report} turns={interview.turns} />}
+
+      {interview.status === 'IN_PROGRESS' && interview.turns.length === 1 && interview.canAnswer && (
+        <p className="muted small exec-intro">
+          {interview.companyContextUsed ? '회사 정보를 반영해 진행합니다. ' : ''}
+          실제 면접처럼 말하듯 써 주세요. 1분 안팎(300~600자)이 적당합니다.
+          {interview.focusCompetencies.length > 0 && ` 지난 면접에서 약했던 ${interview.focusCompetencies.map((code) => COMPETENCY_LABELS[code] ?? code).join(', ')} 쪽을 더 꼼꼼히 확인합니다.`}
+        </p>
+      )}
+
+      {interview.status === 'FINISHED' && <h2 className="exec-section-title">질문별 기록</h2>}
+      {interview.turns.map((turn) => (
+        <TurnView key={turn.turnId} turn={turn} finished={interview.status === 'FINISHED'}
+                  isCurrent={turn.turnId === currentTurn.turnId && interview.status === 'IN_PROGRESS'}
+                  canRetry={interview.canRetry && !retrying && working === null}
+                  maxAttempts={interview.maxAttemptsPerTurn}
+                  onRetry={startRetry} />
+      ))}
+
+      {showAnswerBox && (
+        <form onSubmit={handleAnswer} className="card exec-answer-box">
+          <label htmlFor="exec-answer">{retrying ? `다시 답하기 (${currentTurn.attempts.length + 1}/${interview.maxAttemptsPerTurn}번째)` : '내 답변'}</label>
+          <textarea id="exec-answer" value={answerText} onChange={(event) => setAnswerText(event.target.value)}
+                    maxLength={ANSWER_MAX_LENGTH} rows={7} disabled={working !== null}
+                    placeholder="결론부터 말하고, 근거가 되는 경험(본인이 한 일·결과·수치의 근거)을 이어서 말해 보세요." />
+          <div className="exec-answer-meta muted small">
+            <span>{answerText.length} / {ANSWER_MAX_LENGTH}자</span>
+            {retrying && <button type="button" className="link-button" onClick={() => { setRetrying(false); setAnswerText('') }}>취소</button>}
+          </div>
+          <button type="submit" className="primary wide" disabled={working !== null}>
+            {working === 'answer' ? (immediate ? '면접관이 평가하는 중…' : '답변 전달 중…') : '답변 제출'}
+          </button>
+          <EstimatedProgress active={working === 'answer'} expectedSeconds={EVALUATION_SECONDS}
+                             label={immediate ? '답변 평가' : '면접관이 답변을 듣는 중'} />
+        </form>
+      )}
+
+      {interview.status === 'IN_PROGRESS' && !showAnswerBox && (
+        <div className="action-row exec-actions">
+          {interview.canProceed && (
+            <button className="primary" onClick={goNext} disabled={working !== null}>
+              {working === 'next' ? '다음 질문 준비 중…' : '다음 질문'}
+            </button>
+          )}
+          {interview.readyToFinish && (
+            <button className="primary" onClick={finish} disabled={working !== null}>
+              {working === 'finish' ? '종합 평가 작성 중…' : '면접 마치고 종합 평가 받기'}
+            </button>
+          )}
+        </div>
+      )}
+      {interview.status === 'IN_PROGRESS' && interview.canFinish && !interview.readyToFinish && (
+        <p className="small right">
+          <button className="link-button" onClick={finish} disabled={working !== null}>여기서 끝내고 종합 평가 받기</button>
+        </p>
+      )}
+      <EstimatedProgress active={working === 'finish'} expectedSeconds={REPORT_SECONDS} label="종합 평가 작성" />
+
+      {errorText && <p className="error-text" role="alert">{errorText}</p>}
+      <div ref={bottomRef} />
+    </div>
+  )
+}
+
+/** 질문 하나: 면접관 말풍선 + 내 답변(들) + 평가 */
+function TurnView({ turn, finished, isCurrent, canRetry, maxAttempts, onRetry }: {
+  turn: ExecutiveTurn; finished: boolean; isCurrent: boolean; canRetry: boolean; maxAttempts: number; onRetry: (previousAnswer: string) => void
+}) {
+  const lastAttempt = turn.attempts[turn.attempts.length - 1]
+  return (
+    <section className="exec-turn">
+      <div className="speech interviewer">
+        <div className="speaker">
+          면접관 · Q{turn.sequenceNo}
+          <span className="exec-type-tag">{QUESTION_TYPE_LABELS[turn.kind === 'FOLLOW_UP' ? 'FOLLOW_UP' : turn.questionType] ?? turn.questionType}</span>
+        </div>
+        <p>{turn.question}</p>
+      </div>
+
+      {turn.attempts.map((attempt) => (
+        <AttemptView key={attempt.attemptNo} attempt={attempt} showAttemptNo={turn.attempts.length > 1}
+                     collapsed={!finished && attempt !== lastAttempt} />
+      ))}
+
+      {turn.intent && (finished || isCurrent) && turn.attempts.length > 0 && (
+        <p className="muted small exec-intent">질문 의도: {turn.intent}</p>
+      )}
+
+      {isCurrent && canRetry && lastAttempt && (
+        <div className="action-row">
+          <button onClick={() => onRetry(lastAttempt.answer)}>
+            다시 답하기 ({turn.attempts.length}/{maxAttempts})
+          </button>
+        </div>
+      )}
+    </section>
+  )
+}
+
+function AttemptView({ attempt, showAttemptNo, collapsed }: { attempt: ExecutiveAttempt; showAttemptNo: boolean; collapsed: boolean }) {
+  return (
+    <>
+      <div className="speech candidate">
+        <div className="speaker">
+          나{showAttemptNo ? ` · ${attempt.attemptNo}번째 답변` : ''}
+          {attempt.score !== null && <span className={`badge ${scoreBadgeClass(attempt.score)}`}>{attempt.score}점</span>}
+        </div>
+        <p className="pre-wrap">{attempt.answer}</p>
+      </div>
+      {attempt.evaluation && (collapsed
+        ? <details className="card exec-eval exec-eval-collapsed"><summary>{attempt.attemptNo}번째 답변 평가 보기</summary><EvaluationView evaluation={attempt.evaluation} /></details>
+        : <div className="card exec-eval"><EvaluationView evaluation={attempt.evaluation} /></div>)}
+    </>
+  )
+}
+
+/** 답변 평가 카드: 총평 → 역량 점수 → 좋았던 점 / 고칠 점 / 의심 포인트 → 다시 답할 방향과 예시 */
+function EvaluationView({ evaluation }: { evaluation: ExecutiveEvaluation }) {
+  return (
+    <>
+      <div className="card-title-row">
+        <h3>면접관 평가</h3>
+        <span className={`badge ${scoreBadgeClass(evaluation.score)}`}>{evaluation.score}점</span>
+      </div>
+      <p>{evaluation.summary}</p>
+
+      {evaluation.comparisonWithPrevious && (
+        <p className="exec-compare small"><strong>이전 답변과 비교</strong> {evaluation.comparisonWithPrevious}</p>
+      )}
+
+      {evaluation.competencyScores.length > 0 && (
+        <ul className="exec-competency-list">
+          {evaluation.competencyScores.map((competencyScore) => (
+            <li key={competencyScore.code}>
+              <div className="exec-competency-head">
+                <span>{competencyScore.name}</span>
+                <span className="exec-dots" aria-label={`5점 중 ${competencyScore.score}점`}>
+                  {[1, 2, 3, 4, 5].map((dot) => <span key={dot} className={dot <= competencyScore.score ? 'on' : ''} />)}
+                </span>
+              </div>
+              <span className="muted small">{competencyScore.evidence}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {evaluation.strengths.length > 0 && (
+        <>
+          <h4>좋았던 점</h4>
+          <ul className="feedback-list feedback-good">{evaluation.strengths.map((text) => <li key={text}>{text}</li>)}</ul>
+        </>
+      )}
+      {evaluation.improvements.length > 0 && (
+        <>
+          <h4>고쳐야 할 점</h4>
+          <ul className="feedback-list feedback-weak">{evaluation.improvements.map((text) => <li key={text}>{text}</li>)}</ul>
+        </>
+      )}
+      {evaluation.doubts.length > 0 && (
+        <>
+          <h4>면접관이 의심할 수 있는 부분</h4>
+          <ul className="feedback-list exec-doubts">{evaluation.doubts.map((text) => <li key={text}>{text}</li>)}</ul>
+        </>
+      )}
+      {evaluation.improvedDirection && (
+        <>
+          <h4>다시 답한다면</h4>
+          <p>{evaluation.improvedDirection}</p>
+        </>
+      )}
+      {evaluation.improvedAnswerExample && (
+        <details className="exec-example">
+          <summary>다듬은 답변 예시 보기</summary>
+          <p className="improved-answer">{evaluation.improvedAnswerExample}</p>
+          <p className="muted small">[ ] 로 표시된 칸은 내 실제 경험으로 채워야 하는 부분입니다. 없는 경험을 지어내지 마세요.</p>
+        </details>
+      )}
+      {evaluation.questionIntent && <p className="muted small">이 질문의 의도: {evaluation.questionIntent}</p>}
+    </>
+  )
+}
+
+/** 종합 평가 12항목 */
+function ReportView({ report, turns }: { report: ExecutiveReport; turns: ExecutiveTurn[] }) {
+  const narrative = report.narrative
+  const questionOf = (sequenceNo: number) => turns.find((turn) => turn.sequenceNo === sequenceNo)?.question ?? ''
+  const evaluated = report.competencies.filter((competency) => competency.firstAttemptScore !== null)
+  return (
+    <section className="exec-report">
+      <div className="stat-grid">
+        <div className="stat-tile stat-highlight">
+          <div className="stat-label">실전 점수 (첫 답변 기준)</div>
+          <div className="stat-value">{report.firstAttemptScore}점</div>
+          <span className={`badge ${verdictBadgeClass(report.firstAttemptScore)}`}>{report.verdict}</span>
+        </div>
+        <div className="stat-tile">
+          <div className="stat-label">연습 후 점수 (최고 답변 기준)</div>
+          <div className="stat-value">{report.bestAttemptScore}점</div>
+          {report.bestAttemptScore > report.firstAttemptScore && <span className="small">다시 답하며 +{report.bestAttemptScore - report.firstAttemptScore}점</span>}
+        </div>
+      </div>
+
+      {narrative ? (
+        <>
+          <section className="card">
+            <h2>1. 총평</h2>
+            <p>{narrative.overallSummary}</p>
+            <h4>2. 판정 근거</h4>
+            <p>{narrative.verdictReason}</p>
+          </section>
+
+          <section className="card">
+            <h2>3. 역량별 평가</h2>
+            <CompetencyTable competencies={evaluated} comments={narrative.competencyComments} />
+          </section>
+
+          <section className="card">
+            <h2>4. 강점</h2>
+            <EvidenceList points={narrative.strengths} className="feedback-good" />
+            <h2>5. 약점</h2>
+            <EvidenceList points={narrative.weaknesses} className="feedback-weak" />
+          </section>
+
+          <section className="card">
+            <h2>6. 답변 간 일관성</h2>
+            <ul className="feedback-list">{narrative.consistencyFindings.map((text) => <li key={text}>{text}</li>)}</ul>
+            <h2>7. 회사·직무 적합성</h2>
+            <p>{narrative.companyFit}</p>
+            <h2>8. 더 검증받았을 주장</h2>
+            {narrative.unverifiedClaims.length > 0
+              ? <ul className="feedback-list exec-doubts">{narrative.unverifiedClaims.map((text) => <li key={text}>{text}</li>)}</ul>
+              : <p className="muted">없음</p>}
+          </section>
+
+          <section className="card">
+            <h2>9. 가장 좋았던 답변 — Q{narrative.bestAnswer.sequenceNo}</h2>
+            <p className="muted small">{questionOf(narrative.bestAnswer.sequenceNo)}</p>
+            <p>{narrative.bestAnswer.reason}</p>
+            <h2>10. 가장 보완이 필요한 답변 — Q{narrative.needsWorkAnswer.sequenceNo}</h2>
+            <p className="muted small">{questionOf(narrative.needsWorkAnswer.sequenceNo)}</p>
+            <p>{narrative.needsWorkAnswer.reason}</p>
+          </section>
+
+          <section className="card ai-card">
+            <h2>11. 다음 면접 전까지 고칠 것</h2>
+            <ol>{narrative.priorityActions.map((text) => <li key={text}>{text}</li>)}</ol>
+            <h2>12. 다음에 꼭 연습할 질문</h2>
+            <ul className="follow-up-list">{narrative.nextPracticeQuestions.map((text) => <li key={text}>{text}</li>)}</ul>
+            <Link to="/executive/new" className="button primary">다시 임원 면접 보기</Link>
+          </section>
+        </>
+      ) : (
+        <section className="card">
+          <p className="error-text small">{report.narrativeUnavailableReason ?? '종합 평가 글을 받지 못했습니다.'}</p>
+          <CompetencyTable competencies={evaluated} comments={[]} />
+        </section>
+      )}
+      <p className="muted small">
+        점수는 각 답변에서 AI 가 매긴 역량 점수(1~5)를 역량 가중치로 계산한 값입니다. 실제 면접 결과를 보장하지 않으며, 텍스트 답변만 평가했습니다(말투·표정 제외).
+      </p>
+    </section>
+  )
+}
+
+function CompetencyTable({ competencies, comments }: { competencies: ExecutiveReport['competencies']; comments: { code: string; comment: string }[] }) {
+  if (competencies.length === 0) return <p className="muted">평가된 역량이 없습니다.</p>
+  return (
+    <ul className="exec-competency-report">
+      {competencies.map((competency) => (
+        <li key={competency.code}>
+          <div className="exec-competency-head">
+            <span>{competency.name}</span>
+            <span className="small">실전 <strong>{competency.firstAttemptScore}</strong>{competency.bestAttemptScore !== competency.firstAttemptScore ? ` → ${competency.bestAttemptScore}` : ''}</span>
+          </div>
+          <div className="progress-track exec-competency-bar" role="progressbar" aria-label={`${competency.name} ${competency.firstAttemptScore}점`}
+               aria-valuemin={0} aria-valuemax={100} aria-valuenow={competency.firstAttemptScore ?? 0}>
+            <div className="progress-fill" style={{ width: `${competency.firstAttemptScore ?? 0}%` }} />
+          </div>
+          {comments.find((comment) => comment.code === competency.code) && (
+            <p className="small">{comments.find((comment) => comment.code === competency.code)?.comment}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function EvidenceList({ points, className }: { points: { point: string; sequenceNos: number[] }[]; className: string }) {
+  return (
+    <ul className={`feedback-list ${className}`}>
+      {points.map((point) => (
+        <li key={point.point}>
+          {point.point}
+          {point.sequenceNos.length > 0 && <span className="muted small"> (근거: {point.sequenceNos.map((no) => `Q${no}`).join(', ')})</span>}
+        </li>
+      ))}
+    </ul>
+  )
+}
