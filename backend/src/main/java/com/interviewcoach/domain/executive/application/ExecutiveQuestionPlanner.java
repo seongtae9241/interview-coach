@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.random.RandomGenerator;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
 /**
@@ -45,7 +45,6 @@ public class ExecutiveQuestionPlanner {
     private static final int MAX_CANDIDATES = 4;
 
     private final ExecutiveKnowledgeBase knowledgeBase;
-    private final RandomGenerator randomGenerator = RandomGenerator.getDefault();
 
     /** AI 에게 보여 줄 다음 본 질문 후보 (유형이 서로 다른 최대 4개). 남은 본 질문이 없으면 빈 목록 */
     public List<CandidateQuestion> candidates(ExecutiveInterview interview, List<ExecutiveTurn> turns) {
@@ -115,7 +114,7 @@ public class ExecutiveQuestionPlanner {
         }
         score += "HIGH".equals(question.reliability()) ? 2 : "MEDIUM".equals(question.reliability()) ? 1 : 0;
         score += "OBSERVED".equals(question.evidenceLevel()) ? 1 : 0;
-        score += randomGenerator.nextDouble() * 3;                                   // 같은 면접이 반복되지 않게
+        score += ThreadLocalRandom.current().nextDouble() * 3;                                   // 같은 면접이 반복되지 않게
         return score;
     }
 
