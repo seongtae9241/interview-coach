@@ -1,9 +1,13 @@
 package com.interviewcoach.domain.executive;
 
+import com.interviewcoach.domain.executive.infrastructure.AnswerEvaluationInput;
 import com.interviewcoach.domain.executive.infrastructure.ExecutivePrompts;
+import com.interviewcoach.domain.executive.infrastructure.InterviewContext;
 import com.interviewcoach.domain.executive.knowledge.ExecutiveKnowledgeBase;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -36,5 +40,18 @@ class ExecutiveKnowledgePromptTest {
 
         var lg = knowledgeBase.findCompanyProfile("LG전자").orElseThrow();
         assertThat(lg.officialFacts()).anySatisfy(fact -> assertThat(fact.fact()).contains("팀워크를 이루며 자율적이고 창의적으로"));
+    }
+
+    @Test
+    @DisplayName("말로 한 답변이면 맞춤법·문장부호를 감점하지 말라는 안내가 붙고, 글로 쓴 답변에는 붙지 않는다")
+    void spokenAnswerNoteOnlyForVoice() {
+        assertThat(ExecutivePrompts.evaluationMessage(input(true))).contains("<answer_input>").contains("감점하지 마세요");
+        assertThat(ExecutivePrompts.evaluationMessage(input(false))).doesNotContain("<answer_input>");
+    }
+
+    private static AnswerEvaluationInput input(boolean spoken) {
+        InterviewContext context = new InterviewContext("케이사인", null, null, null, 2, List.of());
+        return new AnswerEvaluationInput(context, List.of(), 1, "MAIN", "간단하게 자기소개 부탁드립니다.", "의도", List.of("LOGIC"),
+                "저는 백엔드 개발자입니다", 1, List.of(), 0, 4, List.of(), spoken);
     }
 }

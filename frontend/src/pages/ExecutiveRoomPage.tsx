@@ -4,12 +4,16 @@ import { Link, useParams } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
 import type { ExecutiveAttempt, ExecutiveEvaluation, ExecutiveInterview, ExecutiveReport, ExecutiveTurn } from '../api/types'
 import { EstimatedProgress, PageLoading } from '../components/ProgressBar'
+import { formatSeconds, useSpeechRecognition, useSpeechSynthesis } from '../components/useSpeech'
 import { COMPETENCY_LABELS, PRESSURE_LABELS, QUESTION_TYPE_LABELS, scoreBadgeClass, verdictBadgeClass } from './executiveLabels'
 
 /** AI 평가는 보통 이 정도 걸린다 (예상 진행률 계산용) */
 const EVALUATION_SECONDS = 30
 const REPORT_SECONDS = 45
 const ANSWER_MAX_LENGTH = 2000
+/** 임원 면접 답변은 1분 안팎이 적당하다. 2분을 넘기면 길다고 알려 준다 */
+const LONG_ANSWER_SECONDS = 120
+const TTS_STORAGE_KEY = 'exec.readQuestionAloud'
 
 type Working = 'answer' | 'next' | 'finish' | null
 
@@ -27,6 +31,14 @@ export function ExecutiveRoomPage() {
   const [working, setWorking] = useState<Working>(null)
   const [errorText, setErrorText] = useState('')
   const bottomRef = useRef<HTMLDivElement | null>(null)
+  // 음성: 말로 답한 글자가 들어갔는지(AI 에 알려 맞춤법·문장부호 감점을 막는다), 질문을 소리로 읽어 줄지
+  const [spoken, setSpoken] = useState(false)
+  const [readAloud, setReadAloud] = useState(() => localStorage.getItem(TTS_STORAGE_KEY) === 'on')
+  const speech = useSpeechRecognition((text) => {
+    setAnswerText((previous) => `${previous.trimEnd()}${previous.trim() ? ' ' : ''}${text}`.slice(0, ANSWER_MAX_LENGTH))
+    setSpoken(true)
+  })
+  const tts = useSpeechSynthesis()
 
   const load = useCallback(async () => {
     try {
@@ -44,6 +56,22 @@ export function ExecutiveRoomPage() {
   useEffect(() => {
     if (interview?.status === 'IN_PROGRESS') bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
   }, [turnCount, attemptCount, interview?.status])
+
+  // 새 질문이 나오면 (설정을 켠 경우) 소리로 읽어 준다
+  const latestTurn = interview?.turns[interview.turns.length - 1]
+  const latestQuestionKey = interview?.status === 'IN_PROGRESS' && interview.canAnswer ? latestTurn?.turnId : undefined
+  const latestQuestionText = latestTurn?.question
+  const speakQuestion = tts.speak
+  useEffect(() => {
+    if (readAloud && latestQuestionKey !== undefined && latestQuestionText) speakQuestion(latestQuestionText)
+  }, [readAloud, latestQuestionKey, latestQuestionText, speakQuestion])
+
+  const toggleReadAloud = () => {
+    const next = !readAloud
+    setReadAloud(next)
+    localStorage.setItem(TTS_STORAGE_KEY, next ? 'on' : 'off')
+    if (!next) tts.cancel()
+  }
 
   if (!interview) {
     return errorText ? <p className="error-text">{errorText}</p> : <PageLoading text="면접실을 여는 중…" />
@@ -72,14 +100,18 @@ export function ExecutiveRoomPage() {
 
   const handleAnswer = async (event: FormEvent) => {
     event.preventDefault()
+    if (speech.listening) speech.abort() // 제출하면 마이크를 끈다. 아직 받아 적는 중이던 말은 버린다 (화면에 보이는 글자만 제출)
     if (!answerText.trim()) {
       setErrorText('답변을 입력해 주세요.')
       return
     }
     const updated = await perform('answer', () =>
-      api.post<ExecutiveInterview>(`/api/executive-interviews/${interview.interviewId}/turns/${currentTurn.turnId}/answers`, { answer: answerText }))
+      api.post<ExecutiveInterview>(`/api/executive-interviews/${interview.interviewId}/turns/${currentTurn.turnId}/answers`,
+        { answer: answerText, spoken }))
     if (!updated) return // 실패하면 쓴 답변을 그대로 둔다
     setAnswerText('')
+    setSpoken(false)
+    speech.resetClock()
     setRetrying(false)
     // 실전 모드는 평가를 보여 주지 않으므로 바로 다음 질문으로 넘어간다
     if (updated.feedbackMode === 'AFTER_INTERVIEW' && updated.canProceed) {
@@ -89,6 +121,8 @@ export function ExecutiveRoomPage() {
 
   const startRetry = (previousAnswer: string) => {
     setAnswerText(previousAnswer) // 이전 답변을 고쳐 쓰기 쉽게 채워 둔다
+    setSpoken(false)
+    speech.resetClock()
     setRetrying(true)
   }
 
@@ -107,6 +141,11 @@ export function ExecutiveRoomPage() {
         {interview.status === 'IN_PROGRESS' && (
           <span className="muted small">본 질문 {interview.mainQuestionsAsked}/{interview.plannedMainQuestions}</span>
         )}
+        {tts.supported && interview.status === 'IN_PROGRESS' && (
+          <label className="exec-tts-toggle small">
+            <input type="checkbox" checked={readAloud} onChange={toggleReadAloud} /> 질문 소리로 듣기
+          </label>
+        )}
         <Link to="/executive" className="link-button">목록</Link>
       </div>
 
@@ -116,6 +155,7 @@ export function ExecutiveRoomPage() {
         <p className="muted small exec-intro">
           {interview.companyContextUsed ? '회사 정보를 반영해 진행합니다. ' : ''}
           실제 면접처럼 말하듯 써 주세요. 1분 안팎(300~600자)이 적당합니다.
+          {speech.supported && ' 마이크 버튼을 누르면 말로 답할 수 있어요.'}
           {interview.focusCompetencies.length > 0 && ` 지난 면접에서 약했던 ${interview.focusCompetencies.map((code) => COMPETENCY_LABELS[code] ?? code).join(', ')} 쪽을 더 꼼꼼히 확인합니다.`}
         </p>
       )}
@@ -126,7 +166,8 @@ export function ExecutiveRoomPage() {
                   isCurrent={turn.turnId === currentTurn.turnId && interview.status === 'IN_PROGRESS'}
                   canRetry={interview.canRetry && !retrying && working === null}
                   maxAttempts={interview.maxAttemptsPerTurn}
-                  onRetry={startRetry} />
+                  onRetry={startRetry}
+                  onSpeak={tts.supported ? () => tts.speak(turn.question) : undefined} />
       ))}
 
       {showAnswerBox && (
@@ -135,6 +176,23 @@ export function ExecutiveRoomPage() {
           <textarea id="exec-answer" value={answerText} onChange={(event) => setAnswerText(event.target.value)}
                     maxLength={ANSWER_MAX_LENGTH} rows={7} disabled={working !== null}
                     placeholder="결론부터 말하고, 근거가 되는 경험(본인이 한 일·결과·수치의 근거)을 이어서 말해 보세요." />
+          {speech.supported && (
+            <div className="exec-voice">
+              <button type="button" className={speech.listening ? 'exec-mic listening' : 'exec-mic'} disabled={working !== null}
+                      onClick={speech.listening ? speech.stop : speech.start} aria-pressed={speech.listening}>
+                <span className="exec-mic-dot" aria-hidden="true" />
+                {speech.listening ? '말하기 멈추기' : (answerText.trim() ? '이어서 말하기' : '말로 답하기')}
+              </button>
+              {(speech.listening || speech.elapsedSeconds > 0) && (
+                <span className={speech.elapsedSeconds > LONG_ANSWER_SECONDS ? 'exec-voice-time long' : 'exec-voice-time'}>
+                  말한 시간 {formatSeconds(speech.elapsedSeconds)}
+                  {speech.elapsedSeconds > LONG_ANSWER_SECONDS ? ' · 2분이 넘었어요. 결론부터 짧게' : ' · 1분 안팎 권장'}
+                </span>
+              )}
+            </div>
+          )}
+          {speech.listening && <p className="exec-voice-interim small" aria-live="polite">{speech.interim || '듣는 중… 말씀하세요'}</p>}
+          {speech.error && <p className="error-text small" role="alert">{speech.error}</p>}
           <div className="exec-answer-meta muted small">
             <span>{answerText.length} / {ANSWER_MAX_LENGTH}자</span>
             {retrying && <button type="button" className="link-button" onClick={() => { setRetrying(false); setAnswerText('') }}>취소</button>}
@@ -142,6 +200,12 @@ export function ExecutiveRoomPage() {
           <button type="submit" className="primary wide" disabled={working !== null}>
             {working === 'answer' ? (immediate ? '면접관이 평가하는 중…' : '답변 전달 중…') : '답변 제출'}
           </button>
+          {speech.supported && (
+            <p className="muted tiny exec-voice-note">
+              음성은 브라우저의 음성 인식 기능으로 글자로 바뀝니다(Chrome은 Google, Safari는 Apple 서버에서 처리). 이 앱은 녹음을 받거나 저장하지 않고,
+              바뀐 글자만 답변으로 보냅니다. 잘못 받아 적힌 단어는 제출 전에 고쳐 주세요.
+            </p>
+          )}
           <EstimatedProgress active={working === 'answer'} expectedSeconds={EVALUATION_SECONDS}
                              label={immediate ? '답변 평가' : '면접관이 답변을 듣는 중'} />
         </form>
@@ -175,8 +239,9 @@ export function ExecutiveRoomPage() {
 }
 
 /** 질문 하나: 면접관 말풍선 + 내 답변(들) + 평가 */
-function TurnView({ turn, finished, isCurrent, canRetry, maxAttempts, onRetry }: {
-  turn: ExecutiveTurn; finished: boolean; isCurrent: boolean; canRetry: boolean; maxAttempts: number; onRetry: (previousAnswer: string) => void
+function TurnView({ turn, finished, isCurrent, canRetry, maxAttempts, onRetry, onSpeak }: {
+  turn: ExecutiveTurn; finished: boolean; isCurrent: boolean; canRetry: boolean; maxAttempts: number
+  onRetry: (previousAnswer: string) => void; onSpeak?: () => void
 }) {
   const lastAttempt = turn.attempts[turn.attempts.length - 1]
   return (
@@ -187,6 +252,9 @@ function TurnView({ turn, finished, isCurrent, canRetry, maxAttempts, onRetry }:
           <span className="exec-type-tag">{QUESTION_TYPE_LABELS[turn.kind === 'FOLLOW_UP' ? 'FOLLOW_UP' : turn.questionType] ?? turn.questionType}</span>
         </div>
         <p>{turn.question}</p>
+        {isCurrent && onSpeak && (
+          <button type="button" className="exec-listen" onClick={onSpeak} aria-label="질문 다시 듣기">▶ 다시 듣기</button>
+        )}
       </div>
 
       {turn.attempts.map((attempt) => (

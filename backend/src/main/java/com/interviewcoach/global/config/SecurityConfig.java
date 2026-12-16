@@ -72,9 +72,10 @@ public class SecurityConfig {
                         .frameOptions(frameOptions -> frameOptions.deny())
                         .referrerPolicy(referrer -> referrer.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
                         .httpStrictTransportSecurity(hsts -> hsts.includeSubDomains(true).maxAgeInSeconds(31_536_000))
-                        // 이 앱은 카메라·마이크·위치·결제 기능을 쓰지 않으므로 브라우저 기능 자체를 꺼 둔다
+                        // 쓰지 않는 브라우저 기능은 꺼 둔다. 마이크는 임원 면접 음성 답변용으로 이 사이트(self)에만 허용한다.
+                        // 녹음 파일은 서버로 보내지 않고, 브라우저 음성 인식이 만든 글자만 답변으로 전송된다
                         .addHeaderWriter(new StaticHeadersWriter("Permissions-Policy",
-                                "camera=(), microphone=(), geolocation=(), payment=(), usb=()"))
+                                "camera=(), microphone=(self), geolocation=(), payment=(), usb=()"))
                         // 다른 사이트가 window.open 으로 이 창을 붙잡고 조작하지 못하게 한다
                         .addHeaderWriter(new StaticHeadersWriter("Cross-Origin-Opener-Policy", "same-origin")))
                 .authorizeHttpRequests(authorize -> authorize

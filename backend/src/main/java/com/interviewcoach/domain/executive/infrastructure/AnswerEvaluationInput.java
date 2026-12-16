@@ -22,7 +22,8 @@ public record AnswerEvaluationInput(
         List<PreviousAttempt> previousAttempts,
         int followUpsRemaining,
         int mainQuestionsRemaining,
-        List<CandidateQuestion> candidateMainQuestions
+        List<CandidateQuestion> candidateMainQuestions,
+        boolean spokenAnswer
 ) {
     public record PreviousAttempt(int attemptNo, String answerText, int score, List<String> improvements) {
     }

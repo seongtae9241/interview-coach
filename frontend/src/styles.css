@@ -247,3 +247,20 @@ button.danger:disabled { opacity: 0.5; cursor: not-allowed; }
 @media (max-width: 759px) {
   .exec-actions { bottom: 3.4rem; }
 }
+
+/* 임원 면접 음성 답변: 마이크 버튼, 말한 시간, 받아 적는 중인 문장 */
+.tiny { font-size: 0.75rem; line-height: 1.4; }
+.exec-voice { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.exec-mic { display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 999px; padding: 0.5rem 1rem; }
+.exec-mic-dot { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--weak); }
+.exec-mic.listening { background: var(--weak); border-color: var(--weak); color: #fff; }
+.exec-mic.listening .exec-mic-dot { background: #fff; animation: exec-pulse 1s ease-in-out infinite; }
+@keyframes exec-pulse { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .exec-mic.listening .exec-mic-dot { animation: none; } }
+.exec-voice-time { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.exec-voice-time.long { color: var(--normal); font-weight: 600; }
+.exec-voice-interim { color: var(--muted); font-style: italic; margin: -0.2rem 0 0.5rem; min-height: 1.2em; }
+.exec-voice-note { margin: 0.5rem 0 0; }
+.exec-listen { margin-top: 0.4rem; padding: 0.2rem 0.6rem; font-size: 0.8rem; background: transparent; color: inherit; border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; }
+.exec-tts-toggle { display: inline-flex; align-items: center; gap: 0.3rem; margin-left: auto; }
+.exec-tts-toggle input { width: auto; margin: 0; }

@@ -99,7 +99,7 @@ public class ExecutiveInterviewTransactions {
 
     /** 답변을 평가할 준비: 규칙을 확인하고 면접을 잠근 뒤 AI 에 보낼 입력을 만든다 */
     @Transactional
-    public EvaluationJob claimAnswer(Long memberId, Long interviewId, Long turnId, String maskedAnswer) {
+    public EvaluationJob claimAnswer(Long memberId, Long interviewId, Long turnId, String maskedAnswer, boolean spoken) {
         ExecutiveInterview interview = lockOwnedInProgress(memberId, interviewId);
         List<ExecutiveTurn> turns = turnRepository.findByInterviewIdOrderBySequenceNoAsc(interviewId);
         ExecutiveTurn currentTurn = turns.get(turns.size() - 1);
@@ -137,7 +137,7 @@ public class ExecutiveInterviewTransactions {
                 currentTurn.getQuestionText(), currentTurn.getIntent(), currentTurn.getCompetencies(), maskedAnswer,
                 previousAnswers.size() + 1, previousAttempts,
                 followUpsRemaining(interview, turns, currentTurn), questionPlanner.mainQuestionsRemaining(interview, turns),
-                questionPlanner.candidates(interview, turns));
+                questionPlanner.candidates(interview, turns), spoken);
         return new EvaluationJob(interviewId, turnId, previousAnswers.size() + 1, input);
     }
 

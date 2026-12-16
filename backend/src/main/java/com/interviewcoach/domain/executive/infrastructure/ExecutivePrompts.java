@@ -150,6 +150,12 @@ public final class ExecutivePrompts {
             message.append("</previous_attempts>\n\n");
         }
 
+        if (input.spokenAnswer()) {
+            // 음성 인식 결과는 띄어쓰기·문장부호가 없고 단어가 잘못 받아 적히기도 한다. 그걸 지원자 실력으로 보지 않게 한다
+            message.append("<answer_input>이 답변은 지원자가 말로 한 것을 음성 인식으로 받아 적은 것입니다. 맞춤법·띄어쓰기·문장부호, 문맥상 잘못 받아 적힌 것으로 보이는 단어는 감점하지 마세요. ")
+                    .append("말로 했을 때의 구조(결론을 먼저 말했는지)와 내용으로 평가하고, '어', '음' 같은 군더더기가 많아 핵심이 묻히면 LOGIC 에서만 다루세요. ")
+                    .append("개선 답변 예시는 말로 하기 좋은 짧은 문장으로 쓰세요.</answer_input>\n");
+        }
         message.append("<candidate_answer>\n").append(escape(input.answerText())).append("\n</candidate_answer>\n\n");
 
         message.append("<constraints>\n")

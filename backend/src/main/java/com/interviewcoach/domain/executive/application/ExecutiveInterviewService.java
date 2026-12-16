@@ -59,7 +59,7 @@ public class ExecutiveInterviewService {
     public ExecutiveInterviewResponse answer(Long memberId, Long interviewId, Long turnId, ExecutiveAnswerRequest request) {
         ExecutiveInterviewClient client = requireClient();
         String maskedAnswer = PersonalInfoMasker.mask(request.answer().strip()); // 연락처 등은 저장·전송 전에 가린다
-        ExecutiveInterviewTransactions.EvaluationJob job = transactions.claimAnswer(memberId, interviewId, turnId, maskedAnswer);
+        ExecutiveInterviewTransactions.EvaluationJob job = transactions.claimAnswer(memberId, interviewId, turnId, maskedAnswer, request.isSpoken());
 
         AiUsageMeter usageMeter;
         try {
