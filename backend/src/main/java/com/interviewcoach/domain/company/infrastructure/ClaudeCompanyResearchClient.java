@@ -43,7 +43,7 @@ public class ClaudeCompanyResearchClient implements CompanyResearchClient {
 
     private static final long RESEARCH_MAX_TOKENS = 16_000L;
     private static final long SUMMARY_MAX_TOKENS = 20_000L;
-    private static final long MAX_WEB_SEARCHES = 8L;
+    private static final long MAX_WEB_SEARCHES = 12L;
     private static final long MAX_WEB_FETCHES = 4L;
     private static final int MAX_PAUSE_RESUMES = 4;
     private static final int MAX_SOURCES = 15;
@@ -94,7 +94,8 @@ public class ClaudeCompanyResearchClient implements CompanyResearchClient {
         conversation.add(MessageParam.ofUser(CompanyResearchPrompts.buildResearchRequest(researchInput)));
 
         StringBuilder memoText = new StringBuilder();
-        Map<String, ResearchSource> sourcesByUrl = new LinkedHashMap<>();
+        Map<String, ResearchSource> sourcesByUrl = new LinkedHashMap<>();       // 글이 인용했거나 직접 읽은 문서 (먼저 보여 줌)
+        Map<String, ResearchSource> searchResultsByUrl = new LinkedHashMap<>(); // 검색 결과로 받은 문서 (출처가 적을 때 채움)
         String containerId = null;
 
         for (int resumeCount = 0; ; resumeCount++) {
@@ -113,7 +114,7 @@ public class ClaudeCompanyResearchClient implements CompanyResearchClient {
             }
             Message response = anthropicClient.messages().create(requestBuilder.build());
             containerId = response.container().map(Container::id).orElse(containerId);
-            collectTextAndSources(response, memoText, sourcesByUrl);
+            collectTextAndSources(response, memoText, sourcesByUrl, searchResultsByUrl);
 
             Optional<StopReason> stopReason = response.stopReason();
             if (stopReason.isPresent() && StopReason.REFUSAL.equals(stopReason.get())) {
@@ -132,12 +133,15 @@ public class ClaudeCompanyResearchClient implements CompanyResearchClient {
         if (memoText.toString().isBlank()) {
             throw new CompanyResearchFailedException("회사 정보를 찾지 못했습니다. 회사 이름을 정확히 입력하거나 채용 공고를 붙여 넣어 주세요.");
         }
+        searchResultsByUrl.forEach(sourcesByUrl::putIfAbsent);
         List<ResearchSource> sources = sourcesByUrl.values().stream().limit(MAX_SOURCES).toList();
+        log.info("[회사 분석] 조사 메모 {}자, 출처 {}개", memoText.length(), sources.size());
         return new ResearchMemo(memoText.toString(), sources);
     }
 
-    /** 응답의 글과, 글이 인용한 웹 문서·직접 읽은 페이지 주소를 모은다 (http/https 만) */
-    private void collectTextAndSources(Message response, StringBuilder memoText, Map<String, ResearchSource> sourcesByUrl) {
+    /** 응답의 글과, 글이 인용한 웹 문서·직접 읽은 페이지·검색 결과 주소를 모은다 (http/https 만) */
+    private void collectTextAndSources(Message response, StringBuilder memoText, Map<String, ResearchSource> sourcesByUrl,
+                                       Map<String, ResearchSource> searchResultsByUrl) {
         for (ContentBlock contentBlock : response.content()) {
             contentBlock.text().ifPresent((TextBlock textBlock) -> {
                 memoText.append(textBlock.text());
@@ -147,7 +151,10 @@ public class ClaudeCompanyResearchClient implements CompanyResearchClient {
             });
             contentBlock.webFetchToolResult().ifPresent(fetchResult ->
                     fetchResult.content().webFetchBlock().ifPresent(fetchedPage ->
-                            addSource(sourcesByUrl, fetchedPage.url(), fetchedPage.url())));
+                            addSource(sourcesByUrl, fetchedPage.content().title().orElse(fetchedPage.url()), fetchedPage.url())));
+            contentBlock.webSearchToolResult().ifPresent(searchResult ->
+                    searchResult.content().resultBlocks().ifPresent(resultBlocks -> resultBlocks.forEach(resultBlock ->
+                            addSource(searchResultsByUrl, resultBlock.title(), resultBlock.url()))));
         }
     }
 
