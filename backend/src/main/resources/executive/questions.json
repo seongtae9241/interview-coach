@@ -40,6 +40,8 @@
         "YT-gS97xAnUrSU@00:00",
         "YT-b6vtdhxINIQ@01:16",
         "YT-QGozY5RCBe4@00:47",
+        "YT-DObDCV09L9Q@00:44",
+        "YT-PG3vRKM6h0A@00:44",
         "S-lk-3353409",
         "S-lk-5337876",
         "S-incruit-12549"
@@ -277,6 +279,10 @@
         "YT-63-l-Ss_GAg@01:16",
         "YT-gS97xAnUrSU@03:48",
         "YT-B8l6QODW6CM@10:28",
+        "YT-DObDCV09L9Q@01:06",
+        "YT-UyNqtomOIyk@00:00",
+        "YT-2_9U66aHwOY@01:34",
+        "YT-PG3vRKM6h0A@05:23",
         "S-jp-sec-talent",
         "S-incruit-15225",
         "S-incruit-12944",
@@ -364,7 +370,8 @@
         "YT-gS97xAnUrSU@05:21",
         "YT-ZdROazcuKCw@01:33",
         "YT-BFqMoJ-Wpyg@00:51",
-        "YT-B8l6QODW6CM@05:25"
+        "YT-B8l6QODW6CM@05:25",
+        "YT-PG3vRKM6h0A@08:05"
       ],
       "reliability": "HIGH"
     },
@@ -470,9 +477,10 @@
       "sourceIds": [
         "YT-_5It2jeqs9c@05:26",
         "YT-_5It2jeqs9c@05:50",
-        "YT-NtWzijBt6ps@11:20"
+        "YT-NtWzijBt6ps@11:20",
+        "YT-PG3vRKM6h0A@10:00"
       ],
-      "reliability": "LOW"
+      "reliability": "MEDIUM"
     },
     {
       "id": "EXQ-MOT-007",
@@ -797,6 +805,7 @@
         "YT-B8l6QODW6CM@08:30",
         "YT-1xViEyUDPjQ@09:52",
         "YT-DGkLJJXA0oE@10:28",
+        "YT-PG3vRKM6h0A@07:19",
         "S-incruit-16368"
       ],
       "reliability": "HIGH"
@@ -831,6 +840,7 @@
       "sourceIds": [
         "YT-mRJjktMIe6E@06:51",
         "YT-b6vtdhxINIQ@02:06",
+        "YT-PG3vRKM6h0A@07:42",
         "S-comento-419257"
       ],
       "reliability": "HIGH"
@@ -1080,7 +1090,8 @@
         "YT-VtQfQ0d7CrQ@01:57",
         "YT-isMS3pItkUQ@06:45",
         "YT-XGHDx7zBnUE@01:48",
-        "YT-QncuTF69v-Y@18:10"
+        "YT-QncuTF69v-Y@18:10",
+        "YT-PG3vRKM6h0A@01:32"
       ],
       "reliability": "HIGH"
     },
@@ -1146,7 +1157,8 @@
       "companies": [],
       "sourceIds": [
         "YT-gS97xAnUrSU@06:08",
-        "YT-ZdROazcuKCw@01:09"
+        "YT-ZdROazcuKCw@01:09",
+        "YT-PG3vRKM6h0A@09:14"
       ],
       "reliability": "MEDIUM"
     },
@@ -1492,6 +1504,7 @@
         "YT-ArnZhfoHLdM@02:46",
         "YT-VMD2QszeNZM@06:38",
         "YT-hgq-OisYunk@03:32",
+        "YT-2_9U66aHwOY@03:09",
         "S-lk-1691586"
       ],
       "reliability": "HIGH"
@@ -1631,6 +1644,7 @@
         "YT-VtQfQ0d7CrQ@02:18",
         "YT-XtC1it2sptk@13:19",
         "YT-DGkLJJXA0oE@00:47",
+        "YT-UyNqtomOIyk@01:30",
         "S-coupang-tips",
         "S-prepfully-coupang"
       ],
@@ -1867,7 +1881,8 @@
         "YT-qrjObG_CzH8@01:21",
         "YT-sd_HrTBfk-4@02:20",
         "YT-23POxxdoclw@01:09",
-        "YT-qrjObG_CzH8@07:28"
+        "YT-qrjObG_CzH8@07:28",
+        "YT-PG3vRKM6h0A@03:05"
       ],
       "reliability": "HIGH"
     },
@@ -1898,6 +1913,7 @@
       "companies": [],
       "sourceIds": [
         "YT-mRJjktMIe6E@09:15",
+        "YT-PG3vRKM6h0A@03:05",
         "S-incruit-lgcns",
         "S-incruit-12549",
         "S-incruit-15356"
@@ -2128,6 +2144,7 @@
         "YT-sd_HrTBfk-4@05:03",
         "YT-gS97xAnUrSU@01:52",
         "YT-ZdROazcuKCw@03:06",
+        "YT-PG3vRKM6h0A@03:27",
         "S-incruit-16368"
       ],
       "reliability": "HIGH"
@@ -2323,6 +2340,40 @@
       "rewrittenFromDiscriminatory": true
     },
     {
+      "id": "EXQ-TEAM-016",
+      "type": "TEAMWORK",
+      "question": "일하는 방식이 팀의 기존 방식과 다르면 어떻게 하시겠어요? 예를 들어 코드 컨벤션이나 리뷰·배포 절차가 본인이 해 온 방식과 다를 때요.",
+      "intent": "조직 적응 리스크를 본다. 자기 방식만 고집하지 않으면서도 무조건 따르기만 하지 않고, 팀 기준을 먼저 이해한 뒤 그 안에서 강점을 발휘하는지 확인한다.",
+      "competencies": [
+        "ORG_FIT",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "팀 기준과 그 이유를 먼저 이해하려는 행동",
+        "기준 안에서 본인 강점을 쓰는 방법",
+        "개선 제안이 있다면 시점과 방식"
+      ],
+      "goodSignals": [
+        "먼저 이해하고, 근거를 갖춰 적절한 때에 제안",
+        "실제로 다른 방식에 맞춰 본 경험을 듦"
+      ],
+      "redFlags": [
+        "'무조건 따르겠습니다', '열심히 배우겠습니다'만",
+        "자기 방식이 정답이라는 태도"
+      ],
+      "followUps": [
+        "따라 보니 기존 방식이 비효율적이라고 판단되면요?",
+        "실제로 다른 사람 방식에 맞춰 일해 본 경험이 있어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-2_9U66aHwOY@04:17"
+      ],
+      "reliability": "LOW"
+    },
+    {
       "id": "EXQ-CONF-001",
       "type": "CONFLICT",
       "question": "팀에서 갈등이 생겼을 때 어떻게 해결하셨어요? 실제 경험으로 말해 주세요.",
@@ -2358,6 +2409,7 @@
         "YT-nNZltIpzKxc@09:17",
         "YT-sd_HrTBfk-4@03:07",
         "YT-ZdROazcuKCw@02:43",
+        "YT-DObDCV09L9Q@00:44",
         "S-shrm-conflict",
         "S-comento-544180",
         "S-incruit-15356"
@@ -2587,7 +2639,8 @@
         "주도했다고 하지만 구체 행동이 없음"
       ],
       "followUps": [
-        "그때 다른 선택지는 뭐가 있었어요?"
+        "그때 다른 선택지는 뭐가 있었어요?",
+        "문제 해결을 잘한다고 하셨는데, 직접 해결한 문제와 그 결과가 정확히 뭐예요?"
       ],
       "pressure": 1,
       "evidenceLevel": "OBSERVED",
@@ -2595,6 +2648,7 @@
       "sourceIds": [
         "YT-sd_HrTBfk-4@06:13",
         "YT-gS97xAnUrSU@01:52",
+        "YT-2_9U66aHwOY@02:46",
         "S-janz1982",
         "S-huffcutt2004-sibdi"
       ],
@@ -2927,9 +2981,10 @@
       "companies": [],
       "sourceIds": [
         "YT-gHFnaYTdGeA@04:44",
-        "YT-sd_HrTBfk-4@03:55"
+        "YT-sd_HrTBfk-4@03:55",
+        "YT-PG3vRKM6h0A@02:41"
       ],
-      "reliability": "MEDIUM"
+      "reliability": "HIGH"
     },
     {
       "id": "EXQ-RESP-012",
@@ -2962,6 +3017,43 @@
       ],
       "reliability": "LOW",
       "rewrittenFromDiscriminatory": true
+    },
+    {
+      "id": "EXQ-RESP-013",
+      "type": "RESPONSIBILITY_INITIATIVE",
+      "question": "맡은 일을 마감 안에 끝내기 어렵겠다는 판단이 들면 어떻게 하시겠어요? 언제, 누구에게, 무엇을 말할지 구체적으로요.",
+      "intent": "보고 리스크를 본다. 혼자 해결하려다 문제를 키우지 않고 제때 정확하게 공유하는지, 상황·영향·대응을 간결하게 전달할 수 있는지 확인한다.",
+      "competencies": [
+        "OWNERSHIP",
+        "INTEGRITY",
+        "LOGIC"
+      ],
+      "expectedElements": [
+        "보고가 필요하다고 판단하는 기준과 시점",
+        "현재 상황·예상 영향·대응 방안(선택지)",
+        "보고 대상과 전달 방식"
+      ],
+      "goodSignals": [
+        "늦어질 신호를 알아챈 즉시 알림",
+        "대안(범위 축소, 도움 요청 등)을 함께 제시",
+        "핵심만 짧게"
+      ],
+      "redFlags": [
+        "'밤을 새워서라도 끝까지 책임지겠습니다'만",
+        "혼날까 봐 혼자 버티다 마감 직전에 알림",
+        "장황한 설명"
+      ],
+      "followUps": [
+        "상사가 그래도 마감은 지키라고 하면요?",
+        "실제로 일정이 밀릴 것 같아 먼저 알린 경험이 있어요?"
+      ],
+      "pressure": 2,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-2_9U66aHwOY@05:24"
+      ],
+      "reliability": "LOW"
     },
     {
       "id": "EXQ-FAIL-001",
@@ -3001,6 +3093,7 @@
         "YT-VtQfQ0d7CrQ@02:18",
         "YT-ArnZhfoHLdM@00:25",
         "YT-ArnZhfoHLdM@03:32",
+        "YT-UyNqtomOIyk@01:52",
         "S-flanagan1954",
         "S-levashina-campion2007",
         "S-warwick-fail",
@@ -3033,7 +3126,8 @@
       ],
       "followUps": [
         "그때 버틸 수 있었던 이유는요?",
-        "그 경험이 지금 어떻게 남아 있어요?"
+        "그 경험이 지금 어떻게 남아 있어요?",
+        "그게 정말 가장 힘든 일이었어요? 다른 일이 더 힘들었을 것 같은데요."
       ],
       "pressure": 1,
       "evidenceLevel": "OBSERVED",
@@ -3045,6 +3139,10 @@
         "YT-VtQfQ0d7CrQ@01:57",
         "YT-gS97xAnUrSU@01:52",
         "YT-BFqMoJ-Wpyg@02:54",
+        "YT-DObDCV09L9Q@00:44",
+        "YT-UyNqtomOIyk@01:52",
+        "YT-PGDo-4Ca2jY@00:00",
+        "YT-PGDo-4Ca2jY@08:07",
         "S-jp-sec-talent",
         "S-ez-potential",
         "S-lk-1691586"
@@ -3151,9 +3249,10 @@
         "현대자동차"
       ],
       "sourceIds": [
+        "YT-2_9U66aHwOY@05:24",
         "S-zdnet-hmg-2026"
       ],
-      "reliability": "LOW"
+      "reliability": "MEDIUM"
     },
     {
       "id": "EXQ-FAIL-006",
@@ -3356,6 +3455,7 @@
         "YT-Bbn9MK8SzJU@04:14",
         "YT-gHFnaYTdGeA@03:26",
         "YT-sd_HrTBfk-4@03:31",
+        "YT-PG3vRKM6h0A@01:08",
         "S-ccl-derailment",
         "S-hogan-hds",
         "S-newstomato-609973",
@@ -3437,6 +3537,7 @@
         "YT-XGHDx7zBnUE@06:25",
         "YT-QncuTF69v-Y@19:30",
         "YT-ZdROazcuKCw@01:57",
+        "YT-PG3vRKM6h0A@01:55",
         "S-fnnews-202502",
         "S-newstomato-926769"
       ],
@@ -3541,7 +3642,8 @@
         "YT-gS97xAnUrSU@00:22",
         "YT-hgq-OisYunk@09:43",
         "YT-pLqt50XEupc@01:21",
-        "YT-djmIhNIOfFA@12:31"
+        "YT-djmIhNIOfFA@12:31",
+        "YT-PG3vRKM6h0A@04:36"
       ],
       "reliability": "HIGH"
     },
@@ -3610,7 +3712,8 @@
         "YT-Pl-WgKXZawM@03:31",
         "YT-QCHc5At8-R4@05:20",
         "YT-gS97xAnUrSU@01:29",
-        "YT-b6vtdhxINIQ@04:21"
+        "YT-b6vtdhxINIQ@04:21",
+        "YT-PG3vRKM6h0A@03:50"
       ],
       "reliability": "HIGH"
     },
@@ -3801,6 +3904,108 @@
       "reliability": "LOW"
     },
     {
+      "id": "EXQ-SELFAW-015",
+      "type": "SELF_AWARENESS",
+      "question": "전공은 어떻게 선택하셨어요? 지금 돌아보면 그 선택을 어떻게 보세요?",
+      "intent": "개인 이력을 포장하지 않고 솔직하게 말하는지, 처음 선택 이후 생각이 어떻게 바뀌고 성장했는지 본다.",
+      "competencies": [
+        "INTEGRITY",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "선택 당시의 실제 이유",
+        "전공을 하며 바뀐 생각",
+        "지금 진로와의 연결"
+      ],
+      "goodSignals": [
+        "점수 등 현실적 이유도 솔직하게 인정",
+        "이후 스스로 의미를 찾고 성장한 과정을 보여 줌"
+      ],
+      "redFlags": [
+        "사후에 만든 그럴듯한 이야기",
+        "전공에 대해 무관심하거나 부정적으로만 말함"
+      ],
+      "followUps": [
+        "다시 고를 수 있다면 같은 전공을 택하시겠어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-PG3vRKM6h0A@04:36"
+      ],
+      "reliability": "LOW"
+    },
+    {
+      "id": "EXQ-SELFAW-016",
+      "type": "SELF_AWARENESS",
+      "question": "지금의 가치관이나 일하는 태도에 가장 큰 영향을 준 경험이나 사람이 있다면 말씀해 주세요.",
+      "intent": "믿고 맡길 만한 사람인지, 가치관이 어디서 왔는지 본다. 성장 과정의 가족 관계를 묻는 대신 본인이 고른 경험·인물을 통해 가치관을 묻도록 바꾼 질문.",
+      "competencies": [
+        "INTEGRITY",
+        "GROWTH"
+      ],
+      "expectedElements": [
+        "영향을 준 경험이나 사람",
+        "그로부터 생긴 가치관·행동 기준",
+        "최근 실제로 그 기준대로 행동한 사례"
+      ],
+      "goodSignals": [
+        "가치관이 구체적 행동으로 이어짐",
+        "말을 잘하려 꾸미지 않고 일관됨"
+      ],
+      "redFlags": [
+        "추상적 미덕만 나열",
+        "다른 답변과 모순되는 가치관"
+      ],
+      "followUps": [
+        "그 기준을 지키기 어려웠던 순간은 언제였어요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-Km4ZjrsQU4U@01:37",
+        "YT-Km4ZjrsQU4U@03:06"
+      ],
+      "reliability": "LOW",
+      "rewrittenFromDiscriminatory": true
+    },
+    {
+      "id": "EXQ-SELFAW-017",
+      "type": "SELF_AWARENESS",
+      "question": "요즘 수업이나 과제 말고 스스로 찾아서 공부하는 게 있나요? 배운 걸 실제로 써 본 적은요?",
+      "intent": "포텐셜의 핵심인 학습 능력을 본다. 계속 바뀌는 기술과 고객 요구를 따라잡을 만큼 평소에 스스로 배우는 습관이 있는지 확인한다.",
+      "competencies": [
+        "GROWTH",
+        "EVIDENCE"
+      ],
+      "expectedElements": [
+        "최근 공부한 주제와 계기",
+        "학습 방법",
+        "실제로 적용한 결과물"
+      ],
+      "goodSignals": [
+        "구체적 자료·결과물(코드, 글, 프로젝트)이 있음",
+        "왜 그걸 배우는지 방향이 분명함"
+      ],
+      "redFlags": [
+        "'개발 관련 유튜브를 본다' 수준의 막연한 답",
+        "배우기만 하고 써 본 적 없음"
+      ],
+      "followUps": [
+        "그걸 배우면서 가장 막혔던 부분은 뭐였어요?",
+        "그 지식이 저희 업무에는 어떻게 쓰일까요?"
+      ],
+      "pressure": 1,
+      "evidenceLevel": "EXPECTED",
+      "companies": [],
+      "sourceIds": [
+        "YT-Km4ZjrsQU4U@03:06"
+      ],
+      "reliability": "LOW"
+    },
+    {
       "id": "EXQ-TURN-001",
       "type": "TURNOVER",
       "question": "(경력직 대상) 이전 회사는 왜 그만두셨어요?",
@@ -3839,6 +4044,7 @@
         "YT-zgMNy0X9FU8@00:48",
         "YT-zTw-B3LWmzA@05:02",
         "YT-ArnZhfoHLdM@00:48",
+        "YT-2_9U66aHwOY@01:34",
         "S-indeed-exec",
         "S-who-notes",
         "S-blind-kakaobank"
@@ -3996,7 +4202,8 @@
         "'마지막 회사로 알겠다' 같은 호소"
       ],
       "followUps": [
-        "입사해 보니 생각과 다르면요?"
+        "입사해 보니 생각과 다르면요?",
+        "오래 다니겠다는 약속 말고, 저희 회사에서 오래 일할 이유를 설명해 주시겠어요?"
       ],
       "pressure": 2,
       "evidenceLevel": "OBSERVED",
@@ -4005,6 +4212,7 @@
         "YT-QncuTF69v-Y@06:35",
         "YT-eR1c6ALP_xM@01:07",
         "YT-_5It2jeqs9c@02:18",
+        "YT-2_9U66aHwOY@01:34",
         "S-incruit-kt"
       ],
       "reliability": "MEDIUM"
@@ -4113,6 +4321,8 @@
         "YT-isMS3pItkUQ@07:32",
         "YT-sd_HrTBfk-4@00:23",
         "YT-hgq-OisYunk@12:59",
+        "YT-UyNqtomOIyk@02:37",
+        "YT-ah8hlVN7wyw@01:36",
         "S-jp-kt-8545",
         "S-lk-3353409"
       ],
@@ -4181,6 +4391,7 @@
       "sourceIds": [
         "YT-gHFnaYTdGeA@04:44",
         "YT-mRJjktMIe6E@10:27",
+        "YT-ah8hlVN7wyw@01:36",
         "S-incruit-15225"
       ],
       "reliability": "HIGH"
@@ -4281,9 +4492,10 @@
         "YT-Pl-WgKXZawM@09:19",
         "YT-Pl-WgKXZawM@09:42",
         "YT-Pl-WgKXZawM@10:27",
-        "YT-Pl-WgKXZawM@08:33"
+        "YT-Pl-WgKXZawM@08:33",
+        "YT-UyNqtomOIyk@03:23"
       ],
-      "reliability": "LOW"
+      "reliability": "MEDIUM"
     },
     {
       "id": "EXQ-PRES-003",
@@ -5096,9 +5308,10 @@
       "companies": [],
       "sourceIds": [
         "YT-0p2JoRZv_6o@03:31",
-        "YT-mRJjktMIe6E@02:21"
+        "YT-mRJjktMIe6E@02:21",
+        "YT-PG3vRKM6h0A@06:32"
       ],
-      "reliability": "MEDIUM"
+      "reliability": "HIGH"
     },
     {
       "id": "EXQ-VAL-009",
@@ -5352,9 +5565,10 @@
       "sourceIds": [
         "YT-nNZltIpzKxc@03:07",
         "YT-YEWLnlCK3_Q@05:02",
-        "YT-YEWLnlCK3_Q@05:25"
+        "YT-YEWLnlCK3_Q@05:25",
+        "YT-Km4ZjrsQU4U@03:06"
       ],
-      "reliability": "MEDIUM"
+      "reliability": "HIGH"
     },
     {
       "id": "EXQ-UNEX-004",
@@ -5509,9 +5723,10 @@
       "companies": [],
       "sourceIds": [
         "YT-sd_HrTBfk-4@01:34",
+        "YT-Km4ZjrsQU4U@01:37",
         "S-jp-8211"
       ],
-      "reliability": "MEDIUM"
+      "reliability": "HIGH"
     },
     {
       "id": "EXQ-UNEX-009",
@@ -5540,7 +5755,8 @@
       "sourceIds": [
         "YT-sd_HrTBfk-4@07:23",
         "YT-b6vtdhxINIQ@02:57",
-        "YT-biZxYw_R-1k@03:33"
+        "YT-biZxYw_R-1k@03:33",
+        "YT-PG3vRKM6h0A@04:36"
       ],
       "reliability": "HIGH"
     },

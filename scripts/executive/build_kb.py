@@ -2,8 +2,8 @@
 """Build the executive-interview knowledge base (questions.json, sources.json).
 
 Run: python3 -I build_kb.py
-Inputs (same directory as this script): vout_*.json, ext_*.json (any number, re-globbed
-on every run), kb_spec.json (curated, hand-merged question list), nosubs2.txt,
+Inputs (same directory as this script): vout_*.json (vout_1..vout_7 so far; any number), ext_*.json
+(any number, re-globbed on every run), kb_spec.json (curated, hand-merged question list), nosubs2.txt,
 video_index.tsv. Outputs go to the backend resources folder. framework.json,
 follow_up_rules.json and company_profiles.json there are only read (citation check).
 Side reports: kb_unmapped.txt, kb_followups.txt (scratch only).
@@ -278,6 +278,8 @@ if not first or first["question"] != "간단하게 자기소개 부탁드립니�
 
 # ---------------------------------------------------------------- sources.json
 not_analyzed_ids = [l.strip() for l in open(os.path.join(HERE, "nosubs2.txt"), encoding="utf-8") if l.strip()]
+# a video listed in nosubs2.txt that has since been analysed (e.g. vout_7.json) is a source, not notAnalyzed
+not_analyzed_ids = [v for v in not_analyzed_ids if v not in videos]
 index = {}
 for line in open(os.path.join(HERE, "video_index.tsv"), encoding="utf-8"):
     p = line.rstrip("\n").split("\t")
@@ -315,13 +317,21 @@ for vid in not_analyzed_ids:
 coverage = []
 for stem, d in ext.items():
     for c in d.get("coverage") or []:
-        coverage.append(dict(c, fromFile=f"ext_{stem}.json"))
+        row = dict(c, fromFile=f"ext_{stem}.json")
+        if stem == "official_user":
+            # merge_official.py replaces rows with this origin; tagging them keeps
+            # build_kb.py + merge_official.py idempotent (no duplicate coverage rows)
+            row["origin"] = "official_user"
+        coverage.append(row)
 sources_doc = {"version": VERSION,
                "sources": video_sources + list(s_sources.values()),
                "notAnalyzed": not_analyzed,
                "coverage": coverage}
 
 known = {s["id"] for s in sources_doc["sources"]}
+for s in not_analyzed:
+    if s["id"] in known:
+        err(f"{s['id']} is both a source and notAnalyzed")
 known_all = known | {s["id"] for s in not_analyzed}
 for q in questions:
     for sid in q["sourceIds"]:

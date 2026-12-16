@@ -2,7 +2,7 @@
 
 `backend/src/main/resources/executive/framework.json`을 사람이 읽기 좋게 옮긴 문서입니다. 앱은 JSON 파일을 직접 읽습니다. 근거 ID는 `sources.json`에서 찾을 수 있습니다. `YT-` 로 시작하면 유튜브 영상이고, 자동 자막만 분석했습니다. `S-` 로 시작하면 웹 자료이고, 대부분 검색 결과의 요약 부분만 확인했습니다. `S-off-` 로 시작하는 출처는 사용자가 공식 페이지에서 원문을 확인해 전달한 자료입니다.
 
-기반: 유튜브 임원 면접 영상 62편(자동 자막만 분석)과 구조화 면접·평가 편향·LLM 채점 연구(검색 스니펫 수준)를 종합. 근거는 sources.json, 설명은 docs/executive/INTERVIEW_EVALUATION_FRAMEWORK.md
+기반: 유튜브 임원 면접 영상 70편(자동 자막만 분석), 구조화 면접·평가 편향·LLM 채점 연구, 공식 원문(OPM·Google re:Work)를 종합. 근거는 sources.json, 설명은 docs/executive/INTERVIEW_EVALUATION_FRAMEWORK.md
 
 ## LOGIC — 논리·전달 (가중치 10)
 

@@ -4,8 +4,13 @@ import json, os, sys, collections
 
 base, out = sys.argv[1], sys.argv[2]
 J = lambda n: json.load(open(os.path.join(base, n)))
-videos = [v for i in range(1, 7) for v in J(f"vout_{i}.json")["videos"]]
-blocked = [l.strip() for l in open(os.path.join(base, "nosubs2.txt")) if l.strip()]
+import glob
+videos = [v for f in sorted(glob.glob(os.path.join(base, "vout_*.json"))) for v in json.load(open(f))["videos"]]
+analyzed = {v["videoId"] for v in videos}
+# 처음 봇 확인으로 막혔던 영상 중 다시 시도해 자막을 받은 것과 아직 못 받은 것
+first_blocked = [l.strip() for l in open(os.path.join(base, "nosubs2.txt")) if l.strip()]
+recovered = [b for b in first_blocked if b in analyzed]
+blocked = [b for b in first_blocked if b not in analyzed]
 EXT = [("ext_academic.json", "학술·구조화 면접 연구"), ("ext_company.json", "회사별 공식 자료·인재상"),
        ("ext_exec_voices.json", "임원·인사담당자 발언"), ("ext_overseas.json", "해외 임원/리더십 면접"),
        ("ext_reviews.json", "국내 면접 후기 커뮤니티"),
@@ -27,7 +32,8 @@ w("> 이 문서는 `scripts/`의 생성 스크립트로 조사 결과 JSON에서
 w("## 1. 조사 범위와 한계 (먼저 읽어 주세요)\n")
 acc = collections.Counter(s.get("accessLevel") for d in ext.values() for s in d["sources"])
 w(f"- **유튜브 영상**: 받은 링크 70개(중복 1개 제외) 중 **{len(videos)}개**를 자동 생성 자막으로 분석했습니다. "
-  f"**{len(blocked)}개**는 YouTube 봇 확인 화면이 떠서 자막을 받지 못했고, 우회하지 않았습니다. 이 영상들은 분석한 것처럼 쓰지 않았습니다.")
+  + (f"처음 시도 때 YouTube 봇 확인 화면으로 막혔던 {len(first_blocked)}개 중 {len(recovered)}개는 2026-12-16 다시 시도해 같은 방식(로그인·쿠키·우회 없음)으로 자막을 받았습니다. " if recovered else "")
+  + (f"**{len(blocked)}개**는 여전히 자막을 받지 못했고 분석한 것처럼 쓰지 않았습니다." if blocked else "분석하지 못한 영상은 없습니다."))
 w("- 영상 분석은 **자막(말)만** 근거입니다. 표정·자세 같은 비언어 요소는 화면을 본 것이 아니라 화자가 말로 언급한 내용만 기록했습니다.")
 w(f"- **웹 자료**: 출처 {sum(len(d['sources']) for d in ext.values())}건. 접근 수준 분포: "
   + ", ".join(f"{k} {v}건" for k, v in acc.most_common()) + ".")
@@ -45,7 +51,8 @@ w("|---|---|---|---|---|---|")
 for v in sorted(videos, key=lambda v: str(v.get("usefulness"))):
     w(f"| YT-{v['videoId']} | {cell(v.get('title'))[:60]} | {cell(v.get('channel'))[:20]} | {cell(v.get('usefulness'))} | "
       f"{len(v.get('questions') or [])} | {len(v.get('notableClaims') or [])} |")
-w("\n자막을 받지 못한 영상(분석하지 않음): " + ", ".join(f"`{b}`" for b in blocked) + "\n")
+if blocked:
+    w("\n자막을 받지 못한 영상(분석하지 않음): " + ", ".join(f"`{b}`" for b in blocked) + "\n")
 
 w("## 3. 출처 유형별 핵심 발견\n")
 for n, label in EXT:
@@ -67,6 +74,11 @@ for f in conf:
     w(f"- {cell(f.get('claim'))} — 출처 {cell(f.get('sourceIds'))}")
 if not conf:
     w("- 자동 추출된 상충 항목 없음")
+vc = os.path.join(base, "video_conflicts.json")
+if os.path.exists(vc):
+    w("\n영상끼리, 또는 영상과 다른 자료 사이에서 엇갈리는 내용 (시뮬레이터는 어느 한쪽으로 단정하지 않는다):\n")
+    for c in json.load(open(vc)):
+        w(f"- **{c['topic']}**: {c['a']} ({', '.join(c['aIds'])}) ↔ {c['b']}" + (f" ({', '.join(c['bIds'])})" if c['bIds'] else ""))
 w("")
 
 w("## 5. 사이트별 조사 기록\n")

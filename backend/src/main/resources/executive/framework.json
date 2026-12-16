@@ -1,6 +1,6 @@
 {
   "version": "2026-12-16",
-  "basis": "유튜브 임원 면접 영상 62편(자동 자막만 분석)과 구조화 면접·평가 편향·LLM 채점 연구(검색 스니펫 수준)를 종합. 근거는 sources.json, 설명은 docs/executive/INTERVIEW_EVALUATION_FRAMEWORK.md",
+  "basis": "유튜브 임원 면접 영상 70편(자동 자막만 분석), 구조화 면접·평가 편향·LLM 채점 연구, 공식 원문(OPM·Google re:Work)를 종합. 근거는 sources.json, 설명은 docs/executive/INTERVIEW_EVALUATION_FRAMEWORK.md",
   "competencies": [
     {
       "code": "LOGIC",
