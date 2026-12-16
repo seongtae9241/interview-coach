@@ -8,6 +8,7 @@ export function QuestionBankPage() {
   const [selectedCategory, setSelectedCategory] = useState('JAVA')
   const [questions, setQuestions] = useState<QuestionStudy[]>([])
   const [openQuestionId, setOpenQuestionId] = useState<number | null>(null)
+  const [basicOnly, setBasicOnly] = useState(false)
   const [errorText, setErrorText] = useState('')
 
   useEffect(() => {
@@ -29,9 +30,12 @@ export function QuestionBankPage() {
           </button>
         ))}
       </div>
+      <label className="inline-check">
+        <input type="checkbox" checked={basicOnly} onChange={(event) => setBasicOnly(event.target.checked)} /> 기초(★)만 보기
+      </label>
       {errorText && <p className="error-text">{errorText}</p>}
       <ul className="question-list">
-        {questions.map((question) => (
+        {questions.filter((question) => !basicOnly || question.difficulty === 1).map((question) => (
           <li key={question.questionId} className="card">
             <button className="question-toggle" onClick={() => setOpenQuestionId(openQuestionId === question.questionId ? null : question.questionId)}>
               <span className="muted small">{question.code} · {'★'.repeat(question.difficulty)}</span>

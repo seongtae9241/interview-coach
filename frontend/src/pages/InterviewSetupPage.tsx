@@ -9,6 +9,7 @@ export function InterviewSetupPage() {
   const [categories, setCategories] = useState<Category[]>([])
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
   const [questionCount, setQuestionCount] = useState(5)
+  const [basicOnly, setBasicOnly] = useState(false)
   const [starting, setStarting] = useState(false)
   const [errorText, setErrorText] = useState('')
 
@@ -34,7 +35,7 @@ export function InterviewSetupPage() {
     setStarting(true)
     setErrorText('')
     try {
-      const openedSession = await api.post<InterviewSession>('/api/interviews', { categories: selectedCategories, questionCount })
+      const openedSession = await api.post<InterviewSession>('/api/interviews', { categories: selectedCategories, questionCount, basicOnly })
       navigate(`/interview/${openedSession.sessionId}`)
     } catch (error) {
       setErrorText(errorMessage(error))
@@ -71,6 +72,15 @@ export function InterviewSetupPage() {
             </button>
           ))}
         </div>
+      </section>
+
+      <section className="card">
+        <h3>난이도</h3>
+        <div className="chip-row">
+          <button type="button" className={`chip ${!basicOnly ? 'chip-on' : ''}`} onClick={() => setBasicOnly(false)}>전체</button>
+          <button type="button" className={`chip ${basicOnly ? 'chip-on' : ''}`} onClick={() => setBasicOnly(true)}>기초만 (★)</button>
+        </div>
+        {basicOnly && <p className="muted small">id·class, INSERT, == 와 equals 처럼 면접 초반에 빠르게 확인하는 기초 질문만 냅니다.</p>}
       </section>
 
       {errorText && <p className="error-text">{errorText}</p>}

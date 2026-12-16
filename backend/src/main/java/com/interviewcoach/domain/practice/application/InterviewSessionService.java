@@ -62,7 +62,7 @@ public class InterviewSessionService {
         LocalDateTime now = LocalDateTime.now(applicationClock);
 
         List<InterviewSession.PlannedQuestion> plannedQuestions =
-                questionPicker.pickQuestions(memberId, selectedCategories, startRequest.questionCount(), now);
+                questionPicker.pickQuestions(memberId, selectedCategories, startRequest.questionCount(), startRequest.isBasicOnly(), now);
         if (plannedQuestions.isEmpty()) {
             throw new BusinessException(ErrorCode.NO_QUESTIONS_AVAILABLE);
         }
