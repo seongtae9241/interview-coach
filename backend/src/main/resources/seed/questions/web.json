@@ -4,6 +4,7 @@
     "category": "WEB",
     "topic": "REST API URI 설계",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "REST API를 설계하실 때 URI는 어떤 원칙으로 만드시나요? 예를 들어 특정 회원의 주문 목록을 조회하고, 주문을 하나 생성하는 API를 설계한다면 어떻게 하시겠어요?",
     "choices": [
       {
@@ -64,6 +65,7 @@
     "category": "WEB",
     "topic": "HTTP 메서드와 멱등성",
     "difficulty": 2,
+    "importance": 3,
     "interviewerQuestion": "HTTP 메서드의 멱등성이 무엇인지 설명해 주시고, GET, POST, PUT, PATCH, DELETE가 각각 멱등한지 말씀해 주시겠어요? 그게 실무에서 왜 중요한지도 궁금합니다.",
     "choices": [
       {
@@ -127,6 +129,7 @@
     "category": "WEB",
     "topic": "HTTP 상태 코드",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "API에서 자주 쓰는 HTTP 상태 코드를 몇 가지 설명해 주시겠어요? 특히 401과 403은 어떻게 구분해서 쓰시는지 궁금합니다.",
     "choices": [
       {
@@ -190,6 +193,7 @@
     "category": "WEB",
     "topic": "API 버저닝",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "이미 앱이나 프론트에서 쓰고 있는 API의 응답 형식을 바꿔야 할 때가 있잖아요. API 버저닝을 어떤 방식으로 하실 수 있고, 각각 장단점이 무엇인지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -251,6 +255,7 @@
     "category": "WEB",
     "topic": "페이지네이션 (오프셋 vs 커서)",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "게시글 목록처럼 데이터가 많은 API에 페이지네이션을 구현할 때, 오프셋 방식과 커서 방식이 어떻게 다른지, 각각 어떤 문제가 있는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -315,6 +320,7 @@
     "category": "WEB",
     "topic": "CSR vs SSR vs SSG",
     "difficulty": 2,
+    "importance": 3,
     "interviewerQuestion": "React로 Vite 프로젝트를 만드셨다고 했는데요, CSR, SSR, SSG의 차이를 설명해 주시고, 지금 프로젝트가 어떤 방식인지와 그 장단점을 말씀해 주시겠어요?",
     "choices": [
       {
@@ -379,6 +385,7 @@
     "category": "WEB",
     "topic": "쿠키 보안 속성",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "쿠키에 Refresh Token이나 세션 ID를 담을 때 HttpOnly, Secure, SameSite 같은 속성을 설정하잖아요. 각각 무엇을 막아 주는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -440,6 +447,7 @@
     "category": "WEB",
     "topic": "웹 스토리지와 쿠키",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "브라우저에 데이터를 저장하는 방법으로 쿠키, localStorage, sessionStorage가 있는데요, 차이점을 설명해 주시고 Access Token을 어디에 저장하실지도 말씀해 주시겠어요?",
     "choices": [
       {
@@ -498,6 +506,7 @@
     "category": "WEB",
     "topic": "HTTP 캐시 헤더",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "HTTP 캐시가 어떻게 동작하는지 Cache-Control이나 ETag 같은 헤더를 중심으로 설명해 주시겠어요? 그리고 Vite로 빌드한 정적 파일은 캐시를 어떻게 설정하시겠어요?",
     "choices": [
       {
@@ -559,6 +568,7 @@
     "category": "WEB",
     "topic": "CDN",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "CDN이 무엇이고 왜 쓰는지 설명해 주시겠어요? 프론트엔드 정적 파일과 API 응답에 CDN을 적용할 때 주의할 점도 같이 말씀해 주세요.",
     "choices": [
       {
@@ -624,6 +634,7 @@
     "category": "WEB",
     "topic": "웹 서버 vs WAS",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "웹 서버와 WAS의 차이를 설명해 주시겠어요? 스프링 부트 애플리케이션은 어디에 해당하는지도 말씀해 주세요.",
     "choices": [
       {
@@ -690,6 +701,7 @@
     "category": "WEB",
     "topic": "Nginx 리버스 프록시",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "스프링 애플리케이션 앞에 Nginx를 두는 구성을 많이 하는데요, Nginx가 맡는 역할들을 설명해 주시고, 프록시 뒤에 있을 때 애플리케이션에서 신경 써야 할 점이 있다면 말씀해 주시겠어요?",
     "choices": [
       {
@@ -758,6 +770,7 @@
     "category": "WEB",
     "topic": "톰캣 스레드 모델과 동시 요청",
     "difficulty": 3,
+    "importance": 2,
     "interviewerQuestion": "스프링 부트 서버에 동시에 요청이 많이 들어오면 내부적으로 어떻게 처리되나요? 톰캣 스레드 풀 관점에서 설명해 주시고, 요청이 몰려 응답이 느려질 때 무엇을 확인하실지도 말씀해 주시겠어요?",
     "choices": [
       {
@@ -825,6 +838,7 @@
     "category": "WEB",
     "topic": "파일 업로드",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "사용자가 이미지나 파일을 업로드하는 기능을 구현해 보셨나요? 스프링에서 어떻게 받으셨는지, 그리고 대용량 파일이나 보안 측면에서 고려하신 점을 말씀해 주시겠어요?",
     "choices": [
       {
@@ -889,6 +903,7 @@
     "category": "WEB",
     "topic": "웹소켓과 SSE, 폴링",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "실시간 기능을 만들 때 웹소켓을 많이 떠올리는데요, 웹소켓은 어떻게 연결되고 언제 쓰는 게 적합한지, 그리고 SSE나 폴링과 비교해서 설명해 주시겠어요? AI 응답을 글자 단위로 스트리밍하는 기능이라면 무엇을 쓰시겠어요?",
     "choices": [
       {
@@ -957,6 +972,7 @@
     "category": "WEB",
     "topic": "인증 vs 인가",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "인증과 인가의 차이를 설명해 주시겠어요? 스프링 시큐리티에서는 각각이 어디서 처리되는지도 말씀해 주시면 좋겠습니다.",
     "choices": [
       {
@@ -1019,7 +1035,8 @@
     "code": "WEB-017",
     "category": "WEB",
     "topic": "OAuth2 Authorization Code 흐름",
-    "difficulty": 3,
+    "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "구글 로그인 같은 소셜 로그인을 구현할 때 OAuth2를 쓰는데요, Authorization Code 흐름이 어떤 단계로 진행되는지, 그리고 왜 토큰을 바로 주지 않고 코드를 한 번 거치는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1086,6 +1103,7 @@
     "category": "WEB",
     "topic": "프론트엔드와 백엔드의 역할 차이",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "프런트엔드 영역과 백엔드 영역을 어떻게 이해하고 계신지, 그리고 둘의 가장 두드러진 차이는 무엇이라고 생각하시는지 본인 말로 설명해 주시겠어요?",
     "choices": [
       {
@@ -1142,6 +1160,7 @@
     "category": "WEB",
     "topic": "로그인 요청의 처리 흐름",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "사용자가 로그인 버튼을 눌렀을 때, 그 요청이 브라우저에서 출발해 웹 서버, WAS, DB를 거쳐 다시 응답으로 돌아오기까지 어떻게 흘러가는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1205,6 +1224,7 @@
     "category": "WEB",
     "topic": "API 에러 응답 설계",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "잘못된 요청이 들어오거나 서버에서 처리하지 못한 에러가 났을 때, 클라이언트에게 어떤 상태 코드와 어떤 형태의 응답을 주도록 설계하시나요?",
     "choices": [
       {
@@ -1265,6 +1285,7 @@
     "category": "WEB",
     "topic": "다중 서버 환경의 세션 관리",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "서버를 한 대에서 두 대로 늘렸더니 로그인한 사용자가 가끔 로그아웃된다는 문의가 들어왔다고 해 볼게요. 원인이 무엇이고, 어떤 방법들로 해결할 수 있는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1324,6 +1345,7 @@
     "category": "WEB",
     "topic": "GraphQL vs REST",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "REST 대신 GraphQL을 쓰는 회사도 있는데요, GraphQL이 REST의 어떤 문제를 해결하려고 나왔는지, 그리고 도입했을 때 생기는 단점은 무엇인지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1383,6 +1405,7 @@
     "category": "WEB",
     "topic": "Idempotency-Key로 중복 요청 방지",
     "difficulty": 3,
+    "importance": 1,
     "interviewerQuestion": "결제나 주문 생성 API에서 클라이언트가 타임아웃 후 같은 요청을 다시 보내면 중복 결제가 될 수 있잖아요. Idempotency-Key 헤더로 이걸 어떻게 막는지, 서버에서는 무엇을 구현해야 하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1443,6 +1466,7 @@
     "category": "WEB",
     "topic": "API 문서화 (Swagger vs Spring REST Docs)",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "프론트엔드나 다른 팀과 협업하려면 API 문서가 필요한데요, API 문서는 어떻게 만들고 관리하셨나요? Swagger와 Spring REST Docs를 비교해서 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1503,6 +1527,7 @@
     "category": "WEB",
     "topic": "SPA 새로고침 시 404",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "React SPA를 Nginx나 S3에 배포했더니, 메인에서 링크로 /mypage에 들어가는 건 되는데 /mypage에서 새로고침하면 404가 난다는 문제가 있었다고 해 볼게요. 왜 그런지, 어떻게 해결하시겠어요?",
     "choices": [
       {
@@ -1559,6 +1584,7 @@
     "category": "WEB",
     "topic": "Core Web Vitals (LCP, INP, CLS)",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "웹 성능을 이야기할 때 Core Web Vitals를 많이 보는데요, LCP, INP, CLS가 각각 무엇을 측정하는지, 그리고 지표가 나쁠 때 어떻게 개선하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1617,6 +1643,7 @@
     "category": "WEB",
     "topic": "웹훅 수신 엔드포인트 설계",
     "difficulty": 3,
+    "importance": 1,
     "interviewerQuestion": "결제 완료나 외부 AI 작업 완료를 웹훅으로 받는 기능을 만든다고 해 볼게요. 웹훅을 받는 엔드포인트를 설계할 때 보안과 안정성 측면에서 무엇을 신경 쓰시겠어요?",
     "choices": [
       {
@@ -1679,6 +1706,7 @@
     "category": "WEB",
     "topic": "502 vs 503 vs 504 트러블슈팅",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "Nginx 뒤에 스프링 서버를 두고 운영하는데, 어떤 날은 502 Bad Gateway가 나고 어떤 날은 504 Gateway Timeout이 난다고 해 볼게요. 두 에러가 각각 무슨 뜻이고, 어디부터 원인을 찾아보시겠어요?",
     "choices": [
       {
@@ -1738,6 +1766,7 @@
     "category": "WEB",
     "topic": "HTTP 압축 (gzip, Brotli)",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "웹 성능 최적화 방법으로 gzip이나 Brotli 같은 HTTP 압축을 많이 이야기하는데요, 브라우저와 서버가 압축 방식을 어떻게 정하는지, 그리고 어떤 리소스는 압축하지 않는 게 좋은지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1792,6 +1821,7 @@
     "category": "WEB",
     "topic": "서비스 워커와 PWA",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "PWA라는 말을 들어 보셨을 텐데요, 웹 앱이 오프라인에서도 동작하거나 앱처럼 설치될 수 있게 해 주는 핵심 기술이 무엇이고 어떻게 동작하는지 설명해 주시겠어요? 도입할 때 주의할 점도 말씀해 주세요.",
     "choices": [
       {
@@ -1849,6 +1879,7 @@
     "category": "WEB",
     "topic": "번들러·트랜스파일러·폴리필",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "React 프로젝트를 빌드할 때 Vite나 Webpack 같은 번들러와 Babel 같은 트랜스파일러가 쓰이는데요, 각각 무슨 역할을 하는지, 그리고 폴리필은 트랜스파일과 무엇이 다른지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1910,6 +1941,7 @@
     "category": "WEB",
     "topic": "오래 걸리는 작업의 API 설계 (202 Accepted)",
     "difficulty": 3,
+    "importance": 1,
     "interviewerQuestion": "사용자가 버튼을 누르면 대용량 엑셀 리포트를 만들거나 AI로 긴 문서를 분석하는 기능이 있는데, 처리에 1~2분이 걸린다고 해 볼게요. 이 API를 동기로 만들면 어떤 문제가 있고, 어떻게 설계하시겠어요?",
     "choices": [
       {
@@ -1970,6 +2002,7 @@
     "category": "WEB",
     "topic": "BFF (Backend for Frontend)",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "웹과 모바일 앱이 같은 백엔드 API를 쓰는데, 화면마다 필요한 데이터가 달라서 앱은 API를 여러 번 호출하고 웹은 안 쓰는 필드까지 받는 문제가 있다고 해 볼게요. BFF 패턴이 무엇이고 이 문제를 어떻게 해결하는지, 단점은 무엇인지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2030,6 +2063,7 @@
     "category": "WEB",
     "topic": "서블릿과 서블릿 컨테이너",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "스프링 MVC도 결국 서블릿 위에서 동작한다고 하는데요, 서블릿과 서블릿 컨테이너가 각각 무엇이고, 서블릿 객체는 요청마다 새로 만들어지는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2089,6 +2123,7 @@
     "category": "WEB",
     "topic": "리다이렉트 상태 코드 301·302·307·308",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "도메인을 옮기거나 HTTP를 HTTPS로 넘길 때 리다이렉트를 쓰는데요, 301, 302, 307, 308이 각각 어떻게 다르고 어떤 상황에 무엇을 쓰시는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2146,6 +2181,7 @@
     "category": "WEB",
     "topic": "네이티브 앱·웹 앱·하이브리드 앱",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "모바일 서비스를 만들 때 네이티브 앱, 웹 앱, 하이브리드 앱 중에서 고르게 되는데요, 각각 어떻게 다르고, 어떤 기준으로 선택하시겠어요?",
     "choices": [
       {
@@ -2204,6 +2240,7 @@
     "category": "WEB",
     "topic": "프록시 뒤 웹소켓 연결 끊김 트러블슈팅",
     "difficulty": 3,
+    "importance": 1,
     "interviewerQuestion": "채팅 기능을 WebSocket으로 만들었는데, 로컬에서는 잘 되다가 운영에서는 ALB와 Nginx 뒤에서 아무 메시지도 없으면 정확히 60초 뒤에 연결이 끊긴다는 제보가 왔다고 해 볼게요. 원인이 무엇이고 어떻게 해결하시겠어요?",
     "choices": [
       {
@@ -2260,6 +2297,7 @@
     "category": "WEB",
     "topic": "JSP 동작 과정 (JSP는 서블릿으로 변환된다)",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "JSP가 무엇이고, 브라우저가 JSP 페이지를 요청하면 서버에서 어떤 과정을 거쳐 실행되는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2306,6 +2344,7 @@
     "category": "WEB",
     "topic": "JSP 스크립틀릿 vs EL·JSTL",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "JSP에서 <% %> 스크립틀릿 대신 EL과 JSTL을 쓰라고들 하는데요, 각각 무엇이고 왜 그렇게 권장하는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2354,6 +2393,7 @@
     "category": "WEB",
     "topic": "JSP 내장 객체와 4가지 영역(scope)",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "JSP에서 request, session, application 같은 내장 객체를 써 보셨을 텐데요, 값을 담는 네 가지 영역이 각각 언제까지 유지되는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2403,6 +2443,7 @@
     "category": "WEB",
     "topic": "모델1 vs 모델2 (JSP MVC)",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "JSP로 개발할 때 모델1 방식과 모델2 방식이 있다고 하는데요, 둘의 차이를 설명해 주시겠어요?",
     "choices": [
       {
@@ -2452,6 +2493,7 @@
     "category": "WEB",
     "topic": "JSP(서버 렌더링) vs REST API + React",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "JSP로 화면을 만드는 방식과, REST API를 만들고 React로 화면을 그리는 방식은 어떻게 다른가요?",
     "choices": [
       {
@@ -2504,6 +2546,7 @@
     "category": "WEB",
     "topic": "HttpServlet과 doGet·doPost, URL 매핑",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "서블릿을 직접 만들어 보셨다면, 어떤 클래스를 상속해서 어떤 메서드를 구현하는지, 그리고 URL과는 어떻게 연결하는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2554,6 +2597,7 @@
     "category": "WEB",
     "topic": "request.getParameter와 한글 인코딩",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "서블릿이나 JSP에서 폼으로 넘어온 값을 꺼낼 때 request.getParameter를 쓰는데요, 반환값의 특징과 한글이 깨질 때 어떻게 처리하는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2603,6 +2647,7 @@
     "category": "WEB",
     "topic": "forward vs redirect",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "서블릿이나 컨트롤러에서 다른 페이지로 이동할 때 forward와 redirect가 있는데요, 둘의 차이를 설명해 주시겠어요?",
     "choices": [
       {
@@ -2654,6 +2699,7 @@
     "category": "WEB",
     "topic": "HttpSession과 JSESSIONID",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "서블릿에서 로그인 정보를 세션에 담아 보셨을 텐데요, 서버는 다음 요청이 같은 사용자라는 걸 어떻게 알아보나요?",
     "choices": [
       {
@@ -2703,6 +2749,7 @@
     "category": "WEB",
     "topic": "톰캣 9(javax) vs 톰캣 10(jakarta)",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "톰캣 9에서 잘 돌던 프로젝트를 톰캣 10에 그대로 올렸더니 서블릿이 동작하지 않는다면, 원인이 무엇일까요?",
     "choices": [
       {
@@ -2750,6 +2797,7 @@
     "category": "WEB",
     "topic": "톰캣 디렉터리 구조와 server.xml 포트",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "톰캣을 직접 설치해서 써 보셨다면, 포트를 바꾸거나 애플리케이션을 배포할 때 어떤 파일과 폴더를 보시나요?",
     "choices": [
       {
@@ -2800,6 +2848,7 @@
     "category": "WEB",
     "topic": "WAR 배포(외장 톰캣) vs 스프링 부트 내장 톰캣",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "예전에는 WAR 파일을 톰캣에 올려서 배포했는데, 스프링 부트는 jar 하나로 실행하잖아요. 두 방식의 차이를 설명해 주시겠어요?",
     "choices": [
       {
@@ -2849,6 +2898,7 @@
     "category": "WEB",
     "topic": "JSTL c:forEach와 varStatus, 빈 목록 처리",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "JSP에서 게시글 목록을 c:forEach로 출력할 때 행 번호를 붙이거나 데이터가 없을 때 '등록된 글이 없습니다'를 보여 주려면 어떻게 하시나요?",
     "choices": [
       {
@@ -2899,6 +2949,7 @@
     "category": "WEB",
     "topic": "JSTL c:choose / c:when / c:otherwise",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "주문 상태 코드에 따라 화면에 '결제완료', '배송중', '취소'처럼 다르게 보여 줘야 한다면 JSP에서 어떻게 작성하시겠어요? c:if와 비교해서 말씀해 주세요.",
     "choices": [
       {
@@ -2945,6 +2996,7 @@
     "category": "WEB",
     "topic": "c:url·c:param으로 페이징 링크에 검색 조건 유지",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "검색 결과가 여러 페이지일 때 2페이지를 누르면 검색 조건이 풀려 버리는 버그가 있었다고 해 볼게요. 원인이 뭐고, JSP에서 페이지 링크를 어떻게 만드시겠어요?",
     "choices": [
       {
@@ -2995,6 +3047,7 @@
     "category": "WEB",
     "topic": "fmt:formatNumber·formatDate와 LocalDateTime",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "상품 가격에 천 단위 쉼표를 넣고 등록일을 'yyyy-MM-dd'로 보여 주려고 fmt 태그를 썼는데, 날짜 쪽에서 에러가 났어요. 엔티티 필드가 LocalDateTime이라면 왜 그럴까요?",
     "choices": [
       {
@@ -3045,6 +3098,7 @@
     "category": "WEB",
     "topic": "검색 폼 selected/checked 상태 유지",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "검색 조건으로 셀렉트박스와 체크박스를 고르고 검색했더니, 결과 화면에서 선택값이 다 초기화돼 있다는 요청이 왔어요. JSP에서 선택 상태를 어떻게 유지하시겠어요?",
     "choices": [
       {
@@ -3092,6 +3146,7 @@
     "category": "WEB",
     "topic": "include 지시어와 jsp:include, 레이아웃 구성",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "모든 화면에 들어가는 헤더와 메뉴를 JSP에서 공통으로 빼려면 어떻게 하시나요? <%@ include %>와 <jsp:include>의 차이도 같이 말씀해 주세요.",
     "choices": [
       {
@@ -3141,6 +3196,7 @@
     "category": "WEB",
     "topic": "contextPath와 경로 하드코딩",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "JSP에서 CSS나 링크 경로를 \"/css/common.css\"처럼 적었더니 로컬에선 되는데 서버에 올리니 404가 났어요. 왜 그럴 수 있고 어떻게 작성하시겠어요?",
     "choices": [
       {
@@ -3188,6 +3244,7 @@
     "category": "WEB",
     "topic": "JSP 한글 깨짐과 pageEncoding/contentType",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "JSP 화면에 하드코딩한 한글 문구가 브라우저에서 깨져 보인다면 어디부터 확인하시겠어요?",
     "choices": [
       {
@@ -3236,6 +3293,7 @@
     "category": "WEB",
     "topic": "JSP 주석과 HTML 주석의 노출 차이",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "JSP 파일에 주석을 달 때 <!-- -->와 <%-- --%>를 쓸 수 있는데요, 둘은 어떻게 다른가요?",
     "choices": [
       {
@@ -3283,6 +3341,7 @@
     "category": "WEB",
     "topic": "서버 값을 JS로 넘기기: data 속성",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "JSP에서 상품 번호나 로그인 사용자 ID 같은 서버 값을 jQuery 코드에서 써야 할 때 어떻게 넘기시나요? script 안에 ${}를 바로 쓰는 방식과 비교해 주세요.",
     "choices": [
       {
@@ -3334,6 +3393,7 @@
     "category": "WEB",
     "topic": "JSP 안 템플릿 리터럴과 EL 충돌",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "JSP 파일 안의 script에 `${name}님 환영합니다`처럼 템플릿 리터럴을 썼더니 이름이 빈칸으로 나와요. 왜 그럴까요?",
     "choices": [
       {
@@ -3385,6 +3445,7 @@
     "category": "WEB",
     "topic": "PRG 패턴과 RedirectAttributes 플래시 메시지",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "글 등록 후 목록으로 redirect하면서 '등록되었습니다' 알림을 한 번만 띄우고 싶은데요, 스프링 MVC에서 어떻게 하시겠어요?",
     "choices": [
       {
@@ -3436,6 +3497,7 @@
     "category": "WEB",
     "topic": "개발자 도구로 화면 문제 디버깅",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "저장 버튼을 눌렀는데 아무 반응이 없다는 화면 버그를 받았다고 해 볼게요. 브라우저 개발자 도구에서 어떤 순서로 확인하시겠어요?",
     "choices": [
       {

@@ -4,6 +4,7 @@
     "category": "TYPESCRIPT",
     "topic": "타입 소거와 컴파일 과정",
     "difficulty": 2,
+    "importance": 3,
     "interviewerQuestion": "TypeScript 타입은 런타임에 사라진다고 하잖아요. 그게 구체적으로 무슨 뜻이고, 그 때문에 실무에서 어떤 점을 조심해야 하는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -53,6 +54,7 @@
     "category": "TYPESCRIPT",
     "topic": "never와 void",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "TypeScript의 never 타입은 언제 등장하는지, 그리고 void와는 어떻게 다른지 설명해 주시겠어요?",
     "choices": [
       {
@@ -102,6 +104,7 @@
     "category": "TYPESCRIPT",
     "topic": "판별 유니온과 불가능한 상태 제거",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "데이터 요청 상태를 isLoading, isError, data 세 개의 필드로 관리하는 코드가 있다고 해 볼게요. 이 방식의 문제가 무엇이고, TypeScript로 어떻게 더 안전하게 바꾸시겠어요?",
     "choices": [
       {
@@ -151,6 +154,7 @@
     "category": "TYPESCRIPT",
     "topic": "사용자 정의 타입 가드와 asserts",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "typeof나 instanceof로 좁히기 어려운 경우에 value is User처럼 사용자 정의 타입 가드를 쓰잖아요. 어떻게 작성하시는지, 그리고 쓸 때 주의할 점이 무엇인지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -200,6 +204,7 @@
     "category": "TYPESCRIPT",
     "topic": "유니온 타입과 교차 타입",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "TypeScript에서 A | B 유니온 타입과 A & B 교차 타입이 각각 어떤 의미인지, 그리고 유니온 타입 값에서 왜 일부 프로퍼티에 바로 접근할 수 없는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -249,6 +254,7 @@
     "category": "TYPESCRIPT",
     "topic": "제네릭 제약과 keyof",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "객체와 키를 받아서 해당 값을 돌려주는 getValue(obj, key) 함수를 타입 안전하게 만든다면 제네릭을 어떻게 선언하시겠어요?",
     "choices": [
       {
@@ -298,6 +304,7 @@
     "category": "TYPESCRIPT",
     "topic": "매핑된 타입으로 유틸리티 타입 구현",
     "difficulty": 3,
+    "importance": 1,
     "interviewerQuestion": "Partial이나 Pick 같은 유틸리티 타입을 써 보셨다면, 이것들이 내부적으로 어떻게 구현되어 있는지 매핑된 타입을 이용해서 직접 설명해 주시겠어요?",
     "choices": [
       {
@@ -347,6 +354,7 @@
     "category": "TYPESCRIPT",
     "topic": "조건부 타입과 infer",
     "difficulty": 3,
+    "importance": 1,
     "interviewerQuestion": "ReturnType 같은 유틸리티 타입은 조건부 타입과 infer로 만들어져 있다고 하는데요, 조건부 타입과 infer가 어떻게 동작하는지 예를 들어 설명해 주시겠어요?",
     "choices": [
       {
@@ -396,6 +404,7 @@
     "category": "TYPESCRIPT",
     "topic": "keyof·typeof·인덱스 접근 타입",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "이미 있는 객체나 배열 값에서 타입을 뽑아 쓰는 경우가 있잖아요. keyof, typeof, 인덱스 접근 타입을 조합해서 값으로부터 타입을 만드는 방법을 설명해 주시겠어요?",
     "choices": [
       {
@@ -445,6 +454,7 @@
     "category": "TYPESCRIPT",
     "topic": "리터럴 타입과 타입 넓히기",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "const status = 'idle'과 let status = 'idle'은 추론되는 타입이 다르잖아요. 왜 그런지, 그리고 객체 안의 값이 string으로 넓어져서 에러가 났던 경험이 있다면 어떻게 해결하셨는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -494,6 +504,7 @@
     "category": "TYPESCRIPT",
     "topic": "구조적 타이핑과 초과 프로퍼티 검사",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "TypeScript는 구조적 타이핑을 한다고 하는데요, 이게 무슨 뜻인지, 그리고 그런데도 객체 리터럴에 필드를 하나 더 넣으면 에러가 나는 이유가 무엇인지 설명해 주시겠어요?",
     "choices": [
       {
@@ -543,6 +554,7 @@
     "category": "TYPESCRIPT",
     "topic": "브랜드 타입",
     "difficulty": 3,
+    "importance": 1,
     "interviewerQuestion": "userId와 orderId가 둘 다 string이라서 함수 인자 순서를 바꿔 넣어도 컴파일 에러가 안 나는 문제가 있었다고 해 볼게요. TypeScript에서 이걸 어떻게 막을 수 있을까요?",
     "choices": [
       {
@@ -592,6 +604,7 @@
     "category": "TYPESCRIPT",
     "topic": "strict 모드 옵션",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "tsconfig에서 strict를 켜면 여러 옵션이 함께 켜지는데요, 그중 strictNullChecks와 noImplicitAny가 각각 무엇을 막아 주는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -641,6 +654,7 @@
     "category": "TYPESCRIPT",
     "topic": "non-null 단언과 null 처리",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "코드 리뷰에서 document.getElementById('root')!나 user!.name처럼 느낌표를 붙인 코드를 자주 보는데요, 이 non-null 단언이 무엇이고 남용하면 어떤 문제가 있는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -690,6 +704,7 @@
     "category": "TYPESCRIPT",
     "topic": "선언 파일(.d.ts)과 @types",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "JavaScript로만 작성된 라이브러리를 TypeScript 프로젝트에서 import했더니 타입을 찾을 수 없다는 에러가 났다고 해 볼게요. .d.ts 파일과 @types 패키지가 무엇인지, 어떻게 해결하시겠어요?",
     "choices": [
       {
@@ -739,6 +754,7 @@
     "category": "TYPESCRIPT",
     "topic": "함수 오버로드",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "TypeScript에서 함수 오버로드를 써 보셨나요? 어떻게 선언하는지, 그리고 유니온 타입 매개변수로 충분한 경우와 오버로드가 꼭 필요한 경우를 어떻게 구분하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -788,6 +804,7 @@
     "category": "TYPESCRIPT",
     "topic": "readonly와 불변성",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "TypeScript의 readonly로 객체나 배열을 불변으로 다루려고 할 때, readonly 프로퍼티와 readonly 배열은 어떻게 쓰고, 어떤 한계가 있는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -837,6 +854,7 @@
     "category": "TYPESCRIPT",
     "topic": "tsconfig 주요 옵션",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "새 프로젝트에서 tsconfig.json을 직접 설정해야 한다면 어떤 옵션들을 먼저 확인하시나요? target, lib, module, paths 같은 옵션이 각각 무엇을 정하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -886,6 +904,7 @@
     "category": "TYPESCRIPT",
     "topic": "API 응답 타입과 런타임 검증 (zod)",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "백엔드 API 응답에 TypeScript 타입을 붙여 쓰다가, 서버가 필드를 null로 내려줘서 화면이 깨진 적이 있다고 해 볼게요. 타입이 있었는데 왜 못 잡았고, 앞으로 어떻게 막으시겠어요?",
     "choices": [
       {
@@ -935,6 +954,7 @@
     "category": "TYPESCRIPT",
     "topic": "React 컴포넌트 Props 타이핑",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "React에서 공통 Button 컴포넌트를 TypeScript로 만든다고 할 때, 기본 button의 onClick이나 disabled 같은 속성도 다 받으면서 variant 같은 커스텀 Props를 추가하려면 타입을 어떻게 정의하시겠어요?",
     "choices": [
       {
@@ -984,6 +1004,7 @@
     "category": "TYPESCRIPT",
     "topic": "React 이벤트 타입",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "React에서 input의 onChange 핸들러를 별도 함수로 빼서 작성할 때 이벤트 매개변수 타입을 어떻게 지정하시나요? e.target과 e.currentTarget의 차이도 같이 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1033,6 +1054,7 @@
     "category": "TYPESCRIPT",
     "topic": "제네릭 컴포넌트",
     "difficulty": 3,
+    "importance": 1,
     "interviewerQuestion": "옵션 목록을 받아서 하나를 선택하는 Select 컴포넌트를 만든다고 할 때, 옵션이 문자열일 수도 있고 객체일 수도 있잖아요. onChange에서 선택된 값의 타입이 정확히 나오도록 하려면 어떻게 설계하시겠어요?",
     "choices": [
       {
@@ -1082,6 +1104,7 @@
     "category": "TYPESCRIPT",
     "topic": "useState와 useRef 타이핑",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "React 훅을 TypeScript로 쓸 때 useState([])로 초기화했더니 나중에 값을 넣을 때 에러가 나는 경우가 있는데요, 왜 그런지와 함께 useState, useRef 타입을 어떻게 지정하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1131,6 +1154,7 @@
     "category": "TYPESCRIPT",
     "topic": "접근 제어자와 #private, 추상 클래스",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "TypeScript 클래스에서 private 키워드와 JavaScript의 #private 필드는 둘 다 비공개 멤버를 만드는데요, 어떻게 다른지 설명해 주시고, 추상 클래스와 interface는 어떤 기준으로 고르시는지도 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1180,6 +1204,7 @@
     "category": "TYPESCRIPT",
     "topic": "템플릿 리터럴 타입",
     "difficulty": 3,
+    "importance": 1,
     "interviewerQuestion": "TypeScript 4.1부터 템플릿 리터럴 타입이 생겼는데요, 어떤 기능이고 실무에서 어떤 곳에 쓸 수 있는지 예를 들어 설명해 주시겠어요?",
     "choices": [
       {
@@ -1229,6 +1254,7 @@
     "category": "TYPESCRIPT",
     "topic": "JS 프로젝트의 TypeScript 점진 전환",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "이미 꽤 큰 JavaScript 프로젝트를 TypeScript로 옮기자는 결정이 났다고 해 볼게요. 한 번에 전부 바꾸기 어렵다면 어떤 순서와 전략으로 전환하시겠어요?",
     "choices": [
       {
@@ -1278,6 +1304,7 @@
     "category": "TYPESCRIPT",
     "topic": "선택적 프로퍼티(?)",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "TypeScript에서 interface User { nickname?: string }처럼 프로퍼티 이름 뒤에 물음표를 붙이는데요, 이게 무슨 뜻이고 그 값을 쓸 때는 무엇을 조심해야 하나요?",
     "choices": [
       {
@@ -1326,6 +1353,7 @@
     "category": "TYPESCRIPT",
     "topic": "React 컴포넌트 Props 타입 지정 기본",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "React 컴포넌트를 TypeScript로 만들 때 Props 타입은 어떻게 지정하시나요? 꼭 안 받아도 되는 props나 children은 어떻게 처리하시는지도 말씀해 주세요.",
     "choices": [
       {
@@ -1376,6 +1404,7 @@
     "category": "TYPESCRIPT",
     "topic": "API 응답 타입 정의",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "Spring 백엔드에서 받아오는 API 응답을 프론트에서 TypeScript로 어떻게 타입 지정하셨나요?",
     "choices": [
       {
@@ -1425,6 +1454,7 @@
     "category": "TYPESCRIPT",
     "topic": "타입 추론과 타입 표기",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "TypeScript를 쓰면 모든 변수에 타입을 다 적어야 하나요? 타입 추론이 무엇인지와 직접 타입을 적어야 하는 경우를 말씀해 주세요.",
     "choices": [
       {
@@ -1472,6 +1502,7 @@
     "category": "TYPESCRIPT",
     "topic": "배열 타입과 튜플",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "TypeScript에서 string[] 같은 배열 타입과 [string, number] 같은 튜플 타입은 어떻게 다른가요? 튜플은 어디서 보셨는지도 말씀해 주세요.",
     "choices": [
       {
@@ -1521,6 +1552,7 @@
     "category": "TYPESCRIPT",
     "topic": "Record와 인덱스 시그니처",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "코드값별 라벨처럼 키와 값이 짝지어진 객체를 TypeScript로 타입 지정할 때 Record나 인덱스 시그니처를 쓰잖아요. 어떻게 쓰시는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1570,6 +1602,7 @@
     "category": "TYPESCRIPT",
     "topic": "함수 타입 지정 (매개변수·반환·선택 매개변수)",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "TypeScript에서 함수를 선언할 때 매개변수와 반환값 타입은 어떻게 적나요? 넘겨도 되고 안 넘겨도 되는 매개변수는 어떻게 처리하시나요?",
     "choices": [
       {

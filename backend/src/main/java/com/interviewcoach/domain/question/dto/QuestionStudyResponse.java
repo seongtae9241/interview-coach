@@ -15,6 +15,7 @@ public record QuestionStudyResponse(
         String categoryDisplayName,
         String topic,
         int difficulty,
+        int importance,
         String interviewerQuestion,
         String modelAnswer,
         List<String> keyConcepts,
@@ -29,7 +30,7 @@ public record QuestionStudyResponse(
                 .toList();
         return new QuestionStudyResponse(question.getId(), question.getCode(), question.getCategory().name(),
                 question.getCategory().getDisplayName(), question.getTopic(), question.getDifficulty(),
-                question.getInterviewerQuestion(), question.getModelAnswer(), representativeKeywords,
+                question.getImportance(), question.getInterviewerQuestion(), question.getModelAnswer(), representativeKeywords,
                 question.getFollowUpQuestions(), question.getSource());
     }
 }

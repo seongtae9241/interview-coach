@@ -16,6 +16,8 @@ export interface InterviewQuestion {
   categoryDisplayName: string
   topic: string
   difficulty: number
+  /** 면접 출제 빈도: 3 단골 · 2 자주 · 1 가끔 */
+  importance: number
   interviewerQuestion: string
   choices: ChoiceOption[]
 }
@@ -167,6 +169,7 @@ export interface QuestionStudy {
   categoryDisplayName: string
   topic: string
   difficulty: number
+  importance: number
   interviewerQuestion: string
   modelAnswer: string
   keyConcepts: string[]
@@ -217,6 +220,21 @@ export interface CompanyResearch {
   modelName: string | null
   createdAt: string
   completedAt: string | null
+  /** 조사 중일 때만: 서버가 실제로 본 진행 상황 */
+  progress: CompanyResearchProgress | null
+}
+
+/** 회사 분석 진행 상황 (검색·페이지 읽기·정리 같은 실제 사건을 기록한 것) */
+export interface CompanyResearchProgress {
+  step: number
+  totalSteps: number
+  stepLabel: string
+  currentAction: string
+  searchCount: number
+  maxSearches: number
+  pageReadCount: number
+  summaryChars: number
+  activities: { at: string; text: string }[]
 }
 
 export interface CompanyResearchListItem {

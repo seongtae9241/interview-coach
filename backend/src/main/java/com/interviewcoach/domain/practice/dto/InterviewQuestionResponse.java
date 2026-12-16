@@ -15,6 +15,7 @@ public record InterviewQuestionResponse(
         String categoryDisplayName,
         String topic,
         int difficulty,
+        int importance,
         String interviewerQuestion,
         List<ChoiceOption> choices
 ) {

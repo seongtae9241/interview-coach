@@ -110,6 +110,12 @@ public class QuestionSeeder implements ApplicationRunner {
             throw new IllegalStateException("%s 의 %s: 보기는 4개, 정답은 1개여야 합니다".formatted(seedFileName, seedQuestion.code()));
         }
         QuestionCategory.valueOf(seedQuestion.category()); // 없는 분야면 여기서 예외
+        if (seedQuestion.difficulty() < 1 || seedQuestion.difficulty() > 3) {
+            throw new IllegalStateException("%s 의 %s: 난이도는 1~3이어야 합니다".formatted(seedFileName, seedQuestion.code()));
+        }
+        if (seedQuestion.importance() != null && (seedQuestion.importance() < 1 || seedQuestion.importance() > 3)) {
+            throw new IllegalStateException("%s 의 %s: 중요도는 1~3이어야 합니다".formatted(seedFileName, seedQuestion.code()));
+        }
     }
 
     private void applySeed(Question question, SeedQuestion seedQuestion, String seedContentHash) {
@@ -123,6 +129,7 @@ public class QuestionSeeder implements ApplicationRunner {
                 QuestionCategory.valueOf(seedQuestion.category()),
                 seedQuestion.topic(),
                 seedQuestion.difficulty(),
+                seedQuestion.importance() == null ? 2 : seedQuestion.importance(),
                 seedQuestion.interviewerQuestion(),
                 seedQuestion.choiceExplanation(),
                 seedQuestion.modelAnswer(),

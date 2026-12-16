@@ -2,10 +2,12 @@ import { useCallback, useEffect, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
-import type { CompanyResearch, CompanyResearchListItem, InterviewSession } from '../api/types'
+import type { CompanyResearch, CompanyResearchListItem, CompanyResearchProgress, InterviewSession } from '../api/types'
 
 /** 조사 중일 때 결과를 다시 물어보는 간격 */
-const POLL_INTERVAL_MS = 4000
+const POLL_INTERVAL_MS = 2500
+/** 진행 단계 이름 (서버 CompanyResearchProgressTracker 의 1~3단계와 같은 순서) */
+const RESEARCH_STEPS = ['조사 준비', '웹 조사', '면접 자료 정리']
 const INTERVIEW_QUESTION_COUNTS = [10, 20, 30, 50]
 
 /**
@@ -128,7 +130,7 @@ function CompanyResearchResultView({ researchId }: { researchId: string }) {
       <h1>{research.result?.companyName ?? research.companyName} 면접 준비</h1>
       {research.positionName && <p className="muted">지원 직무: {research.positionName}</p>}
 
-      {research.status === 'PENDING' && <PendingNotice createdAt={research.createdAt} />}
+      {research.status === 'PENDING' && <PendingNotice createdAt={research.createdAt} progress={research.progress} />}
       {research.status === 'FAILED' && (
         <section className="card">
           <p className="error-text">{research.failureReason ?? '분석하지 못했습니다.'}</p>
@@ -140,17 +142,66 @@ function CompanyResearchResultView({ researchId }: { researchId: string }) {
   )
 }
 
-function PendingNotice({ createdAt }: { createdAt: string }) {
+/**
+ * 조사 중 로딩 화면: 지금 몇 단계인지, 바로 지금 무엇을 하는지, 지금까지 한 일을 보여 준다.
+ * 내용은 서버가 AI 응답을 스트리밍으로 받으며 실제로 본 사건(검색어·읽은 페이지·정리한 분량)이라, 멈춘 것처럼 보여도
+ * 기록이 늘어나는지로 일하고 있는지 알 수 있다. 진행 정보가 없으면(서버 재시작 직후 등) 경과 시간만 보여 준다.
+ */
+function PendingNotice({ createdAt, progress }: { createdAt: string; progress: CompanyResearchProgress | null }) {
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     const clockTimer = window.setInterval(() => setNow(Date.now()), 1000)
     return () => window.clearInterval(clockTimer)
   }, [])
   const elapsedSeconds = Math.max(0, Math.round((now - new Date(createdAt).getTime()) / 1000))
+  const elapsedText = elapsedSeconds >= 60 ? `${Math.floor(elapsedSeconds / 60)}분 ${elapsedSeconds % 60}초` : `${elapsedSeconds}초`
+  const currentStep = progress?.step ?? 1
+  const recentActivities = (progress?.activities ?? []).slice(-6).reverse() // 최신이 위로
+
   return (
-    <section className="card">
-      <p className="lead">웹에서 회사 정보와 채용 공고를 찾고 있습니다… ({elapsedSeconds}초)</p>
-      <p className="muted small">보통 1~3분 걸립니다. 이 화면을 벗어나도 조사는 계속되고, 회사 분석 화면의 "지난 분석"에서 다시 볼 수 있습니다.</p>
+    <section className="card research-progress" aria-busy="true">
+      <ol className="progress-steps">
+        {RESEARCH_STEPS.map((stepName, index) => {
+          const stepNumber = index + 1
+          const stepState = stepNumber < currentStep ? 'done' : stepNumber === currentStep ? 'current' : 'upcoming'
+          return (
+            <li key={stepName} className={`progress-step step-${stepState}`}>
+              <span className="step-dot" aria-hidden="true">{stepState === 'done' ? '✓' : stepNumber}</span>
+              <span className="step-name">{stepName}</span>
+            </li>
+          )
+        })}
+      </ol>
+
+      <div className="progress-now">
+        <span className="spinner" aria-hidden="true" />
+        <div>
+          <p className="lead">{progress?.stepLabel ?? '웹에서 회사 정보와 채용 공고를 찾고 있습니다'}<span className="muted"> · {elapsedText}</span></p>
+          <p className="current-action" aria-live="polite">{progress?.currentAction ?? 'AI 가 일하고 있어요'}</p>
+        </div>
+      </div>
+
+      {progress && (
+        <div className="progress-stats">
+          <span className="badge badge-muted">웹 검색 {progress.searchCount} / {progress.maxSearches}회</span>
+          <span className="badge badge-muted">읽은 페이지 {progress.pageReadCount}개</span>
+          {progress.step >= 3 && <span className="badge badge-muted">정리한 분량 {progress.summaryChars.toLocaleString('ko-KR')}자</span>}
+        </div>
+      )}
+
+      {recentActivities.length > 0 && (
+        <ul className="activity-log">
+          {recentActivities.map((activity, index) => (
+            <li key={`${activity.at}-${index}`} className={index === 0 ? 'activity-latest' : ''}>
+              <time className="muted small">{new Date(activity.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</time>
+              <span>{activity.text}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <p className="muted small">보통 1~3분 걸립니다. 웹 검색은 최대 {progress?.maxSearches ?? 12}회까지 하고, 그 뒤 면접 준비 자료로 정리합니다.
+        이 화면을 벗어나도 조사는 계속되고, 회사 분석 화면의 "지난 분석"에서 다시 볼 수 있습니다.</p>
     </section>
   )
 }

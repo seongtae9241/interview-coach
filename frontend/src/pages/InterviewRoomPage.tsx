@@ -4,6 +4,7 @@ import { api, errorMessage } from '../api/client'
 import type { AnswerResult, InterviewSession } from '../api/types'
 import { AiFeedbackPanel } from '../components/AiFeedbackPanel'
 import { ScoreBadge } from '../components/ScoreBadge'
+import { DifficultyBadge, ImportanceBadge } from '../components/QuestionMeta'
 
 /**
  * 면접실: 면접관이 질문 → 지원자가 답변 → 결과(해설·모범답안·꼬리질문) → 다음 질문.
@@ -88,6 +89,8 @@ export function InterviewRoomPage() {
       <div className="room-header">
         <span className="muted">질문 {session.currentSequence} / {session.totalQuestionCount}</span>
         <span className="badge badge-muted">{currentQuestion.categoryDisplayName} · {currentQuestion.topic}</span>
+        <DifficultyBadge difficulty={currentQuestion.difficulty} />
+        <ImportanceBadge importance={currentQuestion.importance} />
         <span className={`badge ${isMultipleChoice ? 'badge-normal' : 'badge-good'}`}>{isMultipleChoice ? '객관식' : '주관식'}</span>
         <button className="link-button" onClick={finishNow}>면접 끝내기</button>
       </div>

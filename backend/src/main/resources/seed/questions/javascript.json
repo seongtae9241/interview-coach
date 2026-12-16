@@ -4,6 +4,7 @@
     "category": "JAVASCRIPT",
     "topic": "var/let/const와 호이스팅·TDZ",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "자바스크립트에서 변수를 선언할 때 var, let, const를 쓸 수 있는데요, 세 가지가 어떻게 다른지 호이스팅이랑 TDZ까지 묶어서 설명해 주시겠어요?",
     "choices": [
       {
@@ -59,6 +60,7 @@
     "category": "JAVASCRIPT",
     "topic": "스코프와 클로저",
     "difficulty": 2,
+    "importance": 3,
     "interviewerQuestion": "클로저라는 개념, 면접에서 정말 자주 나오는데요. 클로저가 뭔지, 그리고 실제로 어디에 써보셨는지 같이 말씀해 주시겠어요?",
     "choices": [
       {
@@ -114,6 +116,7 @@
     "category": "JAVASCRIPT",
     "topic": "this 바인딩과 화살표 함수",
     "difficulty": 2,
+    "importance": 3,
     "interviewerQuestion": "자바스크립트의 this는 다른 언어랑 좀 다르게 동작하잖아요. this가 어떻게 결정되는지, 그리고 화살표 함수에서는 뭐가 다른지 설명해 주시겠어요?",
     "choices": [
       {
@@ -173,6 +176,7 @@
     "category": "JAVASCRIPT",
     "topic": "프로토타입",
     "difficulty": 2,
+    "importance": 3,
     "interviewerQuestion": "자바스크립트는 프로토타입 기반 언어라고 하는데요, 프로토타입 체인이 어떻게 동작하는지, 그리고 class 문법이랑은 어떤 관계인지 설명해 주시겠어요?",
     "choices": [
       {
@@ -230,6 +234,7 @@
     "category": "JAVASCRIPT",
     "topic": "이벤트 루프",
     "difficulty": 2,
+    "importance": 3,
     "interviewerQuestion": "자바스크립트는 싱글 스레드인데도 비동기 처리가 가능하잖아요. 이벤트 루프가 어떻게 동작하는지, 콜스택이랑 태스크 큐, 마이크로태스크 큐를 중심으로 설명해 주시겠어요?",
     "choices": [
       {
@@ -290,6 +295,7 @@
     "category": "JAVASCRIPT",
     "topic": "Promise와 async/await",
     "difficulty": 2,
+    "importance": 3,
     "interviewerQuestion": "비동기 처리할 때 Promise랑 async/await를 많이 쓰실 텐데요, 둘의 관계와 에러 처리 방법, 그리고 여러 요청을 동시에 보내야 할 때 어떻게 하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -347,6 +353,7 @@
     "category": "JAVASCRIPT",
     "topic": "== vs ===",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "간단한 거 하나 여쭤볼게요. 자바스크립트에서 ==랑 ===는 어떻게 다르고, 실무에서는 어떤 걸 쓰시나요?",
     "choices": [
       {
@@ -399,6 +406,7 @@
     "category": "JAVASCRIPT",
     "topic": "깊은 복사와 얕은 복사",
     "difficulty": 2,
+    "importance": 3,
     "interviewerQuestion": "객체를 복사할 때 얕은 복사랑 깊은 복사가 있잖아요. 둘의 차이랑, 자바스크립트에서 각각 어떻게 하시는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -453,6 +461,7 @@
     "category": "JAVASCRIPT",
     "topic": "이벤트 버블링과 위임",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "DOM 이벤트가 전파되는 방식에 대해 여쭤볼게요. 이벤트 버블링이랑 캡처링이 뭔지, 그리고 이벤트 위임은 언제 쓰는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -508,6 +517,7 @@
     "category": "JAVASCRIPT",
     "topic": "브라우저 렌더링 과정",
     "difficulty": 2,
+    "importance": 3,
     "interviewerQuestion": "브라우저가 HTML을 받아서 화면에 그리기까지 어떤 과정을 거치는지, 그리고 Reflow와 Repaint가 무엇인지 설명해 주시겠어요?",
     "choices": [
       {
@@ -568,6 +578,7 @@
     "category": "JAVASCRIPT",
     "topic": "debounce와 throttle",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "검색창 자동완성이나 스크롤 이벤트처럼 이벤트가 엄청 자주 발생하는 경우가 있잖아요. debounce랑 throttle이 각각 뭐고, 어떤 상황에 어떤 걸 쓰시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -625,6 +636,7 @@
     "category": "JAVASCRIPT",
     "topic": "TypeScript를 쓰는 이유",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "프로젝트에서 TypeScript를 쓰셨던데요, 굳이 JavaScript 대신 TypeScript를 쓰는 이유가 뭐라고 생각하시나요?",
     "choices": [
       {
@@ -684,6 +696,7 @@
     "category": "JAVASCRIPT",
     "topic": "interface vs type",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "TypeScript에서 타입을 정의할 때 interface랑 type alias를 둘 다 쓸 수 있는데요, 둘이 어떻게 다르고 어떤 기준으로 고르시나요?",
     "choices": [
       {
@@ -742,6 +755,7 @@
     "category": "JAVASCRIPT",
     "topic": "any vs unknown",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "TypeScript에서 타입을 모를 때 any나 unknown을 쓰게 되는데요, 둘은 어떻게 다르고 어떤 걸 쓰는 게 더 안전한지 설명해 주시겠어요?",
     "choices": [
       {
@@ -798,6 +812,7 @@
     "category": "JAVASCRIPT",
     "topic": "제네릭",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "TypeScript 제네릭은 어떤 문제를 해결하기 위한 기능인지, 그리고 실제로 어떤 곳에 써보셨는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -855,6 +870,7 @@
     "category": "JAVASCRIPT",
     "topic": "ES 모듈(ESM)",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "요즘 프론트엔드에서는 import/export를 쓰는 ES 모듈이 기본인데요, CommonJS랑 비교해서 ESM의 특징을 설명해 주시겠어요?",
     "choices": [
       {
@@ -913,6 +929,7 @@
     "category": "JAVASCRIPT",
     "topic": "메모리 누수",
     "difficulty": 3,
+    "importance": 1,
     "interviewerQuestion": "프론트엔드에서도 메모리 누수가 생길 수 있는데요, 어떤 상황에서 주로 발생하고 어떻게 찾고 해결하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -973,6 +990,7 @@
     "category": "JAVASCRIPT",
     "topic": "실행 컨텍스트",
     "difficulty": 3,
+    "importance": 2,
     "interviewerQuestion": "조금 깊게 들어가 볼게요. 자바스크립트의 실행 컨텍스트가 무엇이고, 앞에서 말씀하신 호이스팅이나 클로저랑 어떻게 연결되는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1030,6 +1048,7 @@
     "category": "JAVASCRIPT",
     "topic": "옵셔널 체이닝과 nullish 병합",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "API 응답을 다루다 보면 값이 없을 때를 처리해야 하는데요, ?.와 ??를 어떻게 쓰시는지, 그리고 ||랑 ??는 뭐가 다른지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1081,6 +1100,7 @@
     "category": "JAVASCRIPT",
     "topic": "call·apply·bind",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "앞에서 this 얘기를 했는데요, this를 직접 지정하는 call, apply, bind가 각각 어떻게 다른지, 그리고 실무에서 bind를 쓰셨던 상황이 있으면 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1136,6 +1156,7 @@
     "category": "JAVASCRIPT",
     "topic": "원시 타입과 참조 타입",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "자바스크립트의 데이터 타입은 크게 원시 타입이랑 객체 타입으로 나뉘잖아요. 둘이 어떻게 다른지, 그리고 typeof null이 왜 \"object\"로 나오는지도 아시면 같이 설명해 주시겠어요?",
     "choices": [
       {
@@ -1192,6 +1213,7 @@
     "category": "JAVASCRIPT",
     "topic": "일급 객체와 고차 함수",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "자바스크립트에서 함수는 일급 객체라고 하잖아요. 일급 객체가 무슨 뜻인지, 그리고 그 덕분에 가능한 고차 함수를 실제로 어떻게 쓰고 계신지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1249,6 +1271,7 @@
     "category": "JAVASCRIPT",
     "topic": "Map·Set과 WeakMap",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "자바스크립트에서 키-값을 저장할 때 일반 객체 말고 Map도 있잖아요. Map이 객체와 어떻게 다른지, 그리고 WeakMap은 언제 쓰는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1305,6 +1328,7 @@
     "category": "JAVASCRIPT",
     "topic": "엄격 모드 (strict mode)",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "'use strict'라는 걸 보신 적 있으실 텐데요, 엄격 모드를 켜면 무엇이 달라지는지, 그리고 요즘 코드에서는 왜 직접 안 써도 되는 경우가 많은지 설명해 주시겠어요?",
     "choices": [
       {
@@ -1363,6 +1387,7 @@
     "category": "JAVASCRIPT",
     "topic": "new 연산자와 생성자 함수",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "class 문법 이전에는 생성자 함수에 new를 붙여서 객체를 만들었잖아요. new를 붙여 호출하면 내부적으로 어떤 일이 일어나는지 순서대로 설명해 주시겠어요?",
     "choices": [
       {
@@ -1418,6 +1443,7 @@
     "category": "JAVASCRIPT",
     "topic": "비동기 요청 경쟁 상태와 AbortController",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "검색창에 글자를 빠르게 입력하면, 앞에서 보낸 요청의 응답이 나중에 도착해서 화면에 옛날 결과가 보이는 경우가 있잖아요. 왜 그런 일이 생기고, 어떻게 막으시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1475,6 +1501,7 @@
     "category": "JAVASCRIPT",
     "topic": "TypeScript enum vs 유니온·as const",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "TypeScript에서 정해진 값 몇 개만 허용하고 싶을 때 enum을 쓸 수도 있고, 유니온 타입이나 as const 객체를 쓸 수도 있는데요, 어떤 차이가 있고 어떤 걸 선호하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1530,6 +1557,7 @@
     "category": "JAVASCRIPT",
     "topic": "TypeScript 타입 좁히기와 satisfies",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "API 응답처럼 여러 타입이 올 수 있는 값을 다룰 때 TypeScript에서 타입 좁히기를 어떻게 하시는지, 그리고 as로 단언하는 것과 비교해서 설명해 주시겠어요? satisfies를 써 보셨다면 그것도 같이요.",
     "choices": [
       {
@@ -1587,6 +1615,7 @@
     "category": "JAVASCRIPT",
     "topic": "TypeScript 유틸리티 타입",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "TypeScript의 Partial, Pick, Omit, Record 같은 유틸리티 타입을 써 보셨을 텐데요, 각각 어떤 상황에서 쓰셨는지 예를 들어 설명해 주시겠어요?",
     "choices": [
       {
@@ -1641,6 +1670,7 @@
     "category": "JAVASCRIPT",
     "topic": "ES6+ 주요 문법",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "ES6 이후에 추가된 문법 중에 실무에서 자주 쓰시는 것들을 몇 가지 꼽아서, 이전 방식과 비교해 어떤 점이 좋아졌는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1699,6 +1729,7 @@
     "category": "JAVASCRIPT",
     "topic": "숫자 정밀도 (0.1 + 0.2와 안전한 정수)",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "자바스크립트에서 0.1 + 0.2 === 0.3을 찍어 보면 false가 나오는데요, 왜 그런지, 그리고 금액 계산처럼 정확해야 하는 곳에서는 어떻게 처리하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1752,6 +1783,7 @@
     "category": "JAVASCRIPT",
     "topic": "원본을 바꾸는 배열 메서드와 toSorted",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "배열을 정렬할 때 sort를 쓰면 원본 배열이 바뀌잖아요. 자바스크립트 배열 메서드 중 원본을 바꾸는 것과 새 배열을 돌려주는 것을 구분해서 설명해 주시고, React state 배열을 정렬할 때는 어떻게 하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -1805,6 +1837,7 @@
     "category": "JAVASCRIPT",
     "topic": "번들러와 트랜스파일러, Vite가 빠른 이유",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "Vite나 webpack 같은 번들러와 Babel 같은 트랜스파일러를 쓰실 텐데요, 각각 어떤 역할을 하는지, 그리고 Vite의 개발 서버가 webpack보다 빠르다고 하는 이유도 설명해 주시겠어요?",
     "choices": [
       {
@@ -1859,6 +1892,7 @@
     "category": "JAVASCRIPT",
     "topic": "메인 스레드 블로킹과 Web Worker (트러블슈팅)",
     "difficulty": 3,
+    "importance": 1,
     "interviewerQuestion": "대용량 엑셀 데이터를 브라우저에서 파싱하는 기능을 넣었더니, 파싱하는 동안 버튼 클릭도 안 되고 화면이 멈춘다는 제보가 들어왔어요. 원인이 뭐고 어떻게 해결하시겠어요?",
     "choices": [
       {
@@ -1914,6 +1948,7 @@
     "category": "JAVASCRIPT",
     "topic": "무한 스크롤: scroll 이벤트 vs Intersection Observer",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "무한 스크롤이나 이미지 지연 로딩을 구현해 보셨나요? scroll 이벤트로 구현하는 방법과 Intersection Observer로 구현하는 방법을 비교해서 설명해 주시겠어요?",
     "choices": [
       {
@@ -1967,7 +2002,8 @@
     "code": "JAVASCRIPT-036",
     "category": "JAVASCRIPT",
     "topic": "이터러블·이터레이터와 제너레이터",
-    "difficulty": 3,
+    "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "자바스크립트의 이터러블과 이터레이터가 무엇인지, 그리고 제너레이터 함수는 일반 함수와 어떻게 다른지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2021,6 +2057,7 @@
     "category": "JAVASCRIPT",
     "topic": "for...in vs for...of",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "자바스크립트에서 반복문을 쓸 때 for...in과 for...of가 있는데요, 둘이 각각 무엇을 순회하는지, 그리고 배열에 for...in을 쓰는 게 왜 권장되지 않는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2075,6 +2112,7 @@
     "category": "JAVASCRIPT",
     "topic": "try/catch가 못 잡는 비동기 에러와 unhandledrejection",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "try/catch로 감쌌는데도 에러가 잡히지 않고 콘솔에 Uncaught (in promise)가 찍히는 경우가 있잖아요. 어떤 경우에 그런 일이 생기고, 비동기 에러는 어떻게 처리하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2126,6 +2164,7 @@
     "category": "JAVASCRIPT",
     "topic": "V8 엔진의 실행 과정과 JIT 컴파일",
     "difficulty": 3,
+    "importance": 1,
     "interviewerQuestion": "자바스크립트는 흔히 인터프리터 언어라고 하는데요, V8 같은 엔진이 실제로 코드를 어떻게 실행하는지 JIT 컴파일 관점에서 설명해 주시겠어요?",
     "choices": [
       {
@@ -2179,6 +2218,7 @@
     "category": "JAVASCRIPT",
     "topic": "순수 함수와 부수 효과",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "함수형 프로그래밍 얘기를 하면 순수 함수가 꼭 나오는데요, 순수 함수가 무엇이고 부수 효과가 왜 문제가 되는지, 실무 코드에서는 어떻게 적용하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2230,6 +2270,7 @@
     "category": "JAVASCRIPT",
     "topic": "setInterval vs requestAnimationFrame",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "자바스크립트로 매 프레임 위치를 계산해서 요소를 움직이는 애니메이션을 만든다면, setInterval로 16ms마다 값을 바꾸는 것과 requestAnimationFrame을 쓰는 것 중 어떤 걸 쓰시겠어요? 이유도 함께 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2281,6 +2322,7 @@
     "category": "JAVASCRIPT",
     "topic": "Promise 동시 실행 개수 제한 (라이브 코딩)",
     "difficulty": 3,
+    "importance": 1,
     "interviewerQuestion": "이미지 200장을 업로드해야 하는데 Promise.all로 한꺼번에 보내면 브라우저나 서버에 부담이 크잖아요. 동시에 최대 5개만 요청하도록 제한하려면 어떻게 구현하시겠어요?",
     "choices": [
       {
@@ -2335,6 +2377,7 @@
     "category": "JAVASCRIPT",
     "topic": "함수 선언문 vs 함수 표현식",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "함수를 만들 때 function foo() {}처럼 선언하는 방법과 const foo = function() {}처럼 표현식으로 만드는 방법이 있는데요, 둘이 어떻게 다른지 호이스팅을 중심으로 설명해 주시겠어요?",
     "choices": [
       {
@@ -2385,6 +2428,7 @@
     "category": "JAVASCRIPT",
     "topic": "커링 (Currying)",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "커링이라는 개념 들어 보셨나요? 커링 함수가 무엇이고, 실무에서는 어떤 때 쓸모가 있는지 예를 들어 설명해 주시겠어요?",
     "choices": [
       {
@@ -2435,6 +2479,7 @@
     "category": "JAVASCRIPT",
     "topic": "가비지 컬렉션과 도달 가능성",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "자바스크립트는 메모리를 직접 해제하지 않아도 가비지 컬렉터가 알아서 정리해 주잖아요. 가비지 컬렉터가 어떤 기준으로 회수할 대상을 정하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2486,6 +2531,7 @@
     "category": "JAVASCRIPT",
     "topic": "원시값의 메서드 호출과 래퍼 객체",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "문자열은 원시 타입인데도 'hello'.length나 'hello'.toUpperCase()처럼 메서드를 호출할 수 있잖아요. 어떻게 이게 가능한지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2538,6 +2584,7 @@
     "category": "JAVASCRIPT",
     "topic": "HTML 어트리뷰트 vs DOM 프로퍼티",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "DOM을 다룰 때 getAttribute('value')로 읽은 값과 input.value로 읽은 값이 다르게 나오는 경우가 있잖아요. HTML 어트리뷰트와 DOM 프로퍼티가 어떻게 다른지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2590,6 +2637,7 @@
     "category": "JAVASCRIPT",
     "topic": "자바스크립트 디버깅 방법",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "자바스크립트 코드에서 버그가 생기면 보통 어떻게 디버깅하시나요? console.log 말고 쓰시는 도구나 방법이 있으면 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2642,6 +2690,7 @@
     "category": "JAVASCRIPT",
     "topic": "setTimeout의 지연 시간은 보장되는가",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "setTimeout(fn, 1000)을 호출하면 정확히 1초 뒤에 fn이 실행된다고 보장할 수 있을까요? 타이머 함수가 실제로 어떻게 동작하는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2696,6 +2745,7 @@
     "category": "JAVASCRIPT",
     "topic": "$(document).ready와 window.onload",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "jQuery 쓰실 때 $(document).ready를 많이 보셨을 텐데요, 이게 언제 실행되고 window.onload랑은 뭐가 다른지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2746,6 +2796,7 @@
     "category": "JAVASCRIPT",
     "topic": "jQuery 선택자와 jQuery 객체",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "jQuery에서 $('#id'), $('.class') 같은 선택자를 쓰잖아요. 이렇게 가져온 결과는 일반 DOM 요소와 어떻게 다른가요?",
     "choices": [
       {
@@ -2794,6 +2845,7 @@
     "category": "JAVASCRIPT",
     "topic": "jQuery .on()과 동적 요소 이벤트",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "jQuery로 목록에 항목을 append로 추가했는데, 새로 추가된 항목은 클릭 이벤트가 안 먹는 경우가 있잖아요. 왜 그렇고 어떻게 해결하시나요?",
     "choices": [
       {
@@ -2843,6 +2895,7 @@
     "category": "JAVASCRIPT",
     "topic": "AJAX와 $.ajax",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "AJAX가 무엇인지, 그리고 jQuery의 $.ajax로 서버에 요청을 보낼 때 보통 어떤 옵션들을 쓰시는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -2891,6 +2944,7 @@
     "category": "JAVASCRIPT",
     "topic": "jQuery .val() .text() .html()",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "jQuery에서 .val(), .text(), .html()이 각각 어떤 값을 다루는지 차이를 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2940,6 +2994,7 @@
     "category": "JAVASCRIPT",
     "topic": "jQuery와 바닐라 JS",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "학원에서 jQuery를 배우셨던데, 요즘 새 프로젝트에서는 jQuery를 잘 안 쓰잖아요. 왜 그런지, 그리고 jQuery 코드를 순수 자바스크립트로 바꾼다면 어떻게 대응되는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -2988,6 +3043,7 @@
     "category": "JAVASCRIPT",
     "topic": "클릭 이벤트를 다는 방법",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "버튼에 클릭 이벤트를 다는 방법이 여러 가지 있잖아요. 알고 계신 방법들을 말씀해 주시고, 각각 어떤 차이가 있는지 설명해 주시겠어요?",
     "choices": [
       {
@@ -3036,6 +3092,7 @@
     "category": "JAVASCRIPT",
     "topic": "removeEventListener와 함수 참조",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "addEventListener로 등록한 이벤트를 removeEventListener로 지웠는데 계속 실행되는 경우가 있어요. 왜 그럴까요?",
     "choices": [
       {
@@ -3083,6 +3140,7 @@
     "category": "JAVASCRIPT",
     "topic": "동기와 비동기, async/await",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "동기와 비동기의 차이를 쉽게 설명해 주시고, async/await로 API를 호출할 때 에러 처리는 어떻게 하시는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -3132,6 +3190,7 @@
     "category": "JAVASCRIPT",
     "topic": "stopPropagation과 preventDefault",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "이벤트 핸들러에서 event.stopPropagation()과 event.preventDefault()를 쓰는데요, 둘이 각각 무엇을 막는지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -3180,6 +3239,7 @@
     "category": "JAVASCRIPT",
     "topic": "null과 undefined",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "자바스크립트에는 값이 없다는 표현이 null이랑 undefined 두 가지가 있잖아요. 둘이 어떻게 다른지 말씀해 주시겠어요?",
     "choices": [
       {
@@ -3229,6 +3289,7 @@
     "category": "JAVASCRIPT",
     "topic": "truthy와 falsy",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "if (value)처럼 조건문에 값을 그냥 넣을 때가 많은데요, falsy 값에는 어떤 것들이 있고 이 때문에 생길 수 있는 실수가 있다면 말씀해 주시겠어요?",
     "choices": [
       {
@@ -3277,6 +3338,7 @@
     "category": "JAVASCRIPT",
     "topic": "JSON.parse와 JSON.stringify",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "JSON.parse와 JSON.stringify는 각각 언제 쓰시나요? 쓰다가 주의할 점이 있었다면 같이 말씀해 주세요.",
     "choices": [
       {
@@ -3325,6 +3387,7 @@
     "category": "JAVASCRIPT",
     "topic": "fetch와 axios",
     "difficulty": 1,
+    "importance": 3,
     "interviewerQuestion": "API 호출할 때 fetch를 쓰기도 하고 axios를 쓰기도 하는데요, 둘의 차이를 말씀해 주시겠어요?",
     "choices": [
       {
@@ -3376,6 +3439,7 @@
     "category": "JAVASCRIPT",
     "topic": "화살표 함수와 일반 함수",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "화살표 함수와 일반 function 함수는 문법 말고 어떤 차이가 있는지, 기본적인 것만 짧게 말씀해 주시겠어요?",
     "choices": [
       {
@@ -3424,6 +3488,7 @@
     "category": "JAVASCRIPT",
     "topic": "jQuery DOM 탐색 closest/find/parent/siblings",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "테이블 각 행에 있는 삭제 버튼을 눌렀을 때 그 행의 글 번호를 찾아야 한다면 jQuery로 어떻게 찾으시겠어요? closest, parent, find 차이도 말씀해 주세요.",
     "choices": [
       {
@@ -3474,6 +3539,7 @@
     "category": "JAVASCRIPT",
     "topic": "jQuery attr과 prop (checked/disabled)",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "jQuery에서 체크박스를 체크하거나 버튼을 비활성화할 때 attr을 써야 하나요, prop을 써야 하나요?",
     "choices": [
       {
@@ -3523,6 +3589,7 @@
     "category": "JAVASCRIPT",
     "topic": "상태 클래스 토글과 show/hide (탭·아코디언)",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "디자인 시안에 탭 메뉴와 아코디언 FAQ가 있어요. jQuery로 구현할 때 .css()로 스타일을 직접 바꾸는 것과 addClass, toggleClass를 쓰는 것 중 어떤 걸 쓰시겠어요?",
     "choices": [
       {
@@ -3573,6 +3640,7 @@
     "category": "JAVASCRIPT",
     "topic": "jQuery 요소 추가·삭제와 안전한 요소 생성",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "댓글을 등록하면 목록에 새 댓글을 추가하고, 삭제하면 해당 댓글을 없애야 하는데요. jQuery로 요소를 만들고 지울 때 어떻게 하시나요?",
     "choices": [
       {
@@ -3622,6 +3690,7 @@
     "category": "JAVASCRIPT",
     "topic": "serialize와 JSON.stringify, 서버 바인딩",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "폼 값을 AJAX로 보낼 때 $('form').serialize()를 쓰는 경우와 JSON.stringify로 보내는 경우가 있는데요, 스프링 컨트롤러에서는 각각 어떻게 받아야 하나요?",
     "choices": [
       {
@@ -3673,6 +3742,7 @@
     "category": "JAVASCRIPT",
     "topic": "FormData로 AJAX 파일 업로드",
     "difficulty": 2,
+    "importance": 2,
     "interviewerQuestion": "게시글 작성 화면에서 첨부파일을 새로고침 없이 AJAX로 올려야 한다면 jQuery로 어떻게 보내시겠어요? 꼭 넣어야 하는 옵션이 있다면 같이 말씀해 주세요.",
     "choices": [
       {
@@ -3722,6 +3792,7 @@
     "category": "JAVASCRIPT",
     "topic": "Spring Security CSRF 토큰과 jQuery AJAX",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "스프링 시큐리티를 쓰는 JSP 프로젝트에서 폼 submit은 잘 되는데 $.ajax로 보낸 POST만 403이 난다면 원인이 뭘까요?",
     "choices": [
       {
@@ -3773,6 +3844,7 @@
     "category": "JAVASCRIPT",
     "topic": "AJAX 목록 렌더링: 로딩·빈 목록·에러 상태",
     "difficulty": 1,
+    "importance": 2,
     "interviewerQuestion": "검색 버튼을 누르면 $.ajax로 JSON 목록을 받아 테이블을 다시 그리는 화면을 만든다고 해 볼게요. 어떤 흐름으로 구현하시고, 어떤 상태들을 챙기시겠어요?",
     "choices": [
       {
@@ -3824,6 +3896,7 @@
     "category": "JAVASCRIPT",
     "topic": "버튼 중복 클릭으로 인한 중복 등록 방지",
     "difficulty": 2,
+    "importance": 1,
     "interviewerQuestion": "저장 버튼을 빠르게 두 번 누르면 같은 글이 두 번 등록되는 버그가 있었다고 해 볼게요. 화면 쪽에서 어떻게 막으시겠어요?",
     "choices": [
       {
@@ -3874,6 +3947,7 @@
     "category": "JAVASCRIPT",
     "topic": "이벤트 중복 바인딩과 .off().on()",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "목록을 AJAX로 다시 그릴 때마다 이벤트를 다시 걸었더니, 버튼 한 번 클릭에 알림창이 두 번, 세 번 뜨는 문제가 생겼어요. 왜 그렇고 어떻게 고치시겠어요?",
     "choices": [
       {
@@ -3925,6 +3999,7 @@
     "category": "JAVASCRIPT",
     "topic": "전체 선택 체크박스 동기화",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "목록 상단의 전체 선택 체크박스와 각 행 체크박스를 연동하는 기능을 jQuery로 만든다면 어떻게 하시겠어요?",
     "choices": [
       {
@@ -3974,6 +4049,7 @@
     "category": "JAVASCRIPT",
     "topic": "레이어 팝업 열기·닫기 (dim, ESC)",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "디자인에 배경이 어둡게 깔리는 레이어 팝업이 있어요. jQuery로 열고 닫는 기능을 만든다면 어떤 것들을 챙기시겠어요?",
     "choices": [
       {
@@ -4024,6 +4100,7 @@
     "category": "JAVASCRIPT",
     "topic": "연동 셀렉트박스 (시/도 → 구/군)",
     "difficulty": 1,
+    "importance": 1,
     "interviewerQuestion": "회원 정보 화면에서 시/도를 고르면 그에 맞는 구/군 목록이 바뀌는 셀렉트박스를 jQuery로 만든다면 어떻게 하시겠어요?",
     "choices": [
       {

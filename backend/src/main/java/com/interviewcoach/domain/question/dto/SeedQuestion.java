@@ -8,6 +8,8 @@ public record SeedQuestion(
         String category,
         String topic,
         int difficulty,
+        /** 3 단골 · 2 자주 · 1 가끔 (없으면 2로 본다) */
+        Integer importance,
         String interviewerQuestion,
         List<SeedChoiceItem> choices,
         String choiceExplanation,

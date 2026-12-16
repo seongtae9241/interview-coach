@@ -14,6 +14,7 @@ import com.interviewcoach.domain.company.infrastructure.CompanyResearchClient.Co
 import com.interviewcoach.domain.company.infrastructure.CompanyResearchFailedException;
 import com.interviewcoach.domain.company.infrastructure.CompanyResearchInput;
 import com.interviewcoach.domain.company.infrastructure.CompanyResearchOutput;
+import com.interviewcoach.domain.company.infrastructure.ResearchProgressListener;
 import com.interviewcoach.domain.company.infrastructure.ResearchSource;
 import com.interviewcoach.domain.aiusage.application.AiBudgetService;
 import com.interviewcoach.domain.aiusage.domain.AiFeature;
@@ -60,13 +61,15 @@ public class CompanyResearchService {
     private final AiBudgetService aiBudgetService;
     private final Optional<CompanyResearchClient> companyResearchClient;
     private final AsyncTaskExecutor backgroundExecutor;
+    private final CompanyResearchProgressTracker progressTracker;
     private final ObjectMapper objectMapper;
     private final Clock applicationClock;
 
     public CompanyResearchService(CompanyResearchRepository companyResearchRepository, QuestionRepository questionRepository,
                                   AiBudgetService aiBudgetService, Optional<CompanyResearchClient> companyResearchClient,
                                   @Qualifier("applicationTaskExecutor") AsyncTaskExecutor backgroundExecutor,
-                                  ObjectMapper objectMapper, Clock applicationClock) {
+                                  CompanyResearchProgressTracker progressTracker, ObjectMapper objectMapper, Clock applicationClock) {
+        this.progressTracker = progressTracker;
         this.companyResearchRepository = companyResearchRepository;
         this.questionRepository = questionRepository;
         this.aiBudgetService = aiBudgetService;
@@ -89,7 +92,7 @@ public class CompanyResearchService {
         }
         AiUsageMeter usageMeter = aiBudgetService.reserve(memberId, AiFeature.COMPANY_RESEARCH); // 예산이 모자라면 여기서 거절
 
-        CompanyResearch savedResearch;
+        CompanyResearch savedResearch = null;
         try {
             savedResearch = companyResearchRepository.save(CompanyResearch.request(memberId,
                     request.companyName().strip(), blankToNull(request.positionName()), blankToNull(request.jobPosting()), blankToNull(request.myExperience())));
@@ -98,8 +101,12 @@ public class CompanyResearchService {
                     PersonalInfoMasker.mask(savedResearch.getJobPosting()), PersonalInfoMasker.mask(savedResearch.getMyExperience()),
                     categoryCatalog(), LocalDate.now(applicationClock).toString());
             Long researchId = savedResearch.getId();
-            backgroundExecutor.execute(() -> runResearch(researchId, researchClient, researchInput, usageMeter));
+            ResearchProgressListener progressListener = progressTracker.start(researchId);
+            backgroundExecutor.execute(() -> runResearch(researchId, researchClient, researchInput, usageMeter, progressListener));
         } catch (RuntimeException notStarted) {
+            if (savedResearch != null) {
+                progressTracker.finish(savedResearch.getId());
+            }
             aiBudgetService.settle(usageMeter); // 조사를 시작하지도 못했으면 잡아 둔 예산을 돌려준다 (토큰 0 → 0달러로 확정)
             throw notStarted;
         }
@@ -107,9 +114,10 @@ public class CompanyResearchService {
     }
 
     /** 백그라운드: 조사 → 결과 저장. 어떤 실패든 기록을 FAILED 로 바꿔 화면이 무한히 기다리지 않게 한다 */
-    void runResearch(Long researchId, CompanyResearchClient researchClient, CompanyResearchInput researchInput, AiUsageMeter usageMeter) {
+    void runResearch(Long researchId, CompanyResearchClient researchClient, CompanyResearchInput researchInput, AiUsageMeter usageMeter,
+                     ResearchProgressListener progressListener) {
         try {
-            CompanyResearchResult researchResult = researchClient.research(researchInput, usageMeter);
+            CompanyResearchResult researchResult = researchClient.research(researchInput, usageMeter, progressListener);
             String resultJson = objectMapper.writeValueAsString(researchResult.output());
             String sourcesJson = objectMapper.writeValueAsString(researchResult.sources());
             updateResearch(researchId, research -> research.complete(resultJson, sourcesJson, researchClient.modelName(), LocalDateTime.now(applicationClock)));
@@ -120,6 +128,7 @@ public class CompanyResearchService {
             log.error("회사 분석 중 예상하지 못한 오류 researchId={}", researchId, unexpectedFailure);
             updateResearch(researchId, research -> research.fail("일시적인 오류로 분석하지 못했습니다. 다시 시도해 주세요.", LocalDateTime.now(applicationClock)));
         } finally {
+            progressTracker.finish(researchId); // 결과(또는 실패 사유)가 저장됐으니 진행 상황은 더 필요 없다
             aiBudgetService.settle(usageMeter); // 성공·실패 모두 실제로 쓴 토큰과 검색 횟수로 정산
         }
     }
@@ -155,7 +164,8 @@ public class CompanyResearchService {
                 .orElse(List.of());
         return new CompanyResearchResponse(research.getId(), research.getCompanyName(), research.getPositionName(), research.getStatus(),
                 research.getFailureReason(), output, toRecommendedCategories(output), sources, research.getModelName(),
-                research.getCreatedAt(), research.getCompletedAt());
+                research.getCreatedAt(), research.getCompletedAt(),
+                research.getStatus() == CompanyResearchStatus.PENDING ? progressTracker.find(research.getId()).orElse(null) : null);
     }
 
     /** AI 가 고른 분야 코드를 질문 은행 분야와 맞춰 본다. 목록에 없는 코드·중복은 버린다 */

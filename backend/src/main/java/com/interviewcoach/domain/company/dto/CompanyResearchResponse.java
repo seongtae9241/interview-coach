@@ -12,6 +12,7 @@ import java.util.List;
  *
  * @param recommendedCategories 추천 분야를 질문 은행 분야와 연결한 목록 (바로 모의 면접을 시작할 때 쓴다)
  * @param sources               조사에 쓰인 웹 문서 (API 응답에서 꺼낸 실제 주소)
+ * @param progress              조사 중일 때만: 지금 어느 단계에서 무엇을 하고 있는지 (끝났거나 알 수 없으면 null)
  */
 public record CompanyResearchResponse(
         Long researchId,
@@ -24,7 +25,8 @@ public record CompanyResearchResponse(
         List<ResearchSource> sources,
         String modelName,
         LocalDateTime createdAt,
-        LocalDateTime completedAt
+        LocalDateTime completedAt,
+        CompanyResearchProgress progress
 ) {
     public record RecommendedCategory(String category, String displayName, int priority, String reason,
                                       List<String> focusTopics, long questionCount) {

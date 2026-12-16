@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, errorMessage } from '../api/client'
 import type { Category, InterviewSession } from '../api/types'
+import { DIFFICULTY_LABELS } from '../components/QuestionMeta'
 
 /** 모의 면접 설정: 분야와 질문 수를 고른다 */
 export function InterviewSetupPage() {
@@ -9,7 +10,9 @@ export function InterviewSetupPage() {
   const [categories, setCategories] = useState<Category[]>([])
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
   const [questionCount, setQuestionCount] = useState(5)
-  const [basicOnly, setBasicOnly] = useState(false)
+  // 출제할 난이도 범위 (양 끝 포함). 기본은 전체 1~3
+  const [minDifficulty, setMinDifficulty] = useState(1)
+  const [maxDifficulty, setMaxDifficulty] = useState(3)
   const [starting, setStarting] = useState(false)
   const [errorText, setErrorText] = useState('')
 
@@ -31,11 +34,27 @@ export function InterviewSetupPage() {
       previous.includes(categoryCode) ? previous.filter((code) => code !== categoryCode) : [...previous, categoryCode])
   }
 
+  /**
+   * 난이도 칩을 누르면 범위를 바꾼다.
+   * 범위 밖을 누르면 그쪽으로 넓히고, 범위의 끝을 누르면 그 끝을 한 칸 줄인다 (한 칸만 남으면 그대로).
+   * 예) 1~3 에서 '기초'를 누르면 2~3, 2~3 에서 '기초'를 누르면 다시 1~3.
+   */
+  const toggleDifficulty = (level: number) => {
+    if (level < minDifficulty) { setMinDifficulty(level); return }
+    if (level > maxDifficulty) { setMaxDifficulty(level); return }
+    if (minDifficulty === maxDifficulty) return
+    if (level === minDifficulty) { setMinDifficulty(level + 1); return }
+    if (level === maxDifficulty) { setMaxDifficulty(level - 1); return }
+    // 가운데(중급)를 빼면 범위가 끊기므로, 가운데만 남긴다
+    setMinDifficulty(level)
+    setMaxDifficulty(level)
+  }
+
   const startInterview = async () => {
     setStarting(true)
     setErrorText('')
     try {
-      const openedSession = await api.post<InterviewSession>('/api/interviews', { categories: selectedCategories, questionCount, basicOnly })
+      const openedSession = await api.post<InterviewSession>('/api/interviews', { categories: selectedCategories, questionCount, minDifficulty, maxDifficulty })
       navigate(`/interview/${openedSession.sessionId}`)
     } catch (error) {
       setErrorText(errorMessage(error))
@@ -46,7 +65,7 @@ export function InterviewSetupPage() {
   return (
     <>
       <h1>모의 면접 시작</h1>
-      <p className="muted">분야를 고르지 않으면 전체에서 출제합니다. 복습할 때가 된 질문이 먼저 나오고, 나머지는 아직 안 풀어 본 쉬운 질문부터 채웁니다.</p>
+      <p className="muted">분야를 고르지 않으면 전체에서 출제합니다. 복습할 때가 된 질문이 먼저 나오고, 나머지는 아직 안 풀어 본 질문 중 면접 단골 질문일수록 자주 뽑힙니다.</p>
 
       {categoryGroups.map(([groupName, groupCategories]) => (
         <section key={groupName} className="card">
@@ -75,12 +94,22 @@ export function InterviewSetupPage() {
       </section>
 
       <section className="card">
-        <h3>난이도</h3>
+        <h3>난이도 범위</h3>
         <div className="chip-row">
-          <button type="button" className={`chip ${!basicOnly ? 'chip-on' : ''}`} onClick={() => setBasicOnly(false)}>전체</button>
-          <button type="button" className={`chip ${basicOnly ? 'chip-on' : ''}`} onClick={() => setBasicOnly(true)}>기초만 (★)</button>
+          {[1, 2, 3].map((level) => (
+            <button key={level} type="button" aria-pressed={level >= minDifficulty && level <= maxDifficulty}
+                    className={`chip ${level >= minDifficulty && level <= maxDifficulty ? 'chip-on' : ''}`}
+                    onClick={() => toggleDifficulty(level)}>
+              {DIFFICULTY_LABELS[level]} {'★'.repeat(level)}
+            </button>
+          ))}
         </div>
-        {basicOnly && <p className="muted small">id·class, INSERT, == 와 equals 처럼 면접 초반에 빠르게 확인하는 기초 질문만 냅니다.</p>}
+        <p className="muted small">
+          {minDifficulty === maxDifficulty
+            ? `${DIFFICULTY_LABELS[minDifficulty]} 질문만 냅니다.`
+            : `${DIFFICULTY_LABELS[minDifficulty]}부터 ${DIFFICULTY_LABELS[maxDifficulty]}까지 냅니다.`}
+          {' '}범위 밖 난이도는 출제하지 않고, 범위 안에서는 단골 질문이 더 자주 나옵니다.
+        </p>
       </section>
 
       {errorText && <p className="error-text">{errorText}</p>}

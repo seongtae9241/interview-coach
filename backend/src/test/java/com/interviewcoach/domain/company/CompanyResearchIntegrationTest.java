@@ -49,7 +49,10 @@ class CompanyResearchIntegrationTest {
             return new CompanyResearchClient() {
                 @Override
                 public CompanyResearchResult research(com.interviewcoach.domain.company.infrastructure.CompanyResearchInput researchInput,
-                                                      com.interviewcoach.domain.aiusage.domain.AiUsageMeter usageMeter) {
+                                                      com.interviewcoach.domain.aiusage.domain.AiUsageMeter usageMeter,
+                                                      com.interviewcoach.domain.company.infrastructure.ResearchProgressListener progressListener) {
+                    progressListener.researchStarted();
+                    progressListener.searching(researchInput.companyName() + " 채용");
                     if (researchInput.companyName().equals("실패회사")) {
                         throw new CompanyResearchFailedException("회사 정보를 찾지 못했습니다.");
                     }

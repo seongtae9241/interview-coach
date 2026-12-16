@@ -72,7 +72,7 @@ public class InterviewSessionService {
         }
 
         List<InterviewSession.PlannedQuestion> plannedQuestions = questionPicker.pickQuestions(memberId, selectedCategories,
-                startRequest.questionCount(), startRequest.isBasicOnly(), wrongQuestionIds, now);
+                startRequest.questionCount(), startRequest.difficultyRange(), wrongQuestionIds, now);
         if (plannedQuestions.isEmpty()) {
             throw new BusinessException(startRequest.isWrongOnly() ? ErrorCode.NO_WRONG_ANSWERS : ErrorCode.NO_QUESTIONS_AVAILABLE);
         }
@@ -215,7 +215,7 @@ public class InterviewSessionService {
         }
         return new InterviewQuestionResponse(sessionItem.getSequence(), sessionItem.getAnswerMode().name(), question.getId(),
                 question.getCategory().name(), question.getCategory().getDisplayName(), question.getTopic(),
-                question.getDifficulty(), question.getInterviewerQuestion(), choiceOptions);
+                question.getDifficulty(), question.getImportance(), question.getInterviewerQuestion(), choiceOptions);
     }
 
     private AnswerResultResponse toAnswerResult(AnswerRecord answerRecord, Question question, QuestionProgress progress) {
