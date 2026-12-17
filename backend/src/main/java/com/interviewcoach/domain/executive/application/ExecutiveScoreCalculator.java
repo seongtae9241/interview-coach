@@ -66,6 +66,21 @@ public class ExecutiveScoreCalculator {
         return new ScoreResult((int) Math.round(firstWeighted / weightTotal), (int) Math.round(bestWeighted / weightTotal), competencyResults);
     }
 
+    /** 판정을 내리려면 적어도 이만큼 본 질문에 답해야 한다. 더 적으면 몇 개 역량만 보고 "합격권"이 나올 수 있다 */
+    public static final int MIN_MAIN_ANSWERS_FOR_VERDICT = 3;
+    public static final String VERDICT_WITHHELD = "판정 보류 (답한 본 질문이 3개 미만)";
+
+    /**
+     * 실전 점수 → 판정. 답한 본 질문 수가 너무 적으면 점수가 높아도 판정을 내리지 않는다.
+     * @param answeredMainQuestions 답한 본 질문 수. 이 값을 저장하기 전에 끝난 면접은 null (예전처럼 점수로만 판정)
+     */
+    public static String verdictLabel(int firstAttemptScore, Integer answeredMainQuestions) {
+        if (answeredMainQuestions != null && answeredMainQuestions < MIN_MAIN_ANSWERS_FOR_VERDICT) {
+            return VERDICT_WITHHELD;
+        }
+        return verdictLabel(firstAttemptScore);
+    }
+
     /** 실전 점수 → 판정 */
     public static String verdictLabel(int firstAttemptScore) {
         if (firstAttemptScore >= 80) {

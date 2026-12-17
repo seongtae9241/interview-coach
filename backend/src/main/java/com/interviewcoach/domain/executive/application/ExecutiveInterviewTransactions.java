@@ -228,19 +228,20 @@ public class ExecutiveInterviewTransactions {
         }
         ExecutiveScoreCalculator.ScoreResult scoreResult = scoreCalculator.calculate(turnEvaluations.stream()
                 .filter(turn -> turn.first() != null && turn.best() != null).toList());
-        String verdict = ExecutiveScoreCalculator.verdictLabel(scoreResult.firstAttemptScore());
+        int answeredMainQuestions = (int) answeredTurns.stream().filter(turn -> turn.getKind() == TurnKind.MAIN).count();
+        String verdict = ExecutiveScoreCalculator.verdictLabel(scoreResult.firstAttemptScore(), answeredMainQuestions);
         FinalReportInput input = new FinalReportInput(interviewContext(interview), turnSummaries,
                 scoreResult.firstAttemptScore(), scoreResult.bestAttemptScore(), verdict,
                 scoreResult.competencies().stream().map(result -> new FinalReportInput.CompetencyResult(result.code(), result.name(),
                         result.firstAttemptScore(), result.bestAttemptScore(), result.observedCount())).toList());
-        return new FinishJob(interviewId, scoreResult, input);
+        return new FinishJob(interviewId, scoreResult, input, answeredMainQuestions);
     }
 
     @Transactional
     public ExecutiveInterviewResponse saveFinish(FinishJob job, FinalReportOutput narrative, String narrativeUnavailableReason, String modelName) {
         ExecutiveInterview interview = interviewRepository.findByIdForUpdate(job.interviewId())
                 .orElseThrow(() -> new BusinessException(ErrorCode.EXECUTIVE_INTERVIEW_NOT_FOUND));
-        StoredReport storedReport = new StoredReport(narrative, narrativeUnavailableReason);
+        StoredReport storedReport = new StoredReport(narrative, narrativeUnavailableReason, job.answeredMainQuestions());
         interview.finish(job.scoreResult().firstAttemptScore(), job.scoreResult().bestAttemptScore(),
                 writeJson(job.scoreResult().competencies()), writeJson(storedReport), modelName, LocalDateTime.now(applicationClock));
         return buildResponse(interview);
@@ -259,7 +260,7 @@ public class ExecutiveInterviewTransactions {
                 .map(interview -> new ExecutiveInterviewListItemResponse(interview.getId(), interview.getCompanyName(), interview.getPositionName(),
                         interview.getFeedbackMode().name(), interview.getPressureLevel(), interview.getStatus().name(),
                         interview.getFirstAttemptScore(), interview.getBestAttemptScore(),
-                        interview.getFirstAttemptScore() == null ? null : ExecutiveScoreCalculator.verdictLabel(interview.getFirstAttemptScore()),
+                        interview.getFirstAttemptScore() == null ? null : verdict(interview, readJson(interview.getFinalReportJson(), new TypeReference<StoredReport>() { })),
                         interview.getCreatedAt(), interview.getFinishedAt()))
                 .toList();
     }
@@ -353,7 +354,7 @@ public class ExecutiveInterviewTransactions {
         return new ExecutiveReportResponse(
                 interview.getFirstAttemptScore() == null ? 0 : interview.getFirstAttemptScore(),
                 interview.getBestAttemptScore() == null ? 0 : interview.getBestAttemptScore(),
-                ExecutiveScoreCalculator.verdictLabel(interview.getFirstAttemptScore() == null ? 0 : interview.getFirstAttemptScore()),
+                verdict(interview, storedReport),
                 competencies == null ? List.of() : competencies.stream()
                         .map(result -> new ExecutiveReportResponse.CompetencyResultResponse(result.code(), result.name(),
                                 result.firstAttemptScore(), result.bestAttemptScore(), result.observedCount()))
@@ -362,8 +363,13 @@ public class ExecutiveInterviewTransactions {
                 storedReport == null ? "종합 평가 글을 불러오지 못했습니다." : storedReport.narrativeUnavailableReason());
     }
 
-    /** 종합 평가 저장 형식 */
-    record StoredReport(FinalReportOutput narrative, String narrativeUnavailableReason) {
+    private static String verdict(ExecutiveInterview interview, StoredReport storedReport) {
+        return ExecutiveScoreCalculator.verdictLabel(interview.getFirstAttemptScore() == null ? 0 : interview.getFirstAttemptScore(),
+                storedReport == null ? null : storedReport.answeredMainQuestions());
+    }
+
+    /** 종합 평가 저장 형식. answeredMainQuestions 는 나중에 추가돼 예전 면접에는 없다(null) */
+    record StoredReport(FinalReportOutput narrative, String narrativeUnavailableReason, Integer answeredMainQuestions) {
     }
 
     // ───────────────────────── 도우미 ─────────────────────────
@@ -544,6 +550,6 @@ public class ExecutiveInterviewTransactions {
     }
 
     /** 종합 평가 작업 */
-    public record FinishJob(Long interviewId, ExecutiveScoreCalculator.ScoreResult scoreResult, FinalReportInput input) {
+    public record FinishJob(Long interviewId, ExecutiveScoreCalculator.ScoreResult scoreResult, FinalReportInput input, int answeredMainQuestions) {
     }
 }

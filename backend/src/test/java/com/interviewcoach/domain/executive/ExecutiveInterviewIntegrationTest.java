@@ -197,6 +197,13 @@ class ExecutiveInterviewIntegrationTest {
         interview = finish(loginCookie, interviewId, status().isOk());
         assertThat(interview.get("turns").get(0).get("attempts").get(0).get("evaluation").isNull()).isFalse();
         assertThat(interview.get("turns").get(0).get("intent").isNull()).isFalse();
+
+        // 본 질문 1개만 답하고 끝내면 점수가 있어도 합격·불합격 판정을 내리지 않는다 (리포트와 목록 모두)
+        assertThat(interview.get("report").get("verdict").asText()).isEqualTo("판정 보류 (답한 본 질문이 3개 미만)");
+        assertThat(interview.get("report").get("narrative").get("verdictReason").asText()).as("AI 도 보류 판정을 받아 설명한다").contains("판정 보류");
+        String listBody = mockMvc.perform(get("/api/executive-interviews").cookie(loginCookie))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(objectMapper.readTree(listBody).get(0).get("verdict").asText()).startsWith("판정 보류");
     }
 
     @Test

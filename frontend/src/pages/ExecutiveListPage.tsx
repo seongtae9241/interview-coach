@@ -59,7 +59,7 @@ export function ExecutiveListPage() {
                 </div>
                 {interview.status === 'FINISHED' && interview.firstAttemptScore !== null ? (
                   <div className="exec-list-score">
-                    <span className={`badge ${verdictBadgeClass(interview.firstAttemptScore)}`}>{interview.verdict}</span>
+                    <span className={`badge ${verdictBadgeClass(interview.firstAttemptScore, interview.verdict)}`}>{interview.verdict}</span>
                     <span className="small">실전 <strong>{interview.firstAttemptScore}</strong>점 · 연습 후 {interview.bestAttemptScore}점</span>
                   </div>
                 ) : (

@@ -26,7 +26,8 @@ export function scoreBadgeClass(score: number): string {
 }
 
 /** 실전 점수 → 판정 배지 색 (서버 판정 기준 80 / 68 / 55 와 맞춤) */
-export function verdictBadgeClass(score: number): string {
+export function verdictBadgeClass(score: number, verdict?: string | null): string {
+  if (verdict?.startsWith('판정 보류')) return 'badge-muted' // 답이 적어 판정하지 않음: 점수가 높아도 초록색으로 보이지 않게
   if (score >= 80) return 'badge-good'
   if (score >= 55) return 'badge-normal'
   return 'badge-weak'

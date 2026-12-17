@@ -404,7 +404,7 @@ function ReportView({ report, turns }: { report: ExecutiveReport; turns: Executi
         <div className="stat-tile stat-highlight">
           <div className="stat-label">실전 점수 (첫 답변 기준)</div>
           <div className="stat-value">{report.firstAttemptScore}점</div>
-          <span className={`badge ${verdictBadgeClass(report.firstAttemptScore)}`}>{report.verdict}</span>
+          <span className={`badge ${verdictBadgeClass(report.firstAttemptScore, report.verdict)}`}>{report.verdict}</span>
         </div>
         <div className="stat-tile">
           <div className="stat-label">연습 후 점수 (최고 답변 기준)</div>
