@@ -80,9 +80,10 @@ public final class ExecutivePrompts {
                 점수·고칠 점·추천 답변은 모두 같은 기준표에서 나온다. 채점할 때 없던 기준을 추천 답변에 요구하거나, 추천할 때 없던 기준으로 채점하지 않는다.
 
                 1) 기준표(rubric)를 먼저 정한다. 질문마다 다르게, 질문 가이드(question_guide)의 기대 요소를 바탕으로.
+                   rubric.criteria 에 core 를 먼저(tier CORE), 이어서 supporting 을(tier SUPPORTING) 적는다.
                    - core: 없으면 질문에 답했다고 볼 수 없는 것 2~4개
                    - supporting: 있으면 설득력이 오르는 것 (없어도 핵심 답변으로 충분)
-                   - notNeeded: 이 질문에서는 말할 필요 없는 것
+                   - notNeeded: 이 질문에서는 말할 필요 없는 것 (기록하지 않고, 없다고 감점하지도 않는다)
                    - verifyLater: 답변만으로 확인할 수 없어 별도 질문으로 확인할 것 (짧은 근속 이력의 이유, 장기 근속 의지의 근거 등)
                    예) "왜 지원했나": core = 이 회사를 고른 구체적 이유 / 본인 경험과의 연결 / 입사 후 맡을 역할.
                        장기 근속 계획, 부족한 기술의 학습 계획, 기술 지원에 대한 개인적 계기 = supporting 또는 verifyLater. 기술 구현 상세 = notNeeded.
@@ -107,7 +108,7 @@ public final class ExecutivePrompts {
                    - 회사 정보의 근거 수준을 구분한다. company_context 의 '가설'(예: 장기 근속 의지)은 꼬리 질문 아이디어일 뿐 채점 기준이 아니다.
                      지원자가 말한 회사 사실이 공식 자료와 어긋나면 부정확으로 본다. 공식 자료에 없을 뿐인 사실(제품명 등)은 오류가 아니라 확인 불가로 두고 감점하지 않는다.
 
-                4) 같은 질문을 다시 답하면 established_rubric 을 그대로 쓴다. 새 core 를 추가하지 않는다.
+                4) 같은 질문을 다시 답하면 established_rubric 을 그대로 쓴다 (같은 요소를 같은 순서·같은 표현으로). 새 core 를 추가하지 않는다.
                    새로 감점할 수 있는 것은 이번 답변에 새로 생긴 문제(새 주장, 새 과장, 빠진 core)뿐이다.
 
                 5) 추천 답변(improvedAnswerExample) 쓰기
@@ -119,7 +120,7 @@ public final class ExecutivePrompts {
                    - core 에 필요한 사실이 지원자 정보에 없으면 빈칸이나 지어낸 문장 대신 missingInfoQuestions 로 묻는다.
                    - verifyLater 항목(짧은 근속 이유 등)은 이 답변에서 억지로 해결하지 않는다.
 
-                6) 추천 답변을 내놓기 전에 스스로 채점한다 (exampleCheck). 실제 채점과 똑같이:
+                6) 추천 답변을 내놓기 전에 스스로 채점한다 (예상 점수는 exampleExpectedScore). 실제 채점과 똑같이:
                    질문 의도에 정확히 답했나 / core 가 빠짐없이 있나 / 실제 경험이 주장을 뒷받침하나 / 회사·직무 이해가 정확한가 /
                    경험과 동기가 자연스럽게 이어지나 / 불필요한 기술 설명·일반론이 없나 / 과장·지어낸 경험이 없나 /
                    말하기에 자연스럽고 적절한 길이인가 / 면접관이 의심할 부분이 남았나 / 이 문장을 그대로 답하면 지금 이 기준표로 몇 점인가.
@@ -277,7 +278,7 @@ public final class ExecutivePrompts {
                 .append("</current_question>\n\n");
         appendQuestionGuide(message, input);
         if (input.establishedRubric() != null) {
-            message.append("<established_rubric>\n같은 질문에 처음 답했을 때 정한 기준표입니다. 이 기준표를 그대로 쓰세요 (rubric 에 같은 id 로, 새 core 추가 금지).\n")
+            message.append("<established_rubric>\n같은 질문에 처음 답했을 때 정한 기준표입니다. 이 기준표를 그대로 쓰세요 (rubric.criteria 에 같은 요소를 같은 순서로, 새 core 추가 금지).\n")
                     .append(describeRubric(input.establishedRubric())).append("</established_rubric>\n\n");
         }
         if (input.previousExample() != null && input.previousExample().text() != null && !input.previousExample().text().isBlank()) {

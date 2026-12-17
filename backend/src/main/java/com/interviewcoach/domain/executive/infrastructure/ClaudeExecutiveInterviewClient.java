@@ -41,6 +41,7 @@ public class ClaudeExecutiveInterviewClient implements ExecutiveInterviewClient 
     private final AnthropicClient anthropicClient;
     private final String modelName;
     private final String knowledgePrompt;
+    private volatile boolean compactSchemaRejected;
 
     public ClaudeExecutiveInterviewClient(AiProperties aiProperties, ExecutiveKnowledgeBase knowledgeBase) {
         this.anthropicClient = AnthropicOkHttpClient.builder()
@@ -54,14 +55,37 @@ public class ClaudeExecutiveInterviewClient implements ExecutiveInterviewClient 
 
     @Override
     public AnswerEvaluationOutput evaluateAnswer(AnswerEvaluationInput input, AiUsageMeter usageMeter) {
-        StructuredMessageCreateParams<AnswerEvaluationOutput> request = MessageCreateParams.builder()
+        if (!compactSchemaRejected) {
+            try {
+                return evaluate(input, AnswerEvaluationSchemas.Compact.class, usageMeter).toOutput();
+            } catch (AiReviewUnavailableException failure) {
+                if (!isGrammarTooLarge(failure)) {
+                    throw failure;
+                }
+                // 스키마가 커서 거절됐다: 다음부터는 바로 이전 형식으로 보낸다 (매번 15초씩 버리지 않게)
+                compactSchemaRejected = true;
+                log.warn("답변 평가 스키마가 거절되어 이전 형식(기준표 없음)으로 평가합니다");
+            }
+        }
+        return evaluate(input, AnswerEvaluationSchemas.Legacy.class, usageMeter).toOutput();
+    }
+
+    private <T> T evaluate(AnswerEvaluationInput input, Class<T> schema, AiUsageMeter usageMeter) {
+        StructuredMessageCreateParams<T> request = MessageCreateParams.builder()
                 .model(modelName)
                 .maxTokens(EVALUATION_MAX_TOKENS)
                 .systemOfTextBlockParams(systemBlocks(input.context()))
-                .outputConfig(AnswerEvaluationOutput.class)
+                .outputConfig(schema)
                 .addUserMessage(ExecutivePrompts.evaluationMessage(input))
                 .build();
         return callStructured(request, "임원 면접 답변 평가", usageMeter);
+    }
+
+    /** API 가 "The compiled grammar is too large" 로 거절했는가 */
+    static boolean isGrammarTooLarge(AiReviewUnavailableException failure) {
+        return failure.getCause() instanceof AnthropicServiceException serviceError
+                && serviceError.statusCode() == 400
+                && String.valueOf(serviceError.body()).toLowerCase().contains("grammar");
     }
 
     @Override
