@@ -15,22 +15,35 @@ import static org.assertj.core.api.Assertions.assertThat;
 class AnswerEvaluationSchemasTest {
 
     @Test
-    void compactRubricIsSplitIntoCoreAndSupportingWithStableIds() {
-        AnswerEvaluationSchemas.Rubric rubric = new AnswerEvaluationSchemas.Rubric("지원 동기", List.of(
-                new AnswerEvaluationSchemas.Criterion("CORE", "회사를 고른 이유", "MET", "인증 제품"),
-                new AnswerEvaluationSchemas.Criterion("SUPPORTING", "장기 계획", "MISSING", ""),
-                new AnswerEvaluationSchemas.Criterion(" core ", "입사 후 역할", "PARTIAL", "기여")), List.of("근속 이유"));
-        AnswerEvaluationSchemas.Compact compact = new AnswerEvaluationSchemas.Compact(rubric, 84, "총평", List.of(), List.of(), List.of(), List.of("장기 계획"),
-                List.of(), "방향", "추천", 90, List.of("담당 고객 수는?"), "", "의도", null, null, null);
+    void rubricLinesBecomeCoreAndSupportingWithStableIds() {
+        AnswerEvaluationSchemas.Flat flat = new AnswerEvaluationSchemas.Flat("지원 동기", List.of(
+                "CORE | MET | 회사를 고른 이유 | 인증 제품 언급",
+                "SUPPORTING | MISSING | 장기 계획 |",
+                " core |partial| 입사 후 역할 | 기여 | 근거에 | 들어간 막대",
+                "   "),
+                84, "총평", List.of(), List.of(), List.of(), List.of("장기 계획"), List.of(), "방향", "추천", 90, List.of("담당 고객 수는?"),
+                List.of("근속 이유"), "", "의도", null, null, null);
 
-        AnswerEvaluationOutput output = compact.toOutput();
+        AnswerEvaluationOutput output = flat.toOutput();
 
+        assertThat(output.rubric().questionFocus()).isEqualTo("지원 동기");
         assertThat(output.rubric().core()).extracting(AnswerEvaluationOutput.Criterion::id).containsExactly("core_1", "core_2");
-        assertThat(output.rubric().supporting()).extracting(AnswerEvaluationOutput.Criterion::id).containsExactly("supporting_1");
+        assertThat(output.rubric().core().get(1).status()).isEqualTo("PARTIAL");
+        assertThat(output.rubric().core().get(1).evidence()).isEqualTo("기여 | 근거에 | 들어간 막대");
+        assertThat(output.rubric().supporting()).extracting(AnswerEvaluationOutput.Criterion::description).containsExactly("장기 계획");
         assertThat(output.rubric().verifyLater()).containsExactly("근속 이유");
         assertThat(output.exampleCheck().expectedScore()).isEqualTo(90);
         assertThat(output.exampleCheck().missingInfoQuestions()).containsExactly("담당 고객 수는?");
         assertThat(output.optionalImprovements()).containsExactly("장기 계획");
+    }
+
+    @Test
+    void minimalKeepsRubricAndExpectedScore() {
+        AnswerEvaluationOutput output = new AnswerEvaluationSchemas.Minimal(List.of("CORE | MET | 경력 요약 | 두 회사"), 88, "총평", List.of(), List.of(),
+                List.of(), List.of(), "방향", "추천", 91, "", "의도", null, null, null).toOutput();
+        assertThat(output.rubric().core()).hasSize(1);
+        assertThat(output.exampleCheck().expectedScore()).isEqualTo(91);
+        assertThat(AnswerEvaluationSchemas.rubric("", List.of(" ", "CORE | MET |  | "), List.of())).isNull();
     }
 
     @Test
@@ -55,9 +68,10 @@ class AnswerEvaluationSchemasTest {
     }
 
     @Test
-    void compactSchemaIsSmallerThanTheRejectedOne() {
-        assertThat(schemaSize(AnswerEvaluationSchemas.Compact.class)).isLessThan(schemaSize(AnswerEvaluationOutput.class));
-        assertThat(schemaSize(AnswerEvaluationSchemas.Legacy.class)).isLessThan(schemaSize(AnswerEvaluationSchemas.Compact.class));
+    void schemasShrinkInTheOrderTheyAreTried() {
+        assertThat(schemaSize(AnswerEvaluationSchemas.Flat.class)).isLessThan(schemaSize(AnswerEvaluationOutput.class));
+        assertThat(schemaSize(AnswerEvaluationSchemas.Minimal.class)).isLessThan(schemaSize(AnswerEvaluationSchemas.Flat.class));
+        assertThat(schemaSize(AnswerEvaluationSchemas.Legacy.class)).isLessThan(schemaSize(AnswerEvaluationSchemas.Minimal.class));
     }
 
     /** 설명 문구를 뺀 스키마 구조 크기 (속성 수) */

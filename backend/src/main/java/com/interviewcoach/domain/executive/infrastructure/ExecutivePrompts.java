@@ -80,7 +80,7 @@ public final class ExecutivePrompts {
                 점수·고칠 점·추천 답변은 모두 같은 기준표에서 나온다. 채점할 때 없던 기준을 추천 답변에 요구하거나, 추천할 때 없던 기준으로 채점하지 않는다.
 
                 1) 기준표(rubric)를 먼저 정한다. 질문마다 다르게, 질문 가이드(question_guide)의 기대 요소를 바탕으로.
-                   rubric.criteria 에 core 를 먼저(tier CORE), 이어서 supporting 을(tier SUPPORTING) 적는다.
+                   rubricCriteria 에 core 를 먼저(CORE), 이어서 supporting 을(SUPPORTING) 한 줄씩 적는다.
                    - core: 없으면 질문에 답했다고 볼 수 없는 것 2~4개
                    - supporting: 있으면 설득력이 오르는 것 (없어도 핵심 답변으로 충분)
                    - notNeeded: 이 질문에서는 말할 필요 없는 것 (기록하지 않고, 없다고 감점하지도 않는다)
@@ -278,7 +278,7 @@ public final class ExecutivePrompts {
                 .append("</current_question>\n\n");
         appendQuestionGuide(message, input);
         if (input.establishedRubric() != null) {
-            message.append("<established_rubric>\n같은 질문에 처음 답했을 때 정한 기준표입니다. 이 기준표를 그대로 쓰세요 (rubric.criteria 에 같은 요소를 같은 순서로, 새 core 추가 금지).\n")
+            message.append("<established_rubric>\n같은 질문에 처음 답했을 때 정한 기준표입니다. 이 기준표를 그대로 쓰세요 (rubricCriteria 에 같은 요소를 같은 순서·같은 표현으로, 새 core 추가 금지).\n")
                     .append(describeRubric(input.establishedRubric())).append("</established_rubric>\n\n");
         }
         if (input.previousExample() != null && input.previousExample().text() != null && !input.previousExample().text().isBlank()) {

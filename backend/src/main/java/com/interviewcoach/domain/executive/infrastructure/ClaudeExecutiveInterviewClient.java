@@ -41,7 +41,7 @@ public class ClaudeExecutiveInterviewClient implements ExecutiveInterviewClient 
     private final AnthropicClient anthropicClient;
     private final String modelName;
     private final String knowledgePrompt;
-    private volatile boolean compactSchemaRejected;
+    private volatile int schemaIndex; // AnswerEvaluationSchemas.IN_ORDER 중 지금 쓰는 형식
 
     public ClaudeExecutiveInterviewClient(AiProperties aiProperties, ExecutiveKnowledgeBase knowledgeBase) {
         this.anthropicClient = AnthropicOkHttpClient.builder()
@@ -55,19 +55,20 @@ public class ClaudeExecutiveInterviewClient implements ExecutiveInterviewClient 
 
     @Override
     public AnswerEvaluationOutput evaluateAnswer(AnswerEvaluationInput input, AiUsageMeter usageMeter) {
-        if (!compactSchemaRejected) {
+        List<Class<? extends AnswerEvaluationSchemas.EvaluationSchema>> schemas = AnswerEvaluationSchemas.IN_ORDER;
+        for (int index = schemaIndex; ; index++) {
+            Class<? extends AnswerEvaluationSchemas.EvaluationSchema> schema = schemas.get(index);
             try {
-                return evaluate(input, AnswerEvaluationSchemas.Compact.class, usageMeter).toOutput();
+                return evaluate(input, schema, usageMeter).toOutput();
             } catch (AiReviewUnavailableException failure) {
-                if (!isGrammarTooLarge(failure)) {
+                if (!isGrammarTooLarge(failure) || index + 1 >= schemas.size()) {
                     throw failure;
                 }
-                // 스키마가 커서 거절됐다: 다음부터는 바로 이전 형식으로 보낸다 (매번 15초씩 버리지 않게)
-                compactSchemaRejected = true;
-                log.warn("답변 평가 스키마가 거절되어 이전 형식(기준표 없음)으로 평가합니다");
+                // 스키마가 커서 거절됐다: 다음부터는 바로 더 작은 형식으로 보낸다 (매번 15초씩 버리지 않게)
+                schemaIndex = Math.max(schemaIndex, index + 1);
+                log.warn("답변 평가 스키마 {} 가 거절되어 {} 로 평가합니다", schema.getSimpleName(), schemas.get(index + 1).getSimpleName());
             }
         }
-        return evaluate(input, AnswerEvaluationSchemas.Legacy.class, usageMeter).toOutput();
     }
 
     private <T> T evaluate(AnswerEvaluationInput input, Class<T> schema, AiUsageMeter usageMeter) {
