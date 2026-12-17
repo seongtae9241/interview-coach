@@ -746,7 +746,7 @@ public class ExecutiveInterviewTransactions {
         // 공식 자료는 항목마다 확인 수준(공식 원문 / 검색 요약)이 달라 괄호로 같이 넘긴다
         appendFacts(text, "공식 자료 (항목별 확인 수준은 괄호 안)", profile.officialFacts(), true);
         appendFacts(text, "면접 후기 (개인 경험, 회사 공식 방식 아님)", profile.reportedInterviewFacts(), false);
-        appendFacts(text, "가설 (공식 가치에서 추론한 검증 포인트, 회사가 밝힌 면접 기준 아님)", profile.hypotheses(), false);
+        appendFacts(text, "가설 (공식 자료에서 추론한 꼬리 질문 아이디어. 회사가 밝힌 면접 기준이 아니므로 채점 기준·감점 사유로 쓰지 않는다)", profile.hypotheses(), false);
         return text.toString();
     }
 
