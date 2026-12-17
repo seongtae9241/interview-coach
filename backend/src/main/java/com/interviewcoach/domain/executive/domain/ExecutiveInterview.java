@@ -138,8 +138,14 @@ public class ExecutiveInterview extends BaseTimeEntity {
         return feedbackMode == FeedbackMode.IMMEDIATE ? 3 : 1;
     }
 
-    /** 본 질문 하나에 이어 붙일 수 있는 꼬리 질문 수: 부드럽게 1, 보통 2, 압박 3 */
-    public int maxFollowUpsPerMain() {
+    /** plannedMainQuestions 값: 본 질문 수를 정하지 않고 면접관이 평가 근거로 끝낼 때를 정한다. 0보다 크면 예전 방식(개수 고정)으로 시작한 면접 */
+    public static final int ADAPTIVE = 0;
+
+    /**
+     * 검증 장부(verification)가 없던 예전 평가에만 쓰는 꼬리 질문 한도: 부드럽게 1, 보통 2, 압박 3.
+     * 지금은 개수가 아니라 "아직 확인할 의문이 남았는가"로 정한다 (TopicLedger).
+     */
+    public int legacyMaxFollowUpsPerMain() {
         return pressureLevel;
     }
 

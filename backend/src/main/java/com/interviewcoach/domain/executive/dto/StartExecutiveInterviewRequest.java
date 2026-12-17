@@ -13,7 +13,7 @@ import jakarta.validation.constraints.Size;
  * @param background        내 경력·프로젝트·강점 요약 (선택). 개선 답변 예시는 여기와 실제 답변에 있는 사실만 쓴다
  * @param feedbackMode      IMMEDIATE(답할 때마다 평가, 다시 답하기 가능) / AFTER_INTERVIEW(실전처럼 끝나고 한꺼번에). 비우면 IMMEDIATE
  * @param pressureLevel     1 부드럽게 / 2 보통 / 3 압박. 비우면 2
- * @param mainQuestions     본 질문 수 3~8 (자기소개 포함, 꼬리 질문 제외). 비우면 5
+ * @param mainQuestions     예전 화면 호환용. 무시한다 — 질문 수는 면접관이 평가 근거를 보고 정한다
  */
 public record StartExecutiveInterviewRequest(
         @NotBlank(message = "지원 회사를 입력해 주세요.")
@@ -27,7 +27,6 @@ public record StartExecutiveInterviewRequest(
         FeedbackMode feedbackMode,
         @Min(value = 1, message = "압박 강도는 1~3 입니다.") @Max(value = 3, message = "압박 강도는 1~3 입니다.")
         Integer pressureLevel,
-        @Min(value = 3, message = "본 질문은 3~8개입니다.") @Max(value = 8, message = "본 질문은 3~8개입니다.")
         Integer mainQuestions
 ) {
     public FeedbackMode feedbackModeOrDefault() {
@@ -36,9 +35,5 @@ public record StartExecutiveInterviewRequest(
 
     public int pressureLevelOrDefault() {
         return pressureLevel == null ? 2 : pressureLevel;
-    }
-
-    public int mainQuestionsOrDefault() {
-        return mainQuestions == null ? 5 : mainQuestions;
     }
 }

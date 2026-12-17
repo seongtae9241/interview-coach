@@ -392,5 +392,138 @@
     "자신 있는 말투를 사실의 증거로 착각하기: 면접관은 인상관리를 잘 구별하지 못한다 (S-roulin2015)",
     "한 사람의 후기로 알려진 특정 회사의 면접 방식을 그 회사 전체의 공식 방식처럼 적용하기",
     "학교·이력의 화려함이나 \"똑똑해 보임\" 같은 인상으로 답변 내용을 대신 평가하기 (S-off-rework-interviewer-training)"
+  ],
+  "evaluationAreas": [
+    {
+      "code": "JOB_UNDERSTANDING",
+      "name": "직무·업무 이해",
+      "question": "지원 직무가 실제로 무슨 일을 하는지 알고, 자기 경험을 그 일과 연결하는가",
+      "competencies": [
+        "JOB_FIT"
+      ],
+      "questionTypes": [
+        "JOB_EXPERTISE",
+        "COMPANY_INDUSTRY"
+      ]
+    },
+    {
+      "code": "PROBLEM_SOLVING",
+      "name": "문제 해결·판단력",
+      "question": "문제의 원인을 찾고, 정보가 부족한 상황에서도 기준을 세워 판단하는가",
+      "competencies": [
+        "LOGIC",
+        "EVIDENCE"
+      ],
+      "questionTypes": [
+        "ACHIEVEMENT",
+        "UNEXPECTED",
+        "PRESSURE"
+      ]
+    },
+    {
+      "code": "CREDIBILITY",
+      "name": "경험·성과의 신뢰성",
+      "question": "말한 경험과 성과가 확인 가능한 사실(측정 방법, 기준값, 디테일)로 뒷받침되는가",
+      "competencies": [
+        "EVIDENCE"
+      ],
+      "questionTypes": [
+        "ACHIEVEMENT",
+        "FAILURE_CRISIS"
+      ]
+    },
+    {
+      "code": "CONTRIBUTION",
+      "name": "본인 역할·기여도",
+      "question": "팀 성과 안에서 본인이 직접 한 일과 판단이 분명한가",
+      "competencies": [
+        "OWNERSHIP",
+        "EVIDENCE"
+      ],
+      "questionTypes": [
+        "ACHIEVEMENT",
+        "RESPONSIBILITY_INITIATIVE",
+        "TEAMWORK"
+      ]
+    },
+    {
+      "code": "RESPONSIBILITY",
+      "name": "책임감·실패에 대한 태도",
+      "question": "실패와 문제에서 자기 몫의 책임을 인정하고, 배운 것을 행동으로 바꿨는가",
+      "competencies": [
+        "OWNERSHIP",
+        "RESILIENCE"
+      ],
+      "questionTypes": [
+        "FAILURE_CRISIS",
+        "RESPONSIBILITY_INITIATIVE"
+      ]
+    },
+    {
+      "code": "COLLABORATION",
+      "name": "의사소통·협업",
+      "question": "갈등과 협업에서 상대 입장을 이해하고 건설적으로 조율하는가",
+      "competencies": [
+        "ORG_FIT",
+        "LOGIC"
+      ],
+      "questionTypes": [
+        "TEAMWORK",
+        "CONFLICT"
+      ]
+    },
+    {
+      "code": "VALUES_FIT",
+      "name": "조직 적응력·가치관",
+      "question": "조직의 원칙·문화와 맞고, 원칙과 현실이 부딪힐 때 기준이 분명한가",
+      "competencies": [
+        "ORG_FIT",
+        "INTEGRITY"
+      ],
+      "questionTypes": [
+        "VALUES_ETHICS",
+        "TEAMWORK",
+        "PRESSURE"
+      ]
+    },
+    {
+      "code": "MOTIVATION",
+      "name": "지원 동기·기업 이해",
+      "question": "왜 이 회사인지가 구체적이고, 회사의 사업을 알고 오래 일할 이유가 있는가",
+      "competencies": [
+        "COMMITMENT",
+        "JOB_FIT"
+      ],
+      "questionTypes": [
+        "MOTIVATION",
+        "COMPANY_INDUSTRY",
+        "TURNOVER",
+        "LONG_TERM_GOAL"
+      ]
+    },
+    {
+      "code": "GROWTH_LEADERSHIP",
+      "name": "리더십·성장 가능성",
+      "question": "자기 강점과 약점을 알고, 스스로 일을 찾아 이끌며 성장할 여지가 보이는가",
+      "competencies": [
+        "GROWTH",
+        "OWNERSHIP"
+      ],
+      "questionTypes": [
+        "SELF_AWARENESS",
+        "LONG_TERM_GOAL",
+        "RESPONSIBILITY_INITIATIVE"
+      ]
+    },
+    {
+      "code": "CONSISTENCY",
+      "name": "답변 간 일관성",
+      "question": "면접 전체에서 말한 사실·가치·동기가 서로 맞는가 (따로 묻지 않고 대화 전체로 판단)",
+      "competencies": [
+        "LOGIC",
+        "INTEGRITY"
+      ],
+      "questionTypes": []
+    }
   ]
 }

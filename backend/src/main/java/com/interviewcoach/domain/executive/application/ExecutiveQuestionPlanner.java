@@ -22,13 +22,17 @@ import java.util.stream.Collectors;
 /**
  * 다음 본 질문 후보를 고른다. 질문 "주제"는 AI 가 아니라 서버가 정한다 → 면접이 한쪽으로 쏠리거나 엉뚱한 질문이 나오지 않는다.
  *
+ * <p>본 질문 개수는 정해져 있지 않다. 면접관(AI)이 평가 지도에서 "아직 근거가 부족한 영역"을 보고 다음 주제를 고르고,
+ * 근거가 충분하다고 판단하면 마무리 질문을 거쳐 끝낸다. 이 클래스는 그 후보를 준비한다.
+ *
  * <p>규칙
  * <ul>
  *   <li>한 면접에서 같은 유형(지원 동기, 갈등 ...)은 한 번만</li>
  *   <li>면접 압박 강도보다 센 질문은 내지 않는다</li>
- *   <li>임원 면접에서 자주 나오는 흐름(지원 동기 → 성과 → 갈등·실패 → 가치관 → 장기 목표)을 기본 순서로 삼는다</li>
+ *   <li>아직 근거가 부족한 평가 영역을 확인하기 좋은 유형에 큰 가산점</li>
+ *   <li>그다음은 임원 면접에서 자주 나오는 흐름(지원 동기 → 성과 → 갈등·실패 → 가치관 → 장기 목표)</li>
  *   <li>지난 면접에서 약했던 역량을 보는 질문, 지원 회사에서 실제로 보고된 질문, 근거가 많은 질문에 가산점</li>
- *   <li>마지막 본 질문은 "마지막으로 하고 싶은 말" (본 질문이 4개 이상일 때)</li>
+ *   <li>마무리 질문("마지막으로 하고 싶은 말")은 후보에 넣지 않고, 면접관이 끝내기로 했을 때 따로 낸다</li>
  *   <li>이직 사유 질문은 배경에 경력이 보일 때만</li>
  * </ul>
  * 같은 점수 안에서는 무작위로 섞어 매번 똑같은 면접이 되지 않게 한다.
@@ -43,34 +47,24 @@ public class ExecutiveQuestionPlanner {
             "TEAMWORK", "JOB_EXPERTISE", "COMPANY_INDUSTRY", "PRESSURE", "SELF_AWARENESS", "LONG_TERM_GOAL", "UNEXPECTED", "TURNOVER");
     private static final List<String> EXPERIENCED_HIRE_HINTS = List.of("경력", "재직", "이직", "퇴사", "근무 중", "년차");
     private static final int MAX_CANDIDATES = 4;
+    private static final double GAP_AREA_BONUS = 10;
 
     private final ExecutiveKnowledgeBase knowledgeBase;
 
-    /** AI 에게 보여 줄 다음 본 질문 후보 (유형이 서로 다른 최대 4개). 남은 본 질문이 없으면 빈 목록 */
-    public List<CandidateQuestion> candidates(ExecutiveInterview interview, List<ExecutiveTurn> turns) {
-        int mainQuestionsRemaining = mainQuestionsRemaining(interview, turns);
-        if (mainQuestionsRemaining <= 0) {
-            return List.of();
-        }
-        boolean lastMain = mainQuestionsRemaining == 1 && interview.getPlannedMainQuestions() >= 4;
-        Set<String> usedTypes = turns.stream().filter(turn -> turn.getKind() == TurnKind.MAIN)
-                .map(ExecutiveTurn::getQuestionType).collect(Collectors.toSet());
-        Set<String> usedCodes = turns.stream().map(ExecutiveTurn::getQuestionCode).filter(code -> code != null).collect(Collectors.toSet());
-        boolean experiencedHire = looksExperienced(interview.getBackgroundText());
-
-        List<KnowledgeQuestion> pool = knowledgeBase.questions().stream()
-                .filter(question -> !ExecutiveKnowledgeBase.OPENER_TYPE.equals(question.type()))
-                .filter(question -> lastMain == ExecutiveKnowledgeBase.CLOSING_TYPE.equals(question.type()))
-                .filter(question -> !usedTypes.contains(question.type()) && !usedCodes.contains(question.id()))
-                .filter(question -> question.pressure() <= interview.getPressureLevel())
-                .filter(question -> experiencedHire || !"TURNOVER".equals(question.type()))
-                .filter(question -> isForThisCompany(question, interview.getCompanyName()))
-                .toList();
-
-        // 유형마다 가장 점수가 높은 질문 하나씩
-        Map<String, ScoredQuestion> bestPerType = new LinkedHashMap<>();
-        for (KnowledgeQuestion question : pool) {
-            ScoredQuestion scored = new ScoredQuestion(question, priority(question, interview));
+    /**
+     * AI 에게 보여 줄 다음 본 질문 후보 (유형이 서로 다른 최대 4개). 낼 질문이 없으면 빈 목록.
+     *
+     * @param gapAreas 아직 근거가 부족한 평가 영역 코드 (모르면 빈 집합 → 기본 흐름대로)
+     */
+    public List<CandidateQuestion> candidates(ExecutiveInterview interview, List<ExecutiveTurn> turns, Set<String> gapAreas) {
+        Set<String> gapTypes = knowledgeBase.evaluationAreas().stream()
+                .filter(area -> gapAreas.contains(area.code()))
+                .flatMap(area -> area.questionTypes() == null ? java.util.stream.Stream.<String>empty() : area.questionTypes().stream())
+                .collect(Collectors.toSet());
+        Map<String, ScoredQuestion> bestPerType = new LinkedHashMap<>(); // 유형마다 가장 점수가 높은 질문 하나씩
+        for (KnowledgeQuestion question : pool(interview, turns, false)) {
+            double score = priority(question, interview) + (gapTypes.contains(question.type()) ? GAP_AREA_BONUS : 0);
+            ScoredQuestion scored = new ScoredQuestion(question, score);
             bestPerType.merge(question.type(), scored, (current, challenger) -> challenger.score() > current.score() ? challenger : current);
         }
         return bestPerType.values().stream()
@@ -80,28 +74,44 @@ public class ExecutiveQuestionPlanner {
                 .toList();
     }
 
+    /** 면접을 마무리할 때 낼 질문 ("마지막으로 하고 싶은 말"). 이미 했거나 쓸 질문이 없으면 비어 있다 */
+    public Optional<KnowledgeQuestion> closingQuestion(ExecutiveInterview interview, List<ExecutiveTurn> turns) {
+        if (closingAsked(turns)) {
+            return Optional.empty();
+        }
+        return pool(interview, turns, true).stream().max(Comparator.comparingDouble(question -> priority(question, interview)));
+    }
+
+    public boolean closingAsked(List<ExecutiveTurn> turns) {
+        return turns.stream().anyMatch(turn -> turn.getKind() == TurnKind.MAIN && ExecutiveKnowledgeBase.CLOSING_TYPE.equals(turn.getQuestionType()));
+    }
+
     /** AI 가 고른 질문 ID 가 지금 낼 수 있는 질문인지 확인하고, 아니면 서버 1순위 후보로 바꾼다 */
-    public Optional<KnowledgeQuestion> resolveMainQuestion(String proposedQuestionId, ExecutiveInterview interview, List<ExecutiveTurn> turns) {
-        List<CandidateQuestion> allowed = candidates(interview, turns);
+    public Optional<KnowledgeQuestion> resolveMainQuestion(String proposedQuestionId, ExecutiveInterview interview, List<ExecutiveTurn> turns,
+                                                           Set<String> gapAreas) {
+        List<CandidateQuestion> allowed = candidates(interview, turns, gapAreas);
         if (allowed.isEmpty()) {
             return Optional.empty();
         }
-        Set<String> usedTypes = turns.stream().filter(turn -> turn.getKind() == TurnKind.MAIN)
-                .map(ExecutiveTurn::getQuestionType).collect(Collectors.toSet());
-        Optional<KnowledgeQuestion> proposed = knowledgeBase.question(proposedQuestionId)
-                .filter(question -> !ExecutiveKnowledgeBase.OPENER_TYPE.equals(question.type()))
-                .filter(question -> !usedTypes.contains(question.type()))
-                .filter(question -> question.pressure() <= interview.getPressureLevel())
-                .filter(question -> isForThisCompany(question, interview.getCompanyName()))
-                // 마지막 질문 자리에는 마무리 질문만, 그 전에는 마무리 질문 금지
-                .filter(question -> ExecutiveKnowledgeBase.CLOSING_TYPE.equals(question.type())
-                        == ExecutiveKnowledgeBase.CLOSING_TYPE.equals(allowed.get(0).type()));
-        return proposed.or(() -> knowledgeBase.question(allowed.get(0).id()));
+        Set<String> available = pool(interview, turns, false).stream().map(KnowledgeQuestion::id).collect(Collectors.toSet());
+        return knowledgeBase.question(proposedQuestionId).filter(question -> available.contains(question.id()))
+                .or(() -> knowledgeBase.question(allowed.get(0).id()));
     }
 
-    public int mainQuestionsRemaining(ExecutiveInterview interview, List<ExecutiveTurn> turns) {
-        long mainsAsked = turns.stream().filter(turn -> turn.getKind() == TurnKind.MAIN).count();
-        return (int) Math.max(0, interview.getPlannedMainQuestions() - mainsAsked);
+    /** 지금 낼 수 있는 질문들. closing 이면 마무리 질문만, 아니면 마무리 질문을 뺀 나머지 */
+    private List<KnowledgeQuestion> pool(ExecutiveInterview interview, List<ExecutiveTurn> turns, boolean closing) {
+        Set<String> usedTypes = turns.stream().filter(turn -> turn.getKind() == TurnKind.MAIN)
+                .map(ExecutiveTurn::getQuestionType).collect(Collectors.toSet());
+        Set<String> usedCodes = turns.stream().map(ExecutiveTurn::getQuestionCode).filter(code -> code != null).collect(Collectors.toSet());
+        boolean experiencedHire = looksExperienced(interview.getBackgroundText());
+        return knowledgeBase.questions().stream()
+                .filter(question -> !ExecutiveKnowledgeBase.OPENER_TYPE.equals(question.type()))
+                .filter(question -> closing == ExecutiveKnowledgeBase.CLOSING_TYPE.equals(question.type()))
+                .filter(question -> !usedTypes.contains(question.type()) && !usedCodes.contains(question.id()))
+                .filter(question -> question.pressure() <= interview.getPressureLevel())
+                .filter(question -> experiencedHire || !"TURNOVER".equals(question.type()))
+                .filter(question -> isForThisCompany(question, interview.getCompanyName()))
+                .toList();
     }
 
     private double priority(KnowledgeQuestion question, ExecutiveInterview interview) {

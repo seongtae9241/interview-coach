@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, ApiError, errorMessage, UPSTREAM_INTERRUPTED } from '../api/client'
-import type { ExecutiveAttempt, ExecutiveEvaluation, ExecutiveInterview, ExecutiveReport, ExecutiveTurn } from '../api/types'
+import type { ExecutiveAreaResult, ExecutiveAttempt, ExecutiveEvaluation, ExecutiveInterview, ExecutiveReport, ExecutiveTurn } from '../api/types'
 import { EstimatedProgress, PageLoading } from '../components/ProgressBar'
 import { formatSeconds, useSpeechRecognition, useSpeechSynthesis } from '../components/useSpeech'
 import { COMPETENCY_LABELS, PRESSURE_LABELS, QUESTION_TYPE_LABELS, scoreBadgeClass, verdictBadgeClass } from './executiveLabels'
@@ -159,7 +159,7 @@ export function ExecutiveRoomPage() {
   }
 
   const finish = () => {
-    if (!interview.readyToFinish && !window.confirm('아직 남은 질문이 있습니다. 지금까지 답한 내용으로 면접을 끝낼까요?')) return
+    if (!interview.readyToFinish && !window.confirm('면접관이 아직 평가를 마치지 않았습니다. 지금 끝내면 점수는 나오지만 합격 판정은 보류됩니다. 끝낼까요?')) return
     perform('finish', () => postAndConfirm(`/api/executive-interviews/${interview.interviewId}/finish`, undefined,
       interview.interviewId, (fresh) => fresh.status !== 'IN_PROGRESS'))
   }
@@ -171,9 +171,13 @@ export function ExecutiveRoomPage() {
         {interview.positionName && <span className="muted small">{interview.positionName}</span>}
         <span className="badge badge-muted">{immediate ? '즉시 피드백' : '실전 모드'}</span>
         <span className="badge badge-muted">압박: {PRESSURE_LABELS[interview.pressureLevel]?.name}</span>
-        {interview.status === 'IN_PROGRESS' && (
-          <span className="muted small">본 질문 {interview.mainQuestionsAsked}/{interview.plannedMainQuestions}</span>
-        )}
+        {interview.status === 'IN_PROGRESS' && (interview.plannedMainQuestions > 0
+          ? <span className="muted small">본 질문 {interview.mainQuestionsAsked}/{interview.plannedMainQuestions}</span>
+          : interview.progress && (
+            <span className="muted small" title="면접관이 판단 근거를 확보한 평가 영역 수. 질문 수는 정해져 있지 않습니다">
+              평가 영역 {interview.progress.areasAssessed}/{interview.progress.areasTotal} 확인
+            </span>
+          ))}
         {tts.supported && interview.status === 'IN_PROGRESS' && (
           <label className="exec-tts-toggle small">
             <input type="checkbox" checked={readAloud} onChange={toggleReadAloud} /> 질문 소리로 듣기
@@ -257,6 +261,9 @@ export function ExecutiveRoomPage() {
             </button>
           )}
         </div>
+      )}
+      {interview.status === 'IN_PROGRESS' && interview.readyToFinish && (
+        <p className="muted small">면접관이 평가에 필요한 내용을 모두 확인했습니다.</p>
       )}
       {interview.status === 'IN_PROGRESS' && interview.canFinish && !interview.readyToFinish && (
         <p className="small right">
@@ -357,6 +364,16 @@ function EvaluationView({ evaluation }: { evaluation: ExecutiveEvaluation }) {
         </ul>
       )}
 
+      {evaluation.verifiedPoints && evaluation.verifiedPoints.length > 0 && (
+        <>
+          <h4>이번 답변으로 확인된 점</h4>
+          <ul className="feedback-list">
+            {evaluation.verifiedPoints.map((point) => (
+              <li key={point.note}><span className="badge badge-muted">{VERIFIED_OUTCOME_LABELS[point.outcome] ?? point.outcome}</span> {point.note}</li>
+            ))}
+          </ul>
+        </>
+      )}
       {evaluation.strengths.length > 0 && (
         <>
           <h4>좋았던 점</h4>
@@ -389,15 +406,50 @@ function EvaluationView({ evaluation }: { evaluation: ExecutiveEvaluation }) {
         </details>
       )}
       {evaluation.questionIntent && <p className="muted small">이 질문의 의도: {evaluation.questionIntent}</p>}
+      {evaluation.followUpNecessity && <p className="muted small">추가 확인 판단: {evaluation.followUpNecessity}</p>}
     </>
   )
 }
 
-/** 종합 평가 12항목 */
+const VERIFIED_OUTCOME_LABELS: Record<string, string> = {
+  VERIFIED: '입증됨', PARTIAL: '일부 확인', ADMITTED: '솔직히 인정', CONTRADICTED: '앞 답변과 충돌',
+}
+const AREA_STATUS_LABELS: Record<string, string> = {
+  VERIFIED: '근거 충분', PARTIAL: '근거 일부', NOT_YET: '확인 안 됨', UNVERIFIABLE: '확인 불가',
+}
+
+/** 평가 영역별 판단 (면접이 끝날 때의 평가 지도) */
+function AreaTable({ areas }: { areas: ExecutiveAreaResult[] }) {
+  return (
+    <ul className="exec-competency-list">
+      {areas.map((area) => (
+        <li key={area.code}>
+          <div className="exec-competency-head">
+            <span>{area.name}</span>
+            <span className="small">
+              <span className={`badge ${area.status === 'VERIFIED' ? 'badge-good' : area.status === 'PARTIAL' ? 'badge-normal' : 'badge-muted'}`}>
+                {AREA_STATUS_LABELS[area.status] ?? area.status}
+              </span>
+              {area.score > 0 && (
+                <span className="exec-dots" aria-label={`5점 중 ${area.score}점`}>
+                  {[1, 2, 3, 4, 5].map((dot) => <span key={dot} className={dot <= area.score ? 'on' : ''} />)}
+                </span>
+              )}
+            </span>
+          </div>
+          {area.basis && <span className="muted small">{area.basis}</span>}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** 종합 평가 12항목 + 꼬리 질문 검증 결과 */
 function ReportView({ report, turns }: { report: ExecutiveReport; turns: ExecutiveTurn[] }) {
   const narrative = report.narrative
   const questionOf = (sequenceNo: number) => turns.find((turn) => turn.sequenceNo === sequenceNo)?.question ?? ''
   const evaluated = report.competencies.filter((competency) => competency.firstAttemptScore !== null)
+  const areas = report.areas ?? []
   return (
     <section className="exec-report">
       <div className="stat-grid">
@@ -420,7 +472,18 @@ function ReportView({ report, turns }: { report: ExecutiveReport; turns: Executi
             <p>{narrative.overallSummary}</p>
             <h4>2. 판정 근거</h4>
             <p>{narrative.verdictReason}</p>
+            {report.concluded === false && (
+              <p className="muted small">면접관이 평가를 마치기 전에 끝나 합격 판정을 보류했습니다. 확인되지 않은 영역은 아래에서 볼 수 있습니다.</p>
+            )}
           </section>
+
+          {areas.length > 0 && (
+            <section className="card">
+              <h2>평가 영역별 판단</h2>
+              {report.conclusionReason && <p className="small">{report.conclusionReason}</p>}
+              <AreaTable areas={areas} />
+            </section>
+          )}
 
           <section className="card">
             <h2>3. 역량별 평가</h2>
@@ -445,6 +508,32 @@ function ReportView({ report, turns }: { report: ExecutiveReport; turns: Executi
               : <p className="muted">없음</p>}
           </section>
 
+          {(narrative.credibility || (narrative.topicVerifications?.length ?? 0) > 0) && (
+            <section className="card">
+              <h2>꼬리 질문으로 확인한 것</h2>
+              {narrative.credibility && (<><h4>신뢰성·일관성</h4><p>{narrative.credibility}</p></>)}
+              {narrative.topicVerifications?.map((topic) => (
+                <details key={topic.mainSequenceNo} className="exec-example">
+                  <summary>Q{topic.mainSequenceNo} {questionOf(topic.mainSequenceNo)}</summary>
+                  <dl className="exec-verification">
+                    <dt>첫 답변</dt><dd>{topic.initialAnswer}</dd>
+                    <dt>더 물은 이유</dt><dd>{topic.whyProbed}</dd>
+                    <dt>꼬리 질문에서 확인된 것</dt><dd>{topic.verifiedThroughFollowUps}</dd>
+                    <dt>본인 기여 입증</dt><dd>{topic.contributionProof}</dd>
+                    <dt>일관성</dt><dd>{topic.consistency}</dd>
+                    <dt>최종 평가</dt><dd>{topic.finalAssessment}</dd>
+                  </dl>
+                </details>
+              ))}
+              {(narrative.followUpStrengths?.length ?? 0) > 0 && (
+                <><h4>검증으로 드러난 강점</h4><EvidenceList points={narrative.followUpStrengths ?? []} className="feedback-good" /></>
+              )}
+              {(narrative.followUpWeaknesses?.length ?? 0) > 0 && (
+                <><h4>검증으로 드러난 약점</h4><EvidenceList points={narrative.followUpWeaknesses ?? []} className="feedback-weak" /></>
+              )}
+            </section>
+          )}
+
           <section className="card">
             <h2>9. 가장 좋았던 답변 — Q{narrative.bestAnswer.sequenceNo}</h2>
             <p className="muted small">{questionOf(narrative.bestAnswer.sequenceNo)}</p>
@@ -466,10 +555,11 @@ function ReportView({ report, turns }: { report: ExecutiveReport; turns: Executi
         <section className="card">
           <p className="error-text small">{report.narrativeUnavailableReason ?? '종합 평가 글을 받지 못했습니다.'}</p>
           <CompetencyTable competencies={evaluated} comments={[]} />
+          {areas.length > 0 && <><h2>평가 영역별 판단</h2><AreaTable areas={areas} /></>}
         </section>
       )}
       <p className="muted small">
-        점수는 각 답변에서 AI 가 매긴 역량 점수(1~5)를 역량 가중치로 계산한 값입니다. 실제 면접 결과를 보장하지 않으며, 텍스트 답변만 평가했습니다(말투·표정 제외).
+        점수는 AI 가 매긴 역량 점수(1~5)를 역량 가중치로 계산한 값입니다. 꼬리 질문이 이어진 주제는 첫 답만이 아니라 꼬리 질문까지 듣고 내린 결론으로 셉니다. 실제 면접 결과를 보장하지 않으며, 텍스트 답변만 평가했습니다(말투·표정 제외).
       </p>
     </section>
   )

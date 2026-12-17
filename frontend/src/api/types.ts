@@ -295,6 +295,9 @@ export interface ExecutiveEvaluation {
   improvedAnswerExample: string
   comparisonWithPrevious: string
   questionIntent: string
+  /** 이 답변(꼬리 질문 답)으로 확인된 점. 예전 평가에는 없다 */
+  verifiedPoints?: { outcome: 'VERIFIED' | 'PARTIAL' | 'ADMITTED' | 'CONTRADICTED' | string; note: string }[]
+  followUpNecessity?: string | null
 }
 
 export interface ExecutiveAttempt { attemptNo: number; answer: string; score: number | null; evaluation: ExecutiveEvaluation | null }
@@ -328,6 +331,29 @@ export interface ExecutiveNarrative {
   needsWorkAnswer: ExecutiveTurnHighlight
   priorityActions: string[]
   nextPracticeQuestions: string[]
+  /** 아래는 꼬리 질문 검증이 생긴 뒤의 종합 평가에만 있다 */
+  topicVerifications?: ExecutiveTopicVerification[] | null
+  credibility?: string | null
+  followUpStrengths?: ExecutiveEvidencePoint[] | null
+  followUpWeaknesses?: ExecutiveEvidencePoint[] | null
+}
+
+export interface ExecutiveTopicVerification {
+  mainSequenceNo: number
+  initialAnswer: string
+  whyProbed: string
+  verifiedThroughFollowUps: string
+  contributionProof: string
+  consistency: string
+  finalAssessment: string
+}
+
+export interface ExecutiveAreaResult {
+  code: string
+  name: string
+  status: 'VERIFIED' | 'PARTIAL' | 'NOT_YET' | 'UNVERIFIABLE' | string
+  score: number
+  basis: string
 }
 
 export interface ExecutiveReport {
@@ -337,6 +363,11 @@ export interface ExecutiveReport {
   competencies: ExecutiveCompetencyResult[]
   narrative: ExecutiveNarrative | null
   narrativeUnavailableReason: string | null
+  /** 평가 영역별 결과. 예전 면접은 빈 배열 */
+  areas?: ExecutiveAreaResult[]
+  /** 면접관이 평가를 마친 뒤 끝났는지. 예전 면접은 null */
+  concluded?: boolean | null
+  conclusionReason?: string | null
 }
 
 export interface ExecutiveInterview {
@@ -357,6 +388,8 @@ export interface ExecutiveInterview {
   canProceed: boolean
   readyToFinish: boolean
   canFinish: boolean
+  /** 평가 영역 중 판단 근거가 생긴 영역 수 (질문 개수 대신 진행 표시) */
+  progress?: { areasAssessed: number; areasTotal: number }
   report: ExecutiveReport | null
   createdAt: string
   finishedAt: string | null

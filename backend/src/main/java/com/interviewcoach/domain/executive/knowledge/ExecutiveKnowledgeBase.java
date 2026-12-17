@@ -69,6 +69,18 @@ public class ExecutiveKnowledgeBase {
         return framework.competencies();
     }
 
+    public List<EvaluationArea> evaluationAreas() {
+        return framework.evaluationAreas();
+    }
+
+    public boolean isEvaluationArea(String code) {
+        return code != null && framework.evaluationAreas().stream().anyMatch(area -> area.code().equals(code));
+    }
+
+    public Optional<EvaluationArea> evaluationArea(String code) {
+        return framework.evaluationAreas().stream().filter(area -> area.code().equals(code)).findFirst();
+    }
+
     public boolean isCompetency(String code) {
         return code != null && competenciesByCode.containsKey(code);
     }
@@ -135,6 +147,14 @@ public class ExecutiveKnowledgeBase {
                 }
             }
         }
+        if (framework.evaluationAreas() == null || framework.evaluationAreas().isEmpty()) {
+            throw new IllegalStateException("임원 면접 평가 영역이 비어 있습니다");
+        }
+        for (EvaluationArea area : framework.evaluationAreas()) {
+            if (area.competencies() == null || area.competencies().isEmpty() || !area.competencies().stream().allMatch(competenciesByCode::containsKey)) {
+                throw new IllegalStateException("평가 영역 " + area.code() + " 의 역량 코드가 프레임워크에 없습니다");
+            }
+        }
         Set<String> seenTypes = new HashSet<>();
         for (KnowledgeQuestion question : questions) {
             if (question.question() == null || question.question().isBlank() || question.type() == null) {
@@ -148,6 +168,11 @@ public class ExecutiveKnowledgeBase {
                 throw new IllegalStateException("질문 " + question.id() + " 의 역량 코드가 프레임워크에 없습니다: " + question.competencies());
             }
             seenTypes.add(question.type());
+        }
+        for (EvaluationArea area : framework.evaluationAreas()) {
+            if (area.questionTypes() != null && !seenTypes.containsAll(area.questionTypes())) {
+                throw new IllegalStateException("평가 영역 " + area.code() + " 의 질문 유형이 질문 데이터베이스에 없습니다: " + area.questionTypes());
+            }
         }
         if (!seenTypes.contains(OPENER_TYPE)) {
             throw new IllegalStateException("자기소개(SELF_INTRO) 질문이 하나는 있어야 합니다");

@@ -27,6 +27,7 @@ import com.interviewcoach.domain.executive.infrastructure.FinalReportOutput;
 import com.interviewcoach.domain.executive.infrastructure.InterviewContext;
 import com.interviewcoach.domain.executive.infrastructure.TranscriptEntry;
 import com.interviewcoach.domain.executive.knowledge.CompanyProfile;
+import com.interviewcoach.domain.executive.knowledge.EvaluationArea;
 import com.interviewcoach.domain.executive.knowledge.ExecutiveKnowledgeBase;
 import com.interviewcoach.domain.executive.knowledge.KnowledgeQuestion;
 import com.interviewcoach.global.error.BusinessException;
@@ -47,13 +48,17 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
  * 임원 면접의 DB 작업만 모은 컴포넌트 (AI 호출은 서비스가 트랜잭션 밖에서 한다: AiFeedbackTransactions 와 같은 이유).
  *
- * <p>진행 규칙은 여기서 서버가 강제한다: 지금 질문에만 답할 수 있음, 다시 답하기 횟수, 본 질문당 꼬리 질문 수,
- * 본 질문 총 개수, 평가 중 중복 요청 차단(busyUntil).
+ * <p>진행 규칙은 여기서 서버가 강제한다: 지금 질문에만 답할 수 있음, 다시 답하기 횟수, 평가 중 중복 요청 차단(busyUntil),
+ * 꼬리 질문의 필요성(TopicLedger), 면접 종료 조건(평가 지도).
+ *
+ * <p>질문 개수에는 정해진 한도가 없다. 면접관(AI)이 답변마다 평가 지도(assessment)를 고쳐 쓰고,
+ * 판단 근거가 충분하다(readyToConclude)고 할 때 마무리 질문을 거쳐 끝낸다.
  */
 @Slf4j
 @Component
@@ -63,6 +68,12 @@ public class ExecutiveInterviewTransactions {
     private static final int MAX_COMPANY_CONTEXT_LENGTH = 4000;
     private static final int TRANSCRIPT_ANSWER_LIMIT = 1200;
     private static final int DAILY_START_LIMIT = 5;
+    /** 면접을 끝내도 된다고 할 때 아직 근거가 하나도 없는(NOT_YET) 평가 영역이 이보다 많으면 받아들이지 않는다 */
+    static final int MAX_UNASSESSED_AREAS_AT_END = 2;
+    /** 오작동 안전장치: 질문이 이만큼 쌓이면 면접관 판단과 상관없이 끝낸다 (정상 면접은 닿지 않는 수) */
+    static final int RUNAWAY_TURN_GUARD = 40;
+    /** 판정에 쓰는 표시: 면접관이 평가를 마치기 전에 끝냄 */
+    static final String NOT_CONCLUDED_REASON = "면접관이 평가 근거가 충분하다고 판단하기 전에 면접이 끝났습니다.";
 
     private final ExecutiveInterviewRepository interviewRepository;
     private final ExecutiveTurnRepository turnRepository;
@@ -87,7 +98,7 @@ public class ExecutiveInterviewTransactions {
         String companyContext = buildCompanyContext(memberId, companyName, request.companyResearchId());
         ExecutiveInterview interview = interviewRepository.save(ExecutiveInterview.start(memberId, companyName,
                 blankToNull(request.positionName()), maskOrNull(request.background()), companyContext,
-                request.feedbackModeOrDefault(), request.pressureLevelOrDefault(), request.mainQuestionsOrDefault(),
+                request.feedbackModeOrDefault(), request.pressureLevelOrDefault(), ExecutiveInterview.ADAPTIVE,
                 weakestCompetencies(memberId)));
 
         KnowledgeQuestion opener = knowledgeBase.opener();
@@ -132,12 +143,15 @@ public class ExecutiveInterviewTransactions {
                 })
                 .toList();
 
+        AnswerEvaluationOutput.InterviewAssessment previousAssessment = latestAssessmentBefore(turns, answersByTurn, currentTurn);
         AnswerEvaluationInput input = new AnswerEvaluationInput(
                 interviewContext(interview), transcript, currentTurn.getSequenceNo(), currentTurn.getKind().name(),
                 currentTurn.getQuestionText(), currentTurn.getIntent(), currentTurn.getCompetencies(), maskedAnswer,
                 previousAnswers.size() + 1, previousAttempts,
-                followUpsRemaining(interview, turns, currentTurn), questionPlanner.mainQuestionsRemaining(interview, turns),
-                questionPlanner.candidates(interview, turns), spoken);
+                topicContext(TopicLedger.of(turns, answersByTurn, currentTurn, false, this::readEvaluation)),
+                previousAssessment, earlierTopicFindings(turns, answersByTurn, currentTurn),
+                isClosing(currentTurn), (int) turns.stream().filter(turn -> !answersByTurn.getOrDefault(turn.getId(), List.of()).isEmpty()).count(),
+                questionPlanner.candidates(interview, turns, gapAreas(previousAssessment)), spoken);
         return new EvaluationJob(interviewId, turnId, previousAnswers.size() + 1, input);
     }
 
@@ -173,9 +187,10 @@ public class ExecutiveInterviewTransactions {
         if (latestAnswer.isEmpty()) {
             throw new BusinessException(ErrorCode.EXECUTIVE_ANSWER_REQUIRED);
         }
-        AnswerEvaluationOutput.NextStep proposal = Optional.ofNullable(readEvaluation(latestAnswer.get()))
-                .map(AnswerEvaluationOutput::next).orElse(null);
-        NextAction action = decideNextAction(interview, turns, currentTurn, proposal);
+        AnswerEvaluationOutput latestEvaluation = readEvaluation(latestAnswer.get());
+        AnswerEvaluationOutput.NextStep proposal = latestEvaluation == null ? null : latestEvaluation.next();
+        Map<Long, List<ExecutiveAnswer>> answersByTurn = answersByTurn(turns);
+        NextAction action = decideNextAction(interview, turns, answersByTurn, currentTurn, latestEvaluation);
         int nextSequence = currentTurn.getSequenceNo() + 1;
 
         if (action == NextAction.FOLLOW_UP) {
@@ -184,16 +199,20 @@ public class ExecutiveInterviewTransactions {
             turnRepository.save(ExecutiveTurn.followUp(interviewId, nextSequence, currentTurn.mainTurnId(),
                     proposal.question().strip(), proposal.intent(), competencies, ruleId));
         } else if (action == NextAction.NEXT_MAIN) {
-            Optional<KnowledgeQuestion> resolved = questionPlanner.resolveMainQuestion(proposal == null ? null : proposal.questionId(), interview, turns);
+            Set<String> gaps = gapAreas(latestEvaluation == null ? null : latestEvaluation.assessment());
+            Optional<KnowledgeQuestion> resolved = questionPlanner.resolveMainQuestion(proposal == null ? null : proposal.questionId(), interview, turns, gaps);
             if (resolved.isPresent()) {
                 KnowledgeQuestion question = resolved.get();
                 // AI 가 자기가 고른 후보를 회사·대화 맥락에 맞게 다듬었으면 그 문장을, 아니면 데이터베이스 문장을 쓴다
                 boolean aiPhrasingUsable = proposal != null && question.id().equals(proposal.questionId())
-                        && proposal.question() != null && !proposal.question().isBlank();
+                        && proposal.question() != null && !proposal.question().isBlank() && !TopicLedger.isHostile(proposal.question());
                 String questionText = aiPhrasingUsable ? proposal.question().strip() : question.question();
                 turnRepository.save(ExecutiveTurn.main(interviewId, nextSequence, question.id(), question.type(),
                         questionText, question.intent(), question.competencies()));
             }
+        } else if (action == NextAction.CLOSING) {
+            questionPlanner.closingQuestion(interview, turns).ifPresent(question -> turnRepository.save(ExecutiveTurn.main(interviewId, nextSequence,
+                    question.id(), question.type(), question.question(), question.intent(), question.competencies())));
         }
         return buildResponse(interview);
     }
@@ -213,35 +232,117 @@ public class ExecutiveInterviewTransactions {
             throw new BusinessException(ErrorCode.EXECUTIVE_BUSY);
         }
 
-        List<ExecutiveScoreCalculator.TurnEvaluations> turnEvaluations = new ArrayList<>();
         List<FinalReportInput.TurnSummary> turnSummaries = new ArrayList<>();
         for (ExecutiveTurn turn : answeredTurns) {
             List<ExecutiveAnswer> attempts = answersByTurn.get(turn.getId());
             ExecutiveAnswer first = attempts.get(0);
-            ExecutiveAnswer best = attempts.stream().max(Comparator.comparingInt(answer -> answer.getScore() == null ? 0 : answer.getScore())).orElse(first);
             ExecutiveAnswer last = attempts.get(attempts.size() - 1);
             AnswerEvaluationOutput firstEvaluation = readEvaluation(first);
-            turnEvaluations.add(new ExecutiveScoreCalculator.TurnEvaluations(firstEvaluation, readEvaluation(best)));
             turnSummaries.add(new FinalReportInput.TurnSummary(turn.getSequenceNo(), turn.getKind().name(), turn.getQuestionText(), turn.getIntent(),
                     first.getAnswerText(), scoreOf(first), last.getAnswerText(), scoreOf(last), attempts.size(),
                     firstEvaluation == null || firstEvaluation.doubts() == null ? List.of() : firstEvaluation.doubts()));
         }
-        ExecutiveScoreCalculator.ScoreResult scoreResult = scoreCalculator.calculate(turnEvaluations.stream()
-                .filter(turn -> turn.first() != null && turn.best() != null).toList());
+
+        // 주제(본 질문 + 꼬리 질문)마다 점수 단위를 만든다. 검증 장부가 없는 예전 평가는 질문마다
+        Map<Long, List<ExecutiveTurn>> turnsByTopic = new LinkedHashMap<>();
+        answeredTurns.forEach(turn -> turnsByTopic.computeIfAbsent(turn.mainTurnId(), id -> new ArrayList<>()).add(turn));
+        List<ExecutiveScoreCalculator.TurnEvaluations> scoreUnits = new ArrayList<>();
+        List<FinalReportInput.TopicSummary> topicSummaries = new ArrayList<>();
+        for (List<ExecutiveTurn> topicTurns : turnsByTopic.values()) {
+            scoreUnits.addAll(topicScoreUnits(topicTurns, answersByTurn));
+            topicSummary(turns, answersByTurn, topicTurns).ifPresent(topicSummaries::add);
+        }
+        ExecutiveScoreCalculator.ScoreResult scoreResult = scoreCalculator.calculate(scoreUnits);
+
         int answeredMainQuestions = (int) answeredTurns.stream().filter(turn -> turn.getKind() == TurnKind.MAIN).count();
-        String verdict = ExecutiveScoreCalculator.verdictLabel(scoreResult.firstAttemptScore(), answeredMainQuestions);
+        ExecutiveTurn lastAnswered = answeredTurns.get(answeredTurns.size() - 1);
+        AnswerEvaluationOutput.InterviewAssessment finalAssessment = TopicLedger.latestEvaluation(answersByTurn.get(lastAnswered.getId()), this::readEvaluation)
+                .map(AnswerEvaluationOutput::assessment).orElse(null);
+        // 평가 지도가 있는 면접: 면접관이 끝내도 된다고 했거나 마무리 질문까지 왔으면 "평가를 마친" 면접
+        Boolean concluded = finalAssessment == null ? null
+                : canConclude(finalAssessment) || answeredTurns.stream().anyMatch(ExecutiveInterviewTransactions::isClosing);
+        String verdict = ExecutiveScoreCalculator.verdictLabel(scoreResult.firstAttemptScore(), answeredMainQuestions, concluded);
         FinalReportInput input = new FinalReportInput(interviewContext(interview), turnSummaries,
                 scoreResult.firstAttemptScore(), scoreResult.bestAttemptScore(), verdict,
                 scoreResult.competencies().stream().map(result -> new FinalReportInput.CompetencyResult(result.code(), result.name(),
-                        result.firstAttemptScore(), result.bestAttemptScore(), result.observedCount())).toList());
-        return new FinishJob(interviewId, scoreResult, input, answeredMainQuestions);
+                        result.firstAttemptScore(), result.bestAttemptScore(), result.observedCount())).toList(),
+                topicSummaries, finalAssessment, concluded);
+        return new FinishJob(interviewId, scoreResult, input, answeredMainQuestions, concluded, finalAssessment);
+    }
+
+    /**
+     * 주제 하나의 점수 단위.
+     * 장부가 있으면 주제 전체를 듣고 내린 마지막 결론(topicAssessment) 하나로 센다:
+     * 실전 = 각 질문 첫 답변 흐름의 결론, 연습 후 = 다시 답한 것 중 최고 답변의 결론과 실전 결론 중 역량별 높은 쪽.
+     * 장부가 없으면 예전처럼 질문마다 하나씩.
+     */
+    private List<ExecutiveScoreCalculator.TurnEvaluations> topicScoreUnits(List<ExecutiveTurn> topicTurns, Map<Long, List<ExecutiveAnswer>> answersByTurn) {
+        for (int index = topicTurns.size() - 1; index >= 0; index--) {
+            List<ExecutiveAnswer> attempts = answersByTurn.get(topicTurns.get(index).getId());
+            ExecutiveAnswer first = attempts.get(0);
+            AnswerEvaluationOutput firstEvaluation = readEvaluation(first);
+            List<AnswerEvaluationOutput.TopicCompetency> firstTopic = topicAssessmentOf(firstEvaluation);
+            if (firstTopic.isEmpty()) {
+                continue;
+            }
+            ExecutiveAnswer best = bestAttempt(attempts);
+            List<AnswerEvaluationOutput.TopicCompetency> bestTopic = mergeHigher(firstTopic, topicAssessmentOf(readEvaluation(best)));
+            return List.of(ExecutiveScoreCalculator.TurnEvaluations.ofTopic(firstTopic, scoreOf(first), bestTopic, Math.max(scoreOf(first), scoreOf(best))));
+        }
+        List<ExecutiveScoreCalculator.TurnEvaluations> units = new ArrayList<>();
+        for (ExecutiveTurn turn : topicTurns) {
+            List<ExecutiveAnswer> attempts = answersByTurn.get(turn.getId());
+            AnswerEvaluationOutput firstEvaluation = readEvaluation(attempts.get(0));
+            AnswerEvaluationOutput bestEvaluation = readEvaluation(bestAttempt(attempts));
+            if (firstEvaluation != null && bestEvaluation != null) {
+                units.add(ExecutiveScoreCalculator.TurnEvaluations.of(firstEvaluation, bestEvaluation));
+            }
+        }
+        return units;
+    }
+
+    /** 종합 평가에 넘길 주제별 검증 기록: 첫 답 점수, 꼬리 질문 수, 풀린 의문, 끝내 남은 의문, 최종 결론 */
+    private Optional<FinalReportInput.TopicSummary> topicSummary(List<ExecutiveTurn> turns, Map<Long, List<ExecutiveAnswer>> answersByTurn,
+                                                                 List<ExecutiveTurn> topicTurns) {
+        ExecutiveTurn lastTurn = topicTurns.get(topicTurns.size() - 1);
+        TopicLedger ledger = TopicLedger.of(turns, answersByTurn, lastTurn, true, this::readEvaluation);
+        if (ledger.latest() == null) {
+            return Optional.empty();
+        }
+        ExecutiveTurn mainTurn = ledger.mainTurn();
+        List<ExecutiveAnswer> mainAttempts = answersByTurn.getOrDefault(mainTurn.getId(), List.of());
+        List<String> unresolved = ledger.latest().openIssues() == null ? List.of() : ledger.latest().openIssues().stream()
+                .filter(issue -> issue != null && !"LOW".equals(issue.importance()))
+                .map(issue -> issue.stage() + "/" + issue.importance() + " (" + ledger.timesAsked(issue.id()) + "번 물음): " + issue.description())
+                .toList();
+        return Optional.of(new FinalReportInput.TopicSummary(mainTurn.getSequenceNo(), mainTurn.getQuestionText(),
+                mainAttempts.isEmpty() ? 0 : scoreOf(mainAttempts.get(0)), ledger.followUpsAsked(),
+                ledger.resolved(), unresolved, ledger.latest().answerState(),
+                ledger.latest().topicAssessment() == null ? List.of() : ledger.latest().topicAssessment()));
+    }
+
+    private static List<AnswerEvaluationOutput.TopicCompetency> topicAssessmentOf(AnswerEvaluationOutput evaluation) {
+        return evaluation == null || evaluation.verification() == null || evaluation.verification().topicAssessment() == null
+                ? List.of() : evaluation.verification().topicAssessment();
+    }
+
+    private static List<AnswerEvaluationOutput.TopicCompetency> mergeHigher(List<AnswerEvaluationOutput.TopicCompetency> base,
+                                                                           List<AnswerEvaluationOutput.TopicCompetency> other) {
+        Map<String, AnswerEvaluationOutput.TopicCompetency> merged = new LinkedHashMap<>();
+        base.forEach(item -> merged.put(item.code(), item));
+        other.forEach(item -> merged.merge(item.code(), item, (left, right) -> right.score() > left.score() ? right : left));
+        return List.copyOf(merged.values());
+    }
+
+    private static ExecutiveAnswer bestAttempt(List<ExecutiveAnswer> attempts) {
+        return attempts.stream().max(Comparator.comparingInt(ExecutiveInterviewTransactions::scoreOf)).orElse(attempts.get(0));
     }
 
     @Transactional
     public ExecutiveInterviewResponse saveFinish(FinishJob job, FinalReportOutput narrative, String narrativeUnavailableReason, String modelName) {
         ExecutiveInterview interview = interviewRepository.findByIdForUpdate(job.interviewId())
                 .orElseThrow(() -> new BusinessException(ErrorCode.EXECUTIVE_INTERVIEW_NOT_FOUND));
-        StoredReport storedReport = new StoredReport(narrative, narrativeUnavailableReason, job.answeredMainQuestions());
+        StoredReport storedReport = new StoredReport(narrative, narrativeUnavailableReason, job.answeredMainQuestions(), job.concluded(), job.finalAssessment());
         interview.finish(job.scoreResult().firstAttemptScore(), job.scoreResult().bestAttemptScore(),
                 writeJson(job.scoreResult().competencies()), writeJson(storedReport), modelName, LocalDateTime.now(applicationClock));
         return buildResponse(interview);
@@ -267,40 +368,168 @@ public class ExecutiveInterviewTransactions {
 
     // ───────────────────────── 규칙 ─────────────────────────
 
-    enum NextAction { FOLLOW_UP, NEXT_MAIN, END }
+    enum NextAction { FOLLOW_UP, NEXT_MAIN, CLOSING, END }
 
     /**
-     * AI 제안을 서버 규칙으로 확정한다.
-     * - 꼬리 질문 한도를 넘었거나 질문 문장이 없으면 → 다음 본 질문
-     * - 본 질문을 다 했으면 → 종료
-     * - AI 가 일찍 끝내자고 해도 정한 본 질문 수는 채운다
+     * 방금 답변의 평가(AI 제안)를 서버 규칙으로 걸러 다음 행동을 정한다.
+     *
+     * <ul>
+     *   <li>꼬리 질문: 검증 장부로 필요성을 확인한다 (충분히 답했거나, 영향이 적거나, 같은 의문을 두 번 물었으면 안 함)</li>
+     *   <li>끝내기: 면접관이 평가 근거가 충분하다(readyToConclude)고 했고, 근거가 전혀 없는 영역이 거의 없을 때만.
+     *       끝내기 전에 마무리 질문("마지막으로 하고 싶은 말")을 한 번 한다</li>
+     *   <li>근거가 부족한데 끝내자고 하면 → 다음 본 질문. 낼 본 질문이 더 없으면 → 끝</li>
+     *   <li>마무리 질문에 답했으면 → 끝</li>
+     *   <li>안전장치: 질문이 RUNAWAY_TURN_GUARD 개 쌓이면 → 끝</li>
+     * </ul>
      */
-    NextAction decideNextAction(ExecutiveInterview interview, List<ExecutiveTurn> turns, ExecutiveTurn currentTurn,
-                                AnswerEvaluationOutput.NextStep proposal) {
+    NextAction decideNextAction(ExecutiveInterview interview, List<ExecutiveTurn> turns, Map<Long, List<ExecutiveAnswer>> answersByTurn,
+                                ExecutiveTurn currentTurn, AnswerEvaluationOutput latestEvaluation) {
+        AnswerEvaluationOutput.NextStep proposal = latestEvaluation == null ? null : latestEvaluation.next();
+        AnswerEvaluationOutput.InterviewAssessment assessment = latestEvaluation == null ? null : latestEvaluation.assessment();
+        if (assessment == null) {
+            return legacyNextAction(interview, turns, currentTurn, proposal);
+        }
+        if (isClosing(currentTurn) || turns.size() >= RUNAWAY_TURN_GUARD) {
+            return NextAction.END;
+        }
+        // 본 질문 주제가 너무 적으면(마무리 질문 제외 3개 미만) 판정을 못 내리므로 끝내지 않는다
+        long answeredMainTopics = turns.stream()
+                .filter(turn -> turn.getKind() == TurnKind.MAIN && !isClosing(turn) && !answersByTurn.getOrDefault(turn.getId(), List.of()).isEmpty())
+                .count();
+        boolean ready = canConclude(assessment) && answeredMainTopics >= ExecutiveScoreCalculator.MIN_MAIN_ANSWERS_FOR_VERDICT;
         String proposedAction = proposal == null || proposal.action() == null ? "NEXT_MAIN" : proposal.action().strip().toUpperCase();
         NextAction action = switch (proposedAction) {
             case "FOLLOW_UP" -> NextAction.FOLLOW_UP;
             case "END" -> NextAction.END;
             default -> NextAction.NEXT_MAIN;
         };
-        if (action == NextAction.FOLLOW_UP
-                && (followUpsRemaining(interview, turns, currentTurn) <= 0 || proposal.question() == null || proposal.question().isBlank())) {
+        if (action == NextAction.FOLLOW_UP) {
+            String blocked = TopicLedger.of(turns, answersByTurn, currentTurn, true, this::readEvaluation).followUpBlockReason(interview, latestEvaluation);
+            if (blocked != null) {
+                log.debug("꼬리 질문 생략 interview={} turn={}: {}", interview.getId(), currentTurn.getSequenceNo(), blocked);
+                action = ready ? NextAction.END : NextAction.NEXT_MAIN;
+            }
+        }
+        if (action == NextAction.END && !ready) {
+            action = NextAction.NEXT_MAIN; // 근거가 부족한데 끝내자고 하면 계속 묻는다
+        }
+        if (action == NextAction.NEXT_MAIN && questionPlanner.candidates(interview, turns, gapAreas(assessment)).isEmpty()) {
+            action = NextAction.END; // 더 낼 본 질문이 없다
+        }
+        if (action == NextAction.END && questionPlanner.closingQuestion(interview, turns).isPresent()) {
+            action = NextAction.CLOSING;
+        }
+        return action;
+    }
+
+    /** 면접관이 끝내도 된다고 했고, 근거가 전혀 없는 영역이 거의 없는가 */
+    static boolean canConclude(AnswerEvaluationOutput.InterviewAssessment assessment) {
+        if (assessment == null || !assessment.readyToConclude()) {
+            return false;
+        }
+        long unassessed = assessment.areas() == null ? Long.MAX_VALUE
+                : assessment.areas().stream().filter(area -> area != null && "NOT_YET".equalsIgnoreCase(String.valueOf(area.status()).strip())).count();
+        return unassessed <= MAX_UNASSESSED_AREAS_AT_END;
+    }
+
+    /** 평가 지도(장부)가 없던 예전 평가: 본 질문 수·꼬리 질문 수를 정해 두던 규칙 그대로 */
+    private NextAction legacyNextAction(ExecutiveInterview interview, List<ExecutiveTurn> turns, ExecutiveTurn currentTurn,
+                                        AnswerEvaluationOutput.NextStep proposal) {
+        String proposedAction = proposal == null || proposal.action() == null ? "NEXT_MAIN" : proposal.action().strip().toUpperCase();
+        NextAction action = switch (proposedAction) {
+            case "FOLLOW_UP" -> NextAction.FOLLOW_UP;
+            case "END" -> NextAction.END;
+            default -> NextAction.NEXT_MAIN;
+        };
+        Long mainTurnId = currentTurn.mainTurnId();
+        long followUpsUsed = turns.stream().filter(turn -> turn.getKind() == TurnKind.FOLLOW_UP && mainTurnId.equals(turn.getParentTurnId())).count();
+        if (action == NextAction.FOLLOW_UP && (followUpsUsed >= interview.legacyMaxFollowUpsPerMain() || proposal.question() == null || proposal.question().isBlank())) {
             action = NextAction.NEXT_MAIN;
         }
-        int mainQuestionsRemaining = questionPlanner.mainQuestionsRemaining(interview, turns);
-        if (action == NextAction.END && mainQuestionsRemaining > 0) {
+        long mainsAsked = turns.stream().filter(turn -> turn.getKind() == TurnKind.MAIN).count();
+        boolean plannedCountReached = interview.getPlannedMainQuestions() > 0 && mainsAsked >= interview.getPlannedMainQuestions();
+        if (action == NextAction.END && interview.getPlannedMainQuestions() > 0 && !plannedCountReached) {
             action = NextAction.NEXT_MAIN;
         }
-        if (action == NextAction.NEXT_MAIN && (mainQuestionsRemaining <= 0 || questionPlanner.candidates(interview, turns).isEmpty())) {
+        if (action == NextAction.NEXT_MAIN && (plannedCountReached || isClosing(currentTurn)
+                || questionPlanner.candidates(interview, turns, Set.of()).isEmpty())) {
             action = NextAction.END;
         }
         return action;
     }
 
-    private int followUpsRemaining(ExecutiveInterview interview, List<ExecutiveTurn> turns, ExecutiveTurn currentTurn) {
-        Long mainTurnId = currentTurn.mainTurnId();
-        long followUpsUsed = turns.stream().filter(turn -> turn.getKind() == TurnKind.FOLLOW_UP && mainTurnId.equals(turn.getParentTurnId())).count();
-        return (int) Math.max(0, interview.maxFollowUpsPerMain() - followUpsUsed);
+    /** 아직 근거가 부족한 평가 영역 (NOT_YET, PARTIAL). 지도가 없으면 빈 집합 */
+    static Set<String> gapAreas(AnswerEvaluationOutput.InterviewAssessment assessment) {
+        if (assessment == null || assessment.areas() == null) {
+            return Set.of();
+        }
+        return assessment.areas().stream()
+                .filter(area -> area != null && area.area() != null)
+                .filter(area -> "NOT_YET".equalsIgnoreCase(String.valueOf(area.status()).strip()) || "PARTIAL".equalsIgnoreCase(String.valueOf(area.status()).strip()))
+                .map(AnswerEvaluationOutput.AreaStatus::area)
+                .collect(Collectors.toSet());
+    }
+
+    private static boolean isClosing(ExecutiveTurn turn) {
+        return turn.getKind() == TurnKind.MAIN && ExecutiveKnowledgeBase.CLOSING_TYPE.equals(turn.getQuestionType());
+    }
+
+    /** currentTurn 앞까지 답한 것 중 가장 최근 평가 지도 */
+    private AnswerEvaluationOutput.InterviewAssessment latestAssessmentBefore(List<ExecutiveTurn> turns, Map<Long, List<ExecutiveAnswer>> answersByTurn,
+                                                                            ExecutiveTurn currentTurn) {
+        AnswerEvaluationOutput.InterviewAssessment found = null;
+        for (ExecutiveTurn turn : turns) {
+            if (turn.getSequenceNo() >= currentTurn.getSequenceNo()) {
+                break;
+            }
+            AnswerEvaluationOutput evaluation = TopicLedger.latestEvaluation(answersByTurn.get(turn.getId()), this::readEvaluation).orElse(null);
+            if (evaluation != null && evaluation.assessment() != null) {
+                found = evaluation.assessment();
+            }
+        }
+        return found;
+    }
+
+    /** 이 주제의 검증 장부를 AI 입력 모양으로 */
+    private AnswerEvaluationInput.TopicContext topicContext(TopicLedger ledger) {
+        AnswerEvaluationOutput.Verification latest = ledger.latest();
+        List<AnswerEvaluationInput.OpenIssue> openIssues = latest == null || latest.openIssues() == null ? List.of()
+                : latest.openIssues().stream().filter(issue -> issue != null && issue.id() != null)
+                .map(issue -> new AnswerEvaluationInput.OpenIssue(issue, ledger.timesAsked(issue.id()))).toList();
+        return new AnswerEvaluationInput.TopicContext(ledger.mainTurn().getSequenceNo(), ledger.followUpsAsked(), ledger.currentTargetIssueId(),
+                openIssues, ledger.resolved(), latest == null || latest.topicAssessment() == null ? List.of() : latest.topicAssessment());
+    }
+
+    /** 앞 주제들에서 끝내 확인되지 않았거나 앞뒤가 안 맞았던 점 (지금 답변을 교차 검증할 때 참고) */
+    private List<String> earlierTopicFindings(List<ExecutiveTurn> turns, Map<Long, List<ExecutiveAnswer>> answersByTurn, ExecutiveTurn currentTurn) {
+        List<String> findings = new ArrayList<>();
+        for (TopicLedger ledger : topicLedgers(turns, answersByTurn)) {
+            if (ledger.mainTurn().getId().equals(currentTurn.mainTurnId())) {
+                continue;
+            }
+            int mainNo = ledger.mainTurn().getSequenceNo();
+            ledger.resolved().stream().filter(issue -> "CONTRADICTED".equalsIgnoreCase(String.valueOf(issue.outcome()).strip()))
+                    .forEach(issue -> findings.add("Q" + mainNo + " 주제에서 앞뒤가 맞지 않음: " + issue.note()));
+            if (ledger.latest() != null && ledger.latest().openIssues() != null) {
+                ledger.latest().openIssues().stream()
+                        .filter(issue -> issue != null && !"LOW".equalsIgnoreCase(String.valueOf(issue.importance()).strip()))
+                        .forEach(issue -> findings.add("Q" + mainNo + " 주제에서 확인 안 됨 (" + ledger.timesAsked(issue.id()) + "번 물음): " + issue.description()));
+            }
+        }
+        return findings;
+    }
+
+    /** 답한 기록이 있는 주제마다 장부 하나 (주제의 마지막 턴까지) */
+    private List<TopicLedger> topicLedgers(List<ExecutiveTurn> turns, Map<Long, List<ExecutiveAnswer>> answersByTurn) {
+        Map<Long, ExecutiveTurn> lastAnsweredByTopic = new LinkedHashMap<>();
+        for (ExecutiveTurn turn : turns) {
+            if (!answersByTurn.getOrDefault(turn.getId(), List.of()).isEmpty()) {
+                lastAnsweredByTopic.put(turn.mainTurnId(), turn);
+            }
+        }
+        return lastAnsweredByTopic.values().stream()
+                .map(last -> TopicLedger.of(turns, answersByTurn, last, true, this::readEvaluation))
+                .toList();
     }
 
     // ───────────────────────── 화면 응답 ─────────────────────────
@@ -328,10 +557,23 @@ public class ExecutiveInterviewTransactions {
         boolean anyAnswered = answersByTurn.values().stream().anyMatch(list -> !list.isEmpty());
         boolean readyToFinish = false;
         if (inProgress && currentTurn != null && !currentAttempts.isEmpty()) {
-            AnswerEvaluationOutput.NextStep proposal = Optional.ofNullable(readEvaluation(currentAttempts.get(currentAttempts.size() - 1)))
-                    .map(AnswerEvaluationOutput::next).orElse(null);
-            readyToFinish = decideNextAction(interview, turns, currentTurn, proposal) == NextAction.END;
+            AnswerEvaluationOutput latestEvaluation = readEvaluation(currentAttempts.get(currentAttempts.size() - 1));
+            readyToFinish = decideNextAction(interview, turns, answersByTurn, currentTurn, latestEvaluation) == NextAction.END;
         }
+        // 평가 영역 중 근거가 생긴 영역 수 (화면 진행 표시: 질문 개수 대신)
+        AnswerEvaluationOutput.InterviewAssessment latestAssessment = currentTurn == null ? null
+                : latestAssessmentBefore(turns, answersByTurn, currentTurn);
+        if (currentTurn != null && !currentAttempts.isEmpty()) {
+            AnswerEvaluationOutput current = readEvaluation(currentAttempts.get(currentAttempts.size() - 1));
+            if (current != null && current.assessment() != null) {
+                latestAssessment = current.assessment();
+            }
+        }
+        int areasTotal = knowledgeBase.evaluationAreas().size();
+        int areasAssessed = latestAssessment == null || latestAssessment.areas() == null ? 0 : (int) latestAssessment.areas().stream()
+                .filter(area -> area != null && knowledgeBase.isEvaluationArea(area.area()))
+                .filter(area -> !"NOT_YET".equalsIgnoreCase(String.valueOf(area.status()).strip()))
+                .map(AnswerEvaluationOutput.AreaStatus::area).distinct().count();
 
         return new ExecutiveInterviewResponse(interview.getId(), interview.getCompanyName(), interview.getPositionName(),
                 interview.getFeedbackMode().name(), interview.getPressureLevel(), interview.getPlannedMainQuestions(),
@@ -344,6 +586,7 @@ public class ExecutiveInterviewTransactions {
                 inProgress && !currentAttempts.isEmpty() && !readyToFinish,
                 readyToFinish,
                 inProgress && anyAnswered,
+                new ExecutiveInterviewResponse.EvaluationProgress(areasAssessed, areasTotal),
                 interview.isFinished() ? report(interview) : null,
                 interview.getCreatedAt(), interview.getFinishedAt());
     }
@@ -360,16 +603,37 @@ public class ExecutiveInterviewTransactions {
                                 result.firstAttemptScore(), result.bestAttemptScore(), result.observedCount()))
                         .toList(),
                 storedReport == null ? null : storedReport.narrative(),
-                storedReport == null ? "종합 평가 글을 불러오지 못했습니다." : storedReport.narrativeUnavailableReason());
+                storedReport == null ? "종합 평가 글을 불러오지 못했습니다." : storedReport.narrativeUnavailableReason(),
+                areaResults(storedReport == null ? null : storedReport.finalAssessment()),
+                storedReport == null ? null : storedReport.concluded(),
+                storedReport == null || storedReport.finalAssessment() == null ? null : storedReport.finalAssessment().conclusionReason());
+    }
+
+    private List<ExecutiveReportResponse.AreaResultResponse> areaResults(AnswerEvaluationOutput.InterviewAssessment assessment) {
+        if (assessment == null || assessment.areas() == null) {
+            return List.of();
+        }
+        return assessment.areas().stream()
+                .filter(area -> area != null && knowledgeBase.isEvaluationArea(area.area()))
+                .map(area -> new ExecutiveReportResponse.AreaResultResponse(area.area(),
+                        knowledgeBase.evaluationArea(area.area()).map(EvaluationArea::name).orElse(area.area()),
+                        area.status(), area.score(), area.basis()))
+                .toList();
     }
 
     private static String verdict(ExecutiveInterview interview, StoredReport storedReport) {
         return ExecutiveScoreCalculator.verdictLabel(interview.getFirstAttemptScore() == null ? 0 : interview.getFirstAttemptScore(),
-                storedReport == null ? null : storedReport.answeredMainQuestions());
+                storedReport == null ? null : storedReport.answeredMainQuestions(),
+                storedReport == null ? null : storedReport.concluded());
     }
 
-    /** 종합 평가 저장 형식. answeredMainQuestions 는 나중에 추가돼 예전 면접에는 없다(null) */
-    record StoredReport(FinalReportOutput narrative, String narrativeUnavailableReason, Integer answeredMainQuestions) {
+    /**
+     * 종합 평가 저장 형식. 뒤의 필드들은 나중에 추가돼 예전 면접에는 없다(null).
+     * @param concluded       면접관이 평가 근거가 충분하다고 판단한 뒤 끝났는지 (평가 지도가 없던 면접은 null)
+     * @param finalAssessment 끝날 때의 평가 지도 (영역별 상태·점수·근거)
+     */
+    record StoredReport(FinalReportOutput narrative, String narrativeUnavailableReason, Integer answeredMainQuestions,
+                        Boolean concluded, AnswerEvaluationOutput.InterviewAssessment finalAssessment) {
     }
 
     // ───────────────────────── 도우미 ─────────────────────────
@@ -484,16 +748,76 @@ public class ExecutiveInterviewTransactions {
                 .toList();
     }
 
-    /** AI 출력의 범위를 서버가 다시 맞춘다: 점수 0~100, 역량 점수 1~5, 모르는 역량 코드 제거 */
+    private static final Set<String> ANSWER_STATES = Set.of("SUFFICIENT", "PARTIAL_EVIDENCE", "ROLE_UNCLEAR", "CONTRADICTION", "UNVERIFIED_CLAIM", "REPEATEDLY_INSUFFICIENT");
+    private static final Set<String> ISSUE_STAGES = Set.of("FACT", "ROLE", "DECISION", "RESULT", "RESPONSIBILITY", "REPRODUCIBILITY", "CONSISTENCY", "MOTIVATION");
+    private static final Set<String> IMPORTANCES = Set.of("HIGH", "MEDIUM", "LOW");
+    private static final Set<String> OUTCOMES = Set.of("VERIFIED", "PARTIAL", "ADMITTED", "CONTRADICTED");
+    private static final Set<String> AREA_STATUSES = Set.of("VERIFIED", "PARTIAL", "NOT_YET", "UNVERIFIABLE");
+
+    /**
+     * AI 출력의 범위를 서버가 다시 맞춘다: 점수 0~100, 역량 점수 1~5, 모르는 역량·영역 코드 제거,
+     * 장부의 상태·단계·중요도 값을 정해진 값으로 (모르는 값은 보수적인 쪽으로).
+     */
     private AnswerEvaluationOutput sanitize(AnswerEvaluationOutput output) {
         List<AnswerEvaluationOutput.CompetencyScore> competencyScores = output.competencyScores() == null ? List.of() : output.competencyScores().stream()
-                .filter(competencyScore -> knowledgeBase.isCompetency(competencyScore.code()))
+                .filter(competencyScore -> competencyScore != null && knowledgeBase.isCompetency(competencyScore.code()))
                 .map(competencyScore -> new AnswerEvaluationOutput.CompetencyScore(competencyScore.code(), competencyScore.evidence(),
                         Math.max(1, Math.min(5, competencyScore.score()))))
                 .toList();
         return new AnswerEvaluationOutput(Math.max(0, Math.min(100, output.score())), output.summary(), competencyScores,
                 output.strengths(), output.improvements(), output.doubts(), output.improvedDirection(), output.improvedAnswerExample(),
-                output.comparisonWithPrevious(), output.questionIntentExplained(), output.next());
+                output.comparisonWithPrevious(), output.questionIntentExplained(),
+                sanitizeVerification(output.verification()), sanitizeAssessment(output.assessment()), output.next());
+    }
+
+    private AnswerEvaluationOutput.Verification sanitizeVerification(AnswerEvaluationOutput.Verification verification) {
+        if (verification == null) {
+            return null;
+        }
+        List<AnswerEvaluationOutput.ResolvedIssue> resolved = verification.resolvedIssues() == null ? List.of() : verification.resolvedIssues().stream()
+                .filter(issue -> issue != null && !TopicLedger.normalizeId(issue.id()).isEmpty())
+                .map(issue -> new AnswerEvaluationOutput.ResolvedIssue(TopicLedger.normalizeId(issue.id()),
+                        oneOf(issue.outcome(), OUTCOMES, "PARTIAL"), issue.note()))
+                .toList();
+        List<AnswerEvaluationOutput.Issue> open = verification.openIssues() == null ? List.of() : verification.openIssues().stream()
+                .filter(issue -> issue != null && !TopicLedger.normalizeId(issue.id()).isEmpty())
+                .map(issue -> new AnswerEvaluationOutput.Issue(TopicLedger.normalizeId(issue.id()), oneOf(issue.stage(), ISSUE_STAGES, "FACT"),
+                        oneOf(issue.importance(), IMPORTANCES, "MEDIUM"), issue.description()))
+                .limit(6)
+                .toList();
+        List<AnswerEvaluationOutput.TopicCompetency> topic = verification.topicAssessment() == null ? List.of() : verification.topicAssessment().stream()
+                .filter(item -> item != null && knowledgeBase.isCompetency(item.code()))
+                .map(item -> new AnswerEvaluationOutput.TopicCompetency(item.code(), item.basis(), Math.max(1, Math.min(5, item.score()))))
+                .toList();
+        return new AnswerEvaluationOutput.Verification(oneOf(verification.answerState(), ANSWER_STATES, "PARTIAL_EVIDENCE"),
+                resolved, open, topic, verification.followUpNecessity());
+    }
+
+    private AnswerEvaluationOutput.InterviewAssessment sanitizeAssessment(AnswerEvaluationOutput.InterviewAssessment assessment) {
+        if (assessment == null) {
+            return null;
+        }
+        Map<String, AnswerEvaluationOutput.AreaStatus> byArea = new LinkedHashMap<>();
+        if (assessment.areas() != null) {
+            for (AnswerEvaluationOutput.AreaStatus area : assessment.areas()) {
+                if (area == null || !knowledgeBase.isEvaluationArea(area.area())) {
+                    continue;
+                }
+                String status = oneOf(area.status(), AREA_STATUSES, "NOT_YET");
+                int score = "NOT_YET".equals(status) ? 0 : Math.max(1, Math.min(5, area.score()));
+                byArea.putIfAbsent(area.area(), new AnswerEvaluationOutput.AreaStatus(area.area(), status, score, area.basis()));
+            }
+        }
+        // 빠진 영역은 "아직 근거 없음"으로 채운다 (끝내기 판단이 빠진 영역을 놓치지 않게)
+        List<AnswerEvaluationOutput.AreaStatus> areas = knowledgeBase.evaluationAreas().stream()
+                .map(area -> byArea.getOrDefault(area.code(), new AnswerEvaluationOutput.AreaStatus(area.code(), "NOT_YET", 0, "")))
+                .toList();
+        return new AnswerEvaluationOutput.InterviewAssessment(areas, assessment.readyToConclude(), assessment.conclusionReason());
+    }
+
+    private static String oneOf(String value, Set<String> allowed, String fallback) {
+        String normalized = value == null ? "" : value.strip().toUpperCase();
+        return allowed.contains(normalized) ? normalized : fallback;
     }
 
     private List<String> validCompetencies(List<String> proposed, List<String> fallback) {
@@ -550,6 +874,7 @@ public class ExecutiveInterviewTransactions {
     }
 
     /** 종합 평가 작업 */
-    public record FinishJob(Long interviewId, ExecutiveScoreCalculator.ScoreResult scoreResult, FinalReportInput input, int answeredMainQuestions) {
+    public record FinishJob(Long interviewId, ExecutiveScoreCalculator.ScoreResult scoreResult, FinalReportInput input, int answeredMainQuestions,
+                            Boolean concluded, AnswerEvaluationOutput.InterviewAssessment finalAssessment) {
     }
 }

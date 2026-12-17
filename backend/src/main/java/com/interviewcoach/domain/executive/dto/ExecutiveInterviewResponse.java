@@ -9,7 +9,7 @@ import java.util.List;
  * @param canAnswer     지금 질문에 아직 답하지 않음
  * @param canRetry      즉시 피드백 모드에서 같은 질문에 다시 답할 수 있음
  * @param canProceed    다음 질문으로 넘어갈 수 있음
- * @param readyToFinish 면접관이 더 물을 것이 없다고 판단함 (남은 본 질문 0개 등) → 종료 버튼 강조
+ * @param readyToFinish 면접관이 평가 근거가 충분하다고 판단해 마무리 질문까지 마침 → 종료 버튼 강조
  * @param canFinish     답한 질문이 하나라도 있으면 언제든 끝낼 수 있음
  */
 public record ExecutiveInterviewResponse(
@@ -30,8 +30,12 @@ public record ExecutiveInterviewResponse(
         boolean canProceed,
         boolean readyToFinish,
         boolean canFinish,
+        EvaluationProgress progress,
         ExecutiveReportResponse report,
         LocalDateTime createdAt,
         LocalDateTime finishedAt
 ) {
+    /** 평가 영역 중 판단 근거가 생긴 영역 수 / 전체 영역 수. 면접은 질문 개수가 아니라 이것으로 진행된다 */
+    public record EvaluationProgress(int areasAssessed, int areasTotal) {
+    }
 }

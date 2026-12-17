@@ -7,13 +7,15 @@ import type { AiStatus, CompanyResearchListItem, ExecutiveFeedbackMode, Executiv
 import { EstimatedProgress } from '../components/ProgressBar'
 import { PRESSURE_LABELS } from './executiveLabels'
 
-const MAIN_QUESTION_COUNTS = [3, 4, 5, 6, 8]
 /** 답변 평가 한 번의 대략 비용 (달러). 실제 비용은 답변 길이와 대화 길이에 따라 다르다 */
-const ESTIMATED_COST_PER_ANSWER_USD = 0.07
-const ESTIMATED_REPORT_COST_USD = 0.12
+const ESTIMATED_COST_PER_ANSWER_USD = 0.09
+const ESTIMATED_REPORT_COST_USD = 0.15
+/** 질문 수는 면접관이 평가 근거를 보고 정한다. 비용 안내용으로 보통 답하게 되는 범위 */
+const TYPICAL_ANSWERS = { min: 8, max: 15 }
 
 /**
- * 임원 면접 설정: 회사·직무·내 배경, 회사 분석 연결, 피드백 방식, 압박 강도, 본 질문 수.
+ * 임원 면접 설정: 회사·직무·내 배경, 회사 분석 연결, 피드백 방식, 압박 강도.
+ * 질문 수는 고르지 않는다 — 면접관이 평가에 필요한 근거가 모일 때까지 묻고 스스로 마무리한다.
  */
 export function ExecutiveSetupPage() {
   const navigate = useNavigate()
@@ -23,7 +25,6 @@ export function ExecutiveSetupPage() {
   const [companyResearchId, setCompanyResearchId] = useState<number | ''>('')
   const [feedbackMode, setFeedbackMode] = useState<ExecutiveFeedbackMode>('IMMEDIATE')
   const [pressureLevel, setPressureLevel] = useState(2)
-  const [mainQuestions, setMainQuestions] = useState(5)
   const [researches, setResearches] = useState<CompanyResearchListItem[]>([])
   const [aiStatus, setAiStatus] = useState<AiStatus | null>(null)
   const [submitting, setSubmitting] = useState(false)
@@ -47,9 +48,9 @@ export function ExecutiveSetupPage() {
     }
   }
 
-  // 꼬리 질문까지 대략 본 질문 × (1 + 압박 단계 절반) 번 답한다고 보고 예상 비용을 보여 준다
-  const expectedAnswers = Math.round(mainQuestions * (1 + pressureLevel * 0.5))
-  const expectedCost = expectedAnswers * ESTIMATED_COST_PER_ANSWER_USD + ESTIMATED_REPORT_COST_USD
+  // 면접 길이는 답변에 따라 달라지므로 보통 범위로 안내한다. 사용량 경고는 긴 쪽 기준
+  const minCost = TYPICAL_ANSWERS.min * ESTIMATED_COST_PER_ANSWER_USD + ESTIMATED_REPORT_COST_USD
+  const expectedCost = TYPICAL_ANSWERS.max * ESTIMATED_COST_PER_ANSWER_USD + ESTIMATED_REPORT_COST_USD
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
@@ -63,7 +64,7 @@ export function ExecutiveSetupPage() {
       const interview = await api.post<ExecutiveInterview>('/api/executive-interviews', {
         companyName, positionName, background,
         companyResearchId: companyResearchId === '' ? null : companyResearchId,
-        feedbackMode, pressureLevel, mainQuestions,
+        feedbackMode, pressureLevel,
       })
       navigate(`/executive/${interview.interviewId}`)
     } catch (error) {
@@ -130,20 +131,17 @@ export function ExecutiveSetupPage() {
           </div>
           <p className="muted small">{PRESSURE_LABELS[pressureLevel].description}</p>
 
-          <h4>본 질문 수 (자기소개 포함, 꼬리 질문 제외)</h4>
-          <div className="chip-row">
-            {MAIN_QUESTION_COUNTS.map((count) => (
-              <button key={count} type="button" className={`chip ${mainQuestions === count ? 'chip-on' : ''}`} aria-pressed={mainQuestions === count}
-                      onClick={() => setMainQuestions(count)}>{count}개</button>
-            ))}
-          </div>
+          <p className="muted small">
+            질문 수는 정해져 있지 않습니다. 면접관이 직무 이해·문제 해결·경험의 신뢰성·본인 기여·책임감·협업·가치관·지원 동기·성장·일관성
+            10개 영역의 판단 근거가 모일 때까지 묻고, 충분하면 마무리 질문 뒤에 끝냅니다. 잘 답하면 꼬리 질문 없이 넘어갑니다.
+          </p>
         </section>
 
         <section className="card exec-cost-card">
           <h2>AI 사용량</h2>
           <p className="small">
-            답변 평가 1번에 보통 {formatUsd(ESTIMATED_COST_PER_ANSWER_USD)} 안팎, 이 설정이면 면접 1회에 대략 <strong>{formatUsd(expectedCost)}</strong> 정도 듭니다
-            (답변 {expectedAnswers}번 + 종합 평가 기준, 다시 답하기는 별도).
+            답변 평가 1번에 보통 {formatUsd(ESTIMATED_COST_PER_ANSWER_USD)} 안팎, 면접 1회에 대략 <strong>{formatUsd(minCost)}~{formatUsd(expectedCost)}</strong> 정도 듭니다
+            (보통 답변 {TYPICAL_ANSWERS.min}~{TYPICAL_ANSWERS.max}번 + 종합 평가 기준, 다시 답하기는 별도).
           </p>
           {aiStatus && (
             <p className="small">
@@ -152,7 +150,7 @@ export function ExecutiveSetupPage() {
             </p>
           )}
           {aiStatus && aiStatus.budget.remainingUsd < expectedCost && (
-            <p className="error-text small">남은 사용량이 예상 비용보다 적어 면접 도중 평가가 멈출 수 있습니다. 본 질문 수나 압박 강도를 줄여 보세요.</p>
+            <p className="error-text small">남은 사용량이 긴 면접의 예상 비용보다 적어 도중에 평가가 멈출 수 있습니다. 멈추면 그때까지 답한 내용의 점수는 받을 수 있습니다.</p>
           )}
           {aiStatus && !aiStatus.available && <p className="error-text small">지금은 AI 기능이 꺼져 있어 임원 면접을 시작할 수 없습니다.</p>}
         </section>

@@ -21,6 +21,11 @@ import java.util.Map;
  *   <li>평가된 역량들만 프레임워크 가중치로 가중 평균 → 총점</li>
  * </ol>
  * 실전 점수는 질문마다 첫 답변만, 연습 후 점수는 질문마다 가장 점수가 높은 답변으로 계산한다.
+ *
+ * <p>검증 장부가 있는 면접은 "질문 하나"가 아니라 "주제 하나"(본 질문 + 꼬리 질문)를 한 단위로 센다.
+ * 주제의 점수는 꼬리 질문까지 다 듣고 면접관이 내린 결론(topicAssessment)이라서,
+ * 첫 답이 부족했어도 꼬리 질문에서 입증하면 오르고, 그럴듯했지만 입증하지 못하면 내려간다.
+ * 꼬리 질문을 많이 받은 주제가 평균에서 더 큰 몫을 차지하지도 않는다.
  */
 @Component
 @RequiredArgsConstructor
@@ -59,8 +64,8 @@ public class ExecutiveScoreCalculator {
         }
 
         if (weightTotal == 0) { // 역량 점수가 하나도 없으면 답변 점수 평균으로 대신한다
-            int firstAverage = (int) Math.round(turnEvaluations.stream().mapToInt(turn -> turn.first().score()).average().orElse(0));
-            int bestAverage = (int) Math.round(turnEvaluations.stream().mapToInt(turn -> turn.best().score()).average().orElse(0));
+            int firstAverage = (int) Math.round(turnEvaluations.stream().mapToInt(TurnEvaluations::firstScore).average().orElse(0));
+            int bestAverage = (int) Math.round(turnEvaluations.stream().mapToInt(TurnEvaluations::bestScore).average().orElse(0));
             return new ScoreResult(firstAverage, bestAverage, competencyResults);
         }
         return new ScoreResult((int) Math.round(firstWeighted / weightTotal), (int) Math.round(bestWeighted / weightTotal), competencyResults);
@@ -69,14 +74,25 @@ public class ExecutiveScoreCalculator {
     /** 판정을 내리려면 적어도 이만큼 본 질문에 답해야 한다. 더 적으면 몇 개 역량만 보고 "합격권"이 나올 수 있다 */
     public static final int MIN_MAIN_ANSWERS_FOR_VERDICT = 3;
     public static final String VERDICT_WITHHELD = "판정 보류 (답한 본 질문이 3개 미만)";
+    public static final String VERDICT_NOT_CONCLUDED = "판정 보류 (면접관이 평가를 마치기 전에 종료)";
 
     /**
      * 실전 점수 → 판정. 답한 본 질문 수가 너무 적으면 점수가 높아도 판정을 내리지 않는다.
      * @param answeredMainQuestions 답한 본 질문 수. 이 값을 저장하기 전에 끝난 면접은 null (예전처럼 점수로만 판정)
      */
     public static String verdictLabel(int firstAttemptScore, Integer answeredMainQuestions) {
+        return verdictLabel(firstAttemptScore, answeredMainQuestions, null);
+    }
+
+    /**
+     * @param concluded 면접관이 "평가 근거가 충분하다"고 판단한 뒤 끝났는지. 평가 지도가 없는 예전 면접은 null
+     */
+    public static String verdictLabel(int firstAttemptScore, Integer answeredMainQuestions, Boolean concluded) {
         if (answeredMainQuestions != null && answeredMainQuestions < MIN_MAIN_ANSWERS_FOR_VERDICT) {
             return VERDICT_WITHHELD;
+        }
+        if (Boolean.FALSE.equals(concluded)) {
+            return VERDICT_NOT_CONCLUDED;
         }
         return verdictLabel(firstAttemptScore);
     }
@@ -95,11 +111,11 @@ public class ExecutiveScoreCalculator {
         return "준비 부족";
     }
 
-    private void accumulate(Map<String, double[]> sums, AnswerEvaluationOutput evaluation) {
-        if (evaluation == null || evaluation.competencyScores() == null) {
+    private void accumulate(Map<String, double[]> sums, List<AnswerEvaluationOutput.CompetencyScore> scores) {
+        if (scores == null) {
             return;
         }
-        for (AnswerEvaluationOutput.CompetencyScore competencyScore : evaluation.competencyScores()) {
+        for (AnswerEvaluationOutput.CompetencyScore competencyScore : scores) {
             if (!knowledgeBase.isCompetency(competencyScore.code())) {
                 continue;
             }
@@ -113,7 +129,29 @@ public class ExecutiveScoreCalculator {
         return (int) Math.round(Math.max(1, Math.min(5, averageOutOfFive)) * 20);
     }
 
-    public record TurnEvaluations(AnswerEvaluationOutput first, AnswerEvaluationOutput best) {
+    /**
+     * 점수 한 단위 (질문 하나, 또는 검증 장부가 있으면 주제 하나).
+     * @param first      실전 기준 역량 점수
+     * @param firstScore 실전 기준 0~100 (역량 점수가 하나도 없을 때만 씀)
+     * @param best       연습 후(다시 답한 것 중 최고) 기준 역량 점수
+     */
+    public record TurnEvaluations(List<AnswerEvaluationOutput.CompetencyScore> first, int firstScore,
+                                  List<AnswerEvaluationOutput.CompetencyScore> best, int bestScore) {
+
+        /** 질문 하나 = 한 단위 (예전 방식) */
+        public static TurnEvaluations of(AnswerEvaluationOutput first, AnswerEvaluationOutput best) {
+            return new TurnEvaluations(first.competencyScores(), first.score(), best.competencyScores(), best.score());
+        }
+
+        /** 주제 하나 = 한 단위. 면접관이 주제 전체를 듣고 내린 결론 */
+        public static TurnEvaluations ofTopic(List<AnswerEvaluationOutput.TopicCompetency> first, int firstScore,
+                                              List<AnswerEvaluationOutput.TopicCompetency> best, int bestScore) {
+            return new TurnEvaluations(toScores(first), firstScore, toScores(best), bestScore);
+        }
+
+        private static List<AnswerEvaluationOutput.CompetencyScore> toScores(List<AnswerEvaluationOutput.TopicCompetency> topic) {
+            return topic.stream().map(item -> new AnswerEvaluationOutput.CompetencyScore(item.code(), item.basis(), item.score())).toList();
+        }
     }
 
     public record ScoreResult(int firstAttemptScore, int bestAttemptScore, List<CompetencyResult> competencies) {
