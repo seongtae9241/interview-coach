@@ -107,6 +107,7 @@ public class ClaudeExecutiveInterviewClient implements ExecutiveInterviewClient 
             ClaudeUsageRecorder.record(usageMeter, response.usage());
             Optional<StopReason> stopReason = response.stopReason();
             if (stopReason.isPresent() && StopReason.REFUSAL.equals(stopReason.get())) {
+                log.warn("[{}] 모델이 요청을 거절함 details={}", purpose, response.stopDetails().map(String::valueOf).orElse("-"));
                 throw new AiReviewUnavailableException(purpose + ": 모델이 요청을 거절했습니다");
             }
             if (stopReason.isPresent() && StopReason.MAX_TOKENS.equals(stopReason.get())) {
@@ -124,11 +125,16 @@ public class ClaudeExecutiveInterviewClient implements ExecutiveInterviewClient 
             log.warn("[{}] Claude API 요청 한도 초과", purpose);
             throw new AiReviewUnavailableException(purpose + ": 요청 한도 초과", rateLimited);
         } catch (AnthropicServiceException serviceError) {
-            log.warn("[{}] Claude API 오류 status={}", purpose, serviceError.statusCode());
+            // 오류 본문(type·message)은 원인 파악에 필요하다. API 키는 응답 본문에 들어 있지 않다
+            log.warn("[{}] Claude API 오류 status={} body={}", purpose, serviceError.statusCode(), abbreviate(String.valueOf(serviceError.body())));
             throw new AiReviewUnavailableException(purpose + ": API 오류", serviceError);
         } catch (AnthropicIoException networkError) {
             log.warn("[{}] Claude API 네트워크 오류: {}", purpose, networkError.getMessage());
             throw new AiReviewUnavailableException(purpose + ": 네트워크 오류", networkError);
         }
+    }
+
+    private static String abbreviate(String text) {
+        return text.length() <= 600 ? text : text.substring(0, 600) + "…";
     }
 }
