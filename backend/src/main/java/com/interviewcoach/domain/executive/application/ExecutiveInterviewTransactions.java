@@ -22,6 +22,7 @@ import com.interviewcoach.domain.executive.dto.ExecutiveTurnResponse;
 import com.interviewcoach.domain.executive.dto.StartExecutiveInterviewRequest;
 import com.interviewcoach.domain.executive.infrastructure.AnswerEvaluationInput;
 import com.interviewcoach.domain.executive.infrastructure.AnswerEvaluationOutput;
+import com.interviewcoach.domain.executive.infrastructure.ExampleCheckOutput;
 import com.interviewcoach.domain.executive.infrastructure.FinalReportInput;
 import com.interviewcoach.domain.executive.infrastructure.FinalReportOutput;
 import com.interviewcoach.domain.executive.infrastructure.InterviewContext;
@@ -151,17 +152,57 @@ public class ExecutiveInterviewTransactions {
                 topicContext(TopicLedger.of(turns, answersByTurn, currentTurn, false, this::readEvaluation)),
                 previousAssessment, earlierTopicFindings(turns, answersByTurn, currentTurn),
                 isClosing(currentTurn), (int) turns.stream().filter(turn -> !answersByTurn.getOrDefault(turn.getId(), List.of()).isEmpty()).count(),
-                questionPlanner.candidates(interview, turns, gapAreas(previousAssessment)), spoken);
+                questionPlanner.candidates(interview, turns, gapAreas(previousAssessment)), spoken,
+                questionGuide(currentTurn), establishedRubric(previousAnswers), previousExample(previousAnswers, maskedAnswer));
         return new EvaluationJob(interviewId, turnId, previousAnswers.size() + 1, input);
+    }
+
+    /** 질문 DB 에 있는 본 질문이면 그 질문의 기대 요소·신호 (채점 기준표의 바탕) */
+    private AnswerEvaluationInput.QuestionGuide questionGuide(ExecutiveTurn turn) {
+        if (turn.getKind() != TurnKind.MAIN || turn.getQuestionCode() == null) {
+            return null;
+        }
+        return knowledgeBase.question(turn.getQuestionCode())
+                .map(question -> new AnswerEvaluationInput.QuestionGuide(question.expectedElements(), question.goodSignals(), question.redFlags()))
+                .orElse(null);
+    }
+
+    /** 같은 질문에 처음 답했을 때 정한 기준표. 다시 답해도 기준을 바꾸지 않게 */
+    private AnswerEvaluationOutput.Rubric establishedRubric(List<ExecutiveAnswer> previousAnswers) {
+        return previousAnswers.stream().map(this::readEvaluation)
+                .filter(evaluation -> evaluation != null && evaluation.rubric() != null)
+                .map(AnswerEvaluationOutput::rubric).findFirst().orElse(null);
+    }
+
+    /** 직전 답변 평가에서 보여 준 추천 답변과, 이번 답변이 그것을 그대로 쓴 것인지 */
+    private AnswerEvaluationInput.RecommendedExample previousExample(List<ExecutiveAnswer> previousAnswers, String answerText) {
+        if (previousAnswers.isEmpty()) {
+            return null;
+        }
+        ExecutiveAnswer last = previousAnswers.get(previousAnswers.size() - 1);
+        AnswerEvaluationOutput evaluation = readEvaluation(last);
+        ExampleVerification verification = readExampleVerification(last);
+        if (evaluation == null || evaluation.improvedAnswerExample() == null || evaluation.improvedAnswerExample().isBlank()
+                || (verification != null && !verification.shown())) {
+            return null; // 보여 주지 않은 추천 답변은 지원자가 쓸 수 없었다
+        }
+        return new AnswerEvaluationInput.RecommendedExample(evaluation.improvedAnswerExample(),
+                evaluation.exampleCheck() == null ? null : evaluation.exampleCheck().expectedScore(),
+                verification == null ? null : verification.score(),
+                TextSimilarity.dice(answerText, evaluation.improvedAnswerExample()) >= TextSimilarity.SAME_ANSWER_THRESHOLD);
     }
 
     /** 평가 결과를 저장하고 잠금을 푼다 */
     @Transactional
-    public ExecutiveInterviewResponse saveAnswer(EvaluationJob job, String maskedAnswer, AnswerEvaluationOutput rawOutput) {
+    public ExecutiveInterviewResponse saveAnswer(EvaluationJob job, String maskedAnswer, AnswerEvaluationOutput output, ExampleCheckOutput exampleCheck) {
         ExecutiveInterview interview = interviewRepository.findByIdForUpdate(job.interviewId())
                 .orElseThrow(() -> new BusinessException(ErrorCode.EXECUTIVE_INTERVIEW_NOT_FOUND));
-        AnswerEvaluationOutput output = sanitize(rawOutput);
-        answerRepository.save(ExecutiveAnswer.evaluated(job.turnId(), job.attemptNo(), maskedAnswer, output.score(), writeJson(output)));
+        ExampleVerification verification = ExampleVerification.decide(output, exampleCheck);
+        if (verification != null && verification.mismatch() != null && Math.abs(verification.mismatch()) > ExampleVerification.NOTABLE_MISMATCH) {
+            log.info("추천 답변 예상 점수와 검증 점수 차이 interview={} turn={}: 예상 {} / 검증 {}", job.interviewId(), job.turnId(),
+                    output.exampleCheck() == null ? null : output.exampleCheck().expectedScore(), verification.score());
+        }
+        answerRepository.save(ExecutiveAnswer.evaluated(job.turnId(), job.attemptNo(), maskedAnswer, output.score(), writeEvaluation(output, verification)));
         interview.releaseBusy();
         return buildResponse(interview);
     }
@@ -545,7 +586,7 @@ public class ExecutiveInterviewTransactions {
             List<ExecutiveTurnResponse.AttemptResponse> attemptResponses = attempts.stream()
                     .map(answer -> new ExecutiveTurnResponse.AttemptResponse(answer.getAttemptNo(), answer.getAnswerText(),
                             reveal ? answer.getScore() : null,
-                            reveal ? Optional.ofNullable(readEvaluation(answer)).map(evaluation -> EvaluationResponse.from(evaluation, knowledgeBase)).orElse(null) : null))
+                            reveal ? Optional.ofNullable(readEvaluation(answer)).map(evaluation -> EvaluationResponse.from(evaluation, readExampleVerification(answer), knowledgeBase)).orElse(null) : null))
                     .toList();
             return new ExecutiveTurnResponse(turn.getId(), turn.getSequenceNo(), turn.getKind().name(), turn.getQuestionType(),
                     turn.getQuestionText(), turnRevealed ? turn.getIntent() : null, attemptResponses);
@@ -754,20 +795,67 @@ public class ExecutiveInterviewTransactions {
     private static final Set<String> OUTCOMES = Set.of("VERIFIED", "PARTIAL", "ADMITTED", "CONTRADICTED");
     private static final Set<String> AREA_STATUSES = Set.of("VERIFIED", "PARTIAL", "NOT_YET", "UNVERIFIABLE");
 
+    /** 평가 저장 형식: AI 평가 JSON 에 서버가 한 추천 답변 검증 결과(exampleVerification)를 붙인다 */
+    private String writeEvaluation(AnswerEvaluationOutput output, ExampleVerification verification) {
+        com.fasterxml.jackson.databind.node.ObjectNode node = objectMapper.valueToTree(output);
+        if (verification != null) {
+            node.set(ExampleVerification.JSON_FIELD, objectMapper.valueToTree(verification));
+        }
+        return writeJson(node);
+    }
+
+    ExampleVerification readExampleVerification(ExecutiveAnswer answer) {
+        if (answer.getEvaluationJson() == null) {
+            return null;
+        }
+        try {
+            com.fasterxml.jackson.databind.JsonNode node = objectMapper.readTree(answer.getEvaluationJson()).get(ExampleVerification.JSON_FIELD);
+            return node == null || node.isNull() ? null : objectMapper.treeToValue(node, ExampleVerification.class);
+        } catch (JsonProcessingException parseFailure) {
+            return null;
+        }
+    }
+
     /**
      * AI 출력의 범위를 서버가 다시 맞춘다: 점수 0~100, 역량 점수 1~5, 모르는 역량·영역 코드 제거,
      * 장부의 상태·단계·중요도 값을 정해진 값으로 (모르는 값은 보수적인 쪽으로).
      */
-    private AnswerEvaluationOutput sanitize(AnswerEvaluationOutput output) {
+    public AnswerEvaluationOutput sanitize(AnswerEvaluationOutput output) {
         List<AnswerEvaluationOutput.CompetencyScore> competencyScores = output.competencyScores() == null ? List.of() : output.competencyScores().stream()
                 .filter(competencyScore -> competencyScore != null && knowledgeBase.isCompetency(competencyScore.code()))
                 .map(competencyScore -> new AnswerEvaluationOutput.CompetencyScore(competencyScore.code(), competencyScore.evidence(),
                         Math.max(1, Math.min(5, competencyScore.score()))))
                 .toList();
-        return new AnswerEvaluationOutput(Math.max(0, Math.min(100, output.score())), output.summary(), competencyScores,
-                output.strengths(), output.improvements(), output.doubts(), output.improvedDirection(), output.improvedAnswerExample(),
+        AnswerEvaluationOutput.ExampleSelfCheck selfCheck = output.exampleCheck() == null ? null
+                : new AnswerEvaluationOutput.ExampleSelfCheck(Math.max(0, Math.min(100, output.exampleCheck().expectedScore())),
+                nullToEmpty(output.exampleCheck().factsUsed()), nullToEmpty(output.exampleCheck().missingInfoQuestions()), output.exampleCheck().reason());
+        return new AnswerEvaluationOutput(sanitizeRubric(output.rubric()), Math.max(0, Math.min(100, output.score())), output.summary(), competencyScores,
+                output.strengths(), output.improvements(), nullToEmpty(output.optionalImprovements()), output.doubts(), output.improvedDirection(),
+                output.improvedAnswerExample() == null ? "" : output.improvedAnswerExample().strip(), selfCheck,
                 output.comparisonWithPrevious(), output.questionIntentExplained(),
                 sanitizeVerification(output.verification()), sanitizeAssessment(output.assessment()), output.next());
+    }
+
+    private static final Set<String> CRITERION_STATUSES = Set.of("MET", "PARTIAL", "MISSING", "UNVERIFIABLE");
+
+    private static AnswerEvaluationOutput.Rubric sanitizeRubric(AnswerEvaluationOutput.Rubric rubric) {
+        if (rubric == null) {
+            return null;
+        }
+        return new AnswerEvaluationOutput.Rubric(rubric.questionFocus(), sanitizeCriteria(rubric.core()), sanitizeCriteria(rubric.supporting()),
+                nullToEmpty(rubric.notNeeded()), nullToEmpty(rubric.verifyLater()));
+    }
+
+    static List<AnswerEvaluationOutput.Criterion> sanitizeCriteria(List<AnswerEvaluationOutput.Criterion> criteria) {
+        return criteria == null ? List.of() : criteria.stream()
+                .filter(criterion -> criterion != null && criterion.description() != null && !criterion.description().isBlank())
+                .map(criterion -> new AnswerEvaluationOutput.Criterion(TopicLedger.normalizeId(criterion.id()), criterion.description(),
+                        oneOf(criterion.status(), CRITERION_STATUSES, "UNVERIFIABLE"), criterion.evidence()))
+                .toList();
+    }
+
+    private static <T> List<T> nullToEmpty(List<T> values) {
+        return values == null ? List.of() : values.stream().filter(java.util.Objects::nonNull).toList();
     }
 
     private AnswerEvaluationOutput.Verification sanitizeVerification(AnswerEvaluationOutput.Verification verification) {

@@ -61,6 +61,9 @@ class ExecutiveKnowledgePromptTest {
         // 임원 면접은 직무 면접 설명의 반복이 아니다: 자기소개에서 구현 상세를 요구하지 않는다
         assertThat(block).contains("<executive_depth>").contains("구현 상세·기술 스택·수치가 없다고 감점하지 않고")
                 .contains("기술 구현 디테일을 더 넣으라고 조언하지 않는다");
+        // 채점과 추천이 같은 기준표에서 나오고, 보조 요소 부재로 구간을 내리지 않는다
+        assertThat(block).contains("<answer_scoring_method>").contains("supporting 이 빠진 것만으로는 구간을 내리지 않는다")
+                .contains("한 결함은 한 번만 감점한다").contains("established_rubric 을 그대로 쓴다").contains("missingInfoQuestions");
     }
 
     @Test
@@ -91,6 +94,6 @@ class ExecutiveKnowledgePromptTest {
                                                List<String> earlier, boolean closing) {
         InterviewContext context = new InterviewContext("케이사인", null, null, null, 2, List.of());
         return new AnswerEvaluationInput(context, List.of(), 1, "MAIN", "간단하게 자기소개 부탁드립니다.", "의도", List.of("LOGIC"),
-                "저는 백엔드 개발자입니다", 1, List.of(), topic, map, earlier, closing, 0, List.of(), spoken);
+                "저는 백엔드 개발자입니다", 1, List.of(), topic, map, earlier, closing, 0, List.of(), spoken, null, null, null);
     }
 }

@@ -292,13 +292,21 @@ export interface ExecutiveEvaluation {
   improvements: string[]
   doubts: string[]
   improvedDirection: string
-  improvedAnswerExample: string
+  improvedAnswerExample: string | null
   comparisonWithPrevious: string
   questionIntent: string
   /** 이 답변(꼬리 질문 답)으로 확인된 점. 예전 평가에는 없다 */
   verifiedPoints?: { outcome: 'VERIFIED' | 'PARTIAL' | 'ADMITTED' | 'CONTRADICTED' | string; note: string }[]
   followUpNecessity?: string | null
+  /** 이 질문의 채점 기준표 (예전 평가에는 없다) */
+  rubric?: ExecutiveRubric | null
+  optionalImprovements?: string[]
+  /** 추천 답변 검증 결과. hiddenReason 이 있으면 improvedAnswerExample 은 null */
+  example?: { expectedScore: number | null; verifiedScore: number | null; missingInfoQuestions: string[]; hiddenReason: string | null } | null
 }
+
+export interface ExecutiveCriterion { description: string; status: 'MET' | 'PARTIAL' | 'MISSING' | 'UNVERIFIABLE' | string; evidence: string | null }
+export interface ExecutiveRubric { questionFocus: string; core: ExecutiveCriterion[]; supporting: ExecutiveCriterion[]; verifyLater: string[] }
 
 export interface ExecutiveAttempt { attemptNo: number; answer: string; score: number | null; evaluation: ExecutiveEvaluation | null }
 

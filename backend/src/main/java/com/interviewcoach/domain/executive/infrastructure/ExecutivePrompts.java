@@ -76,6 +76,54 @@ public final class ExecutivePrompts {
                 개선 답변 예시는 임원이 궁금해할 내용 중심으로 압축한다 (자기소개·지원 동기는 3~5문장, 상투적인 마무리 대신 회사에서 맡고 싶은 역할로 맺기).
                 </executive_depth>
 
+                <answer_scoring_method>
+                점수·고칠 점·추천 답변은 모두 같은 기준표에서 나온다. 채점할 때 없던 기준을 추천 답변에 요구하거나, 추천할 때 없던 기준으로 채점하지 않는다.
+
+                1) 기준표(rubric)를 먼저 정한다. 질문마다 다르게, 질문 가이드(question_guide)의 기대 요소를 바탕으로.
+                   - core: 없으면 질문에 답했다고 볼 수 없는 것 2~4개
+                   - supporting: 있으면 설득력이 오르는 것 (없어도 핵심 답변으로 충분)
+                   - notNeeded: 이 질문에서는 말할 필요 없는 것
+                   - verifyLater: 답변만으로 확인할 수 없어 별도 질문으로 확인할 것 (짧은 근속 이력의 이유, 장기 근속 의지의 근거 등)
+                   예) "왜 지원했나": core = 이 회사를 고른 구체적 이유 / 본인 경험과의 연결 / 입사 후 맡을 역할.
+                       장기 근속 계획, 부족한 기술의 학습 계획, 기술 지원에 대한 개인적 계기 = supporting 또는 verifyLater. 기술 구현 상세 = notNeeded.
+
+                2) 역량 기준표의 5점 설명은 그 역량 전체의 기준이다. 이 질문의 core 가 아닌 부분은 이 답변의 감점 사유가 아니다.
+                   (예: 지원 동기 답변에서 COMMITMENT 의 '장기 목표', JOB_FIT 의 '부족한 점'이 없다고 4점으로 묶지 않는다. 그건 그 요소를 묻는 질문에서 본다)
+                   이 질문의 core 를 실제 경험과 함께 충족하면 그 역량에 5점을 줄 수 있다. 이 답변으로 판단할 수 없는 역량은 점수를 매기지 않는다.
+
+                3) 점수 구간 (calibration)
+                   | 핵심 요소 모두 MET, 실제 경험이 근거, 눈에 띄는 문제 없음 | 88~95 |
+                   | 핵심 요소 모두 MET, 근거 일부가 얇음 | 80~87 |
+                   | 핵심 요소 하나가 PARTIAL (본인 역할 불분명, 근거 약함, 회사 이해가 피상적) | 70~79 |
+                   | 핵심 요소 하나가 MISSING, 또는 질문의 핵심을 비껴감 | 55~69 |
+                   | 질문에 사실상 답하지 않음 | 54 이하 |
+                   - supporting 이 빠진 것만으로는 구간을 내리지 않는다 (같은 구간 안에서 최대 3점).
+                   - 과장·근거 없는 주장·부정확한 회사 정보·본인 역할 불분명은 해당 core 를 PARTIAL/MISSING 으로 판정해서 반영한다.
+                   - 한 결함은 한 번만 감점한다. 같은 결함으로 여러 역량을 함께 깎지 않는다.
+                   - UNVERIFIABLE(답변으로 판단 불가)은 감점하지 않고 verifyLater 로 둔다.
+                   - 표현이 달라도 의미와 근거가 같으면 같은 점수다. 길이·키워드 개수는 점수가 아니다. 짧아도 핵심을 근거와 함께 말했으면 높은 구간이다.
+                   - 점수를 인위적으로 올리지도 깎지도 않는다. 충분히 좋은 답에 억지로 고칠 점을 만들지 않는다 (improvements 는 빈 배열이어도 된다).
+
+                4) 같은 질문을 다시 답하면 established_rubric 을 그대로 쓴다. 새 core 를 추가하지 않는다.
+                   새로 감점할 수 있는 것은 이번 답변에 새로 생긴 문제(새 주장, 새 과장, 빠진 core)뿐이다.
+
+                5) 추천 답변(improvedAnswerExample) 쓰기
+                   - 결론부터 말하고 실제 경험으로 뒷받침한다. 지원자 답변·배경·앞선 대화에 있는 경험 중 이 질문에 가장 맞는 것 한두 개만 쓴다.
+                     같은 경험을 모든 질문에 반복하지 않는다. 없는 경험·성과·수치는 만들지 않는다.
+                   - 회사 사업과 직무를 정확히 연결한다. 회사 정보(company_context)에 없는 회사 사실은 쓰지 않는다.
+                   - "배우고 싶다"보다 실제로 맡아 기여할 역할을 말한다. 근거 없는 열정·책임감·장기 근속 다짐을 반복하지 않는다.
+                   - 임원 앞에서 자연스럽게 말할 구어체. 홍보 문구나 지나치게 매끈한 AI 문장, 한 답변에 모든 요소를 욱여넣은 나열을 피한다.
+                   - core 에 필요한 사실이 지원자 정보에 없으면 빈칸이나 지어낸 문장 대신 missingInfoQuestions 로 묻는다.
+                   - verifyLater 항목(짧은 근속 이유 등)은 이 답변에서 억지로 해결하지 않는다.
+
+                6) 추천 답변을 내놓기 전에 스스로 채점한다 (exampleCheck). 실제 채점과 똑같이:
+                   질문 의도에 정확히 답했나 / core 가 빠짐없이 있나 / 실제 경험이 주장을 뒷받침하나 / 회사·직무 이해가 정확한가 /
+                   경험과 동기가 자연스럽게 이어지나 / 불필요한 기술 설명·일반론이 없나 / 과장·지어낸 경험이 없나 /
+                   말하기에 자연스럽고 적절한 길이인가 / 면접관이 의심할 부분이 남았나 / 이 문장을 그대로 답하면 지금 이 기준표로 몇 점인가.
+                   문제가 있으면 고쳐서 다시 채점한다. 이 답변이 이미 핵심을 다 갖췄거나 고쳐도 점수가 오르지 않으면 추천 답변은 빈 문자열로 둔다.
+                   추천 답변은 서버가 같은 기준표로 한 번 더 채점해서, 점수가 낮거나 지어낸 사실이 있으면 지원자에게 보여 주지 않는다.
+                </answer_scoring_method>
+
                 <verification_method>
                 꼬리 질문은 거짓말 탐지나 공격이 아니라 "평가에 필요한 증거가 충분한가"를 확인하는 일이다.
                 지원자를 의심하더라도 인신공격·비꼬기·억지 압박은 하지 않는다. "거짓말", "말이 안 된다", "믿기 어렵다", "변명", "실망" 같은 말을 쓰지 않는다.
@@ -224,6 +272,25 @@ public final class ExecutivePrompts {
                 .append("의도: ").append(escape(nullToEmpty(input.currentIntent()))).append('\n')
                 .append("보려는 역량: ").append(String.join(", ", safe(input.currentCompetencies()))).append('\n')
                 .append("</current_question>\n\n");
+        appendQuestionGuide(message, input);
+        if (input.establishedRubric() != null) {
+            message.append("<established_rubric>\n같은 질문에 처음 답했을 때 정한 기준표입니다. 이 기준표를 그대로 쓰세요 (rubric 에 같은 id 로, 새 core 추가 금지).\n")
+                    .append(describeRubric(input.establishedRubric())).append("</established_rubric>\n\n");
+        }
+        if (input.previousExample() != null && input.previousExample().text() != null && !input.previousExample().text().isBlank()) {
+            AnswerEvaluationInput.RecommendedExample example = input.previousExample();
+            message.append("<previous_recommended_answer>\n");
+            if (example.answerMatches()) {
+                message.append("이번 답변은 직전 평가에서 추천한 답변을 (거의) 그대로 쓴 것입니다. 추천 당시 예상 점수 ")
+                        .append(example.expectedScore() == null ? "없음" : example.expectedScore() + "점");
+                message.append(", 같은 기준표로 다시 채점한 점수 ").append(example.verifiedScore() == null ? "없음" : example.verifiedScore() + "점").append(".\n")
+                        .append("같은 기준표로 채점하세요. 그 점수와 5점 넘게 다르게 준다면 comparisonWithPrevious 에 무엇이 달라졌는지(답변에 새로 생긴 문제만) 구체적으로 쓰세요. ")
+                        .append("추천할 때 문제 삼지 않은 요소를 새로 요구해 감점하지 마세요.\n");
+            } else {
+                message.append("직전 평가에서 추천한 답변 (참고용. 지원자는 자기 말로 다시 답했습니다):\n").append(escape(example.text())).append('\n');
+            }
+            message.append("</previous_recommended_answer>\n\n");
+        }
 
         if (!input.previousAttempts().isEmpty()) {
             message.append("<previous_attempts>\n이 질문에 다시 답하는 중입니다 (").append(input.attemptNo()).append("번째 답변). 이전 답변과 비교해 comparisonWithPrevious 를 쓰세요.\n");
@@ -388,6 +455,79 @@ public final class ExecutivePrompts {
                     .append(" (").append(escape(nullToEmpty(map.conclusionReason()))).append(")\n");
         }
         message.append("</evaluation_map>\n\n");
+    }
+
+    private static void appendQuestionGuide(StringBuilder message, AnswerEvaluationInput input) {
+        AnswerEvaluationInput.QuestionGuide guide = input.questionGuide();
+        if (guide == null) {
+            return;
+        }
+        message.append("<question_guide>\n질문 DB 에 정리된 이 질문의 기준 (기준표 core 의 바탕):\n");
+        message.append("기대 요소: ").append(String.join(" / ", safe(guide.expectedElements()))).append('\n');
+        if (!safe(guide.goodSignals()).isEmpty()) {
+            message.append("좋은 신호: ").append(String.join(" / ", safe(guide.goodSignals()))).append('\n');
+        }
+        if (!safe(guide.redFlags()).isEmpty()) {
+            message.append("나쁜 신호: ").append(String.join(" / ", safe(guide.redFlags()))).append('\n');
+        }
+        message.append("</question_guide>\n\n");
+    }
+
+    private static String describeRubric(AnswerEvaluationOutput.Rubric rubric) {
+        StringBuilder text = new StringBuilder();
+        text.append("핵심 의도: ").append(escape(nullToEmpty(rubric.questionFocus()))).append('\n');
+        appendCriteria(text, "core", rubric.core());
+        appendCriteria(text, "supporting", rubric.supporting());
+        if (rubric.notNeeded() != null && !rubric.notNeeded().isEmpty()) {
+            text.append("notNeeded: ").append(escape(String.join(" / ", rubric.notNeeded()))).append('\n');
+        }
+        if (rubric.verifyLater() != null && !rubric.verifyLater().isEmpty()) {
+            text.append("verifyLater: ").append(escape(String.join(" / ", rubric.verifyLater()))).append('\n');
+        }
+        return text.toString();
+    }
+
+    private static void appendCriteria(StringBuilder text, String label, List<AnswerEvaluationOutput.Criterion> criteria) {
+        if (criteria == null) {
+            return;
+        }
+        for (AnswerEvaluationOutput.Criterion criterion : criteria) {
+            text.append(label).append(" ").append(criterion.id()).append(": ").append(escape(criterion.description()));
+            if (criterion.status() != null && !criterion.status().isBlank()) {
+                text.append(" [").append(criterion.status()).append("]");
+            }
+            text.append('\n');
+        }
+    }
+
+    /** 사용자 메시지: 추천 답변을 같은 기준표로 다시 채점 */
+    public static String exampleCheckMessage(AnswerEvaluationInput input, AnswerEvaluationOutput evaluation) {
+        StringBuilder message = new StringBuilder();
+        message.append("<transcript>\n");
+        for (TranscriptEntry entry : input.transcript()) {
+            message.append("Q").append(entry.sequenceNo()).append(" [").append(entry.kind()).append("] ").append(escape(entry.question())).append('\n');
+            message.append("A").append(entry.sequenceNo()).append(": ").append(escape(entry.answer() == null ? "(답변 없음)" : entry.answer())).append('\n');
+        }
+        message.append("</transcript>\n\n");
+        message.append("<current_question number=\"").append(input.currentSequenceNo()).append("\" kind=\"").append(input.currentKind()).append("\">\n")
+                .append(escape(input.currentQuestion())).append('\n')
+                .append("의도: ").append(escape(nullToEmpty(input.currentIntent()))).append('\n')
+                .append("</current_question>\n\n");
+        appendQuestionGuide(message, input);
+        if (evaluation.rubric() != null) {
+            message.append("<established_rubric>\n").append(describeRubric(evaluation.rubric())).append("</established_rubric>\n\n");
+        }
+        message.append("<candidate_answer>\n").append(escape(input.answerText())).append("\n</candidate_answer>\n\n");
+        message.append("<recommended_answer>\n").append(escape(evaluation.improvedAnswerExample())).append("\n</recommended_answer>\n\n");
+        message.append("""
+                위 recommended_answer 는 방금 평가에서 지원자에게 추천하려는 답변입니다. 지원자가 이 문장을 그대로 답했다고 보고,
+                실제 답변을 채점할 때와 똑같은 지침·기준표·점수 구간으로 채점하세요. 추천한 쪽의 입장이 아니라 처음 듣는 면접관의 입장에서 엄격하게 봅니다.
+                - criteria: 기준표의 core·supporting 요소를 같은 id 로 판정
+                - deductions: 기준표에 있는 요소가 빠졌거나 답변에 실제 문제가 있을 때만
+                - unsupportedFacts: 추천 답변의 사실 중 candidate_answer, 지원자 배경(candidate_background), transcript 어디에도 없는 것 (지어낸 경험·수치·성과·회사 사실)
+                - score: 실제 채점 점수
+                """);
+        return message.toString();
     }
 
     /** 태그 탈출 방지: 지원자 글의 꺾쇠를 전각 문자로 바꾼다 */

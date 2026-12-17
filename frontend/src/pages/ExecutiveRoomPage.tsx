@@ -380,11 +380,35 @@ function EvaluationView({ evaluation }: { evaluation: ExecutiveEvaluation }) {
           <ul className="feedback-list feedback-good">{evaluation.strengths.map((text) => <li key={text}>{text}</li>)}</ul>
         </>
       )}
+      {evaluation.rubric && evaluation.rubric.core.length > 0 && (
+        <>
+          <h4>이 질문에서 꼭 보여 줘야 할 것</h4>
+          {evaluation.rubric.questionFocus && <p className="muted small">{evaluation.rubric.questionFocus}</p>}
+          <ul className="exec-rubric">
+            {evaluation.rubric.core.map((criterion) => (
+              <li key={criterion.description}>
+                <span className={`badge ${CRITERION_BADGES[criterion.status] ?? 'badge-muted'}`}>{CRITERION_LABELS[criterion.status] ?? criterion.status}</span>
+                {' '}{criterion.description}
+                {criterion.evidence && <span className="muted small"> — {criterion.evidence}</span>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       {evaluation.improvements.length > 0 && (
         <>
           <h4>고쳐야 할 점</h4>
           <ul className="feedback-list feedback-weak">{evaluation.improvements.map((text) => <li key={text}>{text}</li>)}</ul>
         </>
+      )}
+      {(evaluation.optionalImprovements?.length ?? 0) > 0 && (
+        <>
+          <h4>있으면 더 좋은 것 <span className="muted small">(감점 아님)</span></h4>
+          <ul className="feedback-list">{evaluation.optionalImprovements!.map((text) => <li key={text}>{text}</li>)}</ul>
+        </>
+      )}
+      {(evaluation.rubric?.verifyLater.length ?? 0) > 0 && (
+        <p className="muted small">이 답변만으로는 확인하지 않고 따로 물어볼 것 (감점 아님): {evaluation.rubric!.verifyLater.join(' / ')}</p>
       )}
       {evaluation.doubts.length > 0 && (
         <>
@@ -400,10 +424,25 @@ function EvaluationView({ evaluation }: { evaluation: ExecutiveEvaluation }) {
       )}
       {evaluation.improvedAnswerExample && (
         <details className="exec-example">
-          <summary>다듬은 답변 예시 보기</summary>
+          <summary>
+            추천 답변 보기
+            {evaluation.example?.verifiedScore != null && <span className="muted small"> · 같은 기준으로 다시 채점 {evaluation.example.verifiedScore}점</span>}
+          </summary>
           <p className="improved-answer">{evaluation.improvedAnswerExample}</p>
-          <p className="muted small">[ ] 로 표시된 칸은 내 실제 경험으로 채워야 하는 부분입니다. 없는 경험을 지어내지 마세요.</p>
+          <p className="muted small">
+            {evaluation.example?.verifiedScore != null
+              ? '이 답변을 그대로 말했다고 보고 같은 기준표로 한 번 더 채점한 점수입니다. 내 실제 경험과 다른 부분은 고쳐서 말하세요.'
+              : '내 실제 경험과 다른 부분은 고쳐서 말하세요. 없는 경험을 지어내지 마세요.'}
+          </p>
         </details>
+      )}
+      {evaluation.example?.hiddenReason && <p className="muted small">{evaluation.example.hiddenReason}</p>}
+      {(evaluation.example?.missingInfoQuestions.length ?? 0) > 0 && (
+        <>
+          <h4>더 좋은 답을 만들려면 알려 줄 것</h4>
+          <ul className="feedback-list">{evaluation.example!.missingInfoQuestions.map((text) => <li key={text}>{text}</li>)}</ul>
+          <p className="muted small">면접 설정의 '내 배경'에 적어 두거나 다시 답할 때 넣으면, 지어내지 않고 실제 경험으로 답변을 만듭니다.</p>
+        </>
       )}
       {evaluation.questionIntent && <p className="muted small">이 질문의 의도: {evaluation.questionIntent}</p>}
       {evaluation.followUpNecessity && <p className="muted small">추가 확인 판단: {evaluation.followUpNecessity}</p>}
@@ -411,6 +450,8 @@ function EvaluationView({ evaluation }: { evaluation: ExecutiveEvaluation }) {
   )
 }
 
+const CRITERION_LABELS: Record<string, string> = { MET: '충족', PARTIAL: '부분', MISSING: '빠짐', UNVERIFIABLE: '판단 불가' }
+const CRITERION_BADGES: Record<string, string> = { MET: 'badge-good', PARTIAL: 'badge-normal', MISSING: 'badge-weak' }
 const VERIFIED_OUTCOME_LABELS: Record<string, string> = {
   VERIFIED: '입증됨', PARTIAL: '일부 확인', ADMITTED: '솔직히 인정', CONTRADICTED: '앞 답변과 충돌',
 }

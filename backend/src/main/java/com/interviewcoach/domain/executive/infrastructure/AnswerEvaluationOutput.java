@@ -9,22 +9,30 @@ import java.util.List;
  * 점수는 프레임워크의 1·3·5점 기준(anchor)에 맞춰 역량별로 매기고, 근거(evidence)를 점수보다 먼저 쓰게 한다.
  */
 public record AnswerEvaluationOutput(
-        @JsonPropertyDescription("이 답변 전체 점수 0~100. 역량별 점수와 어긋나지 않게")
+        @JsonPropertyDescription("먼저 이 질문의 채점 기준표를 정하고 답변을 비춘다. 점수·고칠 점·답변 예시는 모두 이 기준표에서 나와야 한다")
+        Rubric rubric,
+        @JsonPropertyDescription("이 답변 전체 점수 0~100. 기준표의 핵심 요소 충족도로 정한다 (점수 구간은 지침의 calibration 표). 역량별 점수와 어긋나지 않게")
         int score,
         @JsonPropertyDescription("임원 면접관 입장의 한두 문장 총평 (존댓말)")
         String summary,
-        @JsonPropertyDescription("이 질문이 보려던 역량별 평가. 근거를 먼저 쓰고 1~5점")
+        @JsonPropertyDescription("이 답변에서 판단할 근거가 있는 역량만 평가. 근거를 먼저 쓰고 1~5점. 이 답변으로 판단할 수 없는 역량은 넣지 않는다(낮은 점수로 대신하지 않는다)")
         List<CompetencyScore> competencyScores,
         @JsonPropertyDescription("좋았던 점 1~3개. 답변의 어느 말이 왜 좋았는지 구체적으로")
         List<String> strengths,
-        @JsonPropertyDescription("고쳐야 할 점 1~4개. 무엇이 부족했고 어떻게 고치면 되는지")
+        @JsonPropertyDescription("고쳐야 할 점 0~3개: 기준표의 핵심 요소가 빠졌거나(MISSING·PARTIAL) 답변에 실제 문제(과장, 역할 불분명, 부정확한 회사 정보, 핵심 회피)가 있을 때만. 핵심을 다 갖췄으면 빈 배열. 감점 사유와 1:1 로 대응")
         List<String> improvements,
+        @JsonPropertyDescription("있으면 더 좋은 보조 요소 0~2개 (기준표 supporting 중 빠진 것). 감점 사유가 아니다. 없으면 빈 배열")
+        List<String> optionalImprovements,
         @JsonPropertyDescription("면접관이 의심하거나 검증하고 싶어질 지점: 근거 없는 수치, '우리'만 있고 본인 역할이 없는 부분, 앞 답변과의 모순 등. 없으면 빈 배열")
         List<String> doubts,
         @JsonPropertyDescription("다시 답할 때의 방향: 어떤 순서로 무엇을 넣어 말하면 좋은지 2~4문장")
         String improvedDirection,
-        @JsonPropertyDescription("다듬은 답변 예시 (구어체 존댓말). 임원 면접 수준으로 압축: 자기소개·지원 동기는 3~5문장, 경험 질문은 4~7문장. 지원자가 말한 사실과 배경 정보에 있는 사실만 쓰고, 이 질문에 꼭 필요한 사실이 없을 때만 [본인이 맡은 일] 같은 빈칸으로 남긴다. 구현 상세는 넣지 않는다")
+        @JsonPropertyDescription("추천 답변 (구어체 존댓말). 기준표의 핵심 요소를 지원자의 실제 경험으로 충족하도록 쓴다. 자기소개·지원 동기는 3~5문장, 경험 질문은 4~7문장. "
+                + "지원자 답변·배경·앞선 대화에 있는 사실만 쓰고, 없는 경험·수치·성과를 만들지 않는다. 핵심 요소에 필요한 사실이 없으면 빈칸을 넣지 말고 missingInfoQuestions 로 묻는다. "
+                + "지금 답변이 이미 핵심을 모두 충족해 고칠 것이 없으면 빈 문자열")
         String improvedAnswerExample,
+        @JsonPropertyDescription("추천 답변을 내놓기 전에 같은 기준표로 스스로 채점한 결과. 예상 점수가 지금 답변보다 높지 않으면 추천 답변을 고쳐 다시 채점한다")
+        ExampleSelfCheck exampleCheck,
         @JsonPropertyDescription("다시 답한 경우 이전 답변보다 나아진 점과 여전히 부족한 점. 첫 답변이면 빈 문자열")
         String comparisonWithPrevious,
         @JsonPropertyDescription("이 질문의 의도를 지원자에게 설명하는 한 문장 (평가 공개 후에 보여 준다)")
@@ -36,6 +44,34 @@ public record AnswerEvaluationOutput(
         @JsonPropertyDescription("다음 진행 제안. verification·assessment 의 판단과 어긋나면 안 된다")
         NextStep next
 ) {
+    /**
+     * 질문별 채점 기준표. 같은 질문을 다시 답할 때는 처음 정한 기준표를 그대로 쓴다 (기준을 매번 바꾸지 않게).
+     */
+    public record Rubric(
+            @JsonPropertyDescription("이 질문의 핵심 의도 한 문장 (면접관이 이 질문으로 무엇을 판단하려는가)") String questionFocus,
+            @JsonPropertyDescription("핵심 요소 2~4개: 이것이 없으면 질문에 답했다고 볼 수 없는 것. 질문 가이드의 기대 요소를 기준으로, 질문마다 다르게") List<Criterion> core,
+            @JsonPropertyDescription("보조 요소 0~3개: 있으면 설득력이 올라가지만 없어도 핵심 답변으로 충분한 것") List<Criterion> supporting,
+            @JsonPropertyDescription("이 질문에서는 굳이 말할 필요가 없는 것 (예: 지원 동기 질문의 기술 구현 상세). 이것이 없다고 감점하지 않는다") List<String> notNeeded,
+            @JsonPropertyDescription("이 답변만으로는 확인할 수 없어 별도 질문·꼬리 질문으로 확인할 것 (예: 짧은 근속 이력의 이유, 장기 근속 의지의 근거). 감점하지 않고 미검증으로 둔다") List<String> verifyLater
+    ) {
+    }
+
+    public record Criterion(
+            @JsonPropertyDescription("짧은 영문 소문자 id (예: company_reason). 다시 답할 때 같은 id") String id,
+            @JsonPropertyDescription("무엇을 보여 줘야 하는지 한 문장") String description,
+            @JsonPropertyDescription("MET(근거와 함께 충족) / PARTIAL(언급했지만 근거·본인 역할이 약함) / MISSING(없음) / UNVERIFIABLE(답변으로 판단 불가)") String status,
+            @JsonPropertyDescription("판단 근거: 답변의 어떤 말 때문인지 (MISSING 이면 빈 문자열)") String evidence
+    ) {
+    }
+
+    public record ExampleSelfCheck(
+            @JsonPropertyDescription("추천 답변을 그대로 답했을 때 같은 기준표로 예상한 점수 0~100. 추천 답변이 없으면 지금 답변 점수") int expectedScore,
+            @JsonPropertyDescription("추천 답변에 쓴 사실과 출처 (예: '공동인증서 본인 확인 화면 개발 — 배경'). 출처는 답변 / 배경 / Q번호") List<String> factsUsed,
+            @JsonPropertyDescription("추천 답변을 완성하려면 지원자에게 더 들어야 하는 사실 0~3개 (질문 형태). 지어내지 않고 묻는다") List<String> missingInfoQuestions,
+            @JsonPropertyDescription("예상 점수의 이유 한 문장: 어떤 핵심 요소를 충족했고 무엇이 남는지") String reason
+    ) {
+    }
+
     public record CompetencyScore(
             @JsonPropertyDescription("역량 코드. 주어진 목록의 코드만") String code,
             @JsonPropertyDescription("이 점수를 준 근거: 답변의 어떤 말 때문인지 (한 문장)") String evidence,

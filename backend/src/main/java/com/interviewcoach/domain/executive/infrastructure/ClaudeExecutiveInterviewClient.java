@@ -36,6 +36,7 @@ public class ClaudeExecutiveInterviewClient implements ExecutiveInterviewClient 
 
     private static final long EVALUATION_MAX_TOKENS = 16_000L;
     private static final long FINAL_REPORT_MAX_TOKENS = 20_000L;
+    private static final long EXAMPLE_CHECK_MAX_TOKENS = 8_000L;
 
     private final AnthropicClient anthropicClient;
     private final String modelName;
@@ -61,6 +62,19 @@ public class ClaudeExecutiveInterviewClient implements ExecutiveInterviewClient 
                 .addUserMessage(ExecutivePrompts.evaluationMessage(input))
                 .build();
         return callStructured(request, "임원 면접 답변 평가", usageMeter);
+    }
+
+    @Override
+    public ExampleCheckOutput checkExample(AnswerEvaluationInput input, AnswerEvaluationOutput evaluation, AiUsageMeter usageMeter) {
+        // 실제 답변 평가와 같은 시스템 블록(같은 지침·같은 캐시)을 쓴다: 채점 기준이 달라지지 않게
+        StructuredMessageCreateParams<ExampleCheckOutput> request = MessageCreateParams.builder()
+                .model(modelName)
+                .maxTokens(EXAMPLE_CHECK_MAX_TOKENS)
+                .systemOfTextBlockParams(systemBlocks(input.context()))
+                .outputConfig(ExampleCheckOutput.class)
+                .addUserMessage(ExecutivePrompts.exampleCheckMessage(input, evaluation))
+                .build();
+        return callStructured(request, "임원 면접 추천 답변 검증", usageMeter);
     }
 
     @Override

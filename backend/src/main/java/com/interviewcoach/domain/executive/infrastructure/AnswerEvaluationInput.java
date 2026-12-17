@@ -14,6 +14,9 @@ import java.util.List;
  * @param earlierTopicFindings 앞 주제들에서 끝내 확인되지 않았거나 앞뒤가 안 맞았던 점 (교차 검증용)
  * @param closingQuestion      지금 질문이 마무리 질문("마지막으로 하고 싶은 말")인지
  * @param answeredTurns        지금까지 답한 질문 수 (이번 답 제외)
+ * @param questionGuide        질문 DB 의 이 질문 기대 요소·좋은 신호·나쁜 신호 (기준표의 바탕). 꼬리 질문·DB 에 없는 질문이면 null
+ * @param establishedRubric    같은 질문에 앞서 답했을 때 정한 기준표. 다시 답할 때 기준을 바꾸지 않도록 그대로 넘긴다. 첫 답이면 null
+ * @param previousExample      직전 답변 평가의 추천 답변과 그 검증 점수, 이번 답변이 그 추천 답변을 거의 그대로 쓴 것인지. 없으면 null
  */
 public record AnswerEvaluationInput(
         InterviewContext context,
@@ -32,8 +35,21 @@ public record AnswerEvaluationInput(
         boolean closingQuestion,
         int answeredTurns,
         List<CandidateQuestion> candidateMainQuestions,
-        boolean spokenAnswer
+        boolean spokenAnswer,
+        QuestionGuide questionGuide,
+        AnswerEvaluationOutput.Rubric establishedRubric,
+        RecommendedExample previousExample
 ) {
+    public record QuestionGuide(List<String> expectedElements, List<String> goodSignals, List<String> redFlags) {
+    }
+
+    /**
+     * @param verifiedScore  추천 당시 같은 기준표로 다시 채점한 점수 (검증하지 못했으면 null)
+     * @param answerMatches  이번 답변이 이 추천 답변과 거의 같은지 (서버가 글자 유사도로 판단)
+     */
+    public record RecommendedExample(String text, Integer expectedScore, Integer verifiedScore, boolean answerMatches) {
+    }
+
     public record PreviousAttempt(int attemptNo, String answerText, int score, List<String> improvements) {
     }
 

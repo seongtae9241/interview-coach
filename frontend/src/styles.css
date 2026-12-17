@@ -268,3 +268,5 @@ button.danger:disabled { opacity: 0.5; cursor: not-allowed; }
 .exec-verification dt { color: var(--muted, #666); font-weight: 600; }
 .exec-verification dd { margin: 0; }
 @media (max-width: 560px) { .exec-verification { grid-template-columns: 1fr; } .exec-verification dd { margin-bottom: 0.4rem; } }
+.exec-rubric { list-style: none; padding: 0; margin: 0.3rem 0 0.8rem; display: grid; gap: 0.35rem; }
+.exec-rubric li { line-height: 1.5; }

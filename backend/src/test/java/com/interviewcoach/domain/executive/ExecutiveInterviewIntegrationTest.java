@@ -5,6 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.interviewcoach.domain.aiusage.domain.AiUsageMeter;
 import com.interviewcoach.domain.executive.infrastructure.AnswerEvaluationInput;
 import com.interviewcoach.domain.executive.infrastructure.AnswerEvaluationOutput;
+import com.interviewcoach.domain.executive.infrastructure.ExampleCheckOutput;
+import com.interviewcoach.domain.executive.infrastructure.ExecutivePrompts;
 import com.interviewcoach.domain.executive.infrastructure.ExecutiveInterviewClient;
 import com.interviewcoach.domain.executive.infrastructure.FinalReportInput;
 import com.interviewcoach.domain.executive.infrastructure.FinalReportOutput;
@@ -45,6 +47,7 @@ class ExecutiveInterviewIntegrationTest {
     /** 가짜 면접관이 받은 입력 (프롬프트에 무엇이 들어가는지 확인용) */
     static final List<AnswerEvaluationInput> RECEIVED_INPUTS = new CopyOnWriteArrayList<>();
     static final List<FinalReportInput> RECEIVED_REPORT_INPUTS = new CopyOnWriteArrayList<>();
+    static final List<String> RECEIVED_EXAMPLE_CHECKS = new CopyOnWriteArrayList<>();
 
     @Autowired
     private MockMvc mockMvc;
@@ -64,6 +67,12 @@ class ExecutiveInterviewIntegrationTest {
                 public AnswerEvaluationOutput evaluateAnswer(AnswerEvaluationInput input, AiUsageMeter usageMeter) {
                     RECEIVED_INPUTS.add(input);
                     return FakeInterviewer.evaluate(input);
+                }
+
+                @Override
+                public ExampleCheckOutput checkExample(AnswerEvaluationInput input, AnswerEvaluationOutput evaluation, AiUsageMeter usageMeter) {
+                    RECEIVED_EXAMPLE_CHECKS.add(evaluation.improvedAnswerExample());
+                    return FakeInterviewer.check(evaluation.improvedAnswerExample());
                 }
 
                 @Override
@@ -183,13 +192,34 @@ class ExecutiveInterviewIntegrationTest {
             } else {
                 next = new AnswerEvaluationOutput.NextStep("NEXT_MAIN", "", "", input.candidateMainQuestions().get(0).id(), "MOTIVATION", "", "", List.of());
             }
-            return new AnswerEvaluationOutput(input.attemptNo() == 1 ? -10 : 150, "총평", competencyScores,
-                    List.of("결론부터 말함"), List.of("본인 역할을 밝힐 것"), List.of("30% 의 근거 없음"),
-                    "결론-근거-경험 순서로", "저는 [본인이 한 일]을 했습니다.",
+            AnswerEvaluationOutput.Rubric rubric = input.establishedRubric() != null ? input.establishedRubric()
+                    : new AnswerEvaluationOutput.Rubric("핵심 의도", List.of(new AnswerEvaluationOutput.Criterion("Core_Reason ", "핵심 이유", "met", "근거")),
+                    List.of(), List.of("기술 구현 상세"), List.of("장기 근속 근거"));
+            String example = text.contains("[예시없음]") ? "" : text.contains("[예시과장]") ? EXAMPLE_FABRICATED
+                    : text.contains("[예시약함]") ? EXAMPLE_WEAK : EXAMPLE;
+            return new AnswerEvaluationOutput(rubric, input.attemptNo() == 1 ? -10 : 150, "총평", competencyScores,
+                    List.of("결론부터 말함"), List.of("본인 역할을 밝힐 것"), List.of("입사 후 역할을 더 구체적으로"), List.of("30% 의 근거 없음"),
+                    "결론-근거-경험 순서로", example,
+                    new AnswerEvaluationOutput.ExampleSelfCheck(140, List.of("결제 API 담당 — 배경"), List.of("응답 시간은 어떻게 측정했나요?"), "핵심 충족"),
                     input.attemptNo() == 1 ? "" : "이전보다 구체적", "의도 설명",
                     new AnswerEvaluationOutput.Verification(state, resolved, open, topic, "이유"),
                     new AnswerEvaluationOutput.InterviewAssessment(areas, ready, ready ? "근거 충분" : "아직 부족"),
                     next);
+        }
+
+        static final String EXAMPLE = "결론부터 말씀드리면 저는 결제 API 를 맡아 응답 속도를 개선한 개발자입니다.";
+        static final String EXAMPLE_FABRICATED = "저는 결제 시스템 전체를 혼자 설계해 매출을 두 배로 올렸습니다.";
+        static final String EXAMPLE_WEAK = "열심히 하겠습니다.";
+
+        /** 추천 답변 검증: 지어낸 예시는 unsupportedFacts, 약한 예시는 낮은 점수 */
+        static ExampleCheckOutput check(String example) {
+            if (EXAMPLE_FABRICATED.equals(example)) {
+                return new ExampleCheckOutput(List.of(), List.of(), List.of("매출 두 배는 지원자가 말한 적 없음"), 90, "지어낸 성과");
+            }
+            if (EXAMPLE_WEAK.equals(example)) {
+                return new ExampleCheckOutput(List.of(), List.of("핵심 이유 없음"), List.of(), 10, "핵심 없음");
+            }
+            return new ExampleCheckOutput(List.of(), List.of(), List.of(), 84, "핵심 충족");
         }
 
         private static AnswerEvaluationOutput.Issue issue(String id, String stage, String importance, String description) {
@@ -204,6 +234,67 @@ class ExecutiveInterviewIntegrationTest {
     void clearRecordedInputs() {
         RECEIVED_INPUTS.clear();
         RECEIVED_REPORT_INPUTS.clear();
+        RECEIVED_EXAMPLE_CHECKS.clear();
+    }
+
+    @Test
+    @DisplayName("추천 답변: 질문 DB 기준으로 기준표를 만들고, 같은 기준표로 다시 채점해 통과한 것만 보여 준다. 그대로 다시 답하면 같은 기준표와 검증 점수가 함께 간다")
+    void recommendedAnswerIsVerifiedAndGradedConsistently() throws Exception {
+        Cookie loginCookie = signUp("exec_user10");
+        JsonNode interview = start(loginCookie, "{\"companyName\":\"테스트회사\",\"background\":\"결제 API 담당\"}");
+        long interviewId = interview.get("interviewId").asLong();
+        long turnId = turnId(interview, 0);
+
+        interview = answer(loginCookie, interviewId, turnId, "저는 결제 API 개발자입니다.", status().isOk());
+        AnswerEvaluationInput firstInput = RECEIVED_INPUTS.get(RECEIVED_INPUTS.size() - 1);
+        assertThat(firstInput.questionGuide()).as("본 질문은 질문 DB 의 기대 요소가 기준표 바탕으로 간다").isNotNull();
+        assertThat(firstInput.questionGuide().expectedElements()).isNotEmpty();
+        assertThat(firstInput.establishedRubric()).isNull();
+        assertThat(RECEIVED_EXAMPLE_CHECKS).containsExactly(FakeInterviewer.EXAMPLE);
+
+        JsonNode evaluation = interview.get("turns").get(0).get("attempts").get(0).get("evaluation");
+        assertThat(evaluation.get("improvedAnswerExample").asText()).isEqualTo(FakeInterviewer.EXAMPLE);
+        assertThat(evaluation.get("example").get("verifiedScore").asInt()).isEqualTo(84);
+        assertThat(evaluation.get("example").get("expectedScore").asInt()).as("범위 밖 예상 점수는 100 으로").isEqualTo(100);
+        assertThat(evaluation.get("example").get("hiddenReason").isNull()).isTrue();
+        assertThat(evaluation.get("rubric").get("core").get(0).get("status").asText()).isEqualTo("MET");
+        assertThat(evaluation.get("optionalImprovements").get(0).asText()).contains("입사 후 역할");
+
+        // 추천 답변을 띄어쓰기만 바꿔 그대로 다시 답함 → 처음 기준표, 추천 당시 예상·검증 점수, "그대로 썼음" 표시가 함께 간다
+        answer(loginCookie, interviewId, turnId, FakeInterviewer.EXAMPLE.replace(" ", "  ") + " ", status().isOk());
+        AnswerEvaluationInput retryInput = RECEIVED_INPUTS.get(RECEIVED_INPUTS.size() - 1);
+        assertThat(retryInput.establishedRubric()).isNotNull();
+        assertThat(retryInput.establishedRubric().core().get(0).id()).isEqualTo("core_reason");
+        assertThat(retryInput.previousExample().answerMatches()).isTrue();
+        assertThat(retryInput.previousExample().verifiedScore()).isEqualTo(84);
+        assertThat(ExecutivePrompts.evaluationMessage(retryInput)).contains("<established_rubric>").contains("그대로 쓴 것").contains("84점");
+
+        // 두 번째 답(100점)에 대한 추천 답변은 다시 채점해 84점이라 숨겼다 → 세 번째 답에는 추천 답변이 넘어가지 않는다
+        answer(loginCookie, interviewId, turnId, "제 말로 다시: 결제 쪽 문의를 직접 받아 고쳤습니다.", status().isOk());
+        assertThat(RECEIVED_INPUTS.get(RECEIVED_INPUTS.size() - 1).previousExample()).isNull();
+    }
+
+    @Test
+    @DisplayName("추천 답변에 지어낸 사실이 있거나 다시 채점한 점수가 지금 답보다 낮으면 보여 주지 않고, 대신 필요한 정보를 묻는다")
+    void unverifiedRecommendedAnswerIsHidden() throws Exception {
+        Cookie loginCookie = signUp("exec_user11");
+        JsonNode interview = start(loginCookie, "{\"companyName\":\"테스트회사\"}");
+        long interviewId = interview.get("interviewId").asLong();
+
+        interview = answer(loginCookie, interviewId, turnId(interview, 0), "[예시과장] 저는 결제 API 개발자입니다.", status().isOk());
+        JsonNode evaluation = interview.get("turns").get(0).get("attempts").get(0).get("evaluation");
+        assertThat(evaluation.get("improvedAnswerExample").isNull()).isTrue();
+        assertThat(evaluation.get("example").get("hiddenReason").asText()).contains("말하지 않은 사실");
+        assertThat(evaluation.get("example").get("missingInfoQuestions").get(0).asText()).contains("측정");
+
+        interview = answer(loginCookie, interviewId, turnId(interview, 0), "[예시약함] 다시 답합니다.", status().isOk());
+        evaluation = interview.get("turns").get(0).get("attempts").get(1).get("evaluation");
+        assertThat(evaluation.get("improvedAnswerExample").isNull()).isTrue();
+        assertThat(evaluation.get("example").get("hiddenReason").asText()).contains("낫지 않아");
+        // 숨긴 추천 답변은 지원자가 쓸 수 없었으므로 다음 답변에 "추천 답변"으로 넘기지 않는다
+        answer(loginCookie, interviewId, turnId(interview, 0), "[예시없음] 세 번째", status().isOk());
+        assertThat(RECEIVED_INPUTS.get(RECEIVED_INPUTS.size() - 1).previousExample()).isNull();
+        assertThat(RECEIVED_EXAMPLE_CHECKS).as("추천 답변이 없으면 검증 호출도 없다").hasSize(2);
     }
 
     @Test

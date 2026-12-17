@@ -8,6 +8,7 @@ import com.interviewcoach.domain.executive.dto.ExecutiveInterviewListItemRespons
 import com.interviewcoach.domain.executive.dto.ExecutiveInterviewResponse;
 import com.interviewcoach.domain.executive.dto.StartExecutiveInterviewRequest;
 import com.interviewcoach.domain.executive.infrastructure.AnswerEvaluationOutput;
+import com.interviewcoach.domain.executive.infrastructure.ExampleCheckOutput;
 import com.interviewcoach.domain.executive.infrastructure.ExecutiveInterviewClient;
 import com.interviewcoach.domain.executive.infrastructure.FinalReportOutput;
 import com.interviewcoach.domain.feedback.infrastructure.AiReviewUnavailableException;
@@ -71,7 +72,7 @@ public class ExecutiveInterviewService {
 
         AnswerEvaluationOutput evaluation;
         try {
-            evaluation = client.evaluateAnswer(job.input(), usageMeter);
+            evaluation = transactions.sanitize(client.evaluateAnswer(job.input(), usageMeter));
         } catch (AiReviewUnavailableException aiUnavailable) {
             log.warn("임원 면접 답변 평가 실패 interviewId={}: {}", interviewId, aiUnavailable.getMessage());
             transactions.release(interviewId);
@@ -82,7 +83,33 @@ public class ExecutiveInterviewService {
         } finally {
             aiBudgetService.settle(usageMeter);
         }
-        return transactions.saveAnswer(job, maskedAnswer, evaluation);
+        return transactions.saveAnswer(job, maskedAnswer, evaluation, checkExample(memberId, client, job, evaluation));
+    }
+
+    /**
+     * 추천 답변을 같은 기준표로 한 번 더 채점한다 (지원자가 그대로 답했다고 보고).
+     * 예산이 모자라거나 AI 가 실패하면 검증 없이 넘어간다: 답변 평가 자체는 이미 끝났으므로 저장은 막지 않는다.
+     */
+    private ExampleCheckOutput checkExample(Long memberId, ExecutiveInterviewClient client, ExecutiveInterviewTransactions.EvaluationJob job,
+                                            AnswerEvaluationOutput evaluation) {
+        if (evaluation.improvedAnswerExample() == null || evaluation.improvedAnswerExample().isBlank()) {
+            return null;
+        }
+        AiUsageMeter usageMeter;
+        try {
+            usageMeter = aiBudgetService.reserve(memberId, AiFeature.EXECUTIVE_EXAMPLE_CHECK);
+        } catch (RuntimeException budgetRejected) {
+            log.info("추천 답변 검증 생략 (예산) interviewId={}", job.interviewId());
+            return null;
+        }
+        try {
+            return client.checkExample(job.input(), evaluation, usageMeter);
+        } catch (RuntimeException checkFailed) {
+            log.warn("추천 답변 검증 실패 interviewId={}: {}", job.interviewId(), checkFailed.getMessage());
+            return null;
+        } finally {
+            aiBudgetService.settle(usageMeter);
+        }
     }
 
     public ExecutiveInterviewResponse next(Long memberId, Long interviewId) {
